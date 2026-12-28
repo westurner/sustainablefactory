@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["run_bio_qci_06_enz_maxwell_bloch_audit","run_bio_qci_17_lh2_superabsorption","run_bio_qci_18_tryptophan_fibril_superradiance","run_tsb_zeldovich_oam_mode_filter"],"struct":["BioQci17Lh2SuperabsorptionAudit","BioQci18TryptophanSuperradianceAudit","MoirePolaritonEnzMaxwellBlochAudit","TsbZeldovichOamFilterAudit"]};

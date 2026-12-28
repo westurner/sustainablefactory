@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="API documentation for the Rust `GLSL_FUSION_REACTOR_3D_FRAGMENT_SHADER` constant in crate `signals_numerical_adapter`."><title>GLSL_FUSION_REACTOR_3D_FRAGMENT_SHADER in signals_numerical_adapter::fusion_reactor_3d - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="signals_numerical_adapter" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (781473635 2026-12-17)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc constant"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">GLSL_FUSION_REACTOR_3D_FRAGMENT_SHADER</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../../signals_numerical_adapter/index.html">signals_<wbr>numerical_<wbr>adapter</a><span class="version">0.1.0</span></h2></div><div class="sidebar-elems"><div id="rustdoc-modnav"><h2><a href="index.html">In signals_<wbr>numerical_<wbr>adapter::<wbr>fusion_<wbr>reactor_<wbr>3d</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="../index.html">signals_numerical_adapter</a>::<wbr><a href="index.html">fusion_reactor_3d</a></div><h1>Constant <span class="constant">GLSL_<wbr>FUSION_<wbr>REACTOR_<wbr>3D_<wbr>FRAGMENT_<wbr>SHADER</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../../src/signals_numerical_adapter/fusion_reactor_3d.rs.html#42-43">Source</a> </span></div><pre class="rust item-decl"><code>pub const GLSL_FUSION_REACTOR_3D_FRAGMENT_SHADER: &amp;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.str.html">str</a> = #version 300 es
+precision highp float;
+
+// 3D Fusion Reactor Simulator Fragment Shader
+// Renders FRC/Tokamak/Mirror plasma splats, confined alphas, Plucker neutrons, and wall heat splats
+
+in vec2 v_local;
+in float v_temp;
+in float v_kind;
+
+out vec4 frag_color;
+
+void main() {
+    float r2 = dot(v_local, v_local);
+    float gauss = exp(-0.5 * r2);
+    if (gauss &lt; 0.01) {
+        discard;
+    }
+
+    vec3 col;
+    if (v_kind &lt; 0.5) {
+        // High-beta fusion plasma core: violet-cyan-white by ion temperature
+        float t_norm = clamp(v_temp / 100.0, 0.0, 1.0);
+        col = mix(vec3(0.25, 0.15, 0.95), vec3(0.85, 0.95, 1.0), t_norm);
+    } else if (v_kind &lt; 1.5) {
+        // Confined charged fusion product (alpha / proton): bright gold-amber
+        col = vec3(1.0, 0.78, 0.18);
+    } else if (v_kind &lt; 2.5) {
+        // Ballistic 14.1 MeV / 2.45 MeV neutron ray marker: emerald green
+        col = vec3(0.15, 0.95, 0.45);
+    } else {
+        // First-wall ThermalGaussianSplat3D deposition: blackbody red-orange
+        float w_norm = clamp(v_temp / 1200.0, 0.0, 1.0);
+        col = mix(vec3(0.75, 0.12, 0.05), vec3(1.0, 0.85, 0.35), w_norm);
+    }
+
+    frag_color = vec4(col * gauss, gauss * 0.88);
+}
+;</code></pre></section></div></main></body></html>

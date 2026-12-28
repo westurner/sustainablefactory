@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["GRASSMANN_SIMULTR_WGSL"],"struct":["Plucker6Gpu","WgpuPluckerPipeline"]};

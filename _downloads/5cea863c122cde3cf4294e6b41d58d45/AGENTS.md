@@ -121,7 +121,7 @@ mounted workspace so the persistent `.lake` volume can be reused.
 
 ## Dilatant Dark Fluid (DDF) Modeling
 
-[src/signals/Signals/DDF.lean](src/signals/Signals/DDF.lean) formalizes the two-component quantum-hydrodynamic
+[Signals/DDF.lean](Signals/DDF.lean) formalizes the two-component quantum-hydrodynamic
 substrate from Fedi (2026, SSRN 7406660):
 - `Signals.DDF.DDFSubstrate` defines the coherent superfluid $\phi$ and heavier dispersed
   $\varphi$ phases, deriving the emergent transverse-phonon speed $c = (\varrho_{\max}^\varphi j_{\min}^\varphi)^{-1/2}$.
@@ -139,6 +139,34 @@ substrate from Fedi (2026, SSRN 7406660):
   ($\eta_{\text{act}}^\gamma = 1$) and DDF ($\eta_{\text{act}}^\gamma = 0$), proving that
   the mutual gravitational deflection of non-co-propagating laser beams vanishes
   identically in DDF.
+- `quantized_vortex_circulation`, `plaquette_coboundary_zero`, `plaquette_phase_slip_syndrome`,
+  `bogoliubov_phase_velocity_sq_ge_cs_sq`, `subcritical_no_dissipation`, and
+  `supercritical_excitation_onset` formalize continuous Madelung circulation quantization,
+  discrete 2D plaquette coboundaries, and the Bogoliubov Landau critical velocity threshold.
+- Section 30 of [Signals/DDF.lean](Signals/DDF.lean)
+  ([numerical_adapter/src/madelung_lagrangian.rs](numerical_adapter/src/madelung_lagrangian.rs),
+  [docs/grassmannian-complex-gpe-igpe-plucker-madelung-paper.md](../../docs/grassmannian-complex-gpe-igpe-plucker-madelung-paper.md))
+  formalizes the Complex Grassmannian $Gr_{\mathbb{C}}(2,4)$ Fubini–Study Gross–Pitaevskii
+  Equation, Dual-Schubert $Gr_{\mathbb{C}}(2,4)\times Gr_{\mathbb{C}}(2,4)^\vee$ `iGPE`,
+  Homogeneous Plücker Madelung Hydrodynamics on the Klein quadric $\mathcal{Q}_4 \subset \mathbb{P}^5(\mathbb{C})$
+  (`PluckerVec`, `OnKleinQuadric`, `pluckerHermitianNormal_annihilates_projector`,
+  `kahlerDetFactor_eq_pluckerNormSq_affineChart`, `dualGrassmannianNoetherConservation`,
+  `pluckerInversePotentialReconstruction`, `pluckerBohmPotential_eq_weyl_plus_scalar_curvature`,
+  `deborahShearFractureInstability_iff`), revised Turner (2026) Models 6/14a/14b,
+  and Integrated Turner Models 15a (Without DDF) & 15b (With DDF) in Section 30.7
+  (paired with Section 11 of [Signals/RiemannSpectral.lean](Signals/RiemannSpectral.lean),
+  [numerical_adapter/src/riemann_spectral.rs](numerical_adapter/src/riemann_spectral.rs),
+  [sustainablefactory/riemann_rh_bridges.py](../../sustainablefactory/riemann_rh_bridges.py), and
+  [docs/grassmannian-celestial-holography-graviton-turner-riemann-paper.md](../../docs/grassmannian-celestial-holography-graviton-turner-riemann-paper.md)).
+- `ComplexGrassmannianIGPEPluckerContract` and `ToupinCelestialMillenniumPendingBoundary`
+  in [Signals/Pending.lean](Signals/Pending.lean) isolate speculative chiral baryogenesis,
+  dark-sector vacuum, and infinite-dimensional Millennium-Prize claims with explicit controls.
+  Wakefield, Halbach, centrifugal thermosyphon, Bohm-Gross, and Landau growth/damping
+  identities live in [Signals/MHD.lean](Signals/MHD.lean), while `TwistorMomentumSinkHypothesis`,
+  `PulsedWakefieldHalbachHypothesis`, `DDFPhaseSlipHullStressHypothesis`, and
+  `CryogenicSpoolAMBHypothesis` in [Signals/Pending.lean](Signals/Pending.lean) enforce
+  momentum conservation, Dawson cavity energy ceilings, external drive-power accounting,
+  and `He-3` supercritical/solidification phase boundaries.
 
 Do not treat DDF as empirical evidence of a preferred material ether or a disproof
 of general relativity. The Lean proofs verify the mathematical consistency of the

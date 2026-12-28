@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sustainablefactory.tautochrone_focal_waist_cad &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="../../_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="../../_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="../../_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    '../../',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="../../_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="../../_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="../../_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="../../_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="../../index.html" />
+    <link rel="up" title="Module code" href="../index.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="../../_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="../../_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="../../_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="../../index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+
+            
+              <li><a href="../../py-modindex.html" title="Python Module Index" >modules </a></li>
+              <li><a href="../../genindex.html" title="General Index" accesskey="I">index </a></li>
+              <li><a href="../index.html" accesskey="U">Module code</a></li>
+            
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="../../search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="../../search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <h1>Source code for sustainablefactory.tautochrone_focal_waist_cad</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">Parametric GDSII v6.0 (.gds) &amp; KiCAD v8 (.kicad_mod) Generator for the</span>
+<span class="sd">Semi-Dirac Quantum Tautochrone Focal-Waist Taper &amp; C8 Star-Via Coupler.</span>
+
+<span class="sd">Integrates Stage 3 (3_SEMI_DIRAC_RING_CORE_CO2_CNOT, 170 um) and Stage 4</span>
+<span class="sd">(4_C8_STAR_VIA_LUT_CORDIC_QRAM, 140 um) from:</span>
+<span class="sd">  - grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper.md</span>
+<span class="sd">  - grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+
+<div class="viewcode-block" id="TautochroneWaistSpec">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tautochrone_focal_waist_cad.TautochroneWaistSpec">[docs]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TautochroneWaistSpec</span><span class="p">:</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"SemiDirac_Tautochrone_FocalWaist_C8_Coupler"</span>
+    <span class="c1"># Stage 3: 3_SEMI_DIRAC_RING_CORE_CO2_CNOT (170 um)</span>
+    <span class="n">stage3_length_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">170.0</span>
+    <span class="n">focal_y_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">85.0</span>
+    <span class="n">bus_width_in_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.20</span>
+    <span class="n">focal_waist_width_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.85</span>   <span class="c1"># Sub-micron waist for 5x chi^(3) CO2-carbonate CNOT</span>
+    <span class="n">ring_core_inner_ratio</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.38</span>  <span class="c1"># Hollow ring-core ratio preserving OAM l in [-24, +24]</span>
+    <span class="c1"># Quartic semi-Dirac non-parabolicity compensation (lambda_4 = -0.5 * alpha_4 * m_x*^4 * omega_x^4)</span>
+    <span class="n">quartic_trim_coeff</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.018</span>
+    <span class="c1"># Stage 4: 4_C8_STAR_VIA_LUT_CORDIC_QRAM (140 um)</span>
+    <span class="n">stage4_length_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">140.0</span>
+    <span class="n">c8_star_outer_radius_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">12.0</span>
+    <span class="n">c8_star_inner_radius_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.8</span>
+    <span class="c1"># Klein gate &amp; helical OAM trim electrodes flanking focal waist</span>
+    <span class="n">klein_electrode_length_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">36.0</span>
+    <span class="n">klein_electrode_gap_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.65</span>
+    <span class="n">klein_electrode_width_um</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.50</span>
+    <span class="n">num_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">128</span></div>
+
+
+<div class="viewcode-block" id="tautochrone_half_width_um">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tautochrone_focal_waist_cad.tautochrone_half_width_um">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">tautochrone_half_width_um</span><span class="p">(</span><span class="n">y_um</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">spec</span><span class="p">:</span> <span class="n">TautochroneWaistSpec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Computes the adiabatic tautochrone waveguide half-width w(y)/2 with</span>
+<span class="sd">    quartic semi-Dirac non-parabolic dispersion compensation.</span>
+<span class="sd">    """</span>
+    <span class="n">dy_norm</span> <span class="o">=</span> <span class="p">(</span><span class="n">y_um</span> <span class="o">-</span> <span class="n">spec</span><span class="o">.</span><span class="n">focal_y_um</span><span class="p">)</span> <span class="o">/</span> <span class="n">spec</span><span class="o">.</span><span class="n">focal_y_um</span>
+    <span class="n">w_in</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">bus_width_in_um</span>
+    <span class="n">w_0</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">focal_waist_width_um</span>
+    <span class="c1"># Parabolic tautochrone profile + quartic non-parabolic semi-Dirac trim</span>
+    <span class="n">gamma_2</span> <span class="o">=</span> <span class="p">(</span><span class="n">w_in</span> <span class="o">/</span> <span class="n">w_0</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">spec</span><span class="o">.</span><span class="n">quartic_trim_coeff</span>
+    <span class="n">scale_sq</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">gamma_2</span> <span class="o">*</span> <span class="p">(</span><span class="n">dy_norm</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">spec</span><span class="o">.</span><span class="n">quartic_trim_coeff</span> <span class="o">*</span> <span class="p">(</span><span class="n">dy_norm</span> <span class="o">**</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">w_0</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">scale_sq</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="build_waveguide_polygons">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tautochrone_focal_waist_cad.build_waveguide_polygons">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_waveguide_polygons</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">TautochroneWaistSpec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Returns (gds_layer, tag, closed_polygon_points_um) across:</span>
+<span class="sd">      Layer 1: Etch-free 532 nm LCS Semi-Dirac Ring-Core Tautochrone Taper (upper &amp; lower rails)</span>
+<span class="sd">      Layer 2: Ballistic Semi-Dirac Klein Gate &amp; Z6/OAM Phase-Trim Electrodes</span>
+<span class="sd">      Layer 3: C8 Star-Shaped Quantum Ancilla Via &amp; N-LIG Disulfide Bus Pads</span>
+<span class="sd">    """</span>
+    <span class="n">polys</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]]</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># --- LAYER 1: Ring-Core Semi-Dirac Tautochrone Taper (Upper &amp; Lower Ring Rails) ---</span>
+    <span class="n">ys</span> <span class="o">=</span> <span class="p">[</span><span class="n">spec</span><span class="o">.</span><span class="n">stage3_length_um</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">spec</span><span class="o">.</span><span class="n">num_samples</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">num_samples</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+    <span class="n">upper_outer</span><span class="p">,</span> <span class="n">upper_inner</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="n">lower_outer</span><span class="p">,</span> <span class="n">lower_inner</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">ys</span><span class="p">:</span>
+        <span class="n">hw_out</span> <span class="o">=</span> <span class="n">tautochrone_half_width_um</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">spec</span><span class="p">)</span>
+        <span class="n">hw_in</span> <span class="o">=</span> <span class="n">hw_out</span> <span class="o">*</span> <span class="n">spec</span><span class="o">.</span><span class="n">ring_core_inner_ratio</span>
+        <span class="n">upper_outer</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">y</span><span class="p">,</span> <span class="n">hw_out</span><span class="p">))</span>
+        <span class="n">upper_inner</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">y</span><span class="p">,</span> <span class="n">hw_in</span><span class="p">))</span>
+        <span class="n">lower_outer</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">y</span><span class="p">,</span> <span class="o">-</span><span class="n">hw_out</span><span class="p">))</span>
+        <span class="n">lower_inner</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">y</span><span class="p">,</span> <span class="o">-</span><span class="n">hw_in</span><span class="p">))</span>
+
+    <span class="n">polys</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"SD_RING_CORE_UPPER_RAIL"</span><span class="p">,</span> <span class="n">upper_outer</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">upper_inner</span><span class="p">))))</span>
+    <span class="n">polys</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"SD_RING_CORE_LOWER_RAIL"</span><span class="p">,</span> <span class="n">lower_outer</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="n">lower_inner</span><span class="p">))))</span>
+
+    <span class="c1"># --- LAYER 2: Ballistic Klein Gate &amp; OAM Phase-Trim Electrodes at Focal Waist ---</span>
+    <span class="n">y0</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">focal_y_um</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">spec</span><span class="o">.</span><span class="n">klein_electrode_length_um</span>
+    <span class="n">y1</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">focal_y_um</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">spec</span><span class="o">.</span><span class="n">klein_electrode_length_um</span>
+    <span class="n">hw_waist</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">spec</span><span class="o">.</span><span class="n">focal_waist_width_um</span>
+    <span class="n">e_in</span> <span class="o">=</span> <span class="n">hw_waist</span> <span class="o">+</span> <span class="n">spec</span><span class="o">.</span><span class="n">klein_electrode_gap_um</span>
+    <span class="n">e_out</span> <span class="o">=</span> <span class="n">e_in</span> <span class="o">+</span> <span class="n">spec</span><span class="o">.</span><span class="n">klein_electrode_width_um</span>
+
+    <span class="n">polys</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"KLEIN_GATE_TOP"</span><span class="p">,</span> <span class="p">[(</span><span class="n">y0</span><span class="p">,</span> <span class="n">e_in</span><span class="p">),</span> <span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">e_in</span><span class="p">),</span> <span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="n">e_out</span><span class="p">),</span> <span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="n">e_out</span><span class="p">)]))</span>
+    <span class="n">polys</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"KLEIN_GATE_BOT"</span><span class="p">,</span> <span class="p">[(</span><span class="n">y0</span><span class="p">,</span> <span class="o">-</span><span class="n">e_out</span><span class="p">),</span> <span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="o">-</span><span class="n">e_out</span><span class="p">),</span> <span class="p">(</span><span class="n">y1</span><span class="p">,</span> <span class="o">-</span><span class="n">e_in</span><span class="p">),</span> <span class="p">(</span><span class="n">y0</span><span class="p">,</span> <span class="o">-</span><span class="n">e_in</span><span class="p">)]))</span>
+
+    <span class="c1"># --- LAYER 3: C8 Star-Shaped Quantum Ancilla Via in Stage 4 ---</span>
+    <span class="n">cx</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">stage3_length_um</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">spec</span><span class="o">.</span><span class="n">stage4_length_um</span>
+    <span class="n">cy</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">star_pts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">):</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">8.0</span><span class="p">)</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">c8_star_outer_radius_um</span> <span class="k">if</span> <span class="p">(</span><span class="n">k</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="k">else</span> <span class="n">spec</span><span class="o">.</span><span class="n">c8_star_inner_radius_um</span>
+        <span class="n">star_pts</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">cx</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">cy</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)))</span>
+    <span class="n">polys</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"C8_STAR_ANCILLA_VIA"</span><span class="p">,</span> <span class="n">star_pts</span><span class="p">))</span>
+
+    <span class="c1"># Perimeter N-LIG disulfide bus pads</span>
+    <span class="n">pad_w</span><span class="p">,</span> <span class="n">pad_h</span> <span class="o">=</span> <span class="mf">18.0</span><span class="p">,</span> <span class="mf">12.0</span>
+    <span class="n">polys</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"NLIG_BUS_PAD_IN"</span><span class="p">,</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">),</span> <span class="p">(</span><span class="n">pad_w</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">),</span> <span class="p">(</span><span class="n">pad_w</span><span class="p">,</span> <span class="mf">12.0</span> <span class="o">+</span> <span class="n">pad_h</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">12.0</span> <span class="o">+</span> <span class="n">pad_h</span><span class="p">)]))</span>
+    <span class="n">polys</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"NLIG_BUS_PAD_OUT"</span><span class="p">,</span> <span class="p">[(</span><span class="n">cx</span> <span class="o">+</span> <span class="mf">25.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">pad_h</span><span class="p">),</span> <span class="p">(</span><span class="n">cx</span> <span class="o">+</span> <span class="mf">25.0</span> <span class="o">+</span> <span class="n">pad_w</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">pad_h</span><span class="p">),</span>
+                                          <span class="p">(</span><span class="n">cx</span> <span class="o">+</span> <span class="mf">25.0</span> <span class="o">+</span> <span class="n">pad_w</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">pad_h</span><span class="p">),</span> <span class="p">(</span><span class="n">cx</span> <span class="o">+</span> <span class="mf">25.0</span><span class="p">,</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">pad_h</span><span class="p">)]))</span>
+    <span class="k">return</span> <span class="n">polys</span></div>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_gds_record</span><span class="p">(</span><span class="n">rec_type</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">data_type</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="nb">bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="n">total_len</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">"&gt;HBB"</span><span class="p">,</span> <span class="n">total_len</span><span class="p">,</span> <span class="n">rec_type</span><span class="p">,</span> <span class="n">data_type</span><span class="p">)</span> <span class="o">+</span> <span class="n">payload</span>
+
+<div class="viewcode-block" id="export_gdsii_v6">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tautochrone_focal_waist_cad.export_gdsii_v6">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">export_gdsii_v6</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">TautochroneWaistSpec</span><span class="p">,</span> <span class="n">out_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Writes a compliant Calma GDSII v6.0 binary stream (1 nm database unit)."""</span>
+    <span class="n">polys</span> <span class="o">=</span> <span class="n">build_waveguide_polygons</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="n">buf</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">()</span>
+    <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x00</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">"&gt;h"</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>  <span class="c1"># HEADER v6.0</span>
+    <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x01</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">"&gt;12h"</span><span class="p">,</span> <span class="mi">2026</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2026</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">lib_bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"TAUTOCHRONE_BUS</span><span class="se">\x00</span><span class="s2">"</span>
+    <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x02</span><span class="p">,</span> <span class="mh">0x06</span><span class="p">,</span> <span class="n">lib_bytes</span><span class="p">)</span>
+    <span class="c1"># UNITS: 1e-3 user unit (1 nm) in 1e-9 meters (IBM REAL8: 0.001 and 1e-9)</span>
+    <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x03</span><span class="p">,</span> <span class="mh">0x05</span><span class="p">,</span> <span class="nb">bytes</span><span class="o">.</span><span class="n">fromhex</span><span class="p">(</span><span class="s2">"3E4189374BC6A7F03944B82FA09B5A52"</span><span class="p">))</span>
+    <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x05</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">"&gt;12h"</span><span class="p">,</span> <span class="mi">2026</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2026</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">str_name</span> <span class="o">=</span> <span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">[:</span><span class="mi">32</span><span class="p">]</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"ascii"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">str_name</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">str_name</span> <span class="o">+=</span> <span class="sa">b</span><span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span>
+    <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x06</span><span class="p">,</span> <span class="mh">0x06</span><span class="p">,</span> <span class="n">str_name</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">layer</span><span class="p">,</span> <span class="n">_tag</span><span class="p">,</span> <span class="n">pts</span> <span class="ow">in</span> <span class="n">polys</span><span class="p">:</span>
+        <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x08</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">)</span>  <span class="c1"># BOUNDARY</span>
+        <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x0D</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">"&gt;h"</span><span class="p">,</span> <span class="n">layer</span><span class="p">))</span>
+        <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x0E</span><span class="p">,</span> <span class="mh">0x02</span><span class="p">,</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">"&gt;h"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+        <span class="n">closed</span> <span class="o">=</span> <span class="n">pts</span> <span class="o">+</span> <span class="p">[</span><span class="n">pts</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="n">xy_payload</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">x_um</span><span class="p">,</span> <span class="n">y_um</span> <span class="ow">in</span> <span class="n">closed</span><span class="p">:</span>
+            <span class="n">xy_payload</span> <span class="o">+=</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">"&gt;ii"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">x_um</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">y_um</span> <span class="o">*</span> <span class="mf">1000.0</span><span class="p">)))</span>
+        <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x10</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">,</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">xy_payload</span><span class="p">))</span>
+        <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x11</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">)</span>  <span class="c1"># ENDEL</span>
+
+    <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x07</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">)</span>  <span class="c1"># ENDSTR</span>
+    <span class="n">buf</span> <span class="o">+=</span> <span class="n">_gds_record</span><span class="p">(</span><span class="mh">0x04</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">)</span>  <span class="c1"># ENDLIB</span>
+    <span class="n">out_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="n">buf</span><span class="p">))</span></div>
+
+
+<div class="viewcode-block" id="export_kicad_mod_v8">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tautochrone_focal_waist_cad.export_kicad_mod_v8">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">export_kicad_mod_v8</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">TautochroneWaistSpec</span><span class="p">,</span> <span class="n">out_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Writes a KiCAD v8 S-expression footprint (.kicad_mod) in millimeters."""</span>
+    <span class="n">polys</span> <span class="o">=</span> <span class="n">build_waveguide_polygons</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="n">layer_map</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="s2">"F.Fab"</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s2">"F.Cu"</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s2">"F.Mask"</span><span class="p">}</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="sa">f</span><span class="s1">'(footprint "</span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">"'</span><span class="p">,</span>
+        <span class="s1">'  (version 20240108)'</span><span class="p">,</span>
+        <span class="s1">'  (generator "tautochrone_focal_waist_cad")'</span><span class="p">,</span>
+        <span class="s1">'  (layer "F.Cu")'</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s1">'  (descr "Semi-Dirac Tautochrone Focal Waist (</span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">focal_waist_width_um</span><span class="si">}</span><span class="s1"> um) + C8 Star Via")'</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">layer</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">pts</span> <span class="ow">in</span> <span class="n">polys</span><span class="p">:</span>
+        <span class="n">kicad_layer</span> <span class="o">=</span> <span class="n">layer_map</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">layer</span><span class="p">,</span> <span class="s2">"F.Fab"</span><span class="p">)</span>
+        <span class="c1"># Convert um -&gt; mm</span>
+        <span class="n">pts_str</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(xy </span><span class="si">{</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e-3</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e-3</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">)"</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">pts</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  (fp_poly (pts </span><span class="si">{</span><span class="n">pts_str</span><span class="si">}</span><span class="s1">) (stroke (width 0.0001) (type solid)) (fill solid) (layer "</span><span class="si">{</span><span class="n">kicad_layer</span><span class="si">}</span><span class="s1">"))'</span><span class="p">)</span>
+    <span class="c1"># Add numbered SMD pads for electrical &amp; RDMA optical-clock interfaces</span>
+    <span class="n">cx_mm</span> <span class="o">=</span> <span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">stage3_length_um</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">spec</span><span class="o">.</span><span class="n">stage4_length_um</span><span class="p">)</span> <span class="o">*</span> <span class="mf">1e-3</span>
+    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'  (pad "1" smd rect (at 0.009 0.018) (size 0.018 0.012) (layers "F.Cu" "F.Mask"))'</span><span class="p">)</span>
+    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  (pad "2" smd rect (at </span><span class="si">{</span><span class="n">cx_mm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.034</span><span class="si">:</span><span class="s1">.6f</span><span class="si">}</span><span class="s1"> 0.000) (size 0.018 0.012) (layers "F.Cu" "F.Mask"))'</span><span class="p">)</span>
+    <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">")"</span><span class="p">)</span>
+    <span class="n">out_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span></div>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">spec</span> <span class="o">=</span> <span class="n">TautochroneWaistSpec</span><span class="p">()</span>
+    <span class="n">export_gdsii_v6</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"SemiDirac_Tautochrone_FocalWaist_C8_Coupler.gds"</span><span class="p">))</span>
+    <span class="n">export_kicad_mod_v8</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"SemiDirac_Tautochrone_FocalWaist_C8_Coupler.kicad_mod"</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Generated GDSII &amp; KiCAD v8 footprint for </span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> (waist = </span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">focal_waist_width_um</span><span class="si">}</span><span class="s2"> um at y = </span><span class="si">{</span><span class="n">spec</span><span class="o">.</span><span class="n">focal_y_um</span><span class="si">}</span><span class="s2"> um)"</span><span class="p">)</span>
+</pre></div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="../../index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="../../py-modindex.html" title="Python Module Index" >modules</a></li>
+        <li><a href="../../genindex.html" title="General Index" >index</a></li>
+        <li><a href="../index.html" >Module code</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

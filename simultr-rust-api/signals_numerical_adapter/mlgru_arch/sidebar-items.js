@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["active_arch_name","matvec_w_i8_x_f32_avx2_int8","run_mlgru_qci_ncm_arch_benchmark","ternary_accumulate_arch","ternary_accumulate_scalar","ternary_matmul_f64_arch","verify_qci_ncm_mlgru_arch_pass"],"struct":["MlgruX86BenchmarkReport","PackedBase3TritMatrix","PackedTernaryMatrix","SparseTernaryMatrix","TernaryMaskRow"]};

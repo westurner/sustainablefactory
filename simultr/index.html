@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>signals-simultr Documentation &amp; API Reference &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="../_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="../_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="../_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="../_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    '../',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="../_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="../_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="../_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="../_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="../index.html" />
+    <link rel="next" title="Lean 4 API Reference (Signals / doc-gen4)" href="api-lean.html" />
+    <link rel="prev" title="CLI Reference" href="../cli_reference.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="../_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="../_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="../_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="../_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="../_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="../_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="../_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="../index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> Documentation &amp; API Reference</a><ul>
+<li><a class="reference internal" href="#api-documentation">API Documentation</a></li>
+<li><a class="reference internal" href="#quickstart-cli">Quickstart &amp; CLI</a></li>
+<li><a class="reference internal" href="#cargo-feature-matrix">Cargo Feature Matrix</a></li>
+<li><a class="reference internal" href="#http-api-endpoints-server-rs-12-routes-13-handlers">HTTP API Endpoints (<code class="docutils literal notranslate"><span class="pre">server.rs</span></code>, 12 Routes / 13 Handlers)</a></li>
+<li><a class="reference internal" href="#clustered-simulator-catalog-catalog-rs-11-clusters">Clustered Simulator Catalog (<code class="docutils literal notranslate"><span class="pre">catalog.rs</span></code>, 11 Clusters)</a></li>
+<li><a class="reference internal" href="#related-design-papers-plans">Related Design Papers &amp; Plans</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="../cli_reference.html" title="CLI Reference" accesskey="P">previous </a></li>
+              <li><a href="api-lean.html" title="Lean 4 API Reference (Signals / doc-gen4)" accesskey="N">next </a></li>
+              <li><a href="../py-modindex.html" title="Python Module Index" >modules </a></li>
+              <li><a href="../genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="../_sources/simultr/index.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="../search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="../index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> Documentation &amp; API Reference</a><ul>
+<li><a class="reference internal" href="#api-documentation">API Documentation</a></li>
+<li><a class="reference internal" href="#quickstart-cli">Quickstart &amp; CLI</a></li>
+<li><a class="reference internal" href="#cargo-feature-matrix">Cargo Feature Matrix</a></li>
+<li><a class="reference internal" href="#http-api-endpoints-server-rs-12-routes-13-handlers">HTTP API Endpoints (<code class="docutils literal notranslate"><span class="pre">server.rs</span></code>, 12 Routes / 13 Handlers)</a></li>
+<li><a class="reference internal" href="#clustered-simulator-catalog-catalog-rs-11-clusters">Clustered Simulator Catalog (<code class="docutils literal notranslate"><span class="pre">catalog.rs</span></code>, 11 Clusters)</a></li>
+<li><a class="reference internal" href="#related-design-papers-plans">Related Design Papers &amp; Plans</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="../cli_reference.html"
+                          title="previous chapter">CLI Reference</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="api-lean.html"
+                          title="next chapter">Lean 4 API Reference (<code class="docutils literal notranslate"><span class="pre">Signals</span></code> / <code class="docutils literal notranslate"><span class="pre">doc-gen4</span></code>)</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="../_sources/simultr/index.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="../search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="simultr-docs">
+<span id="signals-simultr-documentation-api-reference"></span><span id="signals-simultr-documentation--api-reference"></span><h1><code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> Documentation &amp; API Reference<a class="headerlink" href="#simultr-docs" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> (<code class="docutils literal notranslate"><span class="pre">Apache-2.0</span></code>, <code class="docutils literal notranslate"><span class="pre">src/signals-simultr/</span></code>) is the unified multi-physics simulator shell combining:</p>
+<ul class="simple">
+<li><p><strong>Formal proofs (<code class="docutils literal notranslate"><span class="pre">Lean</span> <span class="pre">4</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">Signals</span></code> library (<code class="docutils literal notranslate"><span class="pre">doc-gen4</span></code> API reference &amp; dependency blueprint)</p></li>
+<li><p><strong>Compiled kernels (<code class="docutils literal notranslate"><span class="pre">Rust</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> + <code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code> (<code class="docutils literal notranslate"><span class="pre">rustdoc</span></code> API reference, <code class="docutils literal notranslate"><span class="pre">wgpu</span></code>, <code class="docutils literal notranslate"><span class="pre">axum</span></code>/<code class="docutils literal notranslate"><span class="pre">tokio</span></code> HTTP API, <code class="docutils literal notranslate"><span class="pre">wasm32</span></code> <code class="docutils literal notranslate"><span class="pre">wasm-bindgen</span></code>)</p></li>
+<li><p><strong>Symbolic &amp; oracle layer (<code class="docutils literal notranslate"><span class="pre">Python</span></code>)</strong>: <code class="docutils literal notranslate"><span class="pre">sustainablefactory.*</span></code> (<code class="docutils literal notranslate"><span class="pre">SymPy</span></code>, 45-digit <code class="docutils literal notranslate"><span class="pre">mpmath</span></code>, <code class="docutils literal notranslate"><span class="pre">ngspice-42</span></code> co-simulation) + <code class="docutils literal notranslate"><span class="pre">signals_numerical_adapter</span></code> PyO3 wheel (<code class="docutils literal notranslate"><span class="pre">sphinx.ext.autodoc</span></code>)</p></li>
+<li><p><strong>Interactive UIs</strong>: standalone <code class="docutils literal notranslate"><span class="pre">src/signals-simultr/web/index.html</span></code> and React/Vite <code class="docutils literal notranslate"><span class="pre">src/particlewavefluid/src/subwaysim2/src/SolitonBusCircuitSim.jsx</span></code> (<code class="docutils literal notranslate"><span class="pre">/sim/solitonbuscircuitsim</span></code>)</p></li>
+</ul>
+<pre  class="mermaid">
+        flowchart LR
+    L[&quot;Lean 4 (Signals)&lt;br/&gt;doc-gen4 + Blueprint&quot;] -. verifies .-&gt; R[&quot;Rust (signals-numerical-adapter)&lt;br/&gt;rustdoc + cargo test&quot;]
+    R --&gt; S[&quot;signals-simultr&lt;br/&gt;axum HTTP + wgpu + wasm32&quot;]
+    R --&gt; P[&quot;PyO3 Wheel&lt;br/&gt;signals_numerical_adapter&quot;]
+    P --&gt; PY[&quot;Python (sustainablefactory)&lt;br/&gt;autodoc + SymPy + pytest&quot;]
+    S --&gt; WEB[&quot;web/index.html&lt;br/&gt;Params / Canvas / HUD / Tooltips&quot;]
+    S --&gt; PWF[&quot;particlewavefluid&lt;br/&gt;SolitonBusCircuitSim.jsx&quot;]
+    </pre><section id="api-documentation">
+<h2>API Documentation<a class="headerlink" href="#api-documentation" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="api-lean.html"><span class="std std-doc">Lean 4 API Reference (<code class="docutils literal notranslate"><span class="pre">Signals</span></code> / <code class="docutils literal notranslate"><span class="pre">doc-gen4</span></code> / Blueprint)</span></a></p></li>
+<li><p><a class="reference internal" href="api-rust.html"><span class="std std-doc">Rust API Reference (<code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code> / <code class="docutils literal notranslate"><span class="pre">signals-numerical-adapter</span></code> / <code class="docutils literal notranslate"><span class="pre">wasm_api</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="api-python.html"><span class="std std-doc">Python Autodoc API Reference (<code class="docutils literal notranslate"><span class="pre">sustainablefactory</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">signals_numerical_adapter</span></code>)</span></a></p></li>
+</ul>
+</section>
+<section id="quickstart-cli">
+<span id="quickstart--cli"></span><h2>Quickstart &amp; CLI<a class="headerlink" href="#quickstart-cli" title="Link to this heading">¶</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># CLI help &amp; version</span>
+cargo<span class="w"> </span>run<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals-simultr/Cargo.toml<span class="w"> </span>--<span class="w"> </span>--help
+cargo<span class="w"> </span>run<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals-simultr/Cargo.toml<span class="w"> </span>--<span class="w"> </span>--version
+
+<span class="c1"># Run headless tauri-web API server (default 127.0.0.1:8787 or $SIMULTR_ADDR)</span>
+cargo<span class="w"> </span>run<span class="w"> </span>--manifest-path<span class="w"> </span>src/signals-simultr/Cargo.toml<span class="w"> </span>--<span class="w"> </span>--addr<span class="w"> </span><span class="m">127</span>.0.0.1:8787
+
+<span class="c1"># Full feature-gated test suite</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--manifest-path<span class="w"> </span>src/signals-simultr/Cargo.toml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--features<span class="w"> </span><span class="s2">"server sqlite media arrow hdf5 vortex"</span>
+
+<span class="c1"># Install wasm32 target + wasm-bindgen-cli + wasm-pack (idempotent), then build WASM</span>
+bash<span class="w"> </span>scripts/install_wasm_tools.sh
+wasm-pack<span class="w"> </span>build<span class="w"> </span>src/signals-simultr<span class="w"> </span>--target<span class="w"> </span>web<span class="w"> </span>--release<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--out-dir<span class="w"> </span>../particlewavefluid/src/subwaysim2/public/wasm/signals-simultr<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--<span class="w"> </span>--no-default-features<span class="w"> </span>--features<span class="w"> </span>wasm
+
+<span class="c1"># Rebuild PyO3 extension module</span>
+<span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/home/appuser/.venv<span class="w"> </span><span class="nv">TMPDIR</span><span class="o">=</span>/workspaces/sustainablefactory/.tmp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>/home/appuser/.venv/bin/maturin<span class="w"> </span>develop<span class="w"> </span>--release<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--manifest-path<span class="w"> </span>src/signals/numerical_adapter/Cargo.toml<span class="w"> </span>--features<span class="w"> </span>extension-module
+</pre></div>
+</div>
+</section>
+<section id="cargo-feature-matrix">
+<h2>Cargo Feature Matrix<a class="headerlink" href="#cargo-feature-matrix" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Feature</p></th>
+<th class="head text-left"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">server</span></code> <em>(default)</em></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">axum</span></code>/<code class="docutils literal notranslate"><span class="pre">tokio</span></code> HTTP API + <code class="docutils literal notranslate"><span class="pre">wgpu</span> <span class="pre">=</span> <span class="pre">&quot;24&quot;</span></code> Plücker <span class="math notranslate nohighlight">\(Q_4\)</span> compute pipeline</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">wasm</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">wasm-bindgen</span></code> exports targeting <code class="docutils literal notranslate"><span class="pre">wasm32-unknown-unknown</span></code> (22 <code class="docutils literal notranslate"><span class="pre">simultr_*</span></code> functions)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tauri-desktop</span></code></p></td>
+<td class="text-left"><p>Optional native desktop WebView shell (<code class="docutils literal notranslate"><span class="pre">tauri</span> <span class="pre">=</span> <span class="pre">&quot;2&quot;</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">sqlite</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">SimultrDb</span></code> (<code class="docutils literal notranslate"><span class="pre">rusqlite</span></code> bundled, WAL mode) for runs and scalar telemetry</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">hdf5</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">inspect_hdf5_file</span></code> via <code class="docutils literal notranslate"><span class="pre">hdf5-pure</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">vortex</span></code></p></td>
+<td class="text-left"><p>Async-safe <code class="docutils literal notranslate"><span class="pre">write_f32_vortex_async</span></code> compressed columnar writer (<code class="docutils literal notranslate"><span class="pre">vortex</span> <span class="pre">0.86.1</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">arrow</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">samples_to_arrow_batch</span></code> (<code class="docutils literal notranslate"><span class="pre">arrow-array</span></code> / <code class="docutils literal notranslate"><span class="pre">arrow-schema</span> <span class="pre">59.3.x</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">storage</span></code></p></td>
+<td class="text-left"><p>Meta-feature enabling <code class="docutils literal notranslate"><span class="pre">sqlite</span></code>, <code class="docutils literal notranslate"><span class="pre">hdf5</span></code>, <code class="docutils literal notranslate"><span class="pre">vortex</span></code>, and <code class="docutils literal notranslate"><span class="pre">arrow</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">media</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">OxideAvMediaIo</span></code> (<code class="docutils literal notranslate"><span class="pre">oxideav</span> <span class="pre">0.0.7</span></code>) plus lossless PPM (<code class="docutils literal notranslate"><span class="pre">P6</span></code>), PCM WAV, and <code class="docutils literal notranslate"><span class="pre">.y4m</span></code> video I/O</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="http-api-endpoints-server-rs-12-routes-13-handlers">
+<span id="http-api-endpoints-serverrs-12-routes--13-handlers"></span><h2>HTTP API Endpoints (<code class="docutils literal notranslate"><span class="pre">server.rs</span></code>, 12 Routes / 13 Handlers)<a class="headerlink" href="#http-api-endpoints-server-rs-12-routes-13-handlers" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Method</p></th>
+<th class="head text-left"><p>Route</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
+<td class="text-left"><p>Standalone interactive workbench (<code class="docutils literal notranslate"><span class="pre">web/index.html</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/simulators</span></code></p></td>
+<td class="text-left"><p>11 Rust clusters (<code class="docutils literal notranslate"><span class="pre">A1</span></code>–<code class="docutils literal notranslate"><span class="pre">D1</span></code>) and 20 <code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> keys</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/params</span></code></p></td>
+<td class="text-left"><p>Update active <code class="docutils literal notranslate"><span class="pre">SimultrParams</span></code> on the engine state</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/step</span></code></p></td>
+<td class="text-left"><p>Advance one MNA + RTD-NDR/SA + CNC repeater step</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/audit</span></code></p></td>
+<td class="text-left"><p>Run unified multi-domain audit (<code class="docutils literal notranslate"><span class="pre">SimultrAuditResponse</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/bands</span></code></p></td>
+<td class="text-left"><p>Standard optical/RF band descriptors (<code class="docutils literal notranslate"><span class="pre">OpticalBandDto[]</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/stratton-chu</span></code></p></td>
+<td class="text-left"><p>Cluster <code class="docutils literal notranslate"><span class="pre">C3</span></code> Stratton–Chu, Kottler/Franz, Drude/ENZ, chiral <span class="math notranslate nohighlight">\(F_+\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/e-rel-ladder</span></code></p></td>
+<td class="text-left"><p>5-method <span class="math notranslate nohighlight">\(E_{\mathrm{rel}} \to 0\)</span> convergence ladder</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/turner-19</span></code></p></td>
+<td class="text-left"><p>Cluster <code class="docutils literal notranslate"><span class="pre">C4</span></code> Turner Models <code class="docutils literal notranslate"><span class="pre">-19a-19b-</span></code> scalar diffraction &amp; chiral slip</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/circuit-phase23</span></code></p></td>
+<td class="text-left"><p>Sparse <code class="docutils literal notranslate"><span class="pre">CSC</span></code> 1,000-node ladder, SPICE <code class="docutils literal notranslate"><span class="pre">.subckt</span></code>, <code class="docutils literal notranslate"><span class="pre">BDF2</span></code>, Redheffer S-params, batched <code class="docutils literal notranslate"><span class="pre">QFIM</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code> / <code class="docutils literal notranslate"><span class="pre">POST</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/soliton-bus</span></code></p></td>
+<td class="text-left"><p>Cluster <code class="docutils literal notranslate"><span class="pre">A3</span></code> 7-stage Soliton Bus snapshot with inline <code class="docutils literal notranslate"><span class="pre">M0</span></code>–<code class="docutils literal notranslate"><span class="pre">M8</span></code> taps</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">GET</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">/api/sim/oam-osid</span></code></p></td>
+<td class="text-left"><p>Zero-mean noisy <code class="docutils literal notranslate"><span class="pre">TIE</span></code>/<code class="docutils literal notranslate"><span class="pre">iGPE</span></code> <code class="docutils literal notranslate"><span class="pre">OSID</span></code> gains and all 4 <code class="docutils literal notranslate"><span class="pre">OAM</span></code> recovery methods</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="clustered-simulator-catalog-catalog-rs-11-clusters">
+<span id="clustered-simulator-catalog-catalogrs-11-clusters"></span><h2>Clustered Simulator Catalog (<code class="docutils literal notranslate"><span class="pre">catalog.rs</span></code>, 11 Clusters)<a class="headerlink" href="#clustered-simulator-catalog-catalog-rs-11-clusters" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>ID</p></th>
+<th class="head text-left"><p>Cluster</p></th>
+<th class="head text-left"><p>Rust Source</p></th>
+<th class="head text-left"><p>Entry Point</p></th>
+<th class="head text-left"><p><code class="docutils literal notranslate"><span class="pre">particlewavefluid</span></code> Matches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">A1</span></code></p></td>
+<td class="text-left"><p>Circuit / Quantum / Soliton</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">tequila_simulator.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RustFastCircuit</span></code> / <code class="docutils literal notranslate"><span class="pre">analyze_grassmann_qci_state</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantumcircuitsim</span></code>, <code class="docutils literal notranslate"><span class="pre">oamsolitonsim</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">A2</span></code></p></td>
+<td class="text-left"><p>Circuit / Quantum / Soliton</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">carbon_qc_tc.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">simulate_rgo_polycbd_ptc_and_rtg_floquet_dtc</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">quantumfluidsim</span></code>, <code class="docutils literal notranslate"><span class="pre">longitudinallasersim</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">A3</span></code></p></td>
+<td class="text-left"><p>Circuit / Quantum / Soliton</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">soliton_bus_arch.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">simulate_soliton_bus</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">solitonbuscircuitsim</span></code>, <code class="docutils literal notranslate"><span class="pre">oamsolitonsim</span></code>, <code class="docutils literal notranslate"><span class="pre">quantumcircuitsim</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">B1</span></code></p></td>
+<td class="text-left"><p>3D Thermo-Magnetic &amp; Plasma</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">welding_3d.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">CoupledThermoMagneticReactorSim</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">thermalloopsim</span></code>, <code class="docutils literal notranslate"><span class="pre">railheatsim</span></code>, <code class="docutils literal notranslate"><span class="pre">halbachlinearmotor</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">B2</span></code></p></td>
+<td class="text-left"><p>3D Thermo-Magnetic &amp; Plasma</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">fusion_reactor_3d.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FusionReactorSim3D</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">frcfusionsim</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">B3</span></code></p></td>
+<td class="text-left"><p>3D Thermo-Magnetic &amp; Plasma</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">wakefield_reactor.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WakefieldReactorSim3D</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">spacetieaccelerator</span></code>, <code class="docutils literal notranslate"><span class="pre">frcfusionsim</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">C1</span></code></p></td>
+<td class="text-left"><p>Wave / Optics / Time-Crystal</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">time_crystals.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">simulate_segal_2026_time_reflection_fdtd</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">waveinterferencesim</span></code>, <code class="docutils literal notranslate"><span class="pre">phasesignalsim</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">C2</span></code></p></td>
+<td class="text-left"><p>Wave / Optics / Time-Crystal</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">superradiance.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">simulate_grassmannian_maxwell_bloch_sit_and_enz</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">longitudinallasersim</span></code>, <code class="docutils literal notranslate"><span class="pre">twistorspinortrainer</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">C3</span></code></p></td>
+<td class="text-left"><p>Wave / Optics / Time-Crystal</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">stratton_chu_fdtd.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">run_stratton_chu_fdtd_audit</span></code> / <code class="docutils literal notranslate"><span class="pre">run_e_rel_zero_ladder</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">waveinterferencesim</span></code>, <code class="docutils literal notranslate"><span class="pre">longitudinallasersim</span></code></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">C4</span></code></p></td>
+<td class="text-left"><p>Wave / Optics / Time-Crystal</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">turner_model_19.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">run_turner_model_19_audit</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">waveinterferencesim</span></code>, <code class="docutils literal notranslate"><span class="pre">amplitudegravitysim</span></code></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">D1</span></code></p></td>
+<td class="text-left"><p>Bio-Circuit Oscillator</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bio/repressilator_plabic_vrc.rs</span></code></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Gr24RepressilatorSim</span></code></p></td>
+<td class="text-left"><p>—</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="related-design-papers-plans">
+<span id="related-design-papers--plans"></span><h2>Related Design Papers &amp; Plans<a class="headerlink" href="#related-design-papers-plans" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../signals-simultr-plan.html"><span class="std std-doc">Written Plan: <code class="docutils literal notranslate"><span class="pre">signals-simultr</span></code></span></a></p></li>
+<li><p><a class="reference internal" href="../grassmannian-signals-simultr-unified-platform-paper.html"><span class="std std-doc">Unified Multi-Physics Simulation Platform Architecture</span></a></p></li>
+<li><p><a class="reference internal" href="../grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.html"><span class="std std-doc">Hybrid Grassmannian Circuit Simulator Build/Buy Spec</span></a></p></li>
+<li><p><a class="reference internal" href="../grassmannian-soliton-bus-integrated-architecture-paper.html"><span class="std std-doc">Integrated Soliton Bus Architecture (Cluster <code class="docutils literal notranslate"><span class="pre">A3</span></code>)</span></a></p></li>
+<li><p><a class="reference internal" href="../grassmannian-phase-retrieval-from-intensity-over-time-paper.html"><span class="std std-doc">Phase Retrieval from Intensity Over Time</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="../index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="../cli_reference.html" title="CLI Reference" >previous</a></li>
+        <li><a href="api-lean.html" title="Lean 4 API Reference (Signals / doc-gen4)" >next</a></li>
+        <li><a href="../py-modindex.html" title="Python Module Index" >modules</a></li>
+        <li><a href="../genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

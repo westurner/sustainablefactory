@@ -23,6 +23,11 @@ chapters:
 - file: schema
 - file: visualization
 - file: cli_reference
+- file: simultr/index
+  sections:
+  - file: simultr/api-lean
+  - file: simultr/api-rust
+  - file: simultr/api-python
 - file: glossary
 - file: tools
 - file: plan-index
@@ -194,6 +199,7 @@ chapters:
   - file: grassmannian-turner-models-19a-19b-optics-paper
   - file: grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper
   - file: grassmannian-phase-retrieval-from-intensity-over-time-paper
+  - file: grassmannian-nash-equilibrium-plucker-qfim-paper
 
 - file: references
 

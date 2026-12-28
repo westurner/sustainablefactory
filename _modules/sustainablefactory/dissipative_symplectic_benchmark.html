@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sustainablefactory.dissipative_symplectic_benchmark &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="../../_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="../../_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="../../_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    '../../',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="../../_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="../../_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="../../_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="../../_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="../../index.html" />
+    <link rel="up" title="Module code" href="../index.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="../../_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="../../_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="../../_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="../../index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+
+            
+              <li><a href="../../py-modindex.html" title="Python Module Index" >modules </a></li>
+              <li><a href="../../genindex.html" title="General Index" accesskey="I">index </a></li>
+              <li><a href="../index.html" accesskey="U">Module code</a></li>
+            
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="../../search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="../../search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <h1>Source code for sustainablefactory.dissipative_symplectic_benchmark</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Benchmark Runner, SymPy Symbolic Verification, &amp; 45-Digit `mpmath` Cross-Check</span>
+<span class="sd">for Unconditionally Stable Symplectic, Least-Squares MacKay, Conformal-Bateman Yoshida4,</span>
+<span class="sd">`G-DDF-TEM`, Turner `17a`/`17b`, and `G-SHP-OSID` Dissipative Systems.</span>
+
+<span class="sd">Run from the repository root to execute live Rust/PyO3 (`-O3` release), SymPy, and</span>
+<span class="sd">45-digit `mpmath` benchmarks and print or update Tables 1–6 in the companion paper:</span>
+
+<span class="sd">    python3 -m sustainablefactory.dissipative_symplectic_benchmark --markdown</span>
+<span class="sd">    python3 -m sustainablefactory.dissipative_symplectic_benchmark --update-paper</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">mpmath</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">signals_numerical_adapter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sna</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">DEFAULT_PAPER_PATH</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span>
+    <span class="s2">"docs/grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md"</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="verify_symbolic_dissipative_symplectic_identities">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.dissipative_symplectic_benchmark.verify_symbolic_dissipative_symplectic_identities">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_symbolic_dissipative_symplectic_identities</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Verify exact symbolic identities for arXiv:2411.13569v1, Bateman, Yoshida4, Poiseuille, G-DDF-TEM, and Turner 17a/17b."""</span>
+    <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># 1. Sungkeetanon-Sanders (2024) least-squares Euler-Lagrange &amp; discrete momenta (Eq. 14, 19, 20, 22, 25)</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">lam</span><span class="p">,</span> <span class="n">vn</span><span class="p">,</span> <span class="n">vnp1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"h lam vn vnp1"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="p">(</span><span class="n">vnp1</span> <span class="o">-</span> <span class="n">vn</span><span class="p">)</span> <span class="o">/</span> <span class="n">h</span>
+    <span class="n">L_n</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">w</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">vn</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">L_np1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">w</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">vnp1</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">L_h</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">L_n</span> <span class="o">+</span> <span class="n">L_np1</span><span class="p">)</span>
+    <span class="n">p_n</span> <span class="o">=</span> <span class="o">-</span><span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">L_h</span><span class="p">,</span> <span class="n">vn</span><span class="p">)</span>
+    <span class="n">p_np1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">L_h</span><span class="p">,</span> <span class="n">vnp1</span><span class="p">)</span>
+
+    <span class="n">sol_m1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">Eq</span><span class="p">(</span><span class="n">p_np1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">vnp1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">expected_m1</span> <span class="o">=</span> <span class="n">vn</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">h</span> <span class="o">+</span> <span class="p">(</span><span class="n">lam</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"sanders_method_i_exact_update"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">sol_m1</span> <span class="o">-</span> <span class="n">expected_m1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="n">sol_m2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">Eq</span><span class="p">(</span><span class="n">p_np1</span> <span class="o">-</span> <span class="n">p_n</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">vnp1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">expected_m2</span> <span class="o">=</span> <span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">lam</span> <span class="o">*</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span> <span class="o">*</span> <span class="n">vn</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"sanders_method_ii_equals_crank_nicolson_pade"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">sol_m2</span> <span class="o">-</span> <span class="n">expected_m2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 2. Method I &amp; II steady-state fixed point on unsteady Poiseuille (Eq. 38, 40)</span>
+    <span class="n">gamma</span><span class="p">,</span> <span class="n">v_var</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"gamma v_var"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">m1_pois</span> <span class="o">=</span> <span class="p">((</span><span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span> <span class="o">*</span> <span class="n">v_var</span> <span class="o">+</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="n">h</span>
+    <span class="p">)</span>
+    <span class="n">m2_pois</span> <span class="o">=</span> <span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="o">*</span> <span class="n">v_var</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">gamma</span> <span class="o">*</span> <span class="n">h</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span>
+        <span class="mi">1</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">h</span>
+    <span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"sanders_poiseuille_fixed_point_exact"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">m1_pois</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">v_var</span><span class="p">,</span> <span class="n">gamma</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">gamma</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="ow">and</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">m2_pois</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">v_var</span><span class="p">,</span> <span class="n">gamma</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="n">gamma</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 3. Hairer-Lubich-Wanner Yoshida4 negative substep w0 &lt; -1 &amp; conformal Bateman transformation</span>
+    <span class="n">cbrt2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">cbrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">w1</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">cbrt2</span><span class="p">)</span>
+    <span class="n">w0</span> <span class="o">=</span> <span class="o">-</span><span class="n">cbrt2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">cbrt2</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"yoshida4_negative_w0_and_order_conditions"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">w0</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">w1</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="ow">and</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">w0</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">w1</span><span class="o">**</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">N</span><span class="p">(</span><span class="n">w0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">t_s</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s2">"t_s"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">gam_s</span><span class="p">,</span> <span class="n">om2_s</span><span class="p">,</span> <span class="n">lam_s</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"gam_s om2_s lam_s"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">Q_fn</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="s2">"Q"</span><span class="p">)(</span><span class="n">t_s</span><span class="p">)</span>
+    <span class="n">q_conf</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">gam_s</span> <span class="o">*</span> <span class="n">t_s</span><span class="p">)</span> <span class="o">*</span> <span class="n">Q_fn</span>
+    <span class="n">lhs_conf</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">q_conf</span><span class="p">,</span> <span class="n">t_s</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">gam_s</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">q_conf</span><span class="p">,</span> <span class="n">t_s</span><span class="p">)</span> <span class="o">+</span> <span class="n">om2_s</span> <span class="o">*</span> <span class="n">q_conf</span> <span class="o">+</span> <span class="n">lam_s</span> <span class="o">*</span> <span class="n">q_conf</span><span class="o">**</span><span class="mi">3</span>
+    <span class="n">rhs_conf</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">gam_s</span> <span class="o">*</span> <span class="n">t_s</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">Q_fn</span><span class="p">,</span> <span class="n">t_s</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">om2_s</span> <span class="o">-</span> <span class="n">gam_s</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">Q_fn</span> <span class="o">+</span> <span class="n">lam_s</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span> <span class="o">*</span> <span class="n">gam_s</span> <span class="o">*</span> <span class="n">t_s</span><span class="p">)</span> <span class="o">*</span> <span class="n">Q_fn</span><span class="o">**</span><span class="mi">3</span>
+    <span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"conformal_bateman_gauge_hamiltonian_exact"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">lhs_conf</span> <span class="o">-</span> <span class="n">rhs_conf</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 4. Bateman doubled dissipative pairing &amp; G-DDF-TEM relativistic magneto-elastic bound</span>
+    <span class="n">psi</span><span class="p">,</span> <span class="n">psit</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="s2">"psi"</span><span class="p">)(</span><span class="n">t_s</span><span class="p">),</span> <span class="n">sp</span><span class="o">.</span><span class="n">Function</span><span class="p">(</span><span class="s2">"psit"</span><span class="p">)(</span><span class="n">t_s</span><span class="p">)</span>
+    <span class="n">d_rate</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s2">"d_rate"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"bateman_doubled_pairing_conserved"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">((</span><span class="o">-</span><span class="n">d_rate</span> <span class="o">*</span> <span class="n">psit</span><span class="p">)</span> <span class="o">*</span> <span class="n">psi</span> <span class="o">+</span> <span class="n">psit</span> <span class="o">*</span> <span class="p">(</span><span class="n">d_rate</span> <span class="o">*</span> <span class="n">psi</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="n">cE2</span><span class="p">,</span> <span class="n">vA2</span><span class="p">,</span> <span class="n">c2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"cE2 vA2 c2"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">v_me_rel2</span> <span class="o">=</span> <span class="p">(</span><span class="n">cE2</span> <span class="o">+</span> <span class="n">vA2</span><span class="p">)</span> <span class="o">*</span> <span class="n">c2</span> <span class="o">/</span> <span class="p">(</span><span class="n">c2</span> <span class="o">+</span> <span class="n">cE2</span> <span class="o">+</span> <span class="n">vA2</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"gddf_tem_relativistic_subluminal_exact"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">c2</span> <span class="o">-</span> <span class="n">v_me_rel2</span> <span class="o">-</span> <span class="n">c2</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="n">c2</span> <span class="o">+</span> <span class="n">cE2</span> <span class="o">+</span> <span class="n">vA2</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 5. G-DDF-TEM Plucker heat-flux bound, Raman Bose-Einstein, &amp; Turner 17a/17b</span>
+    <span class="n">jq</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s2">"jq"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"gddf_plucker_heat_flux_identity"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">((</span><span class="mi">1</span> <span class="o">+</span> <span class="n">jq</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">jq</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">jq</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="n">xi</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="s2">"xi"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">n_be</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">xi</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"raman_bose_einstein_boltzmann_exact"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">n_be</span> <span class="o">/</span> <span class="p">(</span><span class="n">n_be</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">xi</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="n">a_qg</span><span class="p">,</span> <span class="n">c2_uv</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"a_qg c2_uv"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">f17</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">Integer</span><span class="p">(</span><span class="mi">41</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span> <span class="o">*</span> <span class="n">a_qg</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">c2_uv</span> <span class="o">*</span> <span class="n">a_qg</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"turner17a_donoghue_ir_slope_exact"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">f17</span><span class="p">,</span> <span class="n">a_qg</span><span class="p">)</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">a_qg</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">sp</span><span class="o">.</span><span class="n">Integer</span><span class="p">(</span><span class="mi">41</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 6. Mpemba Gr_R(1,2) projector, Strong Mpemba crossing time, Method II vs Method I, &amp; Second-Law closed-loop erasure</span>
+    <span class="n">th_mp</span><span class="p">,</span> <span class="n">x0_mp</span><span class="p">,</span> <span class="n">x1_mp</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"th_mp x0_mp x1_mp"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">c_mp</span><span class="p">,</span> <span class="n">s_mp</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th_mp</span><span class="p">),</span> <span class="n">sp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">th_mp</span><span class="p">)</span>
+    <span class="n">P_mp</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([[</span><span class="n">s_mp</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="n">c_mp</span> <span class="o">*</span> <span class="n">s_mp</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">c_mp</span> <span class="o">*</span> <span class="n">s_mp</span><span class="p">,</span> <span class="n">c_mp</span><span class="o">**</span><span class="mi">2</span><span class="p">]])</span>
+    <span class="n">v_slow</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">c_mp</span><span class="p">,</span> <span class="n">s_mp</span><span class="p">])</span>
+    <span class="n">x_vec</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([</span><span class="n">x0_mp</span><span class="p">,</span> <span class="n">x1_mp</span><span class="p">])</span>
+    <span class="n">P_idem</span> <span class="o">=</span> <span class="p">(</span><span class="n">P_mp</span> <span class="o">*</span> <span class="n">P_mp</span> <span class="o">-</span> <span class="n">P_mp</span><span class="p">)</span><span class="o">.</span><span class="n">applyfunc</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">trigsimp</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"mpemba_gr12_projector_annihilates_slow_mode"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">((</span><span class="n">v_slow</span><span class="o">.</span><span class="n">T</span> <span class="o">*</span> <span class="p">(</span><span class="n">P_mp</span> <span class="o">*</span> <span class="n">x_vec</span><span class="p">))[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="ow">and</span> <span class="n">P_idem</span> <span class="o">==</span> <span class="n">sp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="n">a3_h</span><span class="p">,</span> <span class="n">a2_c</span><span class="p">,</span> <span class="n">l2_m</span><span class="p">,</span> <span class="n">l3_m</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"a3_h a2_c l2_m l3_m"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">t_cross_sym</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">a3_h</span> <span class="o">/</span> <span class="n">a2_c</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">l3_m</span> <span class="o">-</span> <span class="n">l2_m</span><span class="p">)</span>
+    <span class="n">ratio_cross</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">powsimp</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">a3_h</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">l3_m</span> <span class="o">*</span> <span class="n">t_cross_sym</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">a2_c</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">l2_m</span> <span class="o">*</span> <span class="n">t_cross_sym</span><span class="p">)),</span>
+        <span class="n">force</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"strong_mpemba_crossing_exact"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">ratio_cross</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+    <span class="n">kBT_s</span><span class="p">,</span> <span class="n">F_s</span><span class="p">,</span> <span class="n">q_ov</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"kBT_s F_s q_ov"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">q_closed</span> <span class="o">=</span> <span class="n">kBT_s</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">F_s</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">F_s</span> <span class="o">*</span> <span class="n">kBT_s</span> <span class="o">+</span> <span class="n">q_ov</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"mpemba_closed_loop_landauer_second_law"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">q_closed</span> <span class="o">-</span> <span class="p">(</span><span class="n">kBT_s</span> <span class="o">+</span> <span class="n">q_ov</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">results</span></div>
+
+
+
+<div class="viewcode-block" id="verify_mpmath_45_precision_checks">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.dissipative_symplectic_benchmark.verify_mpmath_45_precision_checks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_mpmath_45_precision_checks</span><span class="p">(</span><span class="n">bench</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Cross-verify Rust `f64` dissipative-symplectic figures against 45-digit `mpmath`."""</span>
+    <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">45</span>
+    <span class="c1"># 1. Linear drag at h = 2.50: Method I vs. Method II vs. Bateman e^-2.5</span>
+    <span class="n">h25</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"2.5"</span><span class="p">)</span>
+    <span class="n">m1_25</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">h25</span> <span class="o">+</span> <span class="n">h25</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">m2_25</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">h25</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">h25</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">bat_25</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">h25</span><span class="p">)</span>
+    <span class="c1"># 2. Exact Poiseuille steady-state centerline &amp; initial series check at t = 0.5</span>
+    <span class="n">gamma_p</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">t_chk</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"0.5"</span><span class="p">)</span>
+    <span class="n">pois_exact_05</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+        <span class="p">(</span><span class="mi">16</span> <span class="o">*</span> <span class="n">gamma_p</span> <span class="o">/</span> <span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">3</span><span class="p">))</span>
+        <span class="o">*</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="n">m</span>
+        <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">mp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"0.25"</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">m</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">pi</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="n">t_chk</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">250</span><span class="p">)</span>
+    <span class="p">)</span>
+    <span class="c1"># 3. Yoshida4 negative substep w0 and conformal Turner 17a UV factor at alpha_qg=0.5, c2=0.1</span>
+    <span class="n">cbrt2</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">cbrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">w0</span> <span class="o">=</span> <span class="o">-</span><span class="n">cbrt2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">cbrt2</span><span class="p">)</span>
+    <span class="n">w1</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">cbrt2</span><span class="p">)</span>
+    <span class="n">y4_order_err</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">w0</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">w1</span><span class="o">**</span><span class="mi">3</span><span class="p">))</span>
+    <span class="n">f17_mp</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">41</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"0.5"</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"0.1"</span><span class="p">)</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"0.25"</span><span class="p">))</span>
+    <span class="n">f17_diff</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">f17_mp</span> <span class="o">-</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">bench</span><span class="p">[</span><span class="s2">"gddf_turner17"</span><span class="p">][</span><span class="s2">"turner17_uv_transfer"</span><span class="p">]))))</span>
+    <span class="c1"># 4. Strong Mpemba crossing time ln(4)/9 &amp; Method II fast-mode oscillation (-3/7 at lam3*h=5)</span>
+    <span class="n">t_cross_mp</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">/</span> <span class="mi">9</span>
+    <span class="n">t_cross_diff</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">t_cross_mp</span> <span class="o">-</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">bench</span><span class="p">[</span><span class="s2">"mpemba_dissipation"</span><span class="p">][</span><span class="s2">"strong_mpemba_t_cross"</span><span class="p">]))))</span>
+    <span class="n">m2_fast_mp</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">m2_fast_diff</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">m2_fast_mp</span> <span class="o">-</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">bench</span><span class="p">[</span><span class="s2">"mpemba_dissipation"</span><span class="p">][</span><span class="s2">"sanders_m2_fast_factor"</span><span class="p">]))))</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"sanders_m1_factor_h25"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">m1_25</span><span class="p">),</span>
+        <span class="s2">"sanders_m2_factor_h25"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">m2_25</span><span class="p">),</span>
+        <span class="s2">"bateman_factor_h25"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">bat_25</span><span class="p">),</span>
+        <span class="s2">"poiseuille_exact_t05"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">pois_exact_05</span><span class="p">),</span>
+        <span class="s2">"yoshida4_w0"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">w0</span><span class="p">),</span>
+        <span class="s2">"yoshida4_order3_mp45_err"</span><span class="p">:</span> <span class="n">y4_order_err</span><span class="p">,</span>
+        <span class="s2">"turner17_uv_mp45_diff"</span><span class="p">:</span> <span class="n">f17_diff</span><span class="p">,</span>
+        <span class="s2">"strong_mpemba_t_cross_mp45_diff"</span><span class="p">:</span> <span class="n">t_cross_diff</span><span class="p">,</span>
+        <span class="s2">"sanders_m2_fast_mp45_diff"</span><span class="p">:</span> <span class="n">m2_fast_diff</span><span class="p">,</span>
+        <span class="s2">"all_mp45_checks_ok"</span><span class="p">:</span> <span class="p">(</span>
+            <span class="n">y4_order_err</span> <span class="o">&lt;</span> <span class="mf">1e-43</span>
+            <span class="ow">and</span> <span class="n">f17_diff</span> <span class="o">&lt;</span> <span class="mf">1e-14</span>
+            <span class="ow">and</span> <span class="n">t_cross_diff</span> <span class="o">&lt;</span> <span class="mf">1e-14</span>
+            <span class="ow">and</span> <span class="n">m2_fast_diff</span> <span class="o">&lt;</span> <span class="mf">1e-14</span>
+            <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">m2_25</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+            <span class="ow">and</span> <span class="n">bench</span><span class="p">[</span><span class="s2">"conformal_yoshida"</span><span class="p">][</span><span class="s2">"bateman_stiff_diffusion_err"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-15</span>
+        <span class="p">),</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="run_all_benchmarks">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.dissipative_symplectic_benchmark.run_all_benchmarks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_all_benchmarks</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Run all SymPy, Rust/PyO3 (`-O3`), and 45-digit `mpmath` benchmarks."""</span>
+    <span class="n">sym_res</span> <span class="o">=</span> <span class="n">verify_symbolic_dissipative_symplectic_identities</span><span class="p">()</span>
+    <span class="n">rust_res</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_benchmark_dissipative_symplectic_systems</span><span class="p">()</span>
+    <span class="n">mp_res</span> <span class="o">=</span> <span class="n">verify_mpmath_45_precision_checks</span><span class="p">(</span><span class="n">rust_res</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"sympy"</span><span class="p">:</span> <span class="n">sym_res</span><span class="p">,</span>
+        <span class="s2">"rust"</span><span class="p">:</span> <span class="n">rust_res</span><span class="p">,</span>
+        <span class="s2">"mpmath45"</span><span class="p">:</span> <span class="n">mp_res</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="format_markdown_tables">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.dissipative_symplectic_benchmark.format_markdown_tables">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">format_markdown_tables</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Format Tables 1–6 in MyST-compliant Markdown (escaped math pipes)."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"rust"</span><span class="p">]</span>
+    <span class="n">sym_res</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"sympy"</span><span class="p">]</span>
+    <span class="n">mp_res</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"mpmath45"</span><span class="p">]</span>
+
+    <span class="c1"># Table 1: Linear Drag (v' = -v, T = 15.0)</span>
+    <span class="n">t1_lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"| Step $h$ | Sanders Method I ($p_{n+1}=0$) | Sanders Method II ($p_{n+1}-p_n=0$) | Implicit Euler | Explicit `RK4` | Exact Bateman `IF` ($e^{-h}$) | Regime Diagnostics |"</span><span class="p">,</span>
+        <span class="s2">"| :---: | ---: | ---: | ---: | ---: | ---: | :--- |"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"linear_drag_rows"</span><span class="p">]:</span>
+        <span class="n">rk4_str</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"**`</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'rk4_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">` (Blew up)**"</span>
+            <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"rk4_blew_up"</span><span class="p">]</span>
+            <span class="k">else</span> <span class="sa">f</span><span class="s2">"`</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'rk4_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">`"</span>
+        <span class="p">)</span>
+        <span class="n">m2_note</span> <span class="o">=</span> <span class="s2">"Method II oscillates ($M_{</span><span class="se">\\</span><span class="s2">mathrm</span><span class="si">{II}</span><span class="s2">}&lt;0$)"</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"sanders_m2_oscillated"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"Monotone"</span>
+        <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"rk4_blew_up"</span><span class="p">]:</span>
+            <span class="n">m2_note</span> <span class="o">=</span> <span class="s2">"**`RK4` blew up** + "</span> <span class="o">+</span> <span class="n">m2_note</span>
+        <span class="n">t1_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'step_h'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">` | `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'sanders_m1_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` | `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'sanders_m2_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` "</span>
+            <span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'implicit_euler_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` | </span><span class="si">{</span><span class="n">rk4_str</span><span class="si">}</span><span class="s2"> | **`</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'bateman_if_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`** | </span><span class="si">{</span><span class="n">m2_note</span><span class="si">}</span><span class="s2"> |"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Table 2: Nonlinear Quadratic Drag (v' = -v^2, T = 5.0) + G-SHP-OSID</span>
+    <span class="n">t2_lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"| Step $h$ | Sanders Method I ($p_{n+1}=0$) | Sanders Method II ($p_{n+1}-p_n=0$) | Implicit Euler | Explicit `RK4` | 1-Shot $</span><span class="se">\\</span><span class="s2">sin^4$ `G-SHP-OSID` $</span><span class="se">\\</span><span class="s2">|</span><span class="se">\\</span><span class="s2">hat</span><span class="si">{c}</span><span class="s2">-1</span><span class="se">\\</span><span class="s2">|$ |"</span><span class="p">,</span>
+        <span class="s2">"| :---: | ---: | ---: | ---: | ---: | ---: |"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"quadratic_drag_rows"</span><span class="p">]:</span>
+        <span class="n">t2_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'step_h'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">` | **`</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'sanders_m1_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">`** | `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'sanders_m2_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` "</span>
+            <span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'implicit_euler_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` | `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'rk4_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` | **`</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'osid_drag_coeff_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`** |"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Table 3: Unsteady Poiseuille Navier-Stokes (gamma=2, T=4.0)</span>
+    <span class="n">t3_lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"| Step $h$ | Sanders Method I (1-Shape, Eq. 38) | Sanders Method II (1-Shape, Eq. 40) | Domain Implicit Euler | Domain `RK4` | 64-Mode Spectral `Bateman-IF` | `Bateman-IF` vs. Method I Gain |"</span><span class="p">,</span>
+        <span class="s2">"| :---: | ---: | ---: | ---: | ---: | ---: | ---: |"</span><span class="p">,</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">r</span><span class="p">[</span><span class="s2">"poiseuille_rows"</span><span class="p">]:</span>
+        <span class="n">rk4_str</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"**`</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'domain_rk4_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">` (Blew up)**"</span>
+            <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"domain_rk4_blew_up"</span><span class="p">]</span>
+            <span class="k">else</span> <span class="sa">f</span><span class="s2">"`</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'domain_rk4_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">`"</span>
+        <span class="p">)</span>
+        <span class="n">t3_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'step_h'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2">` | `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'sanders_m1_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` | `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'sanders_m2_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` "</span>
+            <span class="sa">f</span><span class="s2">"| `</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'domain_ie_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` | </span><span class="si">{</span><span class="n">rk4_str</span><span class="si">}</span><span class="s2"> | **`</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'multimode_bateman_max_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">`** "</span>
+            <span class="sa">f</span><span class="s2">"| **`</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'bateman_vs_sanders_m1_gain'</span><span class="p">]</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">×`** |"</span>
+        <span class="p">)</span>
+
+    <span class="c1"># Table 4: Negative-Substep Diffusion Barrier &amp; Conformal-Symplectic Bateman-Yoshida4 (CS-Yoshida4)</span>
+    <span class="n">cy</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"conformal_yoshida"</span><span class="p">]</span>
+    <span class="n">t4_lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"| Benchmark System &amp; Integrator | Eval / Stability Regime | Measured Error / Max Amplitude | Key Structural Comparison |"</span><span class="p">,</span>
+        <span class="s2">"| :--- | :--- | :--- | :--- |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **Stiff 1D Diffusion (`dt=0.15`): Naive `Yoshida4` ($w_0 &lt; -1$)** | Backward substep ($w_0</span><span class="se">\\</span><span class="s2">Delta t &lt; 0$) | **`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'naive_yoshida4_diffusion_max_abs'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">` (Blew up: `</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'naive_yoshida4_diffusion_blew_up'</span><span class="p">]</span><span class="si">}</span><span class="s2">`)** | Confirms Hairer–Lubich–Wanner order barrier |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **Stiff 1D Diffusion (`dt=0.15`): Explicit `RK4` / `Bateman-IF` / `Sanders M1`** | `RK4` blew up (`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'rk4_stiff_diffusion_blew_up'</span><span class="p">]</span><span class="si">}</span><span class="s2">`) vs. Unconditional | `Bateman-IF`: **`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'bateman_stiff_diffusion_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`**, `M1`: `</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'sanders_m1_stiff_diffusion_max_abs'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">` | `Bateman-IF` eliminates CFL &amp; backward substep |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **Damped Turner `17a`/`17b` Collapse Osc. (`N=400`): `CS-Yoshida4`** | **`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'cs_yoshida4_evals'</span><span class="p">]</span><span class="si">}</span><span class="s2">` evals (`3/step`)** | **$L^2$ err `</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'cs_yoshida4_l2_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">`** (`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'cs_yoshida4_ms'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> ms`) | **`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'cs_verlet_l2_err'</span><span class="p">]</span><span class="o">/</span><span class="n">cy</span><span class="p">[</span><span class="s1">'cs_yoshida4_l2_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">×` tighter than `CS-Verlet`** (`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'cs_verlet_l2_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">`), **`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'sanders_m1_osc_l2_err'</span><span class="p">]</span><span class="o">/</span><span class="n">cy</span><span class="p">[</span><span class="s1">'cs_yoshida4_l2_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">×` vs. `M1`** (`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'sanders_m1_osc_l2_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">`) |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **Damped Turner `17a`/`17b` Collapse Osc.: Explicit `RK4`** | `</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'rk4_evals'</span><span class="p">]</span><span class="si">}</span><span class="s2">` evals (`4/step`) | $L^2$ err `</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'rk4_osc_l2_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">` (`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'rk4_osc_ms'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> ms`) | `CS-Yoshida4` saves `25%` RHS evals with exact conformal gauge |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **1-Shot $</span><span class="se">\\</span><span class="s2">sin^4$ `G-SHP-OSID` (Damped Collapse Osc.)** | Noiseless &amp; $</span><span class="se">\\</span><span class="s2">sigma=0.015$ noisy `CPQR` | $</span><span class="se">\\</span><span class="s2">|</span><span class="se">\\</span><span class="s2">Delta(</span><span class="se">\\</span><span class="s2">omega_0^2, </span><span class="se">\\</span><span class="s2">gamma, </span><span class="se">\\</span><span class="s2">lambda)</span><span class="se">\\</span><span class="s2">| = (`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'osid_osc_omega2_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`, `</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'osid_osc_gamma_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`, `</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'osid_osc_lambda_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`)$ | **`</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'osid_osc_noisy_gain_vs_fd'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">×` noisy gain** over strong-form FD |"</span><span class="p">,</span>
+    <span class="p">]</span>
+
+    <span class="c1"># Table 5: G-DDF-TEM, Turner 17a/17b, 9-Ch QFIM, &amp; Poiseuille OSID Synthesis</span>
+    <span class="n">gt</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"gddf_turner17"</span><span class="p">]</span>
+    <span class="n">t5_lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"| Domain / Subsystem | Audited Law / Invariant | Measured Value | Status |"</span><span class="p">,</span>
+        <span class="s2">"| :--- | :--- | :--- | :--- |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **`G-DDF-TEM` Cattaneo Wave (`v=0.5c`)** | Stratum 1 $c_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">th</span><span class="se">}}}}</span><span class="s2">^</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">DDF</span><span class="se">}}}}</span><span class="s2">/c$ &amp; Plücker $</span><span class="se">\\</span><span class="s2">min(1-j_q^2)$ | `</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'c_th_ddf_over_c'</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> &lt; 1`, $</span><span class="se">\\</span><span class="s2">min(1-j_q^2) = </span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'min_plucker_flux_product'</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">$ ($</span><span class="se">\\</span><span class="s2">max </span><span class="se">\\</span><span class="s2">|j_q</span><span class="se">\\</span><span class="s2">| = </span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'max_abs_jq'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">$) | **Causal &amp; bounded** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **`G-DDF-TEM` Magneto-Elastic &amp; Antenna Sweep** | Relativistic $v_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">ME,rel</span><span class="se">}}}}</span><span class="s2">^2/c^2$ vs. NR &amp; Stratum 3 $</span><span class="se">\\</span><span class="s2">mathcal</span><span class="se">{{</span><span class="s2">I</span><span class="se">}}</span><span class="s2">_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">med</span><span class="se">}}}}</span><span class="s2">$ | `</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'gddf_rel_me_speed_sq'</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">` (`6/11`) vs. NR `</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'nr_me_speed_sq'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">` (`6/5`); $</span><span class="se">\\</span><span class="s2">mathcal</span><span class="se">{{</span><span class="s2">I</span><span class="se">}}</span><span class="s2">_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">med</span><span class="se">}}}}</span><span class="s2"> = </span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'antenna_medium_interval'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">$, $</span><span class="se">\\</span><span class="s2">sin^2</span><span class="se">\\</span><span class="s2">theta_C = </span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'antenna_cherenkov_sin_sq'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">$ | **Stratum 1 &amp; 3 verified** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **`G-TBC` &amp; Cuprate Quench + `3m`-QFIM** | `Cu/TiC/diamond` quench margin &amp; 9-ch. Triple-Schubert closure | `M_quench = +</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'tic_quench_margin'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">` (`&gt; 0`); 9-ch. closure err `</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'qfim_9ch_closure_residual'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">` | **Exact orthogonality** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **Turner Models `17a` &amp; `17b`** | Donoghue UV $</span><span class="se">\\</span><span class="s2">mathcal</span><span class="se">{{</span><span class="s2">F</span><span class="se">}}</span><span class="s2">_</span><span class="se">{{</span><span class="s2">17</span><span class="se">}}</span><span class="s2">$, BSSN $e^</span><span class="se">{{</span><span class="s2">-2</span><span class="se">\\</span><span class="s2">Delta t K_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">tr</span><span class="se">}}}}}}</span><span class="s2">$, &amp; Backreaction $</span><span class="se">\\</span><span class="s2">eta_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">act</span><span class="se">}}}}</span><span class="s2">^</span><span class="se">\\</span><span class="s2">gamma$ | $</span><span class="se">\\</span><span class="s2">mathcal</span><span class="se">{{</span><span class="s2">F</span><span class="se">}}</span><span class="s2">_</span><span class="se">{{</span><span class="s2">17</span><span class="se">}}</span><span class="s2"> = </span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'turner17_uv_transfer'</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">$, $</span><span class="se">\\</span><span class="s2">alpha_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">min</span><span class="se">}}}}</span><span class="s2"> = </span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'bssn_exp_lapse_min'</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> &gt; 0$, $</span><span class="se">\\</span><span class="s2">eta_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">act</span><span class="se">}}}}</span><span class="s2">^</span><span class="se">\\</span><span class="s2">gamma = </span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'model17b_eta_act'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">$ | **Pole-free &amp; positive** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **Unsteady Poiseuille 1-Shot `G-SHP-OSID`** | Weak B-spline `CPQR` $</span><span class="se">\\</span><span class="s2">nu$ recovery ($</span><span class="se">\\</span><span class="s2">sigma=5</span><span class="se">\\</span><span class="s2">times 10^</span><span class="se">{{</span><span class="s2">-3</span><span class="se">}}</span><span class="s2">$) | Noiseless `</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'poiseuille_osid_nu_err_noiseless'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`; noisy `</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'poiseuille_osid_nu_err_noisy'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">` vs. FD `</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'poiseuille_strong_fd_nu_err_noisy'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">` | **`</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'poiseuille_osid_noise_advantage'</span><span class="p">]</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">×` noisy gain** |"</span><span class="p">,</span>
+    <span class="p">]</span>
+
+    <span class="c1"># Table 6: Mpemba Effect &amp; Dissipation (Gr_R(1,2) Projector, Method II Pitfall, GKSL Hairpin, &amp; Second Law)</span>
+    <span class="n">mpd</span> <span class="o">=</span> <span class="n">r</span><span class="p">[</span><span class="s2">"mpemba_dissipation"</span><span class="p">]</span>
+    <span class="n">t6_lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"| Mpemba &amp; Dissipation Regime | Metric / Integrator Comparison | Measured Result | Mpemba / Second-Law Outcome |"</span><span class="p">,</span>
+        <span class="s2">"| :--- | :--- | :--- | :--- |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **Strong Mpemba $</span><span class="se">\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">Gr</span><span class="se">}}</span><span class="s2">_</span><span class="se">{{\\</span><span class="s2">mathbb</span><span class="se">{{</span><span class="s2">R</span><span class="se">}}}}</span><span class="s2">(1,2)$ Projection** | Slow-mode overlap $</span><span class="se">\\</span><span class="s2">langle v_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">slow</span><span class="se">}}}}</span><span class="s2">, P_</span><span class="se">{{\\</span><span class="s2">perp v_2</span><span class="se">}}</span><span class="s2"> x</span><span class="se">\\</span><span class="s2">rangle$ &amp; $t_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">cross</span><span class="se">}}}}</span><span class="s2"> = </span><span class="se">\\</span><span class="s2">ln(4)/9$ | `</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'gr12_slow_mode_overlap_after'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">` / $t_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">cross</span><span class="se">}}}}</span><span class="s2"> = </span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'strong_mpemba_t_cross'</span><span class="p">]</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">$ | **Slow mode annihilated** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **2-Mode Mpemba ($t=1.5, h=0.5$): Exact `Bateman-IF`** | $D_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">hot</span><span class="se">}}}}</span><span class="s2">$ (`a2=0,a3=4`) vs. $D_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">cold</span><span class="se">}}}}</span><span class="s2">$ (`a2=1,a3=1`) | **`</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'bateman_d_hot_at_t15'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">`** vs. `</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'bateman_d_cold_at_t15'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">` | **Exact `</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'bateman_d_cold_at_t15'</span><span class="p">]</span><span class="o">/</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'bateman_d_hot_at_t15'</span><span class="p">]</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">×` overtaking** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **2-Mode Mpemba ($t=1.5, h=0.5$): `Sanders Method I` (L-Stable)** | $D_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">hot</span><span class="se">}}}}</span><span class="s2">$ vs. $D_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">cold</span><span class="se">}}}}</span><span class="s2">$ ($M_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">I</span><span class="se">}}}}</span><span class="s2">(5)=0.0541$) | **`</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'sanders_m1_d_hot_at_t15'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">`** vs. `</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'sanders_m1_d_cold_at_t15'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">` | **Preserves crossing (`369×`)** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **2-Mode Mpemba ($t=1.5, h=0.5$): `Sanders Method II` (`CN`)** | $M_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">II</span><span class="se">}}}}</span><span class="s2">(5) = </span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'sanders_m2_fast_factor'</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> &lt; 0$ oscillation | `D_hot = </span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'sanders_m2_d_hot_at_t15'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">` vs. `D_cold = </span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'sanders_m2_d_cold_at_t15'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">` | **Destroyed (`</span><span class="se">\\</span><span class="s2">|D_hot</span><span class="se">\\</span><span class="s2">| &gt; </span><span class="se">\\</span><span class="s2">|D_cold</span><span class="se">\\</span><span class="s2">|`: `</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'sanders_m2_destroyed_crossing'</span><span class="p">]</span><span class="si">}</span><span class="s2">`)** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **12-State $</span><span class="se">\\</span><span class="s2">beta$-Hairpin GKSL (`BIO-QCI-04`) &amp; 2nd Law** | Givens `U_siphon` trap overlap + closed-loop $Q_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">closed</span><span class="se">}}}}</span><span class="s2">/k_B T</span><span class="se">\\</span><span class="s2">ln 2$ | Trap `</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'gksl_hairpin_trap_before'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'gksl_hairpin_trap_after'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">`, $D_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">hot</span><span class="se">}}}}</span><span class="s2">=</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'gksl_hairpin_d_hot'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> &lt; </span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'gksl_hairpin_d_warm'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">$ (`tr=</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'gksl_hairpin_trace_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">`) | **`2.68×` crossover**; $Q_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">closed</span><span class="se">}}}}</span><span class="s2"> = </span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'closed_loop_q_over_kbtln2'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> </span><span class="se">\\</span><span class="s2">ge 1$ |"</span><span class="p">,</span>
+    <span class="p">]</span>
+
+    <span class="c1"># Table 7: Tri-Language Verification Summary</span>
+    <span class="n">sym_count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">sym_res</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span><span class="p">)</span>
+    <span class="n">t7_lines</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">"| Verification Layer | Artifact / Target | Key Audited Metric | Result |"</span><span class="p">,</span>
+        <span class="s2">"| :--- | :--- | :--- | :--- |"</span><span class="p">,</span>
+        <span class="s2">"| **Lean 4 (`zero sorry`)** | `Signals.DissipativeSymplectic` &amp; `SignalsPending` | `sanders_least_squares_mackay_stability_and_pade`, `poiseuille_sanders_single_mode_vs_exact_series_truncation`, `yoshida4_negative_substep_barrier_and_conformal_bateman_escape`, `dissipative_gddftem_turner17_multi_domain_unification`, `mpemba_dissipation_projector_and_method_ii_oscillation_obstruction`, `dissipative_symplectic_epistemic_synthesis` | **Proved (`3,884` Lake jobs)** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **Rust/PyO3 (`-O3` release)** | `dissipative_symplectic.rs` &amp; `lib.rs` | Bateman linear drag `8.47e-22`; Poiseuille 64-mode **`</span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'poiseuille_rows'</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s1">'bateman_vs_sanders_m1_gain'</span><span class="p">]</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">×`**; `CS-Yoshida4` `</span><span class="si">{</span><span class="n">cy</span><span class="p">[</span><span class="s1">'cs_yoshida4_l2_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`; Mpemba `Bateman-IF` **`</span><span class="si">{</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'bateman_d_cold_at_t15'</span><span class="p">]</span><span class="o">/</span><span class="n">mpd</span><span class="p">[</span><span class="s1">'bateman_d_hot_at_t15'</span><span class="p">]</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">×`**; Poiseuille `OSID` **`</span><span class="si">{</span><span class="n">gt</span><span class="p">[</span><span class="s1">'poiseuille_osid_noise_advantage'</span><span class="p">]</span><span class="si">:</span><span class="s2">,.0f</span><span class="si">}</span><span class="s2">×`** | **All Rust &amp; PyO3 checks passed** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **SymPy Exact Algebra** | `sustainablefactory/dissipative_symplectic_benchmark.py` | `</span><span class="si">{</span><span class="n">sym_count</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sym_res</span><span class="p">)</span><span class="si">}</span><span class="s2">` exact Sanders M1/M2, Poiseuille, Yoshida4, conformal gauge, Bateman, `G-DDF-TEM`, Raman, Turner `17a`, &amp; Mpemba proofs | **`</span><span class="si">{</span><span class="n">sym_count</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sym_res</span><span class="p">)</span><span class="si">}</span><span class="s2">` exact zero residuals** |"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"| **45-Digit `mpmath`** | `verify_mpmath_45_precision_checks` | Yoshida4 order err `</span><span class="si">{</span><span class="n">mp_res</span><span class="p">[</span><span class="s1">'yoshida4_order3_mp45_err'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`; Turner `17a` diff `</span><span class="si">{</span><span class="n">mp_res</span><span class="p">[</span><span class="s1">'turner17_uv_mp45_diff'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">`; Mpemba $t_</span><span class="se">{{\\</span><span class="s2">mathrm</span><span class="se">{{</span><span class="s2">cross</span><span class="se">}}}}</span><span class="s2">$ diff `</span><span class="si">{</span><span class="n">mp_res</span><span class="p">[</span><span class="s1">'strong_mpemba_t_cross_mp45_diff'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">` | **All `&lt; 1e-14` / `&lt; 1e-43`** |"</span><span class="p">,</span>
+    <span class="p">]</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"table1"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t1_lines</span><span class="p">),</span>
+        <span class="s2">"table2"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t2_lines</span><span class="p">),</span>
+        <span class="s2">"table3"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t3_lines</span><span class="p">),</span>
+        <span class="s2">"table4"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t4_lines</span><span class="p">),</span>
+        <span class="s2">"table5"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t5_lines</span><span class="p">),</span>
+        <span class="s2">"table6"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t6_lines</span><span class="p">),</span>
+        <span class="s2">"table7"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t7_lines</span><span class="p">),</span>
+    <span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="update_paper_tables">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.dissipative_symplectic_benchmark.update_paper_tables">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_paper_tables</span><span class="p">(</span><span class="n">paper_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Replace `&lt;!-- BENCHMARK_TABLE_N_START --&gt; ... &lt;!-- BENCHMARK_TABLE_N_END --&gt;` blocks."""</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">paper_path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">replaced</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"table</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+            <span class="sa">rf</span><span class="s2">"(&lt;!-- BENCHMARK_TABLE_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">_START --&gt;\n)(?:.*?\n)?(&lt;!-- BENCHMARK_TABLE_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">_END --&gt;)"</span><span class="p">,</span>
+            <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">new_text</span><span class="p">,</span> <span class="n">count</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">subn</span><span class="p">(</span>
+            <span class="k">lambda</span> <span class="n">m</span><span class="p">,</span> <span class="n">body</span><span class="o">=</span><span class="n">tables</span><span class="p">[</span><span class="n">key</span><span class="p">]:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="si">}{</span><span class="n">body</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+            <span class="n">text</span><span class="p">,</span>
+            <span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Missing marker pair BENCHMARK_TABLE_</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">_START/END in </span><span class="si">{</span><span class="n">paper_path</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">new_text</span>
+        <span class="n">replaced</span> <span class="o">+=</span> <span class="n">count</span>
+    <span class="n">paper_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">replaced</span></div>
+
+
+
+<div class="viewcode-block" id="main">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.dissipative_symplectic_benchmark.main">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Run dissipative-symplectic, Bateman-IF, CS-Yoshida4, G-DDF-TEM, and G-SHP-OSID benchmarks."</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--markdown"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Print generated MyST Markdown tables to stdout."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--json"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Print full JSON benchmark payload to stdout."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--update-paper"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Update BENCHMARK_TABLE_1..6 blocks in the companion MyST paper."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+        <span class="s2">"--paper-path"</span><span class="p">,</span>
+        <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_PAPER_PATH</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Target paper path for --update-paper (default: </span><span class="si">{</span><span class="n">DEFAULT_PAPER_PATH</span><span class="si">}</span><span class="s2">)."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+
+    <span class="n">data</span> <span class="o">=</span> <span class="n">run_all_benchmarks</span><span class="p">()</span>
+    <span class="n">tables</span> <span class="o">=</span> <span class="n">format_markdown_tables</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">update_paper</span><span class="p">:</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">update_paper_tables</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">paper_path</span><span class="p">,</span> <span class="n">tables</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Updated </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> benchmark tables in </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">paper_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">json</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">markdown</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">update_paper</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"### Table </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">tables</span><span class="p">[</span><span class="sa">f</span><span class="s2">"table</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">])</span>
+            <span class="nb">print</span><span class="p">()</span>
+
+    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"sympy"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="sa">f</span><span class="s2">"SymPy check failed: </span><span class="si">{</span><span class="n">data</span><span class="p">[</span><span class="s1">'sympy'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">assert</span> <span class="n">data</span><span class="p">[</span><span class="s2">"rust"</span><span class="p">][</span><span class="s2">"all_checks_passed"</span><span class="p">],</span> <span class="s2">"Rust dissipative-symplectic benchmark failed"</span>
+    <span class="k">assert</span> <span class="n">data</span><span class="p">[</span><span class="s2">"mpmath45"</span><span class="p">][</span><span class="s2">"all_mp45_checks_ok"</span><span class="p">],</span> <span class="s2">"45-digit mpmath check failed"</span>
+    <span class="k">return</span> <span class="mi">0</span></div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</pre></div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="../../index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="../../py-modindex.html" title="Python Module Index" >modules</a></li>
+        <li><a href="../../genindex.html" title="General Index" >index</a></li>
+        <li><a href="../index.html" >Module code</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DppError"],"fn":["build_regularized_gram","cholesky_lower","evaluate_gram_dpp","greedy_dpp_select","nqueens_oracle_dpp_coverage","nqueens_orbifold_dpp_coverage","petersen_coloring_oracle_dpp_coverage"],"struct":["GramDppEvaluation","OracleDppCoverageReport"]};

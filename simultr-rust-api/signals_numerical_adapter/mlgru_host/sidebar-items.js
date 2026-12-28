@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["audit_gguf_ptq_base3_and_sparse","bf16_to_f32","f16_to_f32","host_gguf_file","host_gguf_hybrid_ngl","host_safetensors_dir","plan_ngl_layer_split"],"struct":["HostedLayerSummary","HostedModelSummary","HybridNglExecutionReport","PtqBase3SparseAudit","StaticLayerSplitPlan"]};

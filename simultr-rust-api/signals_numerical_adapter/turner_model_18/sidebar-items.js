@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DONOGHUE_ONE_LOOP_SLOPE","GW170817_CUSTODIAL_G_BOUND"],"enum":["Model18Branch"],"fn":["admissible_swirl","liv_dispersion_sq","model18a_nodal_cushion","model18a_uv_transfer","model18b_custodial_vortex_speed","ppn_alpha1_from_splitting","ppn_alpha2_from_splitting","run_turner_model_18_audit"],"struct":["TurnerModel18Audit"]};

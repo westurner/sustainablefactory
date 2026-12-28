@@ -1,0 +1,1454 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `src/multi_array_imaging.rs`."><title>multi_array_imaging.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="signals_numerical_adapter" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (781473635 2026-12-17)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">signals_numerical_adapter/</div>multi_array_imaging.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-4"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! Multi-Spectral &amp; Multi-Array Grassmannian Imaging: Hubble 2× CCD Mosaics (`ACS/WFC`,
+<a href=#2 id=2 data-nosnippet>2</a>//! `WFC3/UVIS`, `WFPC2` `NGC 4151` `u5780205r`), Cosmic-Ray Particle Telemetry (8-Connected CCL),
+<a href=#3 id=3 data-nosnippet>3</a>//! LVP Direct-Conversion Medical Arrays, LIFU / AOT / TRUE Sub-Surface Optical Focusing,
+<a href=#4 id=4 data-nosnippet>4</a>//! and Sub-Nanometer ($&lt; 1\text{ nm}$) Convergent Holographic Nanolithography.
+<a href=#5 id=5 data-nosnippet>5</a>//!
+<a href=#6 id=6 data-nosnippet>6</a>//! Mirrors the machine-checked Lean 4 definitions and theorems in `Signals.MultiArrayImaging`
+<a href=#7 id=7 data-nosnippet>7</a>//! and `Signals.Pending.MultiModalSubSurfaceImagingHypothesis`.
+<a href=#8 id=8 data-nosnippet>8</a>
+<a href=#9 id=9 data-nosnippet>9</a></span><span class="kw">use </span>std::collections::VecDeque;
+<a href=#10 id=10 data-nosnippet>10</a>
+<a href=#11 id=11 data-nosnippet>11</a><span class="kw">use </span><span class="kw">crate</span>::double_slit::{complex_gr24_channel_matrix, two_row_minor_complex, Complex64};
+<a href=#12 id=12 data-nosnippet>12</a><span class="kw">use crate</span>::{require_finite, require_positive, ValidationError};
+<a href=#13 id=13 data-nosnippet>13</a>
+<a href=#14 id=14 data-nosnippet>14</a><span class="doccomment">/// Silicon electron-hole pair ionization energy $\epsilon_{\mathrm{eh}} = 3.65\text{ eV}$
+<a href=#15 id=15 data-nosnippet>15</a>/// (Christensen 1976, *J. Appl. Phys.* 47, 689; STScI ACS Instrument Handbook Sec. 4.3.9;
+<a href=#16 id=16 data-nosnippet>16</a>/// `Google-Search_Hubble-Sensor-Design_20261102-2031.md`, lines 770–785).
+<a href=#17 id=17 data-nosnippet>17</a></span><span class="kw">pub const </span>SILICON_IONIZATION_ENERGY_EV: f64 = <span class="number">3.65</span>;
+<a href=#18 id=18 data-nosnippet>18</a>
+<a href=#19 id=19 data-nosnippet>19</a><span class="doccomment">/// Lead-halide / Lignin-Vitrimer Perovskite (`MAPbI3` / `CsPbBr3`) effective electron-hole
+<a href=#20 id=20 data-nosnippet>20</a>/// pair creation energy $\epsilon_{\mathrm{eh,LVP}} = 4.5\text{ eV}$.
+<a href=#21 id=21 data-nosnippet>21</a></span><span class="kw">pub const </span>LVP_PEROVSKITE_PAIR_ENERGY_EV: f64 = <span class="number">4.5</span>;
+<a href=#22 id=22 data-nosnippet>22</a>
+<a href=#23 id=23 data-nosnippet>23</a><span class="doccomment">/// FDA non-cavitating diagnostic / LIFU Mechanical Index safety limit $\mathrm{MI}_{\max} = 1.9$.
+<a href=#24 id=24 data-nosnippet>24</a></span><span class="kw">pub const </span>LIFU_MAX_SAFE_MECHANICAL_INDEX: f64 = <span class="number">1.9</span>;
+<a href=#25 id=25 data-nosnippet>25</a>
+<a href=#26 id=26 data-nosnippet>26</a><span class="doccomment">/// Morphological classification of cosmic-ray and ionizing-particle tracks in a 2D/3D sensor array
+<a href=#27 id=27 data-nosnippet>27</a>/// (`Google-Search_Hubble-Sensor-Design_20261102-2031.md`, lines 682–695, 795–915).
+<a href=#28 id=28 data-nosnippet>28</a></span><span class="attr">#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+<a href=#29 id=29 data-nosnippet>29</a></span><span class="kw">pub enum </span>RayType {
+<a href=#30 id=30 data-nosnippet>30</a>    <span class="doccomment">/// Perpendicular high-energy gamma-ray or X-ray hit ($\mathrm{area} \le 4$ pixels).
+<a href=#31 id=31 data-nosnippet>31</a>    </span>Dot,
+<a href=#32 id=32 data-nosnippet>32</a>    <span class="doccomment">/// Curved delta-ray secondary electron scatter trail ($\mathrm{area} &gt; 4$, $\mathrm{AR} \le 3.5$).
+<a href=#33 id=33 data-nosnippet>33</a>    </span>Worm,
+<a href=#34 id=34 data-nosnippet>34</a>    <span class="doccomment">/// Grazing-incidence relativistic proton or heavy-ion primary track ($\mathrm{AR} &gt; 3.5$).
+<a href=#35 id=35 data-nosnippet>35</a>    </span>Streak,
+<a href=#36 id=36 data-nosnippet>36</a>}
+<a href=#37 id=37 data-nosnippet>37</a>
+<a href=#38 id=38 data-nosnippet>38</a><span class="doccomment">/// Extracted telemetry for a single 8-connected cosmic-ray particle impact cluster.
+<a href=#39 id=39 data-nosnippet>39</a></span><span class="attr">#[derive(Clone, Debug, PartialEq)]
+<a href=#40 id=40 data-nosnippet>40</a></span><span class="kw">pub struct </span>CosmicRayCluster {
+<a href=#41 id=41 data-nosnippet>41</a>    <span class="kw">pub </span>id: usize,
+<a href=#42 id=42 data-nosnippet>42</a>    <span class="kw">pub </span>coordinates: Vec&lt;(usize, usize)&gt;,
+<a href=#43 id=43 data-nosnippet>43</a>    <span class="kw">pub </span>total_flux_dn: f64,
+<a href=#44 id=44 data-nosnippet>44</a>    <span class="kw">pub </span>total_electrons: f64,
+<a href=#45 id=45 data-nosnippet>45</a>    <span class="kw">pub </span>total_energy_ev: f64,
+<a href=#46 id=46 data-nosnippet>46</a>    <span class="kw">pub </span>bbox_height: usize,
+<a href=#47 id=47 data-nosnippet>47</a>    <span class="kw">pub </span>bbox_width: usize,
+<a href=#48 id=48 data-nosnippet>48</a>    <span class="kw">pub </span>aspect_ratio: f64,
+<a href=#49 id=49 data-nosnippet>49</a>    <span class="kw">pub </span>bbox_fill_density: f64,
+<a href=#50 id=50 data-nosnippet>50</a>    <span class="kw">pub </span>cov_det_2d: f64,
+<a href=#51 id=51 data-nosnippet>51</a>    <span class="kw">pub </span>principal_eigenvalue_plus: f64,
+<a href=#52 id=52 data-nosnippet>52</a>    <span class="kw">pub </span>principal_eigenvalue_minus: f64,
+<a href=#53 id=53 data-nosnippet>53</a>    <span class="kw">pub </span>principal_axis_angle_rad: f64,
+<a href=#54 id=54 data-nosnippet>54</a>    <span class="kw">pub </span>silicon_path_length_um: f64,
+<a href=#55 id=55 data-nosnippet>55</a>    <span class="kw">pub </span>grazing_tangent: f64,
+<a href=#56 id=56 data-nosnippet>56</a>    <span class="kw">pub </span>let_ev_per_um: f64,
+<a href=#57 id=57 data-nosnippet>57</a>    <span class="kw">pub </span>track_angle_rad: f64,
+<a href=#58 id=58 data-nosnippet>58</a>    <span class="kw">pub </span>ray_type: RayType,
+<a href=#59 id=59 data-nosnippet>59</a>}
+<a href=#60 id=60 data-nosnippet>60</a>
+<a href=#61 id=61 data-nosnippet>61</a><span class="doccomment">/// Calibrated hardware and provenance parameters for a Hubble Space Telescope (HST)
+<a href=#62 id=62 data-nosnippet>62</a>/// or layered 2D/3D multi-array imaging detector.
+<a href=#63 id=63 data-nosnippet>63</a></span><span class="attr">#[derive(Clone, Debug, PartialEq)]
+<a href=#64 id=64 data-nosnippet>64</a></span><span class="kw">pub struct </span>HubbleSensorSpec {
+<a href=#65 id=65 data-nosnippet>65</a>    <span class="kw">pub </span>instrument_name: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str,
+<a href=#66 id=66 data-nosnippet>66</a>    <span class="kw">pub </span>chip_count: usize,
+<a href=#67 id=67 data-nosnippet>67</a>    <span class="kw">pub </span>chip_width_px: usize,
+<a href=#68 id=68 data-nosnippet>68</a>    <span class="kw">pub </span>chip_height_px: usize,
+<a href=#69 id=69 data-nosnippet>69</a>    <span class="kw">pub </span>gap_pixels: usize,
+<a href=#70 id=70 data-nosnippet>70</a>    <span class="kw">pub </span>pixel_pitch_um: f64,
+<a href=#71 id=71 data-nosnippet>71</a>    <span class="kw">pub </span>plate_scale_arcsec: f64,
+<a href=#72 id=72 data-nosnippet>72</a>    <span class="kw">pub </span>gain_e_per_dn: f64,
+<a href=#73 id=73 data-nosnippet>73</a>    <span class="kw">pub </span>read_noise_e: f64,
+<a href=#74 id=74 data-nosnippet>74</a>    <span class="kw">pub </span>dark_current_e_per_s_px: f64,
+<a href=#75 id=75 data-nosnippet>75</a>    <span class="kw">pub </span>reference_citation: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str,
+<a href=#76 id=76 data-nosnippet>76</a>    <span class="kw">pub </span>mast_dataset_id: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str,
+<a href=#77 id=77 data-nosnippet>77</a>    <span class="kw">pub </span>sha256_checksum: <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str,
+<a href=#78 id=78 data-nosnippet>78</a>}
+<a href=#79 id=79 data-nosnippet>79</a>
+<a href=#80 id=80 data-nosnippet>80</a><span class="kw">impl </span>HubbleSensorSpec {
+<a href=#81 id=81 data-nosnippet>81</a>    <span class="doccomment">/// HST Advanced Camera for Surveys, Wide Field Channel (`ACS/WFC`):
+<a href=#82 id=82 data-nosnippet>82</a>    /// Two `4096 × 2048` thinned backside-illuminated SITe CCDs (`WFC1`, `WFC2`)
+<a href=#83 id=83 data-nosnippet>83</a>    /// with a `50`-pixel (`2.5"`) inter-chip physical gap (`STScI ACS Instrument Handbook`, Cycle 34, Sec. 3.5 &amp; 4.2).
+<a href=#84 id=84 data-nosnippet>84</a>    </span><span class="attr">#[inline]
+<a href=#85 id=85 data-nosnippet>85</a>    </span><span class="kw">pub const fn </span>acs_wfc() -&gt; <span class="self">Self </span>{
+<a href=#86 id=86 data-nosnippet>86</a>        <span class="self">Self </span>{
+<a href=#87 id=87 data-nosnippet>87</a>            instrument_name: <span class="string">"HST ACS/WFC (2x SITe 4096x2048 CCD Mosaic)"</span>,
+<a href=#88 id=88 data-nosnippet>88</a>            chip_count: <span class="number">2</span>,
+<a href=#89 id=89 data-nosnippet>89</a>            chip_width_px: <span class="number">4096</span>,
+<a href=#90 id=90 data-nosnippet>90</a>            chip_height_px: <span class="number">2048</span>,
+<a href=#91 id=91 data-nosnippet>91</a>            gap_pixels: <span class="number">50</span>,
+<a href=#92 id=92 data-nosnippet>92</a>            pixel_pitch_um: <span class="number">15.0</span>,
+<a href=#93 id=93 data-nosnippet>93</a>            plate_scale_arcsec: <span class="number">0.05</span>,
+<a href=#94 id=94 data-nosnippet>94</a>            gain_e_per_dn: <span class="number">2.0</span>,
+<a href=#95 id=95 data-nosnippet>95</a>            read_noise_e: <span class="number">4.05</span>,
+<a href=#96 id=96 data-nosnippet>96</a>            dark_current_e_per_s_px: <span class="number">0.0161</span>,
+<a href=#97 id=97 data-nosnippet>97</a>            reference_citation: <span class="string">"STScI ACS Instrument Handbook v24.0 (Cycle 34), Table 3.1 &amp; Sec. 4.2-4.3"</span>,
+<a href=#98 id=98 data-nosnippet>98</a>            mast_dataset_id: <span class="string">"HST-ACS-WFC-SM4-CEBR"</span>,
+<a href=#99 id=99 data-nosnippet>99</a>            sha256_checksum: <span class="string">"da7c0f1b6643850856cba100e9b3e8db76b80e91583eb088635c416a2b4161b3"</span>,
+<a href=#100 id=100 data-nosnippet>100</a>        }
+<a href=#101 id=101 data-nosnippet>101</a>    }
+<a href=#102 id=102 data-nosnippet>102</a>
+<a href=#103 id=103 data-nosnippet>103</a>    <span class="doccomment">/// HST Wide Field Camera 3, Ultraviolet-Visible Channel (`WFC3/UVIS`):
+<a href=#104 id=104 data-nosnippet>104</a>    /// Two `4096 × 2051` thinned backside-illuminated Teledyne e2v CCDs with a `31`-pixel (`1.2"`) gap
+<a href=#105 id=105 data-nosnippet>105</a>    /// (`STScI WFC3 Instrument Handbook` v18.0, Dec 2025, Table 5.1 &amp; Sec. 5.2).
+<a href=#106 id=106 data-nosnippet>106</a>    </span><span class="attr">#[inline]
+<a href=#107 id=107 data-nosnippet>107</a>    </span><span class="kw">pub const fn </span>wfc3_uvis() -&gt; <span class="self">Self </span>{
+<a href=#108 id=108 data-nosnippet>108</a>        <span class="self">Self </span>{
+<a href=#109 id=109 data-nosnippet>109</a>            instrument_name: <span class="string">"HST WFC3/UVIS (2x Teledyne e2v 4096x2051 CCD Mosaic)"</span>,
+<a href=#110 id=110 data-nosnippet>110</a>            chip_count: <span class="number">2</span>,
+<a href=#111 id=111 data-nosnippet>111</a>            chip_width_px: <span class="number">4096</span>,
+<a href=#112 id=112 data-nosnippet>112</a>            chip_height_px: <span class="number">2051</span>,
+<a href=#113 id=113 data-nosnippet>113</a>            gap_pixels: <span class="number">31</span>,
+<a href=#114 id=114 data-nosnippet>114</a>            pixel_pitch_um: <span class="number">15.0</span>,
+<a href=#115 id=115 data-nosnippet>115</a>            plate_scale_arcsec: <span class="number">0.040</span>,
+<a href=#116 id=116 data-nosnippet>116</a>            gain_e_per_dn: <span class="number">1.55</span>,
+<a href=#117 id=117 data-nosnippet>117</a>            read_noise_e: <span class="number">3.15</span>,
+<a href=#118 id=118 data-nosnippet>118</a>            dark_current_e_per_s_px: <span class="number">0.00292</span>,
+<a href=#119 id=119 data-nosnippet>119</a>            reference_citation: <span class="string">"Marinelli &amp; Green 2025, STScI WFC3 Instrument Handbook v18.0, Table 5.1"</span>,
+<a href=#120 id=120 data-nosnippet>120</a>            mast_dataset_id: <span class="string">"HST-WFC3-UVIS-C34"</span>,
+<a href=#121 id=121 data-nosnippet>121</a>            sha256_checksum: <span class="string">"c1c1652945cc2bff4a912d7393e15d9afc0cd3ff1de097591405ad7c9e7895d2"</span>,
+<a href=#122 id=122 data-nosnippet>122</a>        }
+<a href=#123 id=123 data-nosnippet>123</a>    }
+<a href=#124 id=124 data-nosnippet>124</a>
+<a href=#125 id=125 data-nosnippet>125</a>    <span class="doccomment">/// Official NASA Science Data Portal HST `WFPC2` 4-chip observation `u5780205r`
+<a href=#126 id=126 data-nosnippet>126</a>    /// of Seyfert 1.5 Active Galactic Nucleus `NGC 4151` (`DATE-OBS = 1999-02-20`,
+<a href=#127 id=127 data-nosnippet>127</a>    /// `FILTNAM1 = FR533P15`, `EXPTIME = 300.0 s`, `ATODGAIN = 7.0 e-/DN`,
+<a href=#128 id=128 data-nosnippet>128</a>    /// `https://science.data.nasa.gov/sites/default/files/2026-06/hst-wfpc-II-800-800-4.fits`).
+<a href=#129 id=129 data-nosnippet>129</a>    </span><span class="attr">#[inline]
+<a href=#130 id=130 data-nosnippet>130</a>    </span><span class="kw">pub const fn </span>wfpc2_ngc4151_u5780205r() -&gt; <span class="self">Self </span>{
+<a href=#131 id=131 data-nosnippet>131</a>        <span class="self">Self </span>{
+<a href=#132 id=132 data-nosnippet>132</a>            instrument_name: <span class="string">"HST WFPC2 4-Chip Mosaic (NGC 4151 Observation u5780205r)"</span>,
+<a href=#133 id=133 data-nosnippet>133</a>            chip_count: <span class="number">4</span>,
+<a href=#134 id=134 data-nosnippet>134</a>            chip_width_px: <span class="number">800</span>,
+<a href=#135 id=135 data-nosnippet>135</a>            chip_height_px: <span class="number">800</span>,
+<a href=#136 id=136 data-nosnippet>136</a>            gap_pixels: <span class="number">50</span>,
+<a href=#137 id=137 data-nosnippet>137</a>            pixel_pitch_um: <span class="number">15.0</span>,
+<a href=#138 id=138 data-nosnippet>138</a>            plate_scale_arcsec: <span class="number">0.0996</span>,
+<a href=#139 id=139 data-nosnippet>139</a>            gain_e_per_dn: <span class="number">7.0</span>,
+<a href=#140 id=140 data-nosnippet>140</a>            read_noise_e: <span class="number">5.0</span>,
+<a href=#141 id=141 data-nosnippet>141</a>            dark_current_e_per_s_px: <span class="number">0.0045</span>,
+<a href=#142 id=142 data-nosnippet>142</a>            reference_citation: <span class="string">"NASA Science Data Portal / MAST HST WFPC2 Proposal 8019 (NGC 4151, u5780205r_cvt.c0h)"</span>,
+<a href=#143 id=143 data-nosnippet>143</a>            mast_dataset_id: <span class="string">"u5780205r"</span>,
+<a href=#144 id=144 data-nosnippet>144</a>            sha256_checksum: <span class="string">"da7c0f1b6643850856cba100e9b3e8db76b80e91583eb088635c416a2b4161b3"</span>,
+<a href=#145 id=145 data-nosnippet>145</a>        }
+<a href=#146 id=146 data-nosnippet>146</a>    }
+<a href=#147 id=147 data-nosnippet>147</a>
+<a href=#148 id=148 data-nosnippet>148</a>    <span class="doccomment">/// Total pixels on a single detector chip (`W * H`), matching `Signals.MultiArrayImaging.sensorArrayPixelCount2D`.
+<a href=#149 id=149 data-nosnippet>149</a>    </span><span class="attr">#[inline]
+<a href=#150 id=150 data-nosnippet>150</a>    </span><span class="kw">pub const fn </span>single_chip_pixels(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; usize {
+<a href=#151 id=151 data-nosnippet>151</a>        <span class="self">self</span>.chip_width_px * <span class="self">self</span>.chip_height_px
+<a href=#152 id=152 data-nosnippet>152</a>    }
+<a href=#153 id=153 data-nosnippet>153</a>
+<a href=#154 id=154 data-nosnippet>154</a>    <span class="doccomment">/// Total active pixels across all chips or stacked layers (`L * W * H`),
+<a href=#155 id=155 data-nosnippet>155</a>    /// matching `Signals.MultiArrayImaging.layeredMosaicPixelCount`.
+<a href=#156 id=156 data-nosnippet>156</a>    </span><span class="attr">#[inline]
+<a href=#157 id=157 data-nosnippet>157</a>    </span><span class="kw">pub const fn </span>total_mosaic_pixels(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; usize {
+<a href=#158 id=158 data-nosnippet>158</a>        <span class="self">self</span>.chip_count * <span class="self">self</span>.single_chip_pixels()
+<a href=#159 id=159 data-nosnippet>159</a>    }
+<a href=#160 id=160 data-nosnippet>160</a>
+<a href=#161 id=161 data-nosnippet>161</a>    <span class="doccomment">/// Total missing pixels in the inter-chip physical seam (`gap_pixels * chip_width_px`).
+<a href=#162 id=162 data-nosnippet>162</a>    </span><span class="attr">#[inline]
+<a href=#163 id=163 data-nosnippet>163</a>    </span><span class="kw">pub const fn </span>inter_chip_gap_pixel_count(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; usize {
+<a href=#164 id=164 data-nosnippet>164</a>        <span class="self">self</span>.gap_pixels * <span class="self">self</span>.chip_width_px
+<a href=#165 id=165 data-nosnippet>165</a>    }
+<a href=#166 id=166 data-nosnippet>166</a>
+<a href=#167 id=167 data-nosnippet>167</a>    <span class="doccomment">/// Real Grassmannian manifold dimension $\dim_{\mathbb{R}} \mathrm{Gr}_{\mathbb{R}}(k, N_{\mathrm{mosaic}})$
+<a href=#168 id=168 data-nosnippet>168</a>    /// for $k$ dithered exposures across the full mosaic.
+<a href=#169 id=169 data-nosnippet>169</a>    </span><span class="attr">#[inline]
+<a href=#170 id=170 data-nosnippet>170</a>    </span><span class="kw">pub const fn </span>dither_real_grassmannian_dim(<span class="kw-2">&amp;</span><span class="self">self</span>, k_exposures: usize) -&gt; usize {
+<a href=#171 id=171 data-nosnippet>171</a>        real_grassmannian_dim(k_exposures, <span class="self">self</span>.total_mosaic_pixels())
+<a href=#172 id=172 data-nosnippet>172</a>    }
+<a href=#173 id=173 data-nosnippet>173</a>}
+<a href=#174 id=174 data-nosnippet>174</a>
+<a href=#175 id=175 data-nosnippet>175</a><span class="doccomment">/// Real manifold dimension $\dim_{\mathbb{R}}\mathrm{Gr}_{\mathbb{R}}(k, n) = k(n - k)$,
+<a href=#176 id=176 data-nosnippet>176</a>/// matching `Signals.MultiArrayImaging.realGrassmannianDim`.
+<a href=#177 id=177 data-nosnippet>177</a></span><span class="attr">#[inline]
+<a href=#178 id=178 data-nosnippet>178</a></span><span class="kw">pub const fn </span>real_grassmannian_dim(k: usize, n: usize) -&gt; usize {
+<a href=#179 id=179 data-nosnippet>179</a>    <span class="kw">if </span>n &gt;= k {
+<a href=#180 id=180 data-nosnippet>180</a>        k * (n - k)
+<a href=#181 id=181 data-nosnippet>181</a>    } <span class="kw">else </span>{
+<a href=#182 id=182 data-nosnippet>182</a>        <span class="number">0
+<a href=#183 id=183 data-nosnippet>183</a>    </span>}
+<a href=#184 id=184 data-nosnippet>184</a>}
+<a href=#185 id=185 data-nosnippet>185</a>
+<a href=#186 id=186 data-nosnippet>186</a><span class="doccomment">/// Complex Grassmannian real manifold dimension $\dim_{\mathbb{R}}\mathrm{Gr}_{\mathbb{C}}(k, n) = 2k(n - k)$,
+<a href=#187 id=187 data-nosnippet>187</a>/// matching `Signals.MultiArrayImaging.complexGrassmannianRealDim`.
+<a href=#188 id=188 data-nosnippet>188</a></span><span class="attr">#[inline]
+<a href=#189 id=189 data-nosnippet>189</a></span><span class="kw">pub const fn </span>complex_grassmannian_real_dim(k: usize, n: usize) -&gt; usize {
+<a href=#190 id=190 data-nosnippet>190</a>    <span class="number">2 </span>* real_grassmannian_dim(k, n)
+<a href=#191 id=191 data-nosnippet>191</a>}
+<a href=#192 id=192 data-nosnippet>192</a>
+<a href=#193 id=193 data-nosnippet>193</a><span class="doccomment">/// Remaining uncovered inter-chip gap rows after a 2-exposure dither shift,
+<a href=#194 id=194 data-nosnippet>194</a>/// matching `Signals.MultiArrayImaging.ditherGapUncoveredRows`.
+<a href=#195 id=195 data-nosnippet>195</a></span><span class="attr">#[inline]
+<a href=#196 id=196 data-nosnippet>196</a></span><span class="kw">pub const fn </span>dither_gap_uncovered_rows(gap_rows: usize, dither_shift_rows: usize) -&gt; usize {
+<a href=#197 id=197 data-nosnippet>197</a>    <span class="kw">if </span>dither_shift_rows &gt;= gap_rows {
+<a href=#198 id=198 data-nosnippet>198</a>        <span class="number">0
+<a href=#199 id=199 data-nosnippet>199</a>    </span>} <span class="kw">else </span>{
+<a href=#200 id=200 data-nosnippet>200</a>        gap_rows - dither_shift_rows
+<a href=#201 id=201 data-nosnippet>201</a>    }
+<a href=#202 id=202 data-nosnippet>202</a>}
+<a href=#203 id=203 data-nosnippet>203</a>
+<a href=#204 id=204 data-nosnippet>204</a><span class="doccomment">/// Probability $p_{\mathrm{CR}}^k$ that a pixel is struck by cosmic rays in all $k$
+<a href=#205 id=205 data-nosnippet>205</a>/// independent dithered exposures, matching `Signals.MultiArrayImaging.multiExposureCosmicRaySurvivalProb`.
+<a href=#206 id=206 data-nosnippet>206</a></span><span class="attr">#[inline]
+<a href=#207 id=207 data-nosnippet>207</a></span><span class="kw">pub fn </span>multi_exposure_cr_survival_prob(p_cr: f64, k_exposures: u32) -&gt; f64 {
+<a href=#208 id=208 data-nosnippet>208</a>    p_cr.powi(k_exposures <span class="kw">as </span>i32)
+<a href=#209 id=209 data-nosnippet>209</a>}
+<a href=#210 id=210 data-nosnippet>210</a>
+<a href=#211 id=211 data-nosnippet>211</a><span class="doccomment">/// Total kinetic energy $E_{\mathrm{eV}} = \Phi_{\mathrm{DN}} \cdot G \cdot \epsilon_{\mathrm{eh}}$
+<a href=#212 id=212 data-nosnippet>212</a>/// deposited by a cosmic-ray cluster, matching `Signals.MultiArrayImaging.cosmicRayDepositedEnergyEv`.
+<a href=#213 id=213 data-nosnippet>213</a></span><span class="attr">#[inline]
+<a href=#214 id=214 data-nosnippet>214</a></span><span class="kw">pub fn </span>cosmic_ray_deposited_energy_ev(flux_dn: f64, gain_e_per_dn: f64, epsilon_eh_ev: f64) -&gt; f64 {
+<a href=#215 id=215 data-nosnippet>215</a>    flux_dn * gain_e_per_dn * epsilon_eh_ev
+<a href=#216 id=216 data-nosnippet>216</a>}
+<a href=#217 id=217 data-nosnippet>217</a>
+<a href=#218 id=218 data-nosnippet>218</a><span class="doccomment">/// Bounding-box aspect ratio $\max(H, W) / \min(H, W)$,
+<a href=#219 id=219 data-nosnippet>219</a>/// matching `Signals.MultiArrayImaging.cosmicRayClusterAspectRatio`.
+<a href=#220 id=220 data-nosnippet>220</a></span><span class="attr">#[inline]
+<a href=#221 id=221 data-nosnippet>221</a></span><span class="kw">pub fn </span>cosmic_ray_cluster_aspect_ratio(bbox_h: f64, bbox_w: f64) -&gt; f64 {
+<a href=#222 id=222 data-nosnippet>222</a>    <span class="kw">let </span>max_d = bbox_h.max(bbox_w);
+<a href=#223 id=223 data-nosnippet>223</a>    <span class="kw">let </span>min_d = bbox_h.min(bbox_w);
+<a href=#224 id=224 data-nosnippet>224</a>    max_d / min_d
+<a href=#225 id=225 data-nosnippet>225</a>}
+<a href=#226 id=226 data-nosnippet>226</a>
+<a href=#227 id=227 data-nosnippet>227</a><span class="doccomment">/// Bounding-box fill density $\rho_{\mathrm{fill}} = A / (H_{\mathrm{bbox}} \cdot W_{\mathrm{bbox}})$,
+<a href=#228 id=228 data-nosnippet>228</a>/// matching `Signals.MultiArrayImaging.cosmicRayBboxFillDensity`.
+<a href=#229 id=229 data-nosnippet>229</a></span><span class="attr">#[inline]
+<a href=#230 id=230 data-nosnippet>230</a></span><span class="kw">pub fn </span>cosmic_ray_bbox_fill_density(area: f64, bbox_h: f64, bbox_w: f64) -&gt; f64 {
+<a href=#231 id=231 data-nosnippet>231</a>    area / (bbox_h * bbox_w)
+<a href=#232 id=232 data-nosnippet>232</a>}
+<a href=#233 id=233 data-nosnippet>233</a>
+<a href=#234 id=234 data-nosnippet>234</a><span class="doccomment">/// Rotation-invariant 2D empirical covariance determinant $\det\Sigma = \sigma_{rr}\sigma_{cc} - \sigma_{rc}^2$,
+<a href=#235 id=235 data-nosnippet>235</a>/// matching `Signals.MultiArrayImaging.cosmicRayCovarianceDet2D`.
+<a href=#236 id=236 data-nosnippet>236</a></span><span class="attr">#[inline]
+<a href=#237 id=237 data-nosnippet>237</a></span><span class="kw">pub fn </span>cosmic_ray_covariance_det_2d(sigma_rr: f64, sigma_cc: f64, sigma_rc: f64) -&gt; f64 {
+<a href=#238 id=238 data-nosnippet>238</a>    sigma_rr * sigma_cc - sigma_rc * sigma_rc
+<a href=#239 id=239 data-nosnippet>239</a>}
+<a href=#240 id=240 data-nosnippet>240</a>
+<a href=#241 id=241 data-nosnippet>241</a><span class="doccomment">/// Returns `(lambda_plus, lambda_minus)` principal variance eigenvalues of a 2D cosmic-ray cluster
+<a href=#242 id=242 data-nosnippet>242</a>/// covariance tensor $\Sigma_{\mathrm{cluster}} = \begin{pmatrix} \sigma_{cc} &amp; \sigma_{rc} \\ \sigma_{rc} &amp; \sigma_{rr} \end{pmatrix}$,
+<a href=#243 id=243 data-nosnippet>243</a>/// matching `Signals.MultiArrayImaging.cosmicRayPrincipalEigenvaluePlus` and `cosmicRayPrincipalEigenvalueMinus`.
+<a href=#244 id=244 data-nosnippet>244</a></span><span class="attr">#[inline]
+<a href=#245 id=245 data-nosnippet>245</a></span><span class="kw">pub fn </span>cosmic_ray_principal_eigenvalues_2d(
+<a href=#246 id=246 data-nosnippet>246</a>    sigma_rr: f64,
+<a href=#247 id=247 data-nosnippet>247</a>    sigma_cc: f64,
+<a href=#248 id=248 data-nosnippet>248</a>    sigma_rc: f64,
+<a href=#249 id=249 data-nosnippet>249</a>) -&gt; (f64, f64) {
+<a href=#250 id=250 data-nosnippet>250</a>    <span class="kw">let </span>disc = ((sigma_rr - sigma_cc) * (sigma_rr - sigma_cc) + <span class="number">4.0 </span>* sigma_rc * sigma_rc)
+<a href=#251 id=251 data-nosnippet>251</a>        .max(<span class="number">0.0</span>)
+<a href=#252 id=252 data-nosnippet>252</a>        .sqrt();
+<a href=#253 id=253 data-nosnippet>253</a>    <span class="kw">let </span>trace = sigma_rr + sigma_cc;
+<a href=#254 id=254 data-nosnippet>254</a>    (<span class="number">0.5 </span>* (trace + disc), <span class="number">0.5 </span>* (trace - disc))
+<a href=#255 id=255 data-nosnippet>255</a>}
+<a href=#256 id=256 data-nosnippet>256</a>
+<a href=#257 id=257 data-nosnippet>257</a><span class="doccomment">/// Signed principal-axis inclination angle $\theta_{\mathrm{PCA}} = \frac{1}{2}\operatorname{atan2}(2\sigma_{rc},\; \sigma_{cc} - \sigma_{rr}) \in (-\pi/2, \pi/2]$
+<a href=#258 id=258 data-nosnippet>258</a>/// of a 2D cosmic-ray cluster, resolving the sign ambiguity of unsigned `atan2(bbox_height, bbox_width)`
+<a href=#259 id=259 data-nosnippet>259</a>/// between $+45^\circ$ ($\sigma_{rc} &gt; 0 \implies +\pi/4$) and $-45^\circ$ ($\sigma_{rc} &lt; 0 \implies -\pi/4$) streaks
+<a href=#260 id=260 data-nosnippet>260</a>/// and returning `0.0` for isotropic/1-pixel `Dot` clusters.
+<a href=#261 id=261 data-nosnippet>261</a></span><span class="attr">#[inline]
+<a href=#262 id=262 data-nosnippet>262</a></span><span class="kw">pub fn </span>cosmic_ray_principal_axis_angle_rad(sigma_rr: f64, sigma_cc: f64, sigma_rc: f64) -&gt; f64 {
+<a href=#263 id=263 data-nosnippet>263</a>    <span class="kw">let </span>dy = <span class="number">2.0 </span>* sigma_rc;
+<a href=#264 id=264 data-nosnippet>264</a>    <span class="kw">let </span>dx = sigma_cc - sigma_rr;
+<a href=#265 id=265 data-nosnippet>265</a>    <span class="kw">if </span>dy.abs() &lt;= <span class="number">1e-15 </span>&amp;&amp; dx.abs() &lt;= <span class="number">1e-15 </span>{
+<a href=#266 id=266 data-nosnippet>266</a>        <span class="number">0.0
+<a href=#267 id=267 data-nosnippet>267</a>    </span>} <span class="kw">else </span>{
+<a href=#268 id=268 data-nosnippet>268</a>        <span class="number">0.5 </span>* dy.atan2(dx)
+<a href=#269 id=269 data-nosnippet>269</a>    }
+<a href=#270 id=270 data-nosnippet>270</a>}
+<a href=#271 id=271 data-nosnippet>271</a>
+<a href=#272 id=272 data-nosnippet>272</a><span class="doccomment">/// Squared 3D chord length $L_{\mathrm{path}}^2 = d_{\mathrm{Si}}^2 + L_\parallel^2$ inside a silicon
+<a href=#273 id=273 data-nosnippet>273</a>/// depletion layer of thickness $d_{\mathrm{Si}}$, matching `Signals.MultiArrayImaging.cosmicRaySiliconPathLengthSq`.
+<a href=#274 id=274 data-nosnippet>274</a></span><span class="attr">#[inline]
+<a href=#275 id=275 data-nosnippet>275</a></span><span class="kw">pub fn </span>cosmic_ray_silicon_path_length_sq(d_si_um: f64, l_proj_um: f64) -&gt; f64 {
+<a href=#276 id=276 data-nosnippet>276</a>    d_si_um * d_si_um + l_proj_um * l_proj_um
+<a href=#277 id=277 data-nosnippet>277</a>}
+<a href=#278 id=278 data-nosnippet>278</a>
+<a href=#279 id=279 data-nosnippet>279</a><span class="doccomment">/// Grazing incidence tangent $\tan\theta_{\mathrm{inc}} = L_\parallel / d_{\mathrm{Si}}$,
+<a href=#280 id=280 data-nosnippet>280</a>/// matching `Signals.MultiArrayImaging.cosmicRayGrazingTangent`.
+<a href=#281 id=281 data-nosnippet>281</a></span><span class="attr">#[inline]
+<a href=#282 id=282 data-nosnippet>282</a></span><span class="kw">pub fn </span>cosmic_ray_grazing_tangent(d_si_um: f64, l_proj_um: f64) -&gt; f64 {
+<a href=#283 id=283 data-nosnippet>283</a>    l_proj_um / d_si_um
+<a href=#284 id=284 data-nosnippet>284</a>}
+<a href=#285 id=285 data-nosnippet>285</a>
+<a href=#286 id=286 data-nosnippet>286</a><span class="doccomment">/// Linear Energy Transfer $\mathrm{LET} = E_{\mathrm{dep}} / L_{\mathrm{path}}$ ($\mathrm{eV/\mu m}$),
+<a href=#287 id=287 data-nosnippet>287</a>/// matching `Signals.MultiArrayImaging.cosmicRayLinearEnergyTransferEvPerUm`.
+<a href=#288 id=288 data-nosnippet>288</a></span><span class="attr">#[inline]
+<a href=#289 id=289 data-nosnippet>289</a></span><span class="kw">pub fn </span>cosmic_ray_let_ev_per_um(energy_ev: f64, path_length_um: f64) -&gt; f64 {
+<a href=#290 id=290 data-nosnippet>290</a>    energy_ev / path_length_um
+<a href=#291 id=291 data-nosnippet>291</a>}
+<a href=#292 id=292 data-nosnippet>292</a>
+<a href=#293 id=293 data-nosnippet>293</a><span class="doccomment">/// 8-Connectivity Connected-Component Labeling (CCL) and kinetic energy / morphology analyzer
+<a href=#294 id=294 data-nosnippet>294</a>/// for Hubble CCD or LVP direct-conversion anomaly matrices
+<a href=#295 id=295 data-nosnippet>295</a>/// (`Google-Search_Hubble-Sensor-Design_20261102-2031.md`, lines 795–915), enhanced with
+<a href=#296 id=296 data-nosnippet>296</a>/// rotation-invariant 2D covariance determinant $\det\Sigma_{\mathrm{cluster}}$ and 3D silicon
+<a href=#297 id=297 data-nosnippet>297</a>/// depletion path-length $\mathrm{LET}$ (`STScI ACS IHB Sec. 4.3.7`; `Miles et al. 2021`).
+<a href=#298 id=298 data-nosnippet>298</a></span><span class="kw">pub fn </span>analyze_cosmic_rays(
+<a href=#299 id=299 data-nosnippet>299</a>    anomaly_matrix: <span class="kw-2">&amp;</span>[Vec&lt;f32&gt;],
+<a href=#300 id=300 data-nosnippet>300</a>    mask: <span class="kw-2">&amp;</span>[Vec&lt;bool&gt;],
+<a href=#301 id=301 data-nosnippet>301</a>    gain_e_per_dn: f64,
+<a href=#302 id=302 data-nosnippet>302</a>) -&gt; Vec&lt;CosmicRayCluster&gt; {
+<a href=#303 id=303 data-nosnippet>303</a>    <span class="kw">let </span>rows = anomaly_matrix.len();
+<a href=#304 id=304 data-nosnippet>304</a>    <span class="kw">if </span>rows == <span class="number">0 </span>{
+<a href=#305 id=305 data-nosnippet>305</a>        <span class="kw">return </span>Vec::new();
+<a href=#306 id=306 data-nosnippet>306</a>    }
+<a href=#307 id=307 data-nosnippet>307</a>    <span class="kw">let </span>cols = anomaly_matrix[<span class="number">0</span>].len();
+<a href=#308 id=308 data-nosnippet>308</a>    <span class="kw">let </span><span class="kw-2">mut </span>visited = <span class="macro">vec!</span>[<span class="macro">vec!</span>[<span class="bool-val">false</span>; cols]; rows];
+<a href=#309 id=309 data-nosnippet>309</a>    <span class="kw">let </span><span class="kw-2">mut </span>clusters = Vec::new();
+<a href=#310 id=310 data-nosnippet>310</a>    <span class="kw">let </span><span class="kw-2">mut </span>cluster_id_counter = <span class="number">1usize</span>;
+<a href=#311 id=311 data-nosnippet>311</a>
+<a href=#312 id=312 data-nosnippet>312</a>    <span class="kw">let </span>directions: [(i32, i32); <span class="number">8</span>] = [
+<a href=#313 id=313 data-nosnippet>313</a>        (-<span class="number">1</span>, -<span class="number">1</span>),
+<a href=#314 id=314 data-nosnippet>314</a>        (-<span class="number">1</span>, <span class="number">0</span>),
+<a href=#315 id=315 data-nosnippet>315</a>        (-<span class="number">1</span>, <span class="number">1</span>),
+<a href=#316 id=316 data-nosnippet>316</a>        (<span class="number">0</span>, -<span class="number">1</span>),
+<a href=#317 id=317 data-nosnippet>317</a>        (<span class="number">0</span>, <span class="number">1</span>),
+<a href=#318 id=318 data-nosnippet>318</a>        (<span class="number">1</span>, -<span class="number">1</span>),
+<a href=#319 id=319 data-nosnippet>319</a>        (<span class="number">1</span>, <span class="number">0</span>),
+<a href=#320 id=320 data-nosnippet>320</a>        (<span class="number">1</span>, <span class="number">1</span>),
+<a href=#321 id=321 data-nosnippet>321</a>    ];
+<a href=#322 id=322 data-nosnippet>322</a>
+<a href=#323 id=323 data-nosnippet>323</a>    <span class="kw">for </span>r <span class="kw">in </span><span class="number">0</span>..rows {
+<a href=#324 id=324 data-nosnippet>324</a>        <span class="kw">for </span>c <span class="kw">in </span><span class="number">0</span>..cols {
+<a href=#325 id=325 data-nosnippet>325</a>            <span class="kw">if </span>mask[r][c] &amp;&amp; !visited[r][c] {
+<a href=#326 id=326 data-nosnippet>326</a>                <span class="kw">let </span><span class="kw-2">mut </span>cluster_pixels = Vec::new();
+<a href=#327 id=327 data-nosnippet>327</a>                <span class="kw">let </span><span class="kw-2">mut </span>queue = VecDeque::new();
+<a href=#328 id=328 data-nosnippet>328</a>                queue.push_back((r, c));
+<a href=#329 id=329 data-nosnippet>329</a>                visited[r][c] = <span class="bool-val">true</span>;
+<a href=#330 id=330 data-nosnippet>330</a>
+<a href=#331 id=331 data-nosnippet>331</a>                <span class="kw">while let </span><span class="prelude-val">Some</span>((curr_r, curr_c)) = queue.pop_front() {
+<a href=#332 id=332 data-nosnippet>332</a>                    cluster_pixels.push((curr_r, curr_c));
+<a href=#333 id=333 data-nosnippet>333</a>                    <span class="kw">for </span><span class="kw-2">&amp;</span>(dr, dc) <span class="kw">in </span><span class="kw-2">&amp;</span>directions {
+<a href=#334 id=334 data-nosnippet>334</a>                        <span class="kw">let </span>nr = curr_r <span class="kw">as </span>i32 + dr;
+<a href=#335 id=335 data-nosnippet>335</a>                        <span class="kw">let </span>nc = curr_c <span class="kw">as </span>i32 + dc;
+<a href=#336 id=336 data-nosnippet>336</a>                        <span class="kw">if </span>nr &gt;= <span class="number">0 </span>&amp;&amp; nr &lt; rows <span class="kw">as </span>i32 &amp;&amp; nc &gt;= <span class="number">0 </span>&amp;&amp; nc &lt; cols <span class="kw">as </span>i32 {
+<a href=#337 id=337 data-nosnippet>337</a>                            <span class="kw">let </span>(nr_u, nc_u) = (nr <span class="kw">as </span>usize, nc <span class="kw">as </span>usize);
+<a href=#338 id=338 data-nosnippet>338</a>                            <span class="kw">if </span>mask[nr_u][nc_u] &amp;&amp; !visited[nr_u][nc_u] {
+<a href=#339 id=339 data-nosnippet>339</a>                                visited[nr_u][nc_u] = <span class="bool-val">true</span>;
+<a href=#340 id=340 data-nosnippet>340</a>                                queue.push_back((nr_u, nc_u));
+<a href=#341 id=341 data-nosnippet>341</a>                            }
+<a href=#342 id=342 data-nosnippet>342</a>                        }
+<a href=#343 id=343 data-nosnippet>343</a>                    }
+<a href=#344 id=344 data-nosnippet>344</a>                }
+<a href=#345 id=345 data-nosnippet>345</a>
+<a href=#346 id=346 data-nosnippet>346</a>                <span class="kw">let </span><span class="kw-2">mut </span>total_flux_dn = <span class="number">0.0f64</span>;
+<a href=#347 id=347 data-nosnippet>347</a>                <span class="kw">let </span><span class="kw-2">mut </span>min_r = rows;
+<a href=#348 id=348 data-nosnippet>348</a>                <span class="kw">let </span><span class="kw-2">mut </span>max_r = <span class="number">0usize</span>;
+<a href=#349 id=349 data-nosnippet>349</a>                <span class="kw">let </span><span class="kw-2">mut </span>min_c = cols;
+<a href=#350 id=350 data-nosnippet>350</a>                <span class="kw">let </span><span class="kw-2">mut </span>max_c = <span class="number">0usize</span>;
+<a href=#351 id=351 data-nosnippet>351</a>                <span class="kw">let </span><span class="kw-2">mut </span>sum_r = <span class="number">0.0f64</span>;
+<a href=#352 id=352 data-nosnippet>352</a>                <span class="kw">let </span><span class="kw-2">mut </span>sum_c = <span class="number">0.0f64</span>;
+<a href=#353 id=353 data-nosnippet>353</a>
+<a href=#354 id=354 data-nosnippet>354</a>                <span class="kw">for </span><span class="kw-2">&amp;</span>(pr, pc) <span class="kw">in </span><span class="kw-2">&amp;</span>cluster_pixels {
+<a href=#355 id=355 data-nosnippet>355</a>                    total_flux_dn += anomaly_matrix[pr][pc] <span class="kw">as </span>f64;
+<a href=#356 id=356 data-nosnippet>356</a>                    sum_r += pr <span class="kw">as </span>f64;
+<a href=#357 id=357 data-nosnippet>357</a>                    sum_c += pc <span class="kw">as </span>f64;
+<a href=#358 id=358 data-nosnippet>358</a>                    <span class="kw">if </span>pr &lt; min_r {
+<a href=#359 id=359 data-nosnippet>359</a>                        min_r = pr;
+<a href=#360 id=360 data-nosnippet>360</a>                    }
+<a href=#361 id=361 data-nosnippet>361</a>                    <span class="kw">if </span>pr &gt; max_r {
+<a href=#362 id=362 data-nosnippet>362</a>                        max_r = pr;
+<a href=#363 id=363 data-nosnippet>363</a>                    }
+<a href=#364 id=364 data-nosnippet>364</a>                    <span class="kw">if </span>pc &lt; min_c {
+<a href=#365 id=365 data-nosnippet>365</a>                        min_c = pc;
+<a href=#366 id=366 data-nosnippet>366</a>                    }
+<a href=#367 id=367 data-nosnippet>367</a>                    <span class="kw">if </span>pc &gt; max_c {
+<a href=#368 id=368 data-nosnippet>368</a>                        max_c = pc;
+<a href=#369 id=369 data-nosnippet>369</a>                    }
+<a href=#370 id=370 data-nosnippet>370</a>                }
+<a href=#371 id=371 data-nosnippet>371</a>
+<a href=#372 id=372 data-nosnippet>372</a>                <span class="kw">let </span>total_electrons = total_flux_dn * gain_e_per_dn;
+<a href=#373 id=373 data-nosnippet>373</a>                <span class="kw">let </span>total_energy_ev =
+<a href=#374 id=374 data-nosnippet>374</a>                    cosmic_ray_deposited_energy_ev(total_flux_dn, gain_e_per_dn, SILICON_IONIZATION_ENERGY_EV);
+<a href=#375 id=375 data-nosnippet>375</a>
+<a href=#376 id=376 data-nosnippet>376</a>                <span class="kw">let </span>area = cluster_pixels.len() <span class="kw">as </span>f64;
+<a href=#377 id=377 data-nosnippet>377</a>                <span class="kw">let </span>mean_r = sum_r / area;
+<a href=#378 id=378 data-nosnippet>378</a>                <span class="kw">let </span>mean_c = sum_c / area;
+<a href=#379 id=379 data-nosnippet>379</a>                <span class="kw">let </span><span class="kw-2">mut </span>sigma_rr = <span class="number">0.0f64</span>;
+<a href=#380 id=380 data-nosnippet>380</a>                <span class="kw">let </span><span class="kw-2">mut </span>sigma_cc = <span class="number">0.0f64</span>;
+<a href=#381 id=381 data-nosnippet>381</a>                <span class="kw">let </span><span class="kw-2">mut </span>sigma_rc = <span class="number">0.0f64</span>;
+<a href=#382 id=382 data-nosnippet>382</a>                <span class="kw">for </span><span class="kw-2">&amp;</span>(pr, pc) <span class="kw">in </span><span class="kw-2">&amp;</span>cluster_pixels {
+<a href=#383 id=383 data-nosnippet>383</a>                    <span class="kw">let </span>dr = (pr <span class="kw">as </span>f64) - mean_r;
+<a href=#384 id=384 data-nosnippet>384</a>                    <span class="kw">let </span>dc = (pc <span class="kw">as </span>f64) - mean_c;
+<a href=#385 id=385 data-nosnippet>385</a>                    sigma_rr += dr * dr;
+<a href=#386 id=386 data-nosnippet>386</a>                    sigma_cc += dc * dc;
+<a href=#387 id=387 data-nosnippet>387</a>                    sigma_rc += dr * dc;
+<a href=#388 id=388 data-nosnippet>388</a>                }
+<a href=#389 id=389 data-nosnippet>389</a>                sigma_rr /= area;
+<a href=#390 id=390 data-nosnippet>390</a>                sigma_cc /= area;
+<a href=#391 id=391 data-nosnippet>391</a>                sigma_rc /= area;
+<a href=#392 id=392 data-nosnippet>392</a>                <span class="kw">let </span>cov_det_2d = cosmic_ray_covariance_det_2d(sigma_rr, sigma_cc, sigma_rc);
+<a href=#393 id=393 data-nosnippet>393</a>                <span class="kw">let </span>(principal_eigenvalue_plus, principal_eigenvalue_minus) =
+<a href=#394 id=394 data-nosnippet>394</a>                    cosmic_ray_principal_eigenvalues_2d(sigma_rr, sigma_cc, sigma_rc);
+<a href=#395 id=395 data-nosnippet>395</a>                <span class="kw">let </span>principal_axis_angle_rad =
+<a href=#396 id=396 data-nosnippet>396</a>                    cosmic_ray_principal_axis_angle_rad(sigma_rr, sigma_cc, sigma_rc);
+<a href=#397 id=397 data-nosnippet>397</a>
+<a href=#398 id=398 data-nosnippet>398</a>                <span class="kw">let </span>bbox_height = max_r - min_r + <span class="number">1</span>;
+<a href=#399 id=399 data-nosnippet>399</a>                <span class="kw">let </span>bbox_width = max_c - min_c + <span class="number">1</span>;
+<a href=#400 id=400 data-nosnippet>400</a>                <span class="kw">let </span>aspect_ratio =
+<a href=#401 id=401 data-nosnippet>401</a>                    cosmic_ray_cluster_aspect_ratio(bbox_height <span class="kw">as </span>f64, bbox_width <span class="kw">as </span>f64);
+<a href=#402 id=402 data-nosnippet>402</a>                <span class="kw">let </span>bbox_fill_density =
+<a href=#403 id=403 data-nosnippet>403</a>                    cosmic_ray_bbox_fill_density(area, bbox_height <span class="kw">as </span>f64, bbox_width <span class="kw">as </span>f64);
+<a href=#404 id=404 data-nosnippet>404</a>                <span class="kw">let </span>max_dim = (bbox_height.max(bbox_width)) <span class="kw">as </span>f64;
+<a href=#405 id=405 data-nosnippet>405</a>                <span class="kw">let </span>track_angle_rad = (bbox_height <span class="kw">as </span>f64).atan2(bbox_width <span class="kw">as </span>f64);
+<a href=#406 id=406 data-nosnippet>406</a>
+<a href=#407 id=407 data-nosnippet>407</a>                <span class="comment">// 3D silicon depletion path length (15 μm pixel pitch &amp; 15 μm thinned CCD thickness)
+<a href=#408 id=408 data-nosnippet>408</a>                </span><span class="kw">let </span>d_si_um = <span class="number">15.0</span>;
+<a href=#409 id=409 data-nosnippet>409</a>                <span class="kw">let </span>span_r_um = ((max_r - min_r) <span class="kw">as </span>f64) * <span class="number">15.0</span>;
+<a href=#410 id=410 data-nosnippet>410</a>                <span class="kw">let </span>span_c_um = ((max_c - min_c) <span class="kw">as </span>f64) * <span class="number">15.0</span>;
+<a href=#411 id=411 data-nosnippet>411</a>                <span class="kw">let </span>l_proj_um = (span_r_um * span_r_um + span_c_um * span_c_um).sqrt();
+<a href=#412 id=412 data-nosnippet>412</a>                <span class="kw">let </span>silicon_path_length_um =
+<a href=#413 id=413 data-nosnippet>413</a>                    cosmic_ray_silicon_path_length_sq(d_si_um, l_proj_um).sqrt();
+<a href=#414 id=414 data-nosnippet>414</a>                <span class="kw">let </span>grazing_tangent = cosmic_ray_grazing_tangent(d_si_um, l_proj_um);
+<a href=#415 id=415 data-nosnippet>415</a>                <span class="kw">let </span>let_ev_per_um =
+<a href=#416 id=416 data-nosnippet>416</a>                    cosmic_ray_let_ev_per_um(total_energy_ev, silicon_path_length_um);
+<a href=#417 id=417 data-nosnippet>417</a>
+<a href=#418 id=418 data-nosnippet>418</a>                <span class="comment">// Rotation-aware morphological classification:
+<a href=#419 id=419 data-nosnippet>419</a>                // - Dot: compact 1x1 or 2x2 hit (area &lt;= 4 AND max_dim &lt;= 2)
+<a href=#420 id=420 data-nosnippet>420</a>                // - Streak: high aspect ratio (&gt; 3.5), OR long sparse track, OR collinear diagonal track
+<a href=#421 id=421 data-nosnippet>421</a>                //   (max_dim &gt;= 4 &amp;&amp; cov_det_2d &lt;= 1e-6 &amp;&amp; bbox_fill_density &lt;= 0.35)
+<a href=#422 id=422 data-nosnippet>422</a>                // - Worm: curved multi-pixel delta-ray secondary electron scatter
+<a href=#423 id=423 data-nosnippet>423</a>                </span><span class="kw">let </span>is_collinear_diagonal_streak =
+<a href=#424 id=424 data-nosnippet>424</a>                    max_dim &gt;= <span class="number">4.0 </span>&amp;&amp; cov_det_2d &lt;= <span class="number">1e-6 </span>&amp;&amp; bbox_fill_density &lt;= <span class="number">0.35</span>;
+<a href=#425 id=425 data-nosnippet>425</a>                <span class="kw">let </span>ray_type = <span class="kw">if </span>area &lt;= <span class="number">4.0 </span>&amp;&amp; max_dim &lt;= <span class="number">2.0 </span>{
+<a href=#426 id=426 data-nosnippet>426</a>                    RayType::Dot
+<a href=#427 id=427 data-nosnippet>427</a>                } <span class="kw">else if </span>aspect_ratio &gt; <span class="number">3.5
+<a href=#428 id=428 data-nosnippet>428</a>                    </span>|| ((bbox_height &gt; <span class="number">10 </span>|| bbox_width &gt; <span class="number">10</span>) &amp;&amp; (area / max_dim) &lt; <span class="number">2.0</span>)
+<a href=#429 id=429 data-nosnippet>429</a>                    || is_collinear_diagonal_streak
+<a href=#430 id=430 data-nosnippet>430</a>                {
+<a href=#431 id=431 data-nosnippet>431</a>                    RayType::Streak
+<a href=#432 id=432 data-nosnippet>432</a>                } <span class="kw">else </span>{
+<a href=#433 id=433 data-nosnippet>433</a>                    RayType::Worm
+<a href=#434 id=434 data-nosnippet>434</a>                };
+<a href=#435 id=435 data-nosnippet>435</a>
+<a href=#436 id=436 data-nosnippet>436</a>                clusters.push(CosmicRayCluster {
+<a href=#437 id=437 data-nosnippet>437</a>                    id: cluster_id_counter,
+<a href=#438 id=438 data-nosnippet>438</a>                    coordinates: cluster_pixels,
+<a href=#439 id=439 data-nosnippet>439</a>                    total_flux_dn,
+<a href=#440 id=440 data-nosnippet>440</a>                    total_electrons,
+<a href=#441 id=441 data-nosnippet>441</a>                    total_energy_ev,
+<a href=#442 id=442 data-nosnippet>442</a>                    bbox_height,
+<a href=#443 id=443 data-nosnippet>443</a>                    bbox_width,
+<a href=#444 id=444 data-nosnippet>444</a>                    aspect_ratio,
+<a href=#445 id=445 data-nosnippet>445</a>                    bbox_fill_density,
+<a href=#446 id=446 data-nosnippet>446</a>                    cov_det_2d,
+<a href=#447 id=447 data-nosnippet>447</a>                    principal_eigenvalue_plus,
+<a href=#448 id=448 data-nosnippet>448</a>                    principal_eigenvalue_minus,
+<a href=#449 id=449 data-nosnippet>449</a>                    principal_axis_angle_rad,
+<a href=#450 id=450 data-nosnippet>450</a>                    silicon_path_length_um,
+<a href=#451 id=451 data-nosnippet>451</a>                    grazing_tangent,
+<a href=#452 id=452 data-nosnippet>452</a>                    let_ev_per_um,
+<a href=#453 id=453 data-nosnippet>453</a>                    track_angle_rad,
+<a href=#454 id=454 data-nosnippet>454</a>                    ray_type,
+<a href=#455 id=455 data-nosnippet>455</a>                });
+<a href=#456 id=456 data-nosnippet>456</a>                cluster_id_counter += <span class="number">1</span>;
+<a href=#457 id=457 data-nosnippet>457</a>            }
+<a href=#458 id=458 data-nosnippet>458</a>        }
+<a href=#459 id=459 data-nosnippet>459</a>    }
+<a href=#460 id=460 data-nosnippet>460</a>
+<a href=#461 id=461 data-nosnippet>461</a>    clusters
+<a href=#462 id=462 data-nosnippet>462</a>}
+<a href=#463 id=463 data-nosnippet>463</a>
+<a href=#464 id=464 data-nosnippet>464</a><span class="doccomment">/// Real HST `WFPC2` observation `u5780205r` (`NGC 4151`, `FR533P15`, `EXPTIME = 300 s`,
+<a href=#465 id=465 data-nosnippet>465</a>/// `ATODGAIN = 7.0 e-/DN`, `hst-wfpc-II-800-800-4.fits`) pixel cutout fixtures:
+<a href=#466 id=466 data-nosnippet>466</a>/// embeds the measured `Chip 0` perpendicular `Dot` (`r=41..43, c=7..9`, peak `1339.703 DN`),
+<a href=#467 id=467 data-nosnippet>467</a>/// the `Chip 2` delta-ray `Worm` (`r=125..129, c=150..151`, 6 pixels above $5\sigma = 44.46\text{ DN}$),
+<a href=#468 id=468 data-nosnippet>468</a>/// and the `Chip 3` grazing-incidence primary proton `Streak` (`r=86..101, c=19..20`,
+<a href=#469 id=469 data-nosnippet>469</a>/// 17 pixels above $5\sigma = 52.30\text{ DN}$, bounding box $16 \times 2$, $\mathrm{AR} = 8.0$,
+<a href=#470 id=470 data-nosnippet>470</a>/// integrated flux $2154.44\text{ DN} \implies 55.05\text{ keV}$).
+<a href=#471 id=471 data-nosnippet>471</a></span><span class="kw">pub fn </span>hst_wfpc2_ngc4151_u5780205r_fixture_grid() -&gt; (Vec&lt;Vec&lt;f32&gt;&gt;, Vec&lt;Vec&lt;bool&gt;&gt;, f64) {
+<a href=#472 id=472 data-nosnippet>472</a>    <span class="kw">let </span>rows = <span class="number">20usize</span>;
+<a href=#473 id=473 data-nosnippet>473</a>    <span class="kw">let </span>cols = <span class="number">12usize</span>;
+<a href=#474 id=474 data-nosnippet>474</a>    <span class="kw">let </span><span class="kw-2">mut </span>matrix = <span class="macro">vec!</span>[<span class="macro">vec!</span>[<span class="number">0.0f32</span>; cols]; rows];
+<a href=#475 id=475 data-nosnippet>475</a>    <span class="kw">let </span><span class="kw-2">mut </span>mask = <span class="macro">vec!</span>[<span class="macro">vec!</span>[<span class="bool-val">false</span>; cols]; rows];
+<a href=#476 id=476 data-nosnippet>476</a>
+<a href=#477 id=477 data-nosnippet>477</a>    <span class="comment">// 1. Chip 0 Dot at (r=1, c=1): measured peak 1339.7031 DN
+<a href=#478 id=478 data-nosnippet>478</a>    </span>matrix[<span class="number">1</span>][<span class="number">1</span>] = <span class="number">1339.7031</span>;
+<a href=#479 id=479 data-nosnippet>479</a>    mask[<span class="number">1</span>][<span class="number">1</span>] = <span class="bool-val">true</span>;
+<a href=#480 id=480 data-nosnippet>480</a>
+<a href=#481 id=481 data-nosnippet>481</a>    <span class="comment">// 2. Chip 2 Worm placed at rows 3..8, cols 4..6 (measured 6-pixel delta-ray cluster, 823.832 DN)
+<a href=#482 id=482 data-nosnippet>482</a>    </span><span class="kw">let </span>worm_samples: <span class="kw-2">&amp;</span>[(usize, usize, f32)] = <span class="kw-2">&amp;</span>[
+<a href=#483 id=483 data-nosnippet>483</a>        (<span class="number">3</span>, <span class="number">4</span>, <span class="number">58.825</span>),
+<a href=#484 id=484 data-nosnippet>484</a>        (<span class="number">3</span>, <span class="number">5</span>, <span class="number">75.890</span>),
+<a href=#485 id=485 data-nosnippet>485</a>        (<span class="number">4</span>, <span class="number">5</span>, <span class="number">133.954</span>),
+<a href=#486 id=486 data-nosnippet>486</a>        (<span class="number">5</span>, <span class="number">5</span>, <span class="number">175.114</span>),
+<a href=#487 id=487 data-nosnippet>487</a>        (<span class="number">6</span>, <span class="number">5</span>, <span class="number">332.049</span>),
+<a href=#488 id=488 data-nosnippet>488</a>        (<span class="number">7</span>, <span class="number">5</span>, <span class="number">48.000</span>),
+<a href=#489 id=489 data-nosnippet>489</a>    ];
+<a href=#490 id=490 data-nosnippet>490</a>    <span class="kw">for </span><span class="kw-2">&amp;</span>(r, c, val) <span class="kw">in </span>worm_samples {
+<a href=#491 id=491 data-nosnippet>491</a>        matrix[r][c] = val;
+<a href=#492 id=492 data-nosnippet>492</a>        mask[r][c] = <span class="bool-val">true</span>;
+<a href=#493 id=493 data-nosnippet>493</a>    }
+<a href=#494 id=494 data-nosnippet>494</a>
+<a href=#495 id=495 data-nosnippet>495</a>    <span class="comment">// 3. Chip 3 Streak placed at rows 2..18, cols 9..11 (measured 17-pixel primary proton track, 2154.44 DN)
+<a href=#496 id=496 data-nosnippet>496</a>    </span><span class="kw">let </span>streak_samples: <span class="kw-2">&amp;</span>[(usize, usize, f32)] = <span class="kw-2">&amp;</span>[
+<a href=#497 id=497 data-nosnippet>497</a>        (<span class="number">2</span>, <span class="number">10</span>, <span class="number">62.012</span>),
+<a href=#498 id=498 data-nosnippet>498</a>        (<span class="number">3</span>, <span class="number">10</span>, <span class="number">220.300</span>),
+<a href=#499 id=499 data-nosnippet>499</a>        (<span class="number">4</span>, <span class="number">10</span>, <span class="number">62.116</span>),
+<a href=#500 id=500 data-nosnippet>500</a>        (<span class="number">5</span>, <span class="number">10</span>, <span class="number">98.827</span>),
+<a href=#501 id=501 data-nosnippet>501</a>        (<span class="number">6</span>, <span class="number">9</span>, <span class="number">74.948</span>),
+<a href=#502 id=502 data-nosnippet>502</a>        (<span class="number">6</span>, <span class="number">10</span>, <span class="number">54.869</span>),
+<a href=#503 id=503 data-nosnippet>503</a>        (<span class="number">7</span>, <span class="number">9</span>, <span class="number">79.038</span>),
+<a href=#504 id=504 data-nosnippet>504</a>        (<span class="number">8</span>, <span class="number">9</span>, <span class="number">135.713</span>),
+<a href=#505 id=505 data-nosnippet>505</a>        (<span class="number">9</span>, <span class="number">9</span>, <span class="number">241.937</span>),
+<a href=#506 id=506 data-nosnippet>506</a>        (<span class="number">10</span>, <span class="number">9</span>, <span class="number">146.789</span>),
+<a href=#507 id=507 data-nosnippet>507</a>        (<span class="number">11</span>, <span class="number">9</span>, <span class="number">157.900</span>),
+<a href=#508 id=508 data-nosnippet>508</a>        (<span class="number">12</span>, <span class="number">9</span>, <span class="number">158.806</span>),
+<a href=#509 id=509 data-nosnippet>509</a>        (<span class="number">13</span>, <span class="number">9</span>, <span class="number">172.932</span>),
+<a href=#510 id=510 data-nosnippet>510</a>        (<span class="number">14</span>, <span class="number">9</span>, <span class="number">251.056</span>),
+<a href=#511 id=511 data-nosnippet>511</a>        (<span class="number">15</span>, <span class="number">9</span>, <span class="number">102.793</span>),
+<a href=#512 id=512 data-nosnippet>512</a>        (<span class="number">16</span>, <span class="number">9</span>, <span class="number">68.670</span>),
+<a href=#513 id=513 data-nosnippet>513</a>        (<span class="number">17</span>, <span class="number">9</span>, <span class="number">65.739</span>),
+<a href=#514 id=514 data-nosnippet>514</a>    ];
+<a href=#515 id=515 data-nosnippet>515</a>    <span class="kw">for </span><span class="kw-2">&amp;</span>(r, c, val) <span class="kw">in </span>streak_samples {
+<a href=#516 id=516 data-nosnippet>516</a>        matrix[r][c] = val;
+<a href=#517 id=517 data-nosnippet>517</a>        mask[r][c] = <span class="bool-val">true</span>;
+<a href=#518 id=518 data-nosnippet>518</a>    }
+<a href=#519 id=519 data-nosnippet>519</a>
+<a href=#520 id=520 data-nosnippet>520</a>    (matrix, mask, <span class="number">7.0</span>)
+<a href=#521 id=521 data-nosnippet>521</a>}
+<a href=#522 id=522 data-nosnippet>522</a>
+<a href=#523 id=523 data-nosnippet>523</a><span class="doccomment">/// Real Grassmannian $\mathrm{Gr}_{\mathbb{R}}(k, N_{\mathrm{pixels}})$ dithered exposure
+<a href=#524 id=524 data-nosnippet>524</a>/// gap inpainting and cosmic-ray outlier rejection:
+<a href=#525 id=525 data-nosnippet>525</a>/// Given $k \ge 2$ aligned exposures where each exposure $e$ has a validity mask
+<a href=#526 id=526 data-nosnippet>526</a>/// `valid_mask[e][p]` (`false` inside the 50-pixel CCD seam gap) and cosmic-ray threshold
+<a href=#527 id=527 data-nosnippet>527</a>/// `cr_sigma_threshold`, estimates the rank-1 astronomical scene vector and returns
+<a href=#528 id=528 data-nosnippet>528</a>/// `(reconstructed_scene, isolated_cosmic_ray_frames)`.
+<a href=#529 id=529 data-nosnippet>529</a></span><span class="kw">pub fn </span>grassmannian_dither_gap_inpaint_and_cr_split(
+<a href=#530 id=530 data-nosnippet>530</a>    aligned_exposures: <span class="kw-2">&amp;</span>[Vec&lt;f64&gt;],
+<a href=#531 id=531 data-nosnippet>531</a>    valid_masks: <span class="kw-2">&amp;</span>[Vec&lt;bool&gt;],
+<a href=#532 id=532 data-nosnippet>532</a>    cr_threshold: f64,
+<a href=#533 id=533 data-nosnippet>533</a>) -&gt; <span class="prelude-ty">Result</span>&lt;(Vec&lt;f64&gt;, Vec&lt;Vec&lt;f64&gt;&gt;), ValidationError&gt; {
+<a href=#534 id=534 data-nosnippet>534</a>    <span class="kw">if </span>aligned_exposures.is_empty() || valid_masks.len() != aligned_exposures.len() {
+<a href=#535 id=535 data-nosnippet>535</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(ValidationError::EmptyDataset);
+<a href=#536 id=536 data-nosnippet>536</a>    }
+<a href=#537 id=537 data-nosnippet>537</a>    <span class="kw">let </span>n_pixels = aligned_exposures[<span class="number">0</span>].len();
+<a href=#538 id=538 data-nosnippet>538</a>    <span class="kw">if </span>n_pixels == <span class="number">0 </span>{
+<a href=#539 id=539 data-nosnippet>539</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(ValidationError::EmptyDataset);
+<a href=#540 id=540 data-nosnippet>540</a>    }
+<a href=#541 id=541 data-nosnippet>541</a>    require_positive(<span class="string">"cr_threshold"</span>, cr_threshold)<span class="question-mark">?</span>;
+<a href=#542 id=542 data-nosnippet>542</a>    <span class="kw">for </span>(exp, msk) <span class="kw">in </span>aligned_exposures.iter().zip(valid_masks.iter()) {
+<a href=#543 id=543 data-nosnippet>543</a>        <span class="kw">if </span>exp.len() != n_pixels || msk.len() != n_pixels {
+<a href=#544 id=544 data-nosnippet>544</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(ValidationError::ShapeMismatch(<span class="string">"dither exposure length"</span>));
+<a href=#545 id=545 data-nosnippet>545</a>        }
+<a href=#546 id=546 data-nosnippet>546</a>    }
+<a href=#547 id=547 data-nosnippet>547</a>
+<a href=#548 id=548 data-nosnippet>548</a>    <span class="kw">let </span><span class="kw-2">mut </span>scene = <span class="macro">vec!</span>[<span class="number">0.0f64</span>; n_pixels];
+<a href=#549 id=549 data-nosnippet>549</a>    <span class="kw">for </span>p <span class="kw">in </span><span class="number">0</span>..n_pixels {
+<a href=#550 id=550 data-nosnippet>550</a>        <span class="kw">let </span><span class="kw-2">mut </span>valid_vals: Vec&lt;f64&gt; = aligned_exposures
+<a href=#551 id=551 data-nosnippet>551</a>            .iter()
+<a href=#552 id=552 data-nosnippet>552</a>            .zip(valid_masks.iter())
+<a href=#553 id=553 data-nosnippet>553</a>            .filter_map(|(exp, msk)| <span class="kw">if </span>msk[p] { <span class="prelude-val">Some</span>(exp[p]) } <span class="kw">else </span>{ <span class="prelude-val">None </span>})
+<a href=#554 id=554 data-nosnippet>554</a>            .collect();
+<a href=#555 id=555 data-nosnippet>555</a>        <span class="kw">if </span>valid_vals.is_empty() {
+<a href=#556 id=556 data-nosnippet>556</a>            <span class="kw">continue</span>;
+<a href=#557 id=557 data-nosnippet>557</a>        }
+<a href=#558 id=558 data-nosnippet>558</a>        valid_vals.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+<a href=#559 id=559 data-nosnippet>559</a>        <span class="comment">// Robust median estimate for the clean subspace basis vector before least-squares projection
+<a href=#560 id=560 data-nosnippet>560</a>        </span><span class="kw">let </span>mid = valid_vals.len() / <span class="number">2</span>;
+<a href=#561 id=561 data-nosnippet>561</a>        <span class="kw">let </span>median = <span class="kw">if </span>valid_vals.len() % <span class="number">2 </span>== <span class="number">1 </span>{
+<a href=#562 id=562 data-nosnippet>562</a>            valid_vals[mid]
+<a href=#563 id=563 data-nosnippet>563</a>        } <span class="kw">else </span>{
+<a href=#564 id=564 data-nosnippet>564</a>            <span class="number">0.5 </span>* (valid_vals[mid - <span class="number">1</span>] + valid_vals[mid])
+<a href=#565 id=565 data-nosnippet>565</a>        };
+<a href=#566 id=566 data-nosnippet>566</a>        <span class="kw">let </span><span class="kw-2">mut </span>sum = <span class="number">0.0</span>;
+<a href=#567 id=567 data-nosnippet>567</a>        <span class="kw">let </span><span class="kw-2">mut </span>cnt = <span class="number">0usize</span>;
+<a href=#568 id=568 data-nosnippet>568</a>        <span class="kw">for </span><span class="kw-2">&amp;</span>v <span class="kw">in </span><span class="kw-2">&amp;</span>valid_vals {
+<a href=#569 id=569 data-nosnippet>569</a>            <span class="kw">if </span>(v - median).abs() &lt;= cr_threshold {
+<a href=#570 id=570 data-nosnippet>570</a>                sum += v;
+<a href=#571 id=571 data-nosnippet>571</a>                cnt += <span class="number">1</span>;
+<a href=#572 id=572 data-nosnippet>572</a>            }
+<a href=#573 id=573 data-nosnippet>573</a>        }
+<a href=#574 id=574 data-nosnippet>574</a>        scene[p] = <span class="kw">if </span>cnt &gt; <span class="number">0 </span>{ sum / (cnt <span class="kw">as </span>f64) } <span class="kw">else </span>{ median };
+<a href=#575 id=575 data-nosnippet>575</a>    }
+<a href=#576 id=576 data-nosnippet>576</a>
+<a href=#577 id=577 data-nosnippet>577</a>    <span class="kw">let </span><span class="kw-2">mut </span>cr_frames = <span class="macro">vec!</span>[<span class="macro">vec!</span>[<span class="number">0.0f64</span>; n_pixels]; aligned_exposures.len()];
+<a href=#578 id=578 data-nosnippet>578</a>    <span class="kw">for </span>(e, (exp, msk)) <span class="kw">in </span>aligned_exposures.iter().zip(valid_masks.iter()).enumerate() {
+<a href=#579 id=579 data-nosnippet>579</a>        <span class="kw">for </span>p <span class="kw">in </span><span class="number">0</span>..n_pixels {
+<a href=#580 id=580 data-nosnippet>580</a>            <span class="kw">if </span>msk[p] {
+<a href=#581 id=581 data-nosnippet>581</a>                <span class="kw">let </span>residual = exp[p] - scene[p];
+<a href=#582 id=582 data-nosnippet>582</a>                <span class="kw">if </span>residual &gt; cr_threshold {
+<a href=#583 id=583 data-nosnippet>583</a>                    cr_frames[e][p] = residual;
+<a href=#584 id=584 data-nosnippet>584</a>                }
+<a href=#585 id=585 data-nosnippet>585</a>            }
+<a href=#586 id=586 data-nosnippet>586</a>        }
+<a href=#587 id=587 data-nosnippet>587</a>    }
+<a href=#588 id=588 data-nosnippet>588</a>
+<a href=#589 id=589 data-nosnippet>589</a>    <span class="prelude-val">Ok</span>((scene, cr_frames))
+<a href=#590 id=590 data-nosnippet>590</a>}
+<a href=#591 id=591 data-nosnippet>591</a>
+<a href=#592 id=592 data-nosnippet>592</a><span class="doccomment">/// Direct-conversion X-ray / gamma charge carrier yield $N_e = \eta_{\mathrm{abs}} E_\gamma / \epsilon_{\mathrm{eh}}$,
+<a href=#593 id=593 data-nosnippet>593</a>/// matching `Signals.MultiArrayImaging.directConversionChargeYield`.
+<a href=#594 id=594 data-nosnippet>594</a></span><span class="attr">#[inline]
+<a href=#595 id=595 data-nosnippet>595</a></span><span class="kw">pub fn </span>direct_conversion_charge_yield(
+<a href=#596 id=596 data-nosnippet>596</a>    photon_energy_ev: f64,
+<a href=#597 id=597 data-nosnippet>597</a>    eta_abs: f64,
+<a href=#598 id=598 data-nosnippet>598</a>    epsilon_eh_ev: f64,
+<a href=#599 id=599 data-nosnippet>599</a>) -&gt; f64 {
+<a href=#600 id=600 data-nosnippet>600</a>    (eta_abs * photon_energy_ev) / epsilon_eh_ev
+<a href=#601 id=601 data-nosnippet>601</a>}
+<a href=#602 id=602 data-nosnippet>602</a>
+<a href=#603 id=603 data-nosnippet>603</a><span class="doccomment">/// LIFU acoustic wavelength $\lambda_{\mathrm{US}} = c_s / f_{\mathrm{US}}$,
+<a href=#604 id=604 data-nosnippet>604</a>/// matching `Signals.MultiArrayImaging.lifuAcousticWavelength`.
+<a href=#605 id=605 data-nosnippet>605</a></span><span class="attr">#[inline]
+<a href=#606 id=606 data-nosnippet>606</a></span><span class="kw">pub fn </span>lifu_acoustic_wavelength(sound_speed_m_per_s: f64, freq_hz: f64) -&gt; f64 {
+<a href=#607 id=607 data-nosnippet>607</a>    sound_speed_m_per_s / freq_hz
+<a href=#608 id=608 data-nosnippet>608</a>}
+<a href=#609 id=609 data-nosnippet>609</a>
+<a href=#610 id=610 data-nosnippet>610</a><span class="doccomment">/// Squared ultrasound Mechanical Index $\mathrm{MI}^2 = P_{\mathrm{neg,MPa}}^2 / f_{\mathrm{MHz}}$,
+<a href=#611 id=611 data-nosnippet>611</a>/// matching `Signals.MultiArrayImaging.lifuMechanicalIndexSq`.
+<a href=#612 id=612 data-nosnippet>612</a></span><span class="attr">#[inline]
+<a href=#613 id=613 data-nosnippet>613</a></span><span class="kw">pub fn </span>lifu_mechanical_index_sq(peak_neg_pressure_mpa: f64, freq_mhz: f64) -&gt; f64 {
+<a href=#614 id=614 data-nosnippet>614</a>    (peak_neg_pressure_mpa * peak_neg_pressure_mpa) / freq_mhz
+<a href=#615 id=615 data-nosnippet>615</a>}
+<a href=#616 id=616 data-nosnippet>616</a>
+<a href=#617 id=617 data-nosnippet>617</a><span class="doccomment">/// Acousto-Optic Tomography (AOT) upper and lower sideband frequencies
+<a href=#618 id=618 data-nosnippet>618</a>/// $(\omega_0 + \omega_{\mathrm{US}}, \omega_0 - \omega_{\mathrm{US}})$ and complex
+<a href=#619 id=619 data-nosnippet>619</a>/// $\mathrm{Gr}_{\mathbb{C}}(2,4)$ Plücker tagged-to-carrier intensity ratio
+<a href=#620 id=620 data-nosnippet>620</a>/// $|w_B^{\mathbb{C}}|^2 / |w_A^{\mathbb{C}}|^2 = I_{\mathrm{tagged}} / I_{\mathrm{carrier}}$.
+<a href=#621 id=621 data-nosnippet>621</a></span><span class="kw">pub fn </span>aot_sideband_and_gr24_plucker_ratio(
+<a href=#622 id=622 data-nosnippet>622</a>    omega_opt: f64,
+<a href=#623 id=623 data-nosnippet>623</a>    omega_us: f64,
+<a href=#624 id=624 data-nosnippet>624</a>    i_carrier: f64,
+<a href=#625 id=625 data-nosnippet>625</a>    i_tagged: f64,
+<a href=#626 id=626 data-nosnippet>626</a>    theta_aot: f64,
+<a href=#627 id=627 data-nosnippet>627</a>) -&gt; <span class="prelude-ty">Result</span>&lt;(f64, f64, f64), ValidationError&gt; {
+<a href=#628 id=628 data-nosnippet>628</a>    require_finite(<span class="string">"omega_opt"</span>, omega_opt)<span class="question-mark">?</span>;
+<a href=#629 id=629 data-nosnippet>629</a>    require_finite(<span class="string">"omega_us"</span>, omega_us)<span class="question-mark">?</span>;
+<a href=#630 id=630 data-nosnippet>630</a>    require_positive(<span class="string">"i_carrier"</span>, i_carrier)<span class="question-mark">?</span>;
+<a href=#631 id=631 data-nosnippet>631</a>    require_positive(<span class="string">"i_tagged"</span>, i_tagged)<span class="question-mark">?</span>;
+<a href=#632 id=632 data-nosnippet>632</a>    require_finite(<span class="string">"theta_aot"</span>, theta_aot)<span class="question-mark">?</span>;
+<a href=#633 id=633 data-nosnippet>633</a>
+<a href=#634 id=634 data-nosnippet>634</a>    <span class="kw">let </span>omega_upper = omega_opt + omega_us;
+<a href=#635 id=635 data-nosnippet>635</a>    <span class="kw">let </span>omega_lower = omega_opt - omega_us;
+<a href=#636 id=636 data-nosnippet>636</a>    <span class="kw">let </span>delta_aot = (i_carrier - i_tagged) / (i_carrier + i_tagged);
+<a href=#637 id=637 data-nosnippet>637</a>
+<a href=#638 id=638 data-nosnippet>638</a>    <span class="kw">let </span>z1 = Complex64::from_polar((<span class="number">1.0 </span>+ delta_aot).max(<span class="number">0.0</span>).sqrt(), theta_aot);
+<a href=#639 id=639 data-nosnippet>639</a>    <span class="kw">let </span>z2 = Complex64::from_polar((<span class="number">1.0 </span>- delta_aot).max(<span class="number">0.0</span>).sqrt(), -theta_aot);
+<a href=#640 id=640 data-nosnippet>640</a>    <span class="kw">let </span>m_aot = complex_gr24_channel_matrix(z1, z2);
+<a href=#641 id=641 data-nosnippet>641</a>    <span class="kw">let </span>w_a = two_row_minor_complex(<span class="kw-2">&amp;</span>m_aot, <span class="number">0</span>, <span class="number">1</span>).mul(two_row_minor_complex(<span class="kw-2">&amp;</span>m_aot, <span class="number">2</span>, <span class="number">3</span>));
+<a href=#642 id=642 data-nosnippet>642</a>    <span class="kw">let </span>w_b = two_row_minor_complex(<span class="kw-2">&amp;</span>m_aot, <span class="number">0</span>, <span class="number">3</span>).mul(two_row_minor_complex(<span class="kw-2">&amp;</span>m_aot, <span class="number">1</span>, <span class="number">2</span>));
+<a href=#643 id=643 data-nosnippet>643</a>    <span class="kw">let </span>plucker_ratio = w_b.norm_sq() / w_a.norm_sq();
+<a href=#644 id=644 data-nosnippet>644</a>
+<a href=#645 id=645 data-nosnippet>645</a>    <span class="prelude-val">Ok</span>((omega_upper, omega_lower, plucker_ratio))
+<a href=#646 id=646 data-nosnippet>646</a>}
+<a href=#647 id=647 data-nosnippet>647</a>
+<a href=#648 id=648 data-nosnippet>648</a><span class="doccomment">/// Phase-only Time-Reversed Ultrasonically Encoded (TRUE) optical focusing
+<a href=#649 id=649 data-nosnippet>649</a>/// peak-to-background enhancement $\eta_{\mathrm{TRUE}}(N_{\mathrm{modes}}) = (\pi/4)(N_{\mathrm{modes}} - 1) + 1$,
+<a href=#650 id=650 data-nosnippet>650</a>/// matching `Signals.MultiArrayImaging.trueOpticalPeakToBackgroundGain`.
+<a href=#651 id=651 data-nosnippet>651</a></span><span class="attr">#[inline]
+<a href=#652 id=652 data-nosnippet>652</a></span><span class="kw">pub fn </span>true_optical_peak_to_background_gain(n_modes: f64) -&gt; f64 {
+<a href=#653 id=653 data-nosnippet>653</a>    (std::f64::consts::PI / <span class="number">4.0</span>) * (n_modes - <span class="number">1.0</span>) + <span class="number">1.0
+<a href=#654 id=654 data-nosnippet>654</a></span>}
+<a href=#655 id=655 data-nosnippet>655</a>
+<a href=#656 id=656 data-nosnippet>656</a><span class="doccomment">/// Iterative TRUE / DORT sub-surface focal spot variance $\sigma_{\mathrm{TRUE}}^{(m)\,2} = \sigma_{\mathrm{US}}^2 / m$,
+<a href=#657 id=657 data-nosnippet>657</a>/// matching `Signals.MultiArrayImaging.iterativeTrueFocalVarianceSq`.
+<a href=#658 id=658 data-nosnippet>658</a></span><span class="attr">#[inline]
+<a href=#659 id=659 data-nosnippet>659</a></span><span class="kw">pub fn </span>iterative_true_focal_variance_sq(sigma_us_sq: f64, iterations: usize) -&gt; f64 {
+<a href=#660 id=660 data-nosnippet>660</a>    sigma_us_sq / (iterations <span class="kw">as </span>f64)
+<a href=#661 id=661 data-nosnippet>661</a>}
+<a href=#662 id=662 data-nosnippet>662</a>
+<a href=#663 id=663 data-nosnippet>663</a><span class="doccomment">/// Cascaded hyperbolic/SPP + $M$-harmonic + STED squared nanoimaging linewidth
+<a href=#664 id=664 data-nosnippet>664</a>/// $w_{\mathrm{nano}}^2(\lambda_0, n_{\mathrm{eff}}, \zeta_{\mathrm{STED}}, M_{\mathrm{harm}})
+<a href=#665 id=665 data-nosnippet>665</a>/// = (\lambda_0 / (2 n_{\mathrm{eff}} M_{\mathrm{harm}}))^2 / (1 + \zeta_{\mathrm{STED}})$,
+<a href=#666 id=666 data-nosnippet>666</a>/// matching `Signals.MultiArrayImaging.cascadedNanoImagingLinewidthSq`.
+<a href=#667 id=667 data-nosnippet>667</a></span><span class="attr">#[inline]
+<a href=#668 id=668 data-nosnippet>668</a></span><span class="kw">pub fn </span>cascaded_nano_imaging_linewidth_sq(
+<a href=#669 id=669 data-nosnippet>669</a>    lambda0_nm: f64,
+<a href=#670 id=670 data-nosnippet>670</a>    n_eff: f64,
+<a href=#671 id=671 data-nosnippet>671</a>    sat_ratio: f64,
+<a href=#672 id=672 data-nosnippet>672</a>    m_harmonic: f64,
+<a href=#673 id=673 data-nosnippet>673</a>) -&gt; f64 {
+<a href=#674 id=674 data-nosnippet>674</a>    <span class="kw">let </span>base = lambda0_nm / (<span class="number">2.0 </span>* n_eff * m_harmonic);
+<a href=#675 id=675 data-nosnippet>675</a>    (base * base) / (<span class="number">1.0 </span>+ sat_ratio)
+<a href=#676 id=676 data-nosnippet>676</a>}
+<a href=#677 id=677 data-nosnippet>677</a>
+<a href=#678 id=678 data-nosnippet>678</a><span class="doccomment">/// Balanced homodyne phase-slope squared localization uncertainty
+<a href=#679 id=679 data-nosnippet>679</a>/// $\sigma_{\mathrm{loc}}^2 = w_{\mathrm{spot}}^2 / \mathrm{SNR}_{\mathrm{amp}}^2$,
+<a href=#680 id=680 data-nosnippet>680</a>/// matching `Signals.MultiArrayImaging.homodyneSubNanometerLocalizationSq`.
+<a href=#681 id=681 data-nosnippet>681</a></span><span class="attr">#[inline]
+<a href=#682 id=682 data-nosnippet>682</a></span><span class="kw">pub fn </span>homodyne_subnanometer_localization_sq(spot_width_sq_nm2: f64, snr_amp: f64) -&gt; f64 {
+<a href=#683 id=683 data-nosnippet>683</a>    spot_width_sq_nm2 / (snr_amp * snr_amp)
+<a href=#684 id=684 data-nosnippet>684</a>}
+<a href=#685 id=685 data-nosnippet>685</a>
+<a href=#686 id=686 data-nosnippet>686</a><span class="doccomment">/// C-ABI / WASM export: returns the cascaded sub-nanometer squared linewidth $w_{\mathrm{nano}}^2$ ($\mathrm{nm}^2$).
+<a href=#687 id=687 data-nosnippet>687</a></span><span class="attr">#[<span class="kw">unsafe</span>(no_mangle)]
+<a href=#688 id=688 data-nosnippet>688</a></span><span class="kw">pub extern </span><span class="string">"C" </span><span class="kw">fn </span>signals_cascaded_nano_linewidth_sq(
+<a href=#689 id=689 data-nosnippet>689</a>    lambda0_nm: f64,
+<a href=#690 id=690 data-nosnippet>690</a>    n_eff: f64,
+<a href=#691 id=691 data-nosnippet>691</a>    sat_ratio: f64,
+<a href=#692 id=692 data-nosnippet>692</a>    m_harmonic: f64,
+<a href=#693 id=693 data-nosnippet>693</a>) -&gt; f64 {
+<a href=#694 id=694 data-nosnippet>694</a>    cascaded_nano_imaging_linewidth_sq(lambda0_nm, n_eff, sat_ratio, m_harmonic)
+<a href=#695 id=695 data-nosnippet>695</a>}
+<a href=#696 id=696 data-nosnippet>696</a>
+<a href=#697 id=697 data-nosnippet>697</a><span class="doccomment">/// C-ABI / WASM export: returns the cosmic-ray cluster deposited kinetic energy in eV.
+<a href=#698 id=698 data-nosnippet>698</a></span><span class="attr">#[<span class="kw">unsafe</span>(no_mangle)]
+<a href=#699 id=699 data-nosnippet>699</a></span><span class="kw">pub extern </span><span class="string">"C" </span><span class="kw">fn </span>signals_cosmic_ray_energy_ev(
+<a href=#700 id=700 data-nosnippet>700</a>    flux_dn: f64,
+<a href=#701 id=701 data-nosnippet>701</a>    gain_e_per_dn: f64,
+<a href=#702 id=702 data-nosnippet>702</a>    epsilon_eh_ev: f64,
+<a href=#703 id=703 data-nosnippet>703</a>) -&gt; f64 {
+<a href=#704 id=704 data-nosnippet>704</a>    cosmic_ray_deposited_energy_ev(flux_dn, gain_e_per_dn, epsilon_eh_ev)
+<a href=#705 id=705 data-nosnippet>705</a>}
+<a href=#706 id=706 data-nosnippet>706</a>
+<a href=#707 id=707 data-nosnippet>707</a><span class="doccomment">/// Pure-Rust zero-dependency FITS Primary Header Data Unit (`BITPIX = -32` IEEE-754 big-endian float)
+<a href=#708 id=708 data-nosnippet>708</a>/// for Hubble Space Telescope (`WFPC2`, `ACS/WFC`, `WFC3/UVIS`) raw/calibrated data cubes.
+<a href=#709 id=709 data-nosnippet>709</a></span><span class="attr">#[derive(Clone, Debug, PartialEq)]
+<a href=#710 id=710 data-nosnippet>710</a></span><span class="kw">pub struct </span>FitsPrimaryHduF32 {
+<a href=#711 id=711 data-nosnippet>711</a>    <span class="kw">pub </span>naxis1: usize,
+<a href=#712 id=712 data-nosnippet>712</a>    <span class="kw">pub </span>naxis2: usize,
+<a href=#713 id=713 data-nosnippet>713</a>    <span class="kw">pub </span>naxis3: usize,
+<a href=#714 id=714 data-nosnippet>714</a>    <span class="kw">pub </span>telescop: String,
+<a href=#715 id=715 data-nosnippet>715</a>    <span class="kw">pub </span>instrume: String,
+<a href=#716 id=716 data-nosnippet>716</a>    <span class="kw">pub </span>targname: String,
+<a href=#717 id=717 data-nosnippet>717</a>    <span class="kw">pub </span>rootname: String,
+<a href=#718 id=718 data-nosnippet>718</a>    <span class="kw">pub </span>atodgain: f64,
+<a href=#719 id=719 data-nosnippet>719</a>    <span class="kw">pub </span>exptime: f64,
+<a href=#720 id=720 data-nosnippet>720</a>    <span class="kw">pub </span>pixels: Vec&lt;f32&gt;,
+<a href=#721 id=721 data-nosnippet>721</a>}
+<a href=#722 id=722 data-nosnippet>722</a>
+<a href=#723 id=723 data-nosnippet>723</a><span class="kw">fn </span>format_fits_card(keyword: <span class="kw-2">&amp;</span>str, value_expr: <span class="kw-2">&amp;</span>str, comment: <span class="kw-2">&amp;</span>str) -&gt; [u8; <span class="number">80</span>] {
+<a href=#724 id=724 data-nosnippet>724</a>    <span class="kw">let </span><span class="kw-2">mut </span>card = [<span class="string">b' '</span>; <span class="number">80</span>];
+<a href=#725 id=725 data-nosnippet>725</a>    <span class="kw">let </span>text = <span class="kw">if </span>keyword == <span class="string">"END" </span>{
+<a href=#726 id=726 data-nosnippet>726</a>        <span class="string">"END"</span>.to_string()
+<a href=#727 id=727 data-nosnippet>727</a>    } <span class="kw">else </span>{
+<a href=#728 id=728 data-nosnippet>728</a>        <span class="macro">format!</span>(<span class="string">"{:&lt;8}= {:&gt;20} / {}"</span>, keyword, value_expr, comment)
+<a href=#729 id=729 data-nosnippet>729</a>    };
+<a href=#730 id=730 data-nosnippet>730</a>    <span class="kw">let </span>bytes = text.as_bytes();
+<a href=#731 id=731 data-nosnippet>731</a>    <span class="kw">let </span>copy_len = bytes.len().min(<span class="number">80</span>);
+<a href=#732 id=732 data-nosnippet>732</a>    card[..copy_len].copy_from_slice(<span class="kw-2">&amp;</span>bytes[..copy_len]);
+<a href=#733 id=733 data-nosnippet>733</a>    card
+<a href=#734 id=734 data-nosnippet>734</a>}
+<a href=#735 id=735 data-nosnippet>735</a>
+<a href=#736 id=736 data-nosnippet>736</a><span class="doccomment">/// Serializes a `FitsPrimaryHduF32` into a standard FITS binary stream (2880-byte padded ASCII
+<a href=#737 id=737 data-nosnippet>737</a>/// header block followed by 2880-byte padded big-endian IEEE-754 `f32` pixel array).
+<a href=#738 id=738 data-nosnippet>738</a></span><span class="kw">pub fn </span>serialize_fits_primary_hdu_f32(hdu: <span class="kw-2">&amp;</span>FitsPrimaryHduF32) -&gt; <span class="prelude-ty">Result</span>&lt;Vec&lt;u8&gt;, ValidationError&gt; {
+<a href=#739 id=739 data-nosnippet>739</a>    <span class="kw">let </span>expected_len = hdu.naxis1 * hdu.naxis2 * hdu.naxis3.max(<span class="number">1</span>);
+<a href=#740 id=740 data-nosnippet>740</a>    <span class="kw">if </span>expected_len == <span class="number">0 </span>|| hdu.pixels.len() != expected_len {
+<a href=#741 id=741 data-nosnippet>741</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(ValidationError::ShapeMismatch(<span class="string">"FITS primary HDU pixel count"</span>));
+<a href=#742 id=742 data-nosnippet>742</a>    }
+<a href=#743 id=743 data-nosnippet>743</a>    require_positive(<span class="string">"atodgain"</span>, hdu.atodgain)<span class="question-mark">?</span>;
+<a href=#744 id=744 data-nosnippet>744</a>    require_positive(<span class="string">"exptime"</span>, hdu.exptime)<span class="question-mark">?</span>;
+<a href=#745 id=745 data-nosnippet>745</a>
+<a href=#746 id=746 data-nosnippet>746</a>    <span class="kw">let </span>naxis = <span class="kw">if </span>hdu.naxis3 &gt; <span class="number">1 </span>{ <span class="number">3 </span>} <span class="kw">else </span>{ <span class="number">2 </span>};
+<a href=#747 id=747 data-nosnippet>747</a>    <span class="kw">let </span><span class="kw-2">mut </span>cards: Vec&lt;[u8; <span class="number">80</span>]&gt; = Vec::with_capacity(<span class="number">36</span>);
+<a href=#748 id=748 data-nosnippet>748</a>    cards.push(format_fits_card(<span class="string">"SIMPLE"</span>, <span class="string">"T"</span>, <span class="string">"conforms to FITS standard"</span>));
+<a href=#749 id=749 data-nosnippet>749</a>    cards.push(format_fits_card(<span class="string">"BITPIX"</span>, <span class="string">"-32"</span>, <span class="string">"IEEE-754 32-bit floating point"</span>));
+<a href=#750 id=750 data-nosnippet>750</a>    cards.push(format_fits_card(<span class="string">"NAXIS"</span>, <span class="kw-2">&amp;</span>naxis.to_string(), <span class="string">"number of data axes"</span>));
+<a href=#751 id=751 data-nosnippet>751</a>    cards.push(format_fits_card(<span class="string">"NAXIS1"</span>, <span class="kw-2">&amp;</span>hdu.naxis1.to_string(), <span class="string">"axis 1 width"</span>));
+<a href=#752 id=752 data-nosnippet>752</a>    cards.push(format_fits_card(<span class="string">"NAXIS2"</span>, <span class="kw-2">&amp;</span>hdu.naxis2.to_string(), <span class="string">"axis 2 height"</span>));
+<a href=#753 id=753 data-nosnippet>753</a>    <span class="kw">if </span>hdu.naxis3 &gt; <span class="number">1 </span>{
+<a href=#754 id=754 data-nosnippet>754</a>        cards.push(format_fits_card(<span class="string">"NAXIS3"</span>, <span class="kw-2">&amp;</span>hdu.naxis3.to_string(), <span class="string">"axis 3 chips/planes"</span>));
+<a href=#755 id=755 data-nosnippet>755</a>    }
+<a href=#756 id=756 data-nosnippet>756</a>    cards.push(format_fits_card(
+<a href=#757 id=757 data-nosnippet>757</a>        <span class="string">"TELESCOP"</span>,
+<a href=#758 id=758 data-nosnippet>758</a>        <span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"'{}'"</span>, hdu.telescop),
+<a href=#759 id=759 data-nosnippet>759</a>        <span class="string">"telescope"</span>,
+<a href=#760 id=760 data-nosnippet>760</a>    ));
+<a href=#761 id=761 data-nosnippet>761</a>    cards.push(format_fits_card(
+<a href=#762 id=762 data-nosnippet>762</a>        <span class="string">"INSTRUME"</span>,
+<a href=#763 id=763 data-nosnippet>763</a>        <span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"'{}'"</span>, hdu.instrume),
+<a href=#764 id=764 data-nosnippet>764</a>        <span class="string">"instrument"</span>,
+<a href=#765 id=765 data-nosnippet>765</a>    ));
+<a href=#766 id=766 data-nosnippet>766</a>    cards.push(format_fits_card(
+<a href=#767 id=767 data-nosnippet>767</a>        <span class="string">"TARGNAME"</span>,
+<a href=#768 id=768 data-nosnippet>768</a>        <span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"'{}'"</span>, hdu.targname),
+<a href=#769 id=769 data-nosnippet>769</a>        <span class="string">"target name"</span>,
+<a href=#770 id=770 data-nosnippet>770</a>    ));
+<a href=#771 id=771 data-nosnippet>771</a>    cards.push(format_fits_card(
+<a href=#772 id=772 data-nosnippet>772</a>        <span class="string">"ROOTNAME"</span>,
+<a href=#773 id=773 data-nosnippet>773</a>        <span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"'{}'"</span>, hdu.rootname),
+<a href=#774 id=774 data-nosnippet>774</a>        <span class="string">"MAST observation rootname"</span>,
+<a href=#775 id=775 data-nosnippet>775</a>    ));
+<a href=#776 id=776 data-nosnippet>776</a>    cards.push(format_fits_card(
+<a href=#777 id=777 data-nosnippet>777</a>        <span class="string">"ATODGAIN"</span>,
+<a href=#778 id=778 data-nosnippet>778</a>        <span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"{:.4}"</span>, hdu.atodgain),
+<a href=#779 id=779 data-nosnippet>779</a>        <span class="string">"analog-to-digital gain (e-/DN)"</span>,
+<a href=#780 id=780 data-nosnippet>780</a>    ));
+<a href=#781 id=781 data-nosnippet>781</a>    cards.push(format_fits_card(
+<a href=#782 id=782 data-nosnippet>782</a>        <span class="string">"EXPTIME"</span>,
+<a href=#783 id=783 data-nosnippet>783</a>        <span class="kw-2">&amp;</span><span class="macro">format!</span>(<span class="string">"{:.2}"</span>, hdu.exptime),
+<a href=#784 id=784 data-nosnippet>784</a>        <span class="string">"exposure duration (s)"</span>,
+<a href=#785 id=785 data-nosnippet>785</a>    ));
+<a href=#786 id=786 data-nosnippet>786</a>    cards.push(format_fits_card(<span class="string">"END"</span>, <span class="string">""</span>, <span class="string">""</span>));
+<a href=#787 id=787 data-nosnippet>787</a>
+<a href=#788 id=788 data-nosnippet>788</a>    <span class="kw">let </span><span class="kw-2">mut </span>out = Vec::new();
+<a href=#789 id=789 data-nosnippet>789</a>    <span class="kw">for </span>card <span class="kw">in </span><span class="kw-2">&amp;</span>cards {
+<a href=#790 id=790 data-nosnippet>790</a>        out.extend_from_slice(card);
+<a href=#791 id=791 data-nosnippet>791</a>    }
+<a href=#792 id=792 data-nosnippet>792</a>    <span class="kw">while </span>out.len() % <span class="number">2880 </span>!= <span class="number">0 </span>{
+<a href=#793 id=793 data-nosnippet>793</a>        out.extend_from_slice(<span class="kw-2">&amp;</span>[<span class="string">b' '</span>; <span class="number">80</span>]);
+<a href=#794 id=794 data-nosnippet>794</a>    }
+<a href=#795 id=795 data-nosnippet>795</a>
+<a href=#796 id=796 data-nosnippet>796</a>    <span class="kw">for </span><span class="kw-2">&amp;</span>px <span class="kw">in </span><span class="kw-2">&amp;</span>hdu.pixels {
+<a href=#797 id=797 data-nosnippet>797</a>        out.extend_from_slice(<span class="kw-2">&amp;</span>px.to_be_bytes());
+<a href=#798 id=798 data-nosnippet>798</a>    }
+<a href=#799 id=799 data-nosnippet>799</a>    <span class="kw">while </span>out.len() % <span class="number">2880 </span>!= <span class="number">0 </span>{
+<a href=#800 id=800 data-nosnippet>800</a>        out.push(<span class="number">0u8</span>);
+<a href=#801 id=801 data-nosnippet>801</a>    }
+<a href=#802 id=802 data-nosnippet>802</a>
+<a href=#803 id=803 data-nosnippet>803</a>    <span class="prelude-val">Ok</span>(out)
+<a href=#804 id=804 data-nosnippet>804</a>}
+<a href=#805 id=805 data-nosnippet>805</a>
+<a href=#806 id=806 data-nosnippet>806</a><span class="doccomment">/// Parses a standard `BITPIX = -32` FITS binary stream into a `FitsPrimaryHduF32` without
+<a href=#807 id=807 data-nosnippet>807</a>/// external C (`cfitsio`) or Python (`astropy`) dependencies.
+<a href=#808 id=808 data-nosnippet>808</a></span><span class="kw">pub fn </span>parse_fits_primary_hdu_f32(raw: <span class="kw-2">&amp;</span>[u8]) -&gt; <span class="prelude-ty">Result</span>&lt;FitsPrimaryHduF32, ValidationError&gt; {
+<a href=#809 id=809 data-nosnippet>809</a>    <span class="kw">if </span>raw.len() &lt; <span class="number">2880 </span>|| raw.len() % <span class="number">2880 </span>!= <span class="number">0 </span>{
+<a href=#810 id=810 data-nosnippet>810</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(ValidationError::ShapeMismatch(<span class="string">"FITS 2880-byte block alignment"</span>));
+<a href=#811 id=811 data-nosnippet>811</a>    }
+<a href=#812 id=812 data-nosnippet>812</a>    <span class="kw">let </span><span class="kw-2">mut </span>pos = <span class="number">0usize</span>;
+<a href=#813 id=813 data-nosnippet>813</a>    <span class="kw">let </span><span class="kw-2">mut </span>bitpix: i32 = <span class="number">0</span>;
+<a href=#814 id=814 data-nosnippet>814</a>    <span class="kw">let </span><span class="kw-2">mut </span>naxis1: usize = <span class="number">0</span>;
+<a href=#815 id=815 data-nosnippet>815</a>    <span class="kw">let </span><span class="kw-2">mut </span>naxis2: usize = <span class="number">0</span>;
+<a href=#816 id=816 data-nosnippet>816</a>    <span class="kw">let </span><span class="kw-2">mut </span>naxis3: usize = <span class="number">1</span>;
+<a href=#817 id=817 data-nosnippet>817</a>    <span class="kw">let </span><span class="kw-2">mut </span>telescop = String::new();
+<a href=#818 id=818 data-nosnippet>818</a>    <span class="kw">let </span><span class="kw-2">mut </span>instrume = String::new();
+<a href=#819 id=819 data-nosnippet>819</a>    <span class="kw">let </span><span class="kw-2">mut </span>targname = String::new();
+<a href=#820 id=820 data-nosnippet>820</a>    <span class="kw">let </span><span class="kw-2">mut </span>rootname = String::new();
+<a href=#821 id=821 data-nosnippet>821</a>    <span class="kw">let </span><span class="kw-2">mut </span>atodgain = <span class="number">1.0f64</span>;
+<a href=#822 id=822 data-nosnippet>822</a>    <span class="kw">let </span><span class="kw-2">mut </span>exptime = <span class="number">1.0f64</span>;
+<a href=#823 id=823 data-nosnippet>823</a>    <span class="kw">let </span><span class="kw-2">mut </span>found_end = <span class="bool-val">false</span>;
+<a href=#824 id=824 data-nosnippet>824</a>
+<a href=#825 id=825 data-nosnippet>825</a>    <span class="kw">while </span>pos + <span class="number">2880 </span>&lt;= raw.len() &amp;&amp; !found_end {
+<a href=#826 id=826 data-nosnippet>826</a>        <span class="kw">let </span>block = <span class="kw-2">&amp;</span>raw[pos..pos + <span class="number">2880</span>];
+<a href=#827 id=827 data-nosnippet>827</a>        pos += <span class="number">2880</span>;
+<a href=#828 id=828 data-nosnippet>828</a>        <span class="kw">for </span>i <span class="kw">in </span>(<span class="number">0</span>..<span class="number">2880</span>).step_by(<span class="number">80</span>) {
+<a href=#829 id=829 data-nosnippet>829</a>            <span class="kw">let </span>card = core::str::from_utf8(<span class="kw-2">&amp;</span>block[i..i + <span class="number">80</span>]).unwrap_or(<span class="string">""</span>);
+<a href=#830 id=830 data-nosnippet>830</a>            <span class="kw">let </span>key = card.get(..<span class="number">8</span>).unwrap_or(<span class="string">""</span>).trim();
+<a href=#831 id=831 data-nosnippet>831</a>            <span class="kw">if </span>key == <span class="string">"END" </span>{
+<a href=#832 id=832 data-nosnippet>832</a>                found_end = <span class="bool-val">true</span>;
+<a href=#833 id=833 data-nosnippet>833</a>                <span class="kw">break</span>;
+<a href=#834 id=834 data-nosnippet>834</a>            }
+<a href=#835 id=835 data-nosnippet>835</a>            <span class="kw">if </span>card.get(<span class="number">8</span>..<span class="number">10</span>) == <span class="prelude-val">Some</span>(<span class="string">"= "</span>) {
+<a href=#836 id=836 data-nosnippet>836</a>                <span class="kw">let </span>val_part = card[<span class="number">10</span>..].split(<span class="string">'/'</span>).next().unwrap_or(<span class="string">""</span>).trim();
+<a href=#837 id=837 data-nosnippet>837</a>                <span class="kw">let </span>clean_val = val_part.trim_matches(<span class="string">'\''</span>).trim();
+<a href=#838 id=838 data-nosnippet>838</a>                <span class="kw">match </span>key {
+<a href=#839 id=839 data-nosnippet>839</a>                    <span class="string">"BITPIX" </span>=&gt; bitpix = clean_val.parse::&lt;i32&gt;().unwrap_or(<span class="number">0</span>),
+<a href=#840 id=840 data-nosnippet>840</a>                    <span class="string">"NAXIS1" </span>=&gt; naxis1 = clean_val.parse::&lt;usize&gt;().unwrap_or(<span class="number">0</span>),
+<a href=#841 id=841 data-nosnippet>841</a>                    <span class="string">"NAXIS2" </span>=&gt; naxis2 = clean_val.parse::&lt;usize&gt;().unwrap_or(<span class="number">0</span>),
+<a href=#842 id=842 data-nosnippet>842</a>                    <span class="string">"NAXIS3" </span>=&gt; naxis3 = clean_val.parse::&lt;usize&gt;().unwrap_or(<span class="number">1</span>),
+<a href=#843 id=843 data-nosnippet>843</a>                    <span class="string">"TELESCOP" </span>=&gt; telescop = clean_val.to_string(),
+<a href=#844 id=844 data-nosnippet>844</a>                    <span class="string">"INSTRUME" </span>=&gt; instrume = clean_val.to_string(),
+<a href=#845 id=845 data-nosnippet>845</a>                    <span class="string">"TARGNAME" </span>=&gt; targname = clean_val.to_string(),
+<a href=#846 id=846 data-nosnippet>846</a>                    <span class="string">"ROOTNAME" </span>=&gt; rootname = clean_val.to_string(),
+<a href=#847 id=847 data-nosnippet>847</a>                    <span class="string">"ATODGAIN" </span>=&gt; atodgain = clean_val.parse::&lt;f64&gt;().unwrap_or(<span class="number">1.0</span>),
+<a href=#848 id=848 data-nosnippet>848</a>                    <span class="string">"EXPTIME" </span>=&gt; exptime = clean_val.parse::&lt;f64&gt;().unwrap_or(<span class="number">1.0</span>),
+<a href=#849 id=849 data-nosnippet>849</a>                    <span class="kw">_ </span>=&gt; {}
+<a href=#850 id=850 data-nosnippet>850</a>                }
+<a href=#851 id=851 data-nosnippet>851</a>            }
+<a href=#852 id=852 data-nosnippet>852</a>        }
+<a href=#853 id=853 data-nosnippet>853</a>    }
+<a href=#854 id=854 data-nosnippet>854</a>
+<a href=#855 id=855 data-nosnippet>855</a>    <span class="kw">if </span>!found_end || bitpix != -<span class="number">32 </span>|| naxis1 == <span class="number">0 </span>|| naxis2 == <span class="number">0 </span>{
+<a href=#856 id=856 data-nosnippet>856</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(ValidationError::ShapeMismatch(<span class="string">"FITS BITPIX=-32 primary header"</span>));
+<a href=#857 id=857 data-nosnippet>857</a>    }
+<a href=#858 id=858 data-nosnippet>858</a>    <span class="kw">let </span>count = naxis1 * naxis2 * naxis3.max(<span class="number">1</span>);
+<a href=#859 id=859 data-nosnippet>859</a>    <span class="kw">let </span>byte_len = count * <span class="number">4</span>;
+<a href=#860 id=860 data-nosnippet>860</a>    <span class="kw">if </span>pos + byte_len &gt; raw.len() {
+<a href=#861 id=861 data-nosnippet>861</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(ValidationError::ShapeMismatch(<span class="string">"FITS primary data unit truncated"</span>));
+<a href=#862 id=862 data-nosnippet>862</a>    }
+<a href=#863 id=863 data-nosnippet>863</a>
+<a href=#864 id=864 data-nosnippet>864</a>    <span class="kw">let </span><span class="kw-2">mut </span>pixels = Vec::with_capacity(count);
+<a href=#865 id=865 data-nosnippet>865</a>    <span class="kw">for </span>chunk <span class="kw">in </span>raw[pos..pos + byte_len].chunks_exact(<span class="number">4</span>) {
+<a href=#866 id=866 data-nosnippet>866</a>        pixels.push(f32::from_be_bytes([chunk[<span class="number">0</span>], chunk[<span class="number">1</span>], chunk[<span class="number">2</span>], chunk[<span class="number">3</span>]]));
+<a href=#867 id=867 data-nosnippet>867</a>    }
+<a href=#868 id=868 data-nosnippet>868</a>
+<a href=#869 id=869 data-nosnippet>869</a>    <span class="prelude-val">Ok</span>(FitsPrimaryHduF32 {
+<a href=#870 id=870 data-nosnippet>870</a>        naxis1,
+<a href=#871 id=871 data-nosnippet>871</a>        naxis2,
+<a href=#872 id=872 data-nosnippet>872</a>        naxis3,
+<a href=#873 id=873 data-nosnippet>873</a>        telescop,
+<a href=#874 id=874 data-nosnippet>874</a>        instrume,
+<a href=#875 id=875 data-nosnippet>875</a>        targname,
+<a href=#876 id=876 data-nosnippet>876</a>        rootname,
+<a href=#877 id=877 data-nosnippet>877</a>        atodgain,
+<a href=#878 id=878 data-nosnippet>878</a>        exptime,
+<a href=#879 id=879 data-nosnippet>879</a>        pixels,
+<a href=#880 id=880 data-nosnippet>880</a>    })
+<a href=#881 id=881 data-nosnippet>881</a>}
+<a href=#882 id=882 data-nosnippet>882</a>
+<a href=#883 id=883 data-nosnippet>883</a><span class="doccomment">/// Internal vertex color for bicolored Plabic strand routing (`Signals.Plabic.NodeColor`).
+<a href=#884 id=884 data-nosnippet>884</a></span><span class="attr">#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+<a href=#885 id=885 data-nosnippet>885</a></span><span class="kw">pub enum </span>PlabicNodeColor {
+<a href=#886 id=886 data-nosnippet>886</a>    <span class="doccomment">/// Turns counterclockwise (`rotation`) at internal vertex.
+<a href=#887 id=887 data-nosnippet>887</a>    </span>Black,
+<a href=#888 id=888 data-nosnippet>888</a>    <span class="doccomment">/// Turns clockwise (`rotation.symm`) at internal vertex.
+<a href=#889 id=889 data-nosnippet>889</a>    </span>White,
+<a href=#890 id=890 data-nosnippet>890</a>}
+<a href=#891 id=891 data-nosnippet>891</a>
+<a href=#892 id=892 data-nosnippet>892</a><span class="doccomment">/// Exact pre-defect surface-edge count
+<a href=#893 id=893 data-nosnippet>893</a>/// $N_{\mathrm{surface}}(n, n_X, n_Z) = 6 n n_X n_Z + 2(n n_X + n n_Z + n_X n_Z)$
+<a href=#894 id=894 data-nosnippet>894</a>/// of a 3D Layer Code (`QEC.Stabilizer.Codes.Layer` &amp; `Signals.MultiArrayImaging.layerCodePreDefectSurfaceEdges`;
+<a href=#895 id=895 data-nosnippet>895</a>/// Williamson &amp; Baspin 2024, *Nature Communications* 15, 9528).
+<a href=#896 id=896 data-nosnippet>896</a></span><span class="attr">#[inline]
+<a href=#897 id=897 data-nosnippet>897</a></span><span class="kw">pub const fn </span>layer_code_pre_defect_surface_edges(n: usize, n_x: usize, n_z: usize) -&gt; usize {
+<a href=#898 id=898 data-nosnippet>898</a>    <span class="number">6 </span>* n * n_x * n_z + <span class="number">2 </span>* (n * n_x + n * n_z + n_x * n_z)
+<a href=#899 id=899 data-nosnippet>899</a>}
+<a href=#900 id=900 data-nosnippet>900</a>
+<a href=#901 id=901 data-nosnippet>901</a><span class="doccomment">/// Combined bulk + boundary point-defect taxonomy count ($10 + 12 = 22$ cases in `QEC.Stabilizer.Codes.Layer`),
+<a href=#902 id=902 data-nosnippet>902</a>/// matching `Signals.MultiArrayImaging.layerCodePointDefectTaxonomyCount`.
+<a href=#903 id=903 data-nosnippet>903</a></span><span class="attr">#[inline]
+<a href=#904 id=904 data-nosnippet>904</a></span><span class="kw">pub const fn </span>layer_code_point_defect_taxonomy_count(
+<a href=#905 id=905 data-nosnippet>905</a>    bulk_cases: usize,
+<a href=#906 id=906 data-nosnippet>906</a>    boundary_cases: usize,
+<a href=#907 id=907 data-nosnippet>907</a>) -&gt; usize {
+<a href=#908 id=908 data-nosnippet>908</a>    bulk_cases + boundary_cases
+<a href=#909 id=909 data-nosnippet>909</a>}
+<a href=#910 id=910 data-nosnippet>910</a>
+<a href=#911 id=911 data-nosnippet>911</a><span class="doccomment">/// Evaluates the derived bijective boundary permutation (`Signals.Plabic.RotationSystem.boundaryPerm`)
+<a href=#912 id=912 data-nosnippet>912</a>/// of an $N$-leg single-hub bicolored Plabic star (`plabicStar` in `SignalsTests.lean`).
+<a href=#913 id=913 data-nosnippet>913</a></span><span class="kw">pub fn </span>plabic_star_boundary_permutation(
+<a href=#914 id=914 data-nosnippet>914</a>    boundary_count: usize,
+<a href=#915 id=915 data-nosnippet>915</a>    color: PlabicNodeColor,
+<a href=#916 id=916 data-nosnippet>916</a>) -&gt; Vec&lt;usize&gt; {
+<a href=#917 id=917 data-nosnippet>917</a>    <span class="kw">if </span>boundary_count == <span class="number">0 </span>{
+<a href=#918 id=918 data-nosnippet>918</a>        <span class="kw">return </span>Vec::new();
+<a href=#919 id=919 data-nosnippet>919</a>    }
+<a href=#920 id=920 data-nosnippet>920</a>    (<span class="number">0</span>..boundary_count)
+<a href=#921 id=921 data-nosnippet>921</a>        .map(|idx| <span class="kw">match </span>color {
+<a href=#922 id=922 data-nosnippet>922</a>            PlabicNodeColor::Black =&gt; (idx + <span class="number">1</span>) % boundary_count,
+<a href=#923 id=923 data-nosnippet>923</a>            PlabicNodeColor::White =&gt; (idx + boundary_count - <span class="number">1</span>) % boundary_count,
+<a href=#924 id=924 data-nosnippet>924</a>        })
+<a href=#925 id=925 data-nosnippet>925</a>        .collect()
+<a href=#926 id=926 data-nosnippet>926</a>}
+<a href=#927 id=927 data-nosnippet>927</a>
+<a href=#928 id=928 data-nosnippet>928</a><span class="doccomment">/// Guarded two-edge serial subdivision transfer `factor * (weight / factor)`,
+<a href=#929 id=929 data-nosnippet>929</a>/// matching `Signals.Plabic.WeightedAcyclicNetwork.subdivision_boundary`.
+<a href=#930 id=930 data-nosnippet>930</a></span><span class="attr">#[inline]
+<a href=#931 id=931 data-nosnippet>931</a></span><span class="kw">pub fn </span>plabic_subdivision_transfer(weight: f64, factor: f64) -&gt; f64 {
+<a href=#932 id=932 data-nosnippet>932</a>    factor * (weight / factor)
+<a href=#933 id=933 data-nosnippet>933</a>}
+<a href=#934 id=934 data-nosnippet>934</a>
+<a href=#935 id=935 data-nosnippet>935</a><span class="doccomment">/// Two-path parallel diamond network transfer `first_in * first_out + second_in * second_out`,
+<a href=#936 id=936 data-nosnippet>936</a>/// matching `Signals.Plabic.WeightedAcyclicNetwork.diamond_transfer`.
+<a href=#937 id=937 data-nosnippet>937</a></span><span class="attr">#[inline]
+<a href=#938 id=938 data-nosnippet>938</a></span><span class="kw">pub fn </span>plabic_diamond_parallel_transfer(
+<a href=#939 id=939 data-nosnippet>939</a>    first_in: f64,
+<a href=#940 id=940 data-nosnippet>940</a>    second_in: f64,
+<a href=#941 id=941 data-nosnippet>941</a>    first_out: f64,
+<a href=#942 id=942 data-nosnippet>942</a>    second_out: f64,
+<a href=#943 id=943 data-nosnippet>943</a>) -&gt; f64 {
+<a href=#944 id=944 data-nosnippet>944</a>    first_in * first_out + second_in * second_out
+<a href=#945 id=945 data-nosnippet>945</a>}
+<a href=#946 id=946 data-nosnippet>946</a>
+<a href=#947 id=947 data-nosnippet>947</a><span class="doccomment">/// Shared-hub $2 \times 2$ boundary determinant
+<a href=#948 id=948 data-nosnippet>948</a>/// $\det\begin{pmatrix} u v &amp; u w \\ x v &amp; x w \end{pmatrix} = (u v)(x w) - (u w)(x v) = 0$,
+<a href=#949 id=949 data-nosnippet>949</a>/// matching `Signals.Geometry.singleHubRepresentative_det`.
+<a href=#950 id=950 data-nosnippet>950</a></span><span class="attr">#[inline]
+<a href=#951 id=951 data-nosnippet>951</a></span><span class="kw">pub fn </span>plabic_single_hub_det_2x2(
+<a href=#952 id=952 data-nosnippet>952</a>    first_in: f64,
+<a href=#953 id=953 data-nosnippet>953</a>    second_in: f64,
+<a href=#954 id=954 data-nosnippet>954</a>    first_out: f64,
+<a href=#955 id=955 data-nosnippet>955</a>    second_out: f64,
+<a href=#956 id=956 data-nosnippet>956</a>) -&gt; f64 {
+<a href=#957 id=957 data-nosnippet>957</a>    <span class="kw">let </span>m00 = first_in * first_out;
+<a href=#958 id=958 data-nosnippet>958</a>    <span class="kw">let </span>m01 = first_in * second_out;
+<a href=#959 id=959 data-nosnippet>959</a>    <span class="kw">let </span>m10 = second_in * first_out;
+<a href=#960 id=960 data-nosnippet>960</a>    <span class="kw">let </span>m11 = second_in * second_out;
+<a href=#961 id=961 data-nosnippet>961</a>    m00 * m11 - m01 * m10
+<a href=#962 id=962 data-nosnippet>962</a>}
+<a href=#963 id=963 data-nosnippet>963</a>
+<a href=#964 id=964 data-nosnippet>964</a><span class="doccomment">/// Planar 3-channel upper-bidiagonal step matrix $E_{\mathrm{upper}}^{(3)}(d_0, d_1, d_2, u_{01}, u_{12})$,
+<a href=#965 id=965 data-nosnippet>965</a>/// matching `Signals.Plabic.planarThreeChannelUpperStep`.
+<a href=#966 id=966 data-nosnippet>966</a></span><span class="attr">#[inline]
+<a href=#967 id=967 data-nosnippet>967</a></span><span class="kw">pub const fn </span>planar_three_channel_upper_step(
+<a href=#968 id=968 data-nosnippet>968</a>    d0: f64,
+<a href=#969 id=969 data-nosnippet>969</a>    d1: f64,
+<a href=#970 id=970 data-nosnippet>970</a>    d2: f64,
+<a href=#971 id=971 data-nosnippet>971</a>    u01: f64,
+<a href=#972 id=972 data-nosnippet>972</a>    u12: f64,
+<a href=#973 id=973 data-nosnippet>973</a>) -&gt; [[f64; <span class="number">3</span>]; <span class="number">3</span>] {
+<a href=#974 id=974 data-nosnippet>974</a>    [[d0, u01, <span class="number">0.0</span>], [<span class="number">0.0</span>, d1, u12], [<span class="number">0.0</span>, <span class="number">0.0</span>, d2]]
+<a href=#975 id=975 data-nosnippet>975</a>}
+<a href=#976 id=976 data-nosnippet>976</a>
+<a href=#977 id=977 data-nosnippet>977</a><span class="doccomment">/// Planar 3-channel lower-bidiagonal step matrix $E_{\mathrm{lower}}^{(3)}(d_0, d_1, d_2, l_{10}, l_{21})$,
+<a href=#978 id=978 data-nosnippet>978</a>/// matching `Signals.Plabic.planarThreeChannelLowerStep`.
+<a href=#979 id=979 data-nosnippet>979</a></span><span class="attr">#[inline]
+<a href=#980 id=980 data-nosnippet>980</a></span><span class="kw">pub const fn </span>planar_three_channel_lower_step(
+<a href=#981 id=981 data-nosnippet>981</a>    d0: f64,
+<a href=#982 id=982 data-nosnippet>982</a>    d1: f64,
+<a href=#983 id=983 data-nosnippet>983</a>    d2: f64,
+<a href=#984 id=984 data-nosnippet>984</a>    l10: f64,
+<a href=#985 id=985 data-nosnippet>985</a>    l21: f64,
+<a href=#986 id=986 data-nosnippet>986</a>) -&gt; [[f64; <span class="number">3</span>]; <span class="number">3</span>] {
+<a href=#987 id=987 data-nosnippet>987</a>    [[d0, <span class="number">0.0</span>, <span class="number">0.0</span>], [l10, d1, <span class="number">0.0</span>], [<span class="number">0.0</span>, l21, d2]]
+<a href=#988 id=988 data-nosnippet>988</a>}
+<a href=#989 id=989 data-nosnippet>989</a>
+<a href=#990 id=990 data-nosnippet>990</a><span class="doccomment">/// $3 \times 3$ real matrix multiplication.
+<a href=#991 id=991 data-nosnippet>991</a></span><span class="attr">#[inline]
+<a href=#992 id=992 data-nosnippet>992</a></span><span class="kw">pub fn </span>mat3_mul(a: <span class="kw-2">&amp;</span>[[f64; <span class="number">3</span>]; <span class="number">3</span>], b: <span class="kw-2">&amp;</span>[[f64; <span class="number">3</span>]; <span class="number">3</span>]) -&gt; [[f64; <span class="number">3</span>]; <span class="number">3</span>] {
+<a href=#993 id=993 data-nosnippet>993</a>    <span class="kw">let </span><span class="kw-2">mut </span>out = [[<span class="number">0.0f64</span>; <span class="number">3</span>]; <span class="number">3</span>];
+<a href=#994 id=994 data-nosnippet>994</a>    <span class="kw">for </span>r <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#995 id=995 data-nosnippet>995</a>        <span class="kw">for </span>c <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#996 id=996 data-nosnippet>996</a>            out[r][c] = a[r][<span class="number">0</span>] * b[<span class="number">0</span>][c] + a[r][<span class="number">1</span>] * b[<span class="number">1</span>][c] + a[r][<span class="number">2</span>] * b[<span class="number">2</span>][c];
+<a href=#997 id=997 data-nosnippet>997</a>        }
+<a href=#998 id=998 data-nosnippet>998</a>    }
+<a href=#999 id=999 data-nosnippet>999</a>    out
+<a href=#1000 id=1000 data-nosnippet>1000</a>}
+<a href=#1001 id=1001 data-nosnippet>1001</a>
+<a href=#1002 id=1002 data-nosnippet>1002</a><span class="doccomment">/// Exact $3 \times 3$ matrix determinant.
+<a href=#1003 id=1003 data-nosnippet>1003</a></span><span class="attr">#[inline]
+<a href=#1004 id=1004 data-nosnippet>1004</a></span><span class="kw">pub fn </span>mat3_det(m: <span class="kw-2">&amp;</span>[[f64; <span class="number">3</span>]; <span class="number">3</span>]) -&gt; f64 {
+<a href=#1005 id=1005 data-nosnippet>1005</a>    m[<span class="number">0</span>][<span class="number">0</span>] * (m[<span class="number">1</span>][<span class="number">1</span>] * m[<span class="number">2</span>][<span class="number">2</span>] - m[<span class="number">1</span>][<span class="number">2</span>] * m[<span class="number">2</span>][<span class="number">1</span>])
+<a href=#1006 id=1006 data-nosnippet>1006</a>        - m[<span class="number">0</span>][<span class="number">1</span>] * (m[<span class="number">1</span>][<span class="number">0</span>] * m[<span class="number">2</span>][<span class="number">2</span>] - m[<span class="number">1</span>][<span class="number">2</span>] * m[<span class="number">2</span>][<span class="number">0</span>])
+<a href=#1007 id=1007 data-nosnippet>1007</a>        + m[<span class="number">0</span>][<span class="number">2</span>] * (m[<span class="number">1</span>][<span class="number">0</span>] * m[<span class="number">2</span>][<span class="number">1</span>] - m[<span class="number">1</span>][<span class="number">1</span>] * m[<span class="number">2</span>][<span class="number">0</span>])
+<a href=#1008 id=1008 data-nosnippet>1008</a>}
+<a href=#1009 id=1009 data-nosnippet>1009</a>
+<a href=#1010 id=1010 data-nosnippet>1010</a><span class="doccomment">/// Multi-layer Lindström–Gessel–Viennot (`LGV`) $3 \times 3$ cascade determinant evaluator:
+<a href=#1011 id=1011 data-nosnippet>1011</a>/// returns `(det_of_product, product_of_dets)` for a sequence of layer transfer matrices,
+<a href=#1012 id=1012 data-nosnippet>1012</a>/// matching `Signals.Plabic.lgv_multiLayer_det_prod` and `lgv_multiLayer_det_positive`.
+<a href=#1013 id=1013 data-nosnippet>1013</a></span><span class="kw">pub fn </span>multilayer_lgv_cascade_det_3x3(layers: <span class="kw-2">&amp;</span>[[[f64; <span class="number">3</span>]; <span class="number">3</span>]]) -&gt; (f64, f64) {
+<a href=#1014 id=1014 data-nosnippet>1014</a>    <span class="kw">let </span><span class="kw-2">mut </span>composite = [[<span class="number">1.0</span>, <span class="number">0.0</span>, <span class="number">0.0</span>], [<span class="number">0.0</span>, <span class="number">1.0</span>, <span class="number">0.0</span>], [<span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">1.0</span>]];
+<a href=#1015 id=1015 data-nosnippet>1015</a>    <span class="kw">let </span><span class="kw-2">mut </span>prod_dets = <span class="number">1.0f64</span>;
+<a href=#1016 id=1016 data-nosnippet>1016</a>    <span class="kw">for </span>layer <span class="kw">in </span>layers {
+<a href=#1017 id=1017 data-nosnippet>1017</a>        composite = mat3_mul(<span class="kw-2">&amp;</span>composite, layer);
+<a href=#1018 id=1018 data-nosnippet>1018</a>        prod_dets <span class="kw-2">*</span>= mat3_det(layer);
+<a href=#1019 id=1019 data-nosnippet>1019</a>    }
+<a href=#1020 id=1020 data-nosnippet>1020</a>    (mat3_det(<span class="kw-2">&amp;</span>composite), prod_dets)
+<a href=#1021 id=1021 data-nosnippet>1021</a>}
+<a href=#1022 id=1022 data-nosnippet>1022</a>
+<a href=#1023 id=1023 data-nosnippet>1023</a><span class="doccomment">/// Evaluates $\det(A B)$ when 3 volumetric channels route through a 2-channel screen bottleneck
+<a href=#1024 id=1024 data-nosnippet>1024</a>/// ($A \in \mathbb{R}^{3\times 2}$, $B \in \mathbb{R}^{2\times 3}$), proving that every path triple
+<a href=#1025 id=1025 data-nosnippet>1025</a>/// shares an intermediate vertex so $\det(A B) = 0$ (`planar_threeChannel_lgv_and_bottleneck_identities`).
+<a href=#1026 id=1026 data-nosnippet>1026</a></span><span class="kw">pub fn </span>three_through_two_bottleneck_det(a_3x2: <span class="kw-2">&amp;</span>[[f64; <span class="number">2</span>]; <span class="number">3</span>], b_2x3: <span class="kw-2">&amp;</span>[[f64; <span class="number">3</span>]; <span class="number">2</span>]) -&gt; f64 {
+<a href=#1027 id=1027 data-nosnippet>1027</a>    <span class="kw">let </span><span class="kw-2">mut </span>ab = [[<span class="number">0.0f64</span>; <span class="number">3</span>]; <span class="number">3</span>];
+<a href=#1028 id=1028 data-nosnippet>1028</a>    <span class="kw">for </span>r <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#1029 id=1029 data-nosnippet>1029</a>        <span class="kw">for </span>c <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#1030 id=1030 data-nosnippet>1030</a>            ab[r][c] = a_3x2[r][<span class="number">0</span>] * b_2x3[<span class="number">0</span>][c] + a_3x2[r][<span class="number">1</span>] * b_2x3[<span class="number">1</span>][c];
+<a href=#1031 id=1031 data-nosnippet>1031</a>        }
+<a href=#1032 id=1032 data-nosnippet>1032</a>    }
+<a href=#1033 id=1033 data-nosnippet>1033</a>    mat3_det(<span class="kw-2">&amp;</span>ab)
+<a href=#1034 id=1034 data-nosnippet>1034</a>}
+<a href=#1035 id=1035 data-nosnippet>1035</a>
+<a href=#1036 id=1036 data-nosnippet>1036</a><span class="doccomment">/// C-ABI / WASM export: returns the pre-defect surface-edge count of a 3D Layer Code.
+<a href=#1037 id=1037 data-nosnippet>1037</a></span><span class="attr">#[<span class="kw">unsafe</span>(no_mangle)]
+<a href=#1038 id=1038 data-nosnippet>1038</a></span><span class="kw">pub extern </span><span class="string">"C" </span><span class="kw">fn </span>signals_layer_code_surface_edges(n: usize, n_x: usize, n_z: usize) -&gt; usize {
+<a href=#1039 id=1039 data-nosnippet>1039</a>    layer_code_pre_defect_surface_edges(n, n_x, n_z)
+<a href=#1040 id=1040 data-nosnippet>1040</a>}
+<a href=#1041 id=1041 data-nosnippet>1041</a>
+<a href=#1042 id=1042 data-nosnippet>1042</a><span class="doccomment">/// C-ABI / WASM export: returns the 3-channel LGV two-step determinant $\det(E_{\mathrm{lower}}^{(3)} E_{\mathrm{upper}}^{(3)})$.
+<a href=#1043 id=1043 data-nosnippet>1043</a></span><span class="attr">#[<span class="kw">unsafe</span>(no_mangle)]
+<a href=#1044 id=1044 data-nosnippet>1044</a></span><span class="kw">pub extern </span><span class="string">"C" </span><span class="kw">fn </span>signals_planar_three_channel_lgv_det(
+<a href=#1045 id=1045 data-nosnippet>1045</a>    d0: f64,
+<a href=#1046 id=1046 data-nosnippet>1046</a>    d1: f64,
+<a href=#1047 id=1047 data-nosnippet>1047</a>    d2: f64,
+<a href=#1048 id=1048 data-nosnippet>1048</a>    u01: f64,
+<a href=#1049 id=1049 data-nosnippet>1049</a>    u12: f64,
+<a href=#1050 id=1050 data-nosnippet>1050</a>    l10: f64,
+<a href=#1051 id=1051 data-nosnippet>1051</a>    l21: f64,
+<a href=#1052 id=1052 data-nosnippet>1052</a>) -&gt; f64 {
+<a href=#1053 id=1053 data-nosnippet>1053</a>    <span class="kw">let </span>low = planar_three_channel_lower_step(<span class="number">1.0</span>, <span class="number">1.0</span>, <span class="number">1.0</span>, l10, l21);
+<a href=#1054 id=1054 data-nosnippet>1054</a>    <span class="kw">let </span>up = planar_three_channel_upper_step(d0, d1, d2, u01, u12);
+<a href=#1055 id=1055 data-nosnippet>1055</a>    <span class="kw">let </span>comp = mat3_mul(<span class="kw-2">&amp;</span>low, <span class="kw-2">&amp;</span>up);
+<a href=#1056 id=1056 data-nosnippet>1056</a>    mat3_det(<span class="kw-2">&amp;</span>comp)
+<a href=#1057 id=1057 data-nosnippet>1057</a>}
+<a href=#1058 id=1058 data-nosnippet>1058</a>
+<a href=#1059 id=1059 data-nosnippet>1059</a><span class="doccomment">/// Evaluates a height-2, 3-vertex acyclic network weight matrix
+<a href=#1060 id=1060 data-nosnippet>1060</a>/// $W = \begin{pmatrix} 0 &amp; w_{01} &amp; w_{02} \\ 0 &amp; 0 &amp; w_{12} \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$,
+<a href=#1061 id=1061 data-nosnippet>1061</a>/// returning `(W, W^3, T = I + W + W^2, I + W * T)` to verify `WeightedAcyclicNetwork.nilpotent`
+<a href=#1062 id=1062 data-nosnippet>1062</a>/// ($W^3 = 0$) and `WeightedAcyclicNetwork.transfer_equation` ($T = I + W T$).
+<a href=#1063 id=1063 data-nosnippet>1063</a></span><span class="kw">pub fn </span>plabic_acyclic_transfer_3x3(
+<a href=#1064 id=1064 data-nosnippet>1064</a>    w01: f64,
+<a href=#1065 id=1065 data-nosnippet>1065</a>    w02: f64,
+<a href=#1066 id=1066 data-nosnippet>1066</a>    w12: f64,
+<a href=#1067 id=1067 data-nosnippet>1067</a>) -&gt; ([[f64; <span class="number">3</span>]; <span class="number">3</span>], [[f64; <span class="number">3</span>]; <span class="number">3</span>], [[f64; <span class="number">3</span>]; <span class="number">3</span>], [[f64; <span class="number">3</span>]; <span class="number">3</span>]) {
+<a href=#1068 id=1068 data-nosnippet>1068</a>    <span class="kw">let </span>id = [[<span class="number">1.0</span>, <span class="number">0.0</span>, <span class="number">0.0</span>], [<span class="number">0.0</span>, <span class="number">1.0</span>, <span class="number">0.0</span>], [<span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">1.0</span>]];
+<a href=#1069 id=1069 data-nosnippet>1069</a>    <span class="kw">let </span>w = [[<span class="number">0.0</span>, w01, w02], [<span class="number">0.0</span>, <span class="number">0.0</span>, w12], [<span class="number">0.0</span>, <span class="number">0.0</span>, <span class="number">0.0</span>]];
+<a href=#1070 id=1070 data-nosnippet>1070</a>    <span class="kw">let </span>w2 = mat3_mul(<span class="kw-2">&amp;</span>w, <span class="kw-2">&amp;</span>w);
+<a href=#1071 id=1071 data-nosnippet>1071</a>    <span class="kw">let </span>w3 = mat3_mul(<span class="kw-2">&amp;</span>w2, <span class="kw-2">&amp;</span>w);
+<a href=#1072 id=1072 data-nosnippet>1072</a>    <span class="kw">let </span><span class="kw-2">mut </span>t = [[<span class="number">0.0f64</span>; <span class="number">3</span>]; <span class="number">3</span>];
+<a href=#1073 id=1073 data-nosnippet>1073</a>    <span class="kw">for </span>r <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#1074 id=1074 data-nosnippet>1074</a>        <span class="kw">for </span>c <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#1075 id=1075 data-nosnippet>1075</a>            t[r][c] = id[r][c] + w[r][c] + w2[r][c];
+<a href=#1076 id=1076 data-nosnippet>1076</a>        }
+<a href=#1077 id=1077 data-nosnippet>1077</a>    }
+<a href=#1078 id=1078 data-nosnippet>1078</a>    <span class="kw">let </span>wt = mat3_mul(<span class="kw-2">&amp;</span>w, <span class="kw-2">&amp;</span>t);
+<a href=#1079 id=1079 data-nosnippet>1079</a>    <span class="kw">let </span><span class="kw-2">mut </span>id_plus_wt = [[<span class="number">0.0f64</span>; <span class="number">3</span>]; <span class="number">3</span>];
+<a href=#1080 id=1080 data-nosnippet>1080</a>    <span class="kw">for </span>r <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#1081 id=1081 data-nosnippet>1081</a>        <span class="kw">for </span>c <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#1082 id=1082 data-nosnippet>1082</a>            id_plus_wt[r][c] = id[r][c] + wt[r][c];
+<a href=#1083 id=1083 data-nosnippet>1083</a>        }
+<a href=#1084 id=1084 data-nosnippet>1084</a>    }
+<a href=#1085 id=1085 data-nosnippet>1085</a>    (w, w3, t, id_plus_wt)
+<a href=#1086 id=1086 data-nosnippet>1086</a>}
+<a href=#1087 id=1087 data-nosnippet>1087</a>
+<a href=#1088 id=1088 data-nosnippet>1088</a><span class="doccomment">/// Orthonormal subspace projector $P_U = U U^T$ on the real Grassmannian $\mathrm{Gr}_{\mathbb{R}}(d, \Lambda)$
+<a href=#1089 id=1089 data-nosnippet>1089</a>/// for multi-spectral HST filter vectors ($\Lambda \in [3, 10]$) or depth-stacked `LVP` medical X-ray vectors:
+<a href=#1090 id=1090 data-nosnippet>1090</a>/// Given $d$ orthonormal basis vectors `basis[0..d]` in $\mathbb{R}^\Lambda$ and an observed vector `signal`,
+<a href=#1091 id=1091 data-nosnippet>1091</a>/// returns `(projected_signal, orthogonal_residual, parallel_energy, perpendicular_energy)`.
+<a href=#1092 id=1092 data-nosnippet>1092</a></span><span class="kw">pub fn </span>multispectral_grassmannian_subspace_project(
+<a href=#1093 id=1093 data-nosnippet>1093</a>    orthonormal_basis: <span class="kw-2">&amp;</span>[Vec&lt;f64&gt;],
+<a href=#1094 id=1094 data-nosnippet>1094</a>    signal: <span class="kw-2">&amp;</span>[f64],
+<a href=#1095 id=1095 data-nosnippet>1095</a>) -&gt; <span class="prelude-ty">Result</span>&lt;(Vec&lt;f64&gt;, Vec&lt;f64&gt;, f64, f64), ValidationError&gt; {
+<a href=#1096 id=1096 data-nosnippet>1096</a>    <span class="kw">if </span>orthonormal_basis.is_empty() || signal.is_empty() {
+<a href=#1097 id=1097 data-nosnippet>1097</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(ValidationError::EmptyDataset);
+<a href=#1098 id=1098 data-nosnippet>1098</a>    }
+<a href=#1099 id=1099 data-nosnippet>1099</a>    <span class="kw">let </span>lambda_dim = signal.len();
+<a href=#1100 id=1100 data-nosnippet>1100</a>    <span class="kw">for </span>b <span class="kw">in </span>orthonormal_basis {
+<a href=#1101 id=1101 data-nosnippet>1101</a>        <span class="kw">if </span>b.len() != lambda_dim {
+<a href=#1102 id=1102 data-nosnippet>1102</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(ValidationError::ShapeMismatch(
+<a href=#1103 id=1103 data-nosnippet>1103</a>                <span class="string">"Gr_R(d, Lambda) basis vector length"</span>,
+<a href=#1104 id=1104 data-nosnippet>1104</a>            ));
+<a href=#1105 id=1105 data-nosnippet>1105</a>        }
+<a href=#1106 id=1106 data-nosnippet>1106</a>    }
+<a href=#1107 id=1107 data-nosnippet>1107</a>    <span class="kw">for </span><span class="kw-2">&amp;</span>v <span class="kw">in </span>signal {
+<a href=#1108 id=1108 data-nosnippet>1108</a>        require_finite(<span class="string">"signal"</span>, v)<span class="question-mark">?</span>;
+<a href=#1109 id=1109 data-nosnippet>1109</a>    }
+<a href=#1110 id=1110 data-nosnippet>1110</a>
+<a href=#1111 id=1111 data-nosnippet>1111</a>    <span class="kw">let </span><span class="kw-2">mut </span>coeffs = Vec::with_capacity(orthonormal_basis.len());
+<a href=#1112 id=1112 data-nosnippet>1112</a>    <span class="kw">for </span>b <span class="kw">in </span>orthonormal_basis {
+<a href=#1113 id=1113 data-nosnippet>1113</a>        <span class="kw">let </span><span class="kw-2">mut </span>dot = <span class="number">0.0f64</span>;
+<a href=#1114 id=1114 data-nosnippet>1114</a>        <span class="kw">for </span>(bv, sv) <span class="kw">in </span>b.iter().zip(signal.iter()) {
+<a href=#1115 id=1115 data-nosnippet>1115</a>            dot += bv * sv;
+<a href=#1116 id=1116 data-nosnippet>1116</a>        }
+<a href=#1117 id=1117 data-nosnippet>1117</a>        coeffs.push(dot);
+<a href=#1118 id=1118 data-nosnippet>1118</a>    }
+<a href=#1119 id=1119 data-nosnippet>1119</a>
+<a href=#1120 id=1120 data-nosnippet>1120</a>    <span class="kw">let </span><span class="kw-2">mut </span>projected = <span class="macro">vec!</span>[<span class="number">0.0f64</span>; lambda_dim];
+<a href=#1121 id=1121 data-nosnippet>1121</a>    <span class="kw">for </span>(b, <span class="kw-2">&amp;</span>c) <span class="kw">in </span>orthonormal_basis.iter().zip(coeffs.iter()) {
+<a href=#1122 id=1122 data-nosnippet>1122</a>        <span class="kw">for </span>(p, <span class="kw-2">&amp;</span>bv) <span class="kw">in </span>projected.iter_mut().zip(b.iter()) {
+<a href=#1123 id=1123 data-nosnippet>1123</a>            <span class="kw-2">*</span>p += c * bv;
+<a href=#1124 id=1124 data-nosnippet>1124</a>        }
+<a href=#1125 id=1125 data-nosnippet>1125</a>    }
+<a href=#1126 id=1126 data-nosnippet>1126</a>
+<a href=#1127 id=1127 data-nosnippet>1127</a>    <span class="kw">let </span><span class="kw-2">mut </span>residual = <span class="macro">vec!</span>[<span class="number">0.0f64</span>; lambda_dim];
+<a href=#1128 id=1128 data-nosnippet>1128</a>    <span class="kw">let </span><span class="kw-2">mut </span>e_par = <span class="number">0.0f64</span>;
+<a href=#1129 id=1129 data-nosnippet>1129</a>    <span class="kw">let </span><span class="kw-2">mut </span>e_perp = <span class="number">0.0f64</span>;
+<a href=#1130 id=1130 data-nosnippet>1130</a>    <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..lambda_dim {
+<a href=#1131 id=1131 data-nosnippet>1131</a>        residual[i] = signal[i] - projected[i];
+<a href=#1132 id=1132 data-nosnippet>1132</a>        e_par += projected[i] * projected[i];
+<a href=#1133 id=1133 data-nosnippet>1133</a>        e_perp += residual[i] * residual[i];
+<a href=#1134 id=1134 data-nosnippet>1134</a>    }
+<a href=#1135 id=1135 data-nosnippet>1135</a>
+<a href=#1136 id=1136 data-nosnippet>1136</a>    <span class="prelude-val">Ok</span>((projected, residual, e_par, e_perp))
+<a href=#1137 id=1137 data-nosnippet>1137</a>}
+<a href=#1138 id=1138 data-nosnippet>1138</a>
+<a href=#1139 id=1139 data-nosnippet>1139</a><span class="attr">#[cfg(test)]
+<a href=#1140 id=1140 data-nosnippet>1140</a></span><span class="kw">mod </span>tests {
+<a href=#1141 id=1141 data-nosnippet>1141</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#1142 id=1142 data-nosnippet>1142</a>    <span class="kw">use </span>rstest::rstest;
+<a href=#1143 id=1143 data-nosnippet>1143</a>
+<a href=#1144 id=1144 data-nosnippet>1144</a>    <span class="attr">#[test]
+<a href=#1145 id=1145 data-nosnippet>1145</a>    </span><span class="kw">fn </span>hubble_acs_wfc3_wfpc2_specs_and_grassmannian_dimensions_match_lean() {
+<a href=#1146 id=1146 data-nosnippet>1146</a>        <span class="kw">let </span>acs = HubbleSensorSpec::acs_wfc();
+<a href=#1147 id=1147 data-nosnippet>1147</a>        <span class="macro">assert_eq!</span>(acs.single_chip_pixels(), <span class="number">8_388_608</span>);
+<a href=#1148 id=1148 data-nosnippet>1148</a>        <span class="macro">assert_eq!</span>(acs.total_mosaic_pixels(), <span class="number">16_777_216</span>);
+<a href=#1149 id=1149 data-nosnippet>1149</a>        <span class="macro">assert_eq!</span>(acs.inter_chip_gap_pixel_count(), <span class="number">204_800</span>);
+<a href=#1150 id=1150 data-nosnippet>1150</a>        <span class="macro">assert_eq!</span>(real_grassmannian_dim(<span class="number">4</span>, acs.single_chip_pixels()), <span class="number">33_554_416</span>);
+<a href=#1151 id=1151 data-nosnippet>1151</a>        <span class="macro">assert_eq!</span>(acs.dither_real_grassmannian_dim(<span class="number">4</span>), <span class="number">67_108_848</span>);
+<a href=#1152 id=1152 data-nosnippet>1152</a>
+<a href=#1153 id=1153 data-nosnippet>1153</a>        <span class="kw">let </span>wfc3 = HubbleSensorSpec::wfc3_uvis();
+<a href=#1154 id=1154 data-nosnippet>1154</a>        <span class="macro">assert_eq!</span>(wfc3.single_chip_pixels(), <span class="number">8_400_896</span>);
+<a href=#1155 id=1155 data-nosnippet>1155</a>        <span class="macro">assert_eq!</span>(wfc3.total_mosaic_pixels(), <span class="number">16_801_792</span>);
+<a href=#1156 id=1156 data-nosnippet>1156</a>        <span class="macro">assert_eq!</span>(wfc3.inter_chip_gap_pixel_count(), <span class="number">126_976</span>);
+<a href=#1157 id=1157 data-nosnippet>1157</a>
+<a href=#1158 id=1158 data-nosnippet>1158</a>        <span class="comment">// Layered / cropped 6.8e6 active array: Gr_R(4, 6.8e6) vs Gr_C(4, 6.8e6)
+<a href=#1159 id=1159 data-nosnippet>1159</a>        </span><span class="macro">assert_eq!</span>(real_grassmannian_dim(<span class="number">4</span>, <span class="number">6_800_000</span>), <span class="number">27_199_984</span>);
+<a href=#1160 id=1160 data-nosnippet>1160</a>        <span class="macro">assert_eq!</span>(
+<a href=#1161 id=1161 data-nosnippet>1161</a>            complex_grassmannian_real_dim(<span class="number">4</span>, <span class="number">6_800_000</span>),
+<a href=#1162 id=1162 data-nosnippet>1162</a>            <span class="number">2 </span>* real_grassmannian_dim(<span class="number">4</span>, <span class="number">6_800_000</span>)
+<a href=#1163 id=1163 data-nosnippet>1163</a>        );
+<a href=#1164 id=1164 data-nosnippet>1164</a>
+<a href=#1165 id=1165 data-nosnippet>1165</a>        <span class="comment">// Multi-spectral Gr_R(3, 10) and 4-layer depth stack Gr_R(3, 4) = Gr_R(1, 4)
+<a href=#1166 id=1166 data-nosnippet>1166</a>        </span><span class="macro">assert_eq!</span>(real_grassmannian_dim(<span class="number">3</span>, <span class="number">10</span>), <span class="number">21</span>);
+<a href=#1167 id=1167 data-nosnippet>1167</a>        <span class="macro">assert_eq!</span>(real_grassmannian_dim(<span class="number">3</span>, <span class="number">4</span>), real_grassmannian_dim(<span class="number">1</span>, <span class="number">4</span>));
+<a href=#1168 id=1168 data-nosnippet>1168</a>        <span class="macro">assert_eq!</span>(dither_gap_uncovered_rows(<span class="number">50</span>, <span class="number">64</span>), <span class="number">0</span>);
+<a href=#1169 id=1169 data-nosnippet>1169</a>
+<a href=#1170 id=1170 data-nosnippet>1170</a>        <span class="comment">// STScI ACS IHB Sec. 4.3.7 4-exposure cosmic-ray coincidence law (&lt; 1 pixel on 4096x4096)
+<a href=#1171 id=1171 data-nosnippet>1171</a>        </span><span class="kw">let </span>expected_cr_survivors =
+<a href=#1172 id=1172 data-nosnippet>1172</a>            (acs.total_mosaic_pixels() <span class="kw">as </span>f64) * multi_exposure_cr_survival_prob(<span class="number">0.015</span>, <span class="number">4</span>);
+<a href=#1173 id=1173 data-nosnippet>1173</a>        <span class="macro">assert!</span>((expected_cr_survivors - <span class="number">0.849_346_56</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1174 id=1174 data-nosnippet>1174</a>        <span class="macro">assert!</span>(expected_cr_survivors &lt; <span class="number">1.0</span>);
+<a href=#1175 id=1175 data-nosnippet>1175</a>    }
+<a href=#1176 id=1176 data-nosnippet>1176</a>
+<a href=#1177 id=1177 data-nosnippet>1177</a>    <span class="attr">#[test]
+<a href=#1178 id=1178 data-nosnippet>1178</a>    </span><span class="kw">fn </span>hst_wfpc2_ngc4151_u5780205r_and_chat_cosmic_ray_ccl_benchmarks() {
+<a href=#1179 id=1179 data-nosnippet>1179</a>        <span class="comment">// 1. Chat benchmark: Dot (1200 DN) and 4-pixel 45-degree diagonal Streak (3500 DN) at gain = 1.0
+<a href=#1180 id=1180 data-nosnippet>1180</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>chat_matrix = <span class="macro">vec!</span>[<span class="macro">vec!</span>[<span class="number">0.0f32</span>; <span class="number">10</span>]; <span class="number">10</span>];
+<a href=#1181 id=1181 data-nosnippet>1181</a>        <span class="kw">let </span><span class="kw-2">mut </span>chat_mask = <span class="macro">vec!</span>[<span class="macro">vec!</span>[<span class="bool-val">false</span>; <span class="number">10</span>]; <span class="number">10</span>];
+<a href=#1182 id=1182 data-nosnippet>1182</a>        chat_matrix[<span class="number">1</span>][<span class="number">1</span>] = <span class="number">1200.0</span>;
+<a href=#1183 id=1183 data-nosnippet>1183</a>        chat_mask[<span class="number">1</span>][<span class="number">1</span>] = <span class="bool-val">true</span>;
+<a href=#1184 id=1184 data-nosnippet>1184</a>        <span class="kw">for </span>(idx, val) <span class="kw">in </span>[(<span class="number">4</span>, <span class="number">800.0f32</span>), (<span class="number">5</span>, <span class="number">950.0</span>), (<span class="number">6</span>, <span class="number">900.0</span>), (<span class="number">7</span>, <span class="number">850.0</span>)] {
+<a href=#1185 id=1185 data-nosnippet>1185</a>            chat_matrix[idx][idx] = val;
+<a href=#1186 id=1186 data-nosnippet>1186</a>            chat_mask[idx][idx] = <span class="bool-val">true</span>;
+<a href=#1187 id=1187 data-nosnippet>1187</a>        }
+<a href=#1188 id=1188 data-nosnippet>1188</a>        <span class="kw">let </span>chat_clusters = analyze_cosmic_rays(<span class="kw-2">&amp;</span>chat_matrix, <span class="kw-2">&amp;</span>chat_mask, <span class="number">1.0</span>);
+<a href=#1189 id=1189 data-nosnippet>1189</a>        <span class="macro">assert_eq!</span>(chat_clusters.len(), <span class="number">2</span>);
+<a href=#1190 id=1190 data-nosnippet>1190</a>        <span class="macro">assert_eq!</span>(chat_clusters[<span class="number">0</span>].ray_type, RayType::Dot);
+<a href=#1191 id=1191 data-nosnippet>1191</a>        <span class="macro">assert!</span>((chat_clusters[<span class="number">0</span>].total_energy_ev - <span class="number">4_380.0</span>).abs() &lt; <span class="number">1e-6</span>);
+<a href=#1192 id=1192 data-nosnippet>1192</a>        <span class="macro">assert!</span>((chat_clusters[<span class="number">0</span>].bbox_fill_density - <span class="number">1.0</span>).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1193 id=1193 data-nosnippet>1193</a>        <span class="macro">assert!</span>((chat_clusters[<span class="number">0</span>].silicon_path_length_um - <span class="number">15.0</span>).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1194 id=1194 data-nosnippet>1194</a>
+<a href=#1195 id=1195 data-nosnippet>1195</a>        <span class="comment">// With rotation-invariant 2nd-moment covariance (cov_det_2d == 0) and fill density (0.25),
+<a href=#1196 id=1196 data-nosnippet>1196</a>        // the chat's 4-pixel 45-degree diagonal track is now properly classified as RayType::Streak!
+<a href=#1197 id=1197 data-nosnippet>1197</a>        </span><span class="macro">assert_eq!</span>(chat_clusters[<span class="number">1</span>].ray_type, RayType::Streak);
+<a href=#1198 id=1198 data-nosnippet>1198</a>        <span class="macro">assert!</span>((chat_clusters[<span class="number">1</span>].total_energy_ev - <span class="number">12_775.0</span>).abs() &lt; <span class="number">1e-6</span>);
+<a href=#1199 id=1199 data-nosnippet>1199</a>        <span class="macro">assert!</span>((chat_clusters[<span class="number">1</span>].bbox_fill_density - <span class="number">0.25</span>).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1200 id=1200 data-nosnippet>1200</a>        <span class="macro">assert!</span>(chat_clusters[<span class="number">1</span>].cov_det_2d.abs() &lt; <span class="number">1e-12</span>);
+<a href=#1201 id=1201 data-nosnippet>1201</a>
+<a href=#1202 id=1202 data-nosnippet>1202</a>        <span class="comment">// Verify a compact 2x2 perpendicular Dot has cov_det_2d = 1/16 = 0.0625 &gt; 0 and fill = 1.0
+<a href=#1203 id=1203 data-nosnippet>1203</a>        </span><span class="macro">assert!</span>((cosmic_ray_covariance_det_2d(<span class="number">0.25</span>, <span class="number">0.25</span>, <span class="number">0.0</span>) - <span class="number">0.0625</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1204 id=1204 data-nosnippet>1204</a>        <span class="macro">assert!</span>((cosmic_ray_silicon_check_57825() - <span class="number">57_825.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1205 id=1205 data-nosnippet>1205</a>
+<a href=#1206 id=1206 data-nosnippet>1206</a>        <span class="comment">// 2. Real NASA HST WFPC2 NGC 4151 (u5780205r) cutout fixture (Dot, Worm, and 17-pixel Streak)
+<a href=#1207 id=1207 data-nosnippet>1207</a>        </span><span class="kw">let </span>(ngc_matrix, ngc_mask, gain) = hst_wfpc2_ngc4151_u5780205r_fixture_grid();
+<a href=#1208 id=1208 data-nosnippet>1208</a>        <span class="kw">let </span>ngc_clusters = analyze_cosmic_rays(<span class="kw-2">&amp;</span>ngc_matrix, <span class="kw-2">&amp;</span>ngc_mask, gain);
+<a href=#1209 id=1209 data-nosnippet>1209</a>        <span class="macro">assert_eq!</span>(ngc_clusters.len(), <span class="number">3</span>);
+<a href=#1210 id=1210 data-nosnippet>1210</a>
+<a href=#1211 id=1211 data-nosnippet>1211</a>        <span class="comment">// Cluster #1: Chip 0 perpendicular Dot (1 pixel, 1339.7031 DN, 34.23 keV)
+<a href=#1212 id=1212 data-nosnippet>1212</a>        </span><span class="macro">assert_eq!</span>(ngc_clusters[<span class="number">0</span>].ray_type, RayType::Dot);
+<a href=#1213 id=1213 data-nosnippet>1213</a>        <span class="macro">assert_eq!</span>(ngc_clusters[<span class="number">0</span>].coordinates.len(), <span class="number">1</span>);
+<a href=#1214 id=1214 data-nosnippet>1214</a>        <span class="macro">assert!</span>((ngc_clusters[<span class="number">0</span>].total_energy_ev - <span class="number">1339.7031 </span>* <span class="number">7.0 </span>* <span class="number">3.65</span>).abs() &lt; <span class="number">1e-2</span>);
+<a href=#1215 id=1215 data-nosnippet>1215</a>        <span class="macro">assert!</span>((ngc_clusters[<span class="number">0</span>].grazing_tangent - <span class="number">0.0</span>).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1216 id=1216 data-nosnippet>1216</a>
+<a href=#1217 id=1217 data-nosnippet>1217</a>        <span class="comment">// Cluster #2: Chip 3 grazing-incidence primary proton Streak (17 pixels, 16x2 bbox, AR = 8.0, 55.05 keV)
+<a href=#1218 id=1218 data-nosnippet>1218</a>        </span><span class="macro">assert_eq!</span>(ngc_clusters[<span class="number">1</span>].ray_type, RayType::Streak);
+<a href=#1219 id=1219 data-nosnippet>1219</a>        <span class="macro">assert_eq!</span>(ngc_clusters[<span class="number">1</span>].coordinates.len(), <span class="number">17</span>);
+<a href=#1220 id=1220 data-nosnippet>1220</a>        <span class="macro">assert_eq!</span>(ngc_clusters[<span class="number">1</span>].bbox_height, <span class="number">16</span>);
+<a href=#1221 id=1221 data-nosnippet>1221</a>        <span class="macro">assert_eq!</span>(ngc_clusters[<span class="number">1</span>].bbox_width, <span class="number">2</span>);
+<a href=#1222 id=1222 data-nosnippet>1222</a>        <span class="macro">assert!</span>((ngc_clusters[<span class="number">1</span>].aspect_ratio - <span class="number">8.0</span>).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1223 id=1223 data-nosnippet>1223</a>        <span class="macro">assert!</span>((ngc_clusters[<span class="number">1</span>].total_energy_ev - <span class="number">55_045.94</span>).abs() &lt; <span class="number">1.0</span>);
+<a href=#1224 id=1224 data-nosnippet>1224</a>        <span class="macro">assert!</span>(ngc_clusters[<span class="number">1</span>].grazing_tangent &gt; <span class="number">15.0</span>);
+<a href=#1225 id=1225 data-nosnippet>1225</a>
+<a href=#1226 id=1226 data-nosnippet>1226</a>        <span class="comment">// Cluster #3: Chip 2 delta-ray Worm (6 pixels, 5x2 bbox, AR = 2.5, 21.05 keV)
+<a href=#1227 id=1227 data-nosnippet>1227</a>        </span><span class="macro">assert_eq!</span>(ngc_clusters[<span class="number">2</span>].ray_type, RayType::Worm);
+<a href=#1228 id=1228 data-nosnippet>1228</a>        <span class="macro">assert_eq!</span>(ngc_clusters[<span class="number">2</span>].coordinates.len(), <span class="number">6</span>);
+<a href=#1229 id=1229 data-nosnippet>1229</a>        <span class="macro">assert!</span>((ngc_clusters[<span class="number">2</span>].aspect_ratio - <span class="number">2.5</span>).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1230 id=1230 data-nosnippet>1230</a>        <span class="macro">assert!</span>((ngc_clusters[<span class="number">2</span>].total_energy_ev - <span class="number">21_048.91</span>).abs() &lt; <span class="number">1.0</span>);
+<a href=#1231 id=1231 data-nosnippet>1231</a>    }
+<a href=#1232 id=1232 data-nosnippet>1232</a>
+<a href=#1233 id=1233 data-nosnippet>1233</a>    <span class="kw">fn </span>cosmic_ray_silicon_check_57825() -&gt; f64 {
+<a href=#1234 id=1234 data-nosnippet>1234</a>        <span class="kw">let </span>s0 = cosmic_ray_silicon_path_length_sq(<span class="number">15.0</span>, <span class="number">0.0</span>);
+<a href=#1235 id=1235 data-nosnippet>1235</a>        <span class="kw">let </span>s_streak = cosmic_ray_silicon_path_length_sq(<span class="number">15.0</span>, <span class="number">240.0</span>);
+<a href=#1236 id=1236 data-nosnippet>1236</a>        <span class="macro">assert!</span>((s0 - <span class="number">225.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1237 id=1237 data-nosnippet>1237</a>        <span class="macro">assert!</span>((s_streak - <span class="number">257.0 </span>* s0).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1238 id=1238 data-nosnippet>1238</a>        <span class="macro">assert!</span>((cosmic_ray_grazing_tangent(<span class="number">15.0</span>, <span class="number">240.0</span>) - <span class="number">16.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1239 id=1239 data-nosnippet>1239</a>        s_streak
+<a href=#1240 id=1240 data-nosnippet>1240</a>    }
+<a href=#1241 id=1241 data-nosnippet>1241</a>
+<a href=#1242 id=1242 data-nosnippet>1242</a>    <span class="attr">#[test]
+<a href=#1243 id=1243 data-nosnippet>1243</a>    </span><span class="kw">fn </span>pure_rust_fits_primary_hdu_f32_roundtrip_on_hst_wfpc2_ngc4151_fixture() {
+<a href=#1244 id=1244 data-nosnippet>1244</a>        <span class="kw">let </span>(ngc_matrix, _ngc_mask, gain) = hst_wfpc2_ngc4151_u5780205r_fixture_grid();
+<a href=#1245 id=1245 data-nosnippet>1245</a>        <span class="kw">let </span>rows = ngc_matrix.len();
+<a href=#1246 id=1246 data-nosnippet>1246</a>        <span class="kw">let </span>cols = ngc_matrix[<span class="number">0</span>].len();
+<a href=#1247 id=1247 data-nosnippet>1247</a>        <span class="kw">let </span>flat_pixels: Vec&lt;f32&gt; = ngc_matrix.into_iter().flatten().collect();
+<a href=#1248 id=1248 data-nosnippet>1248</a>
+<a href=#1249 id=1249 data-nosnippet>1249</a>        <span class="kw">let </span>hdu = FitsPrimaryHduF32 {
+<a href=#1250 id=1250 data-nosnippet>1250</a>            naxis1: cols,
+<a href=#1251 id=1251 data-nosnippet>1251</a>            naxis2: rows,
+<a href=#1252 id=1252 data-nosnippet>1252</a>            naxis3: <span class="number">1</span>,
+<a href=#1253 id=1253 data-nosnippet>1253</a>            telescop: <span class="string">"HST"</span>.to_string(),
+<a href=#1254 id=1254 data-nosnippet>1254</a>            instrume: <span class="string">"WFPC2"</span>.to_string(),
+<a href=#1255 id=1255 data-nosnippet>1255</a>            targname: <span class="string">"NGC4151"</span>.to_string(),
+<a href=#1256 id=1256 data-nosnippet>1256</a>            rootname: <span class="string">"u5780205r"</span>.to_string(),
+<a href=#1257 id=1257 data-nosnippet>1257</a>            atodgain: gain,
+<a href=#1258 id=1258 data-nosnippet>1258</a>            exptime: <span class="number">300.0</span>,
+<a href=#1259 id=1259 data-nosnippet>1259</a>            pixels: flat_pixels.clone(),
+<a href=#1260 id=1260 data-nosnippet>1260</a>        };
+<a href=#1261 id=1261 data-nosnippet>1261</a>
+<a href=#1262 id=1262 data-nosnippet>1262</a>        <span class="kw">let </span>raw_fits = serialize_fits_primary_hdu_f32(<span class="kw-2">&amp;</span>hdu).unwrap();
+<a href=#1263 id=1263 data-nosnippet>1263</a>        <span class="macro">assert_eq!</span>(raw_fits.len() % <span class="number">2880</span>, <span class="number">0</span>);
+<a href=#1264 id=1264 data-nosnippet>1264</a>        <span class="kw">let </span>parsed = parse_fits_primary_hdu_f32(<span class="kw-2">&amp;</span>raw_fits).unwrap();
+<a href=#1265 id=1265 data-nosnippet>1265</a>        <span class="macro">assert_eq!</span>(parsed.naxis1, cols);
+<a href=#1266 id=1266 data-nosnippet>1266</a>        <span class="macro">assert_eq!</span>(parsed.naxis2, rows);
+<a href=#1267 id=1267 data-nosnippet>1267</a>        <span class="macro">assert_eq!</span>(parsed.telescop, <span class="string">"HST"</span>);
+<a href=#1268 id=1268 data-nosnippet>1268</a>        <span class="macro">assert_eq!</span>(parsed.instrume, <span class="string">"WFPC2"</span>);
+<a href=#1269 id=1269 data-nosnippet>1269</a>        <span class="macro">assert_eq!</span>(parsed.targname, <span class="string">"NGC4151"</span>);
+<a href=#1270 id=1270 data-nosnippet>1270</a>        <span class="macro">assert_eq!</span>(parsed.rootname, <span class="string">"u5780205r"</span>);
+<a href=#1271 id=1271 data-nosnippet>1271</a>        <span class="macro">assert!</span>((parsed.atodgain - <span class="number">7.0</span>).abs() &lt; <span class="number">1e-6</span>);
+<a href=#1272 id=1272 data-nosnippet>1272</a>        <span class="macro">assert!</span>((parsed.exptime - <span class="number">300.0</span>).abs() &lt; <span class="number">1e-6</span>);
+<a href=#1273 id=1273 data-nosnippet>1273</a>        <span class="macro">assert_eq!</span>(parsed.pixels, flat_pixels);
+<a href=#1274 id=1274 data-nosnippet>1274</a>    }
+<a href=#1275 id=1275 data-nosnippet>1275</a>
+<a href=#1276 id=1276 data-nosnippet>1276</a>    <span class="attr">#[test]
+<a href=#1277 id=1277 data-nosnippet>1277</a>    </span><span class="kw">fn </span>grassmannian_dither_gap_inpainting_and_cosmic_ray_separation_works() {
+<a href=#1278 id=1278 data-nosnippet>1278</a>        <span class="kw">let </span>true_scene = <span class="macro">vec!</span>[<span class="number">10.0</span>, <span class="number">20.0</span>, <span class="number">30.0</span>, <span class="number">40.0</span>, <span class="number">50.0</span>, <span class="number">60.0</span>];
+<a href=#1279 id=1279 data-nosnippet>1279</a>        <span class="comment">// 4 dithered exposures where the sensor gap shifts across indices and cosmic rays hit isolated pixels
+<a href=#1280 id=1280 data-nosnippet>1280</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exposures = <span class="macro">vec!</span>[true_scene.clone(); <span class="number">4</span>];
+<a href=#1281 id=1281 data-nosnippet>1281</a>        <span class="kw">let </span><span class="kw-2">mut </span>masks = <span class="macro">vec!</span>[<span class="macro">vec!</span>[<span class="bool-val">true</span>; <span class="number">6</span>]; <span class="number">4</span>];
+<a href=#1282 id=1282 data-nosnippet>1282</a>        <span class="comment">// Seam gap in each dither frame
+<a href=#1283 id=1283 data-nosnippet>1283</a>        </span>masks[<span class="number">0</span>][<span class="number">2</span>] = <span class="bool-val">false</span>;
+<a href=#1284 id=1284 data-nosnippet>1284</a>        exposures[<span class="number">0</span>][<span class="number">2</span>] = <span class="number">0.0</span>;
+<a href=#1285 id=1285 data-nosnippet>1285</a>        masks[<span class="number">1</span>][<span class="number">3</span>] = <span class="bool-val">false</span>;
+<a href=#1286 id=1286 data-nosnippet>1286</a>        exposures[<span class="number">1</span>][<span class="number">3</span>] = <span class="number">0.0</span>;
+<a href=#1287 id=1287 data-nosnippet>1287</a>        masks[<span class="number">2</span>][<span class="number">4</span>] = <span class="bool-val">false</span>;
+<a href=#1288 id=1288 data-nosnippet>1288</a>        exposures[<span class="number">2</span>][<span class="number">4</span>] = <span class="number">0.0</span>;
+<a href=#1289 id=1289 data-nosnippet>1289</a>        masks[<span class="number">3</span>][<span class="number">1</span>] = <span class="bool-val">false</span>;
+<a href=#1290 id=1290 data-nosnippet>1290</a>        exposures[<span class="number">3</span>][<span class="number">1</span>] = <span class="number">0.0</span>;
+<a href=#1291 id=1291 data-nosnippet>1291</a>        <span class="comment">// Cosmic ray hits
+<a href=#1292 id=1292 data-nosnippet>1292</a>        </span>exposures[<span class="number">0</span>][<span class="number">0</span>] += <span class="number">500.0</span>;
+<a href=#1293 id=1293 data-nosnippet>1293</a>        exposures[<span class="number">2</span>][<span class="number">5</span>] += <span class="number">850.0</span>;
+<a href=#1294 id=1294 data-nosnippet>1294</a>
+<a href=#1295 id=1295 data-nosnippet>1295</a>        <span class="kw">let </span>(rec_scene, cr_frames) =
+<a href=#1296 id=1296 data-nosnippet>1296</a>            grassmannian_dither_gap_inpaint_and_cr_split(<span class="kw-2">&amp;</span>exposures, <span class="kw-2">&amp;</span>masks, <span class="number">25.0</span>).unwrap();
+<a href=#1297 id=1297 data-nosnippet>1297</a>        <span class="kw">for </span>(p, <span class="kw-2">&amp;</span>expected) <span class="kw">in </span>true_scene.iter().enumerate() {
+<a href=#1298 id=1298 data-nosnippet>1298</a>            <span class="macro">assert!</span>((rec_scene[p] - expected).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1299 id=1299 data-nosnippet>1299</a>        }
+<a href=#1300 id=1300 data-nosnippet>1300</a>        <span class="macro">assert!</span>((cr_frames[<span class="number">0</span>][<span class="number">0</span>] - <span class="number">500.0</span>).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1301 id=1301 data-nosnippet>1301</a>        <span class="macro">assert!</span>((cr_frames[<span class="number">2</span>][<span class="number">5</span>] - <span class="number">850.0</span>).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1302 id=1302 data-nosnippet>1302</a>        <span class="macro">assert_eq!</span>(cr_frames[<span class="number">1</span>][<span class="number">0</span>], <span class="number">0.0</span>);
+<a href=#1303 id=1303 data-nosnippet>1303</a>    }
+<a href=#1304 id=1304 data-nosnippet>1304</a>
+<a href=#1305 id=1305 data-nosnippet>1305</a>    <span class="attr">#[rstest]
+<a href=#1306 id=1306 data-nosnippet>1306</a>    #[case(<span class="number">405.0</span>, <span class="number">1.4</span>, <span class="number">0.0</span>, <span class="number">1.0</span>, (<span class="number">2025.0 </span>/ <span class="number">14.0</span>) * (<span class="number">2025.0 </span>/ <span class="number">14.0</span>), <span class="bool-val">false</span>)]
+<a href=#1307 id=1307 data-nosnippet>1307</a>    #[case(<span class="number">405.0</span>, <span class="number">1.4</span>, <span class="number">63.0</span>, <span class="number">1.0</span>, (<span class="number">2025.0 </span>/ <span class="number">112.0</span>) * (<span class="number">2025.0 </span>/ <span class="number">112.0</span>), <span class="bool-val">false</span>)]
+<a href=#1308 id=1308 data-nosnippet>1308</a>    #[case(<span class="number">405.0</span>, <span class="number">15.0</span>, <span class="number">80.0</span>, <span class="number">2.0</span>, <span class="number">0.5625</span>, <span class="bool-val">true</span>)]
+<a href=#1309 id=1309 data-nosnippet>1309</a>    #[case(<span class="number">405.0</span>, <span class="number">13.5</span>, <span class="number">99.0</span>, <span class="number">3.0</span>, <span class="number">0.25</span>, <span class="bool-val">true</span>)]
+<a href=#1310 id=1310 data-nosnippet>1310</a>    </span><span class="kw">fn </span>lifu_aot_true_lvp_and_subnanometer_nanolithography_identities(
+<a href=#1311 id=1311 data-nosnippet>1311</a>        <span class="attr">#[case] </span>lambda0_nm: f64,
+<a href=#1312 id=1312 data-nosnippet>1312</a>        <span class="attr">#[case] </span>n_eff: f64,
+<a href=#1313 id=1313 data-nosnippet>1313</a>        <span class="attr">#[case] </span>sat_ratio: f64,
+<a href=#1314 id=1314 data-nosnippet>1314</a>        <span class="attr">#[case] </span>m_harm: f64,
+<a href=#1315 id=1315 data-nosnippet>1315</a>        <span class="attr">#[case] </span>expected_w_sq: f64,
+<a href=#1316 id=1316 data-nosnippet>1316</a>        <span class="attr">#[case] </span>is_sub_nanometer: bool,
+<a href=#1317 id=1317 data-nosnippet>1317</a>    ) {
+<a href=#1318 id=1318 data-nosnippet>1318</a>        <span class="kw">let </span>w_sq = cascaded_nano_imaging_linewidth_sq(lambda0_nm, n_eff, sat_ratio, m_harm);
+<a href=#1319 id=1319 data-nosnippet>1319</a>        <span class="macro">assert!</span>((w_sq - expected_w_sq).abs() &lt; <span class="number">1e-9</span>);
+<a href=#1320 id=1320 data-nosnippet>1320</a>        <span class="macro">assert_eq!</span>(w_sq &lt; <span class="number">1.0</span>, is_sub_nanometer);
+<a href=#1321 id=1321 data-nosnippet>1321</a>
+<a href=#1322 id=1322 data-nosnippet>1322</a>        <span class="comment">// Homodyne phase-slope localization on 18.08 nm STED spot at SNR = 30 reaches 0.603 nm (&lt; 1 nm)
+<a href=#1323 id=1323 data-nosnippet>1323</a>        </span><span class="kw">let </span>sted_18nm_sq = cascaded_nano_imaging_linewidth_sq(<span class="number">405.0</span>, <span class="number">1.4</span>, <span class="number">63.0</span>, <span class="number">1.0</span>);
+<a href=#1324 id=1324 data-nosnippet>1324</a>        <span class="kw">let </span>loc_sq = homodyne_subnanometer_localization_sq(sted_18nm_sq, <span class="number">30.0</span>);
+<a href=#1325 id=1325 data-nosnippet>1325</a>        <span class="macro">assert!</span>((loc_sq - (<span class="number">135.0 </span>/ <span class="number">224.0</span>) * (<span class="number">135.0 </span>/ <span class="number">224.0</span>)).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1326 id=1326 data-nosnippet>1326</a>        <span class="macro">assert!</span>(loc_sq &lt; <span class="number">1.0</span>);
+<a href=#1327 id=1327 data-nosnippet>1327</a>
+<a href=#1328 id=1328 data-nosnippet>1328</a>        <span class="comment">// LVP direct conversion vs Silicon at 60 keV diagnostic X-ray
+<a href=#1329 id=1329 data-nosnippet>1329</a>        </span><span class="kw">let </span>yield_si = direct_conversion_charge_yield(<span class="number">60_000.0</span>, <span class="number">0.05</span>, SILICON_IONIZATION_ENERGY_EV);
+<a href=#1330 id=1330 data-nosnippet>1330</a>        <span class="kw">let </span>yield_lvp =
+<a href=#1331 id=1331 data-nosnippet>1331</a>            direct_conversion_charge_yield(<span class="number">60_000.0</span>, <span class="number">0.80</span>, LVP_PEROVSKITE_PAIR_ENERGY_EV);
+<a href=#1332 id=1332 data-nosnippet>1332</a>        <span class="macro">assert!</span>(yield_lvp &gt; <span class="number">6.4 </span>* yield_si);
+<a href=#1333 id=1333 data-nosnippet>1333</a>
+<a href=#1334 id=1334 data-nosnippet>1334</a>        <span class="comment">// LIFU safety, AOT Gr_C(2,4) Plücker sideband ratio, and TRUE / DORT sub-surface focusing
+<a href=#1335 id=1335 data-nosnippet>1335</a>        </span><span class="macro">assert!</span>((lifu_acoustic_wavelength(<span class="number">1540.0</span>, <span class="number">1_540_000.0</span>) - <span class="number">0.001</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1336 id=1336 data-nosnippet>1336</a>        <span class="macro">assert!</span>(
+<a href=#1337 id=1337 data-nosnippet>1337</a>            lifu_mechanical_index_sq(<span class="number">0.6</span>, <span class="number">1.54</span>)
+<a href=#1338 id=1338 data-nosnippet>1338</a>                &lt; LIFU_MAX_SAFE_MECHANICAL_INDEX * LIFU_MAX_SAFE_MECHANICAL_INDEX
+<a href=#1339 id=1339 data-nosnippet>1339</a>        );
+<a href=#1340 id=1340 data-nosnippet>1340</a>        <span class="kw">let </span>(w_up, w_dn, aot_ratio) =
+<a href=#1341 id=1341 data-nosnippet>1341</a>            aot_sideband_and_gr24_plucker_ratio(<span class="number">100.0</span>, <span class="number">1.54</span>, <span class="number">4.0</span>, <span class="number">1.0</span>, <span class="number">0.37</span>).unwrap();
+<a href=#1342 id=1342 data-nosnippet>1342</a>        <span class="macro">assert!</span>((<span class="number">0.5 </span>* (w_up + w_dn) - <span class="number">100.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1343 id=1343 data-nosnippet>1343</a>        <span class="macro">assert!</span>((<span class="number">0.5 </span>* (w_up - w_dn) - <span class="number">1.54</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1344 id=1344 data-nosnippet>1344</a>        <span class="macro">assert!</span>((aot_ratio - <span class="number">0.25</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1345 id=1345 data-nosnippet>1345</a>        <span class="macro">assert!</span>(true_optical_peak_to_background_gain(<span class="number">1024.0</span>) &gt; <span class="number">800.0</span>);
+<a href=#1346 id=1346 data-nosnippet>1346</a>        <span class="macro">assert!</span>((iterative_true_focal_variance_sq(<span class="number">1.0</span>, <span class="number">4</span>) - <span class="number">0.25</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1347 id=1347 data-nosnippet>1347</a>    }
+<a href=#1348 id=1348 data-nosnippet>1348</a>
+<a href=#1349 id=1349 data-nosnippet>1349</a>    <span class="attr">#[test]
+<a href=#1350 id=1350 data-nosnippet>1350</a>    </span><span class="kw">fn </span>layer_coding_plabic_lgv_and_three_channel_bottleneck_identities_match_lean() {
+<a href=#1351 id=1351 data-nosnippet>1351</a>        <span class="comment">// 1. 3D Layer-Code pre-defect surface-edge counts and 22-case point-defect taxonomy
+<a href=#1352 id=1352 data-nosnippet>1352</a>        </span><span class="macro">assert_eq!</span>(layer_code_pre_defect_surface_edges(<span class="number">4</span>, <span class="number">1</span>, <span class="number">1</span>), <span class="number">42</span>);
+<a href=#1353 id=1353 data-nosnippet>1353</a>        <span class="macro">assert_eq!</span>(layer_code_pre_defect_surface_edges(<span class="number">2</span>, <span class="number">1</span>, <span class="number">1</span>), <span class="number">22</span>);
+<a href=#1354 id=1354 data-nosnippet>1354</a>        <span class="macro">assert_eq!</span>(layer_code_pre_defect_surface_edges(<span class="number">3</span>, <span class="number">1</span>, <span class="number">1</span>), <span class="number">32</span>);
+<a href=#1355 id=1355 data-nosnippet>1355</a>        <span class="macro">assert_eq!</span>(layer_code_point_defect_taxonomy_count(<span class="number">10</span>, <span class="number">12</span>), <span class="number">22</span>);
+<a href=#1356 id=1356 data-nosnippet>1356</a>
+<a href=#1357 id=1357 data-nosnippet>1357</a>        <span class="comment">// 2. Plabic bicolored star rotation permutation (bijective &amp; inverse between Black and White)
+<a href=#1358 id=1358 data-nosnippet>1358</a>        </span><span class="kw">let </span>perm_black = plabic_star_boundary_permutation(<span class="number">3</span>, PlabicNodeColor::Black);
+<a href=#1359 id=1359 data-nosnippet>1359</a>        <span class="kw">let </span>perm_white = plabic_star_boundary_permutation(<span class="number">3</span>, PlabicNodeColor::White);
+<a href=#1360 id=1360 data-nosnippet>1360</a>        <span class="macro">assert_eq!</span>(perm_black, <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>, <span class="number">0</span>]);
+<a href=#1361 id=1361 data-nosnippet>1361</a>        <span class="macro">assert_eq!</span>(perm_white, <span class="macro">vec!</span>[<span class="number">2</span>, <span class="number">0</span>, <span class="number">1</span>]);
+<a href=#1362 id=1362 data-nosnippet>1362</a>        <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#1363 id=1363 data-nosnippet>1363</a>            <span class="macro">assert_eq!</span>(perm_white[perm_black[i]], i);
+<a href=#1364 id=1364 data-nosnippet>1364</a>        }
+<a href=#1365 id=1365 data-nosnippet>1365</a>
+<a href=#1366 id=1366 data-nosnippet>1366</a>        <span class="comment">// 3. Plabic WeightedAcyclicNetwork subdivision, diamond parallel dither sum, and shared-hub rank collapse
+<a href=#1367 id=1367 data-nosnippet>1367</a>        </span><span class="macro">assert!</span>((plabic_subdivision_transfer(<span class="number">6.0</span>, <span class="number">2.0</span>) - <span class="number">6.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1368 id=1368 data-nosnippet>1368</a>        <span class="macro">assert!</span>((plabic_diamond_parallel_transfer(<span class="number">2.0</span>, <span class="number">3.0</span>, <span class="number">4.0</span>, <span class="number">5.0</span>) - <span class="number">23.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1369 id=1369 data-nosnippet>1369</a>        <span class="macro">assert!</span>(plabic_single_hub_det_2x2(<span class="number">2.0</span>, <span class="number">3.0</span>, <span class="number">4.0</span>, <span class="number">5.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1370 id=1370 data-nosnippet>1370</a>
+<a href=#1371 id=1371 data-nosnippet>1371</a>        <span class="comment">// 4. Multi-layer 3-channel LGV cascade positivity and 2-channel screen bottleneck collapse
+<a href=#1372 id=1372 data-nosnippet>1372</a>        </span><span class="kw">let </span>low = planar_three_channel_lower_step(<span class="number">1.0</span>, <span class="number">1.0</span>, <span class="number">1.0</span>, <span class="number">5.0</span>, <span class="number">7.0</span>);
+<a href=#1373 id=1373 data-nosnippet>1373</a>        <span class="kw">let </span>up = planar_three_channel_upper_step(<span class="number">2.0</span>, <span class="number">3.0</span>, <span class="number">4.0</span>, <span class="number">6.0</span>, <span class="number">8.0</span>);
+<a href=#1374 id=1374 data-nosnippet>1374</a>        <span class="kw">let </span>(det_prod, prod_dets) = multilayer_lgv_cascade_det_3x3(<span class="kw-2">&amp;</span>[low, up]);
+<a href=#1375 id=1375 data-nosnippet>1375</a>        <span class="macro">assert!</span>((det_prod - <span class="number">24.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1376 id=1376 data-nosnippet>1376</a>        <span class="macro">assert!</span>((prod_dets - <span class="number">24.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1377 id=1377 data-nosnippet>1377</a>        <span class="macro">assert!</span>((signals_planar_three_channel_lgv_det(<span class="number">2.0</span>, <span class="number">3.0</span>, <span class="number">4.0</span>, <span class="number">6.0</span>, <span class="number">8.0</span>, <span class="number">5.0</span>, <span class="number">7.0</span>) - <span class="number">24.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1378 id=1378 data-nosnippet>1378</a>
+<a href=#1379 id=1379 data-nosnippet>1379</a>        <span class="kw">let </span>a_3x2 = [[<span class="number">1.5</span>, -<span class="number">2.0</span>], [<span class="number">3.25</span>, <span class="number">0.75</span>], [-<span class="number">1.0</span>, <span class="number">4.5</span>]];
+<a href=#1380 id=1380 data-nosnippet>1380</a>        <span class="kw">let </span>b_2x3 = [[<span class="number">2.0</span>, -<span class="number">1.0</span>, <span class="number">0.5</span>], [<span class="number">1.25</span>, <span class="number">3.0</span>, -<span class="number">2.5</span>]];
+<a href=#1381 id=1381 data-nosnippet>1381</a>        <span class="macro">assert!</span>(three_through_two_bottleneck_det(<span class="kw-2">&amp;</span>a_3x2, <span class="kw-2">&amp;</span>b_2x3).abs() &lt; <span class="number">1e-11</span>);
+<a href=#1382 id=1382 data-nosnippet>1382</a>
+<a href=#1383 id=1383 data-nosnippet>1383</a>        <span class="comment">// 5. WeightedAcyclicNetwork nilpotency W^3 = 0 and transfer fixed-point T = I + W * T
+<a href=#1384 id=1384 data-nosnippet>1384</a>        </span><span class="kw">let </span>(_w, w3, t, id_plus_wt) = plabic_acyclic_transfer_3x3(<span class="number">2.0</span>, <span class="number">3.0</span>, <span class="number">4.0</span>);
+<a href=#1385 id=1385 data-nosnippet>1385</a>        <span class="kw">for </span>r <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#1386 id=1386 data-nosnippet>1386</a>            <span class="kw">for </span>c <span class="kw">in </span><span class="number">0</span>..<span class="number">3 </span>{
+<a href=#1387 id=1387 data-nosnippet>1387</a>                <span class="macro">assert!</span>(w3[r][c].abs() &lt; <span class="number">1e-12</span>);
+<a href=#1388 id=1388 data-nosnippet>1388</a>                <span class="macro">assert!</span>((t[r][c] - id_plus_wt[r][c]).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1389 id=1389 data-nosnippet>1389</a>            }
+<a href=#1390 id=1390 data-nosnippet>1390</a>        }
+<a href=#1391 id=1391 data-nosnippet>1391</a>        <span class="comment">// Path 0 -&gt; 2 sums direct edge w02 (3.0) + two-step path w01 * w12 (2.0 * 4.0 = 8.0) = 11.0
+<a href=#1392 id=1392 data-nosnippet>1392</a>        </span><span class="macro">assert!</span>((t[<span class="number">0</span>][<span class="number">2</span>] - <span class="number">11.0</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1393 id=1393 data-nosnippet>1393</a>    }
+<a href=#1394 id=1394 data-nosnippet>1394</a>
+<a href=#1395 id=1395 data-nosnippet>1395</a>    <span class="attr">#[test]
+<a href=#1396 id=1396 data-nosnippet>1396</a>    </span><span class="kw">fn </span>pca_streak_angle_sign_and_multispectral_grassmannian_projector_work() {
+<a href=#1397 id=1397 data-nosnippet>1397</a>        <span class="comment">// 1. +45° diagonal streak vs -45° anti-diagonal streak:
+<a href=#1398 id=1398 data-nosnippet>1398</a>        // Bounding-box atan2(H, W) is +π/4 for both, whereas principal_axis_angle_rad
+<a href=#1399 id=1399 data-nosnippet>1399</a>        // distinguishes +π/4 (+45°) from -π/4 (-45°) and returns 0.0 on a 1x1 Dot!
+<a href=#1400 id=1400 data-nosnippet>1400</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>grid = <span class="macro">vec!</span>[<span class="macro">vec!</span>[<span class="number">0.0f32</span>; <span class="number">12</span>]; <span class="number">12</span>];
+<a href=#1401 id=1401 data-nosnippet>1401</a>        <span class="kw">let </span><span class="kw-2">mut </span>mask = <span class="macro">vec!</span>[<span class="macro">vec!</span>[<span class="bool-val">false</span>; <span class="number">12</span>]; <span class="number">12</span>];
+<a href=#1402 id=1402 data-nosnippet>1402</a>        <span class="comment">// Cluster 1: 1x1 Dot at (0, 10), well separated from the 8-connected streaks
+<a href=#1403 id=1403 data-nosnippet>1403</a>        </span>grid[<span class="number">0</span>][<span class="number">10</span>] = <span class="number">500.0</span>;
+<a href=#1404 id=1404 data-nosnippet>1404</a>        mask[<span class="number">0</span>][<span class="number">10</span>] = <span class="bool-val">true</span>;
+<a href=#1405 id=1405 data-nosnippet>1405</a>        <span class="comment">// Cluster 2: +45° streak at (2,2), (3,3), (4,4), (5,5)
+<a href=#1406 id=1406 data-nosnippet>1406</a>        </span><span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..<span class="number">4 </span>{
+<a href=#1407 id=1407 data-nosnippet>1407</a>            grid[<span class="number">2 </span>+ i][<span class="number">2 </span>+ i] = <span class="number">800.0</span>;
+<a href=#1408 id=1408 data-nosnippet>1408</a>            mask[<span class="number">2 </span>+ i][<span class="number">2 </span>+ i] = <span class="bool-val">true</span>;
+<a href=#1409 id=1409 data-nosnippet>1409</a>        }
+<a href=#1410 id=1410 data-nosnippet>1410</a>        <span class="comment">// Cluster 3: -45° anti-diagonal streak at (7,10), (8,9), (9,8), (10,7)
+<a href=#1411 id=1411 data-nosnippet>1411</a>        </span><span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..<span class="number">4 </span>{
+<a href=#1412 id=1412 data-nosnippet>1412</a>            grid[<span class="number">7 </span>+ i][<span class="number">10 </span>- i] = <span class="number">800.0</span>;
+<a href=#1413 id=1413 data-nosnippet>1413</a>            mask[<span class="number">7 </span>+ i][<span class="number">10 </span>- i] = <span class="bool-val">true</span>;
+<a href=#1414 id=1414 data-nosnippet>1414</a>        }
+<a href=#1415 id=1415 data-nosnippet>1415</a>        <span class="kw">let </span>clusters = analyze_cosmic_rays(<span class="kw-2">&amp;</span>grid, <span class="kw-2">&amp;</span>mask, <span class="number">1.0</span>);
+<a href=#1416 id=1416 data-nosnippet>1416</a>        <span class="macro">assert_eq!</span>(clusters.len(), <span class="number">3</span>);
+<a href=#1417 id=1417 data-nosnippet>1417</a>        <span class="macro">assert_eq!</span>(clusters[<span class="number">0</span>].ray_type, RayType::Dot);
+<a href=#1418 id=1418 data-nosnippet>1418</a>        <span class="macro">assert!</span>(clusters[<span class="number">0</span>].principal_axis_angle_rad.abs() &lt; <span class="number">1e-12</span>);
+<a href=#1419 id=1419 data-nosnippet>1419</a>
+<a href=#1420 id=1420 data-nosnippet>1420</a>        <span class="macro">assert_eq!</span>(clusters[<span class="number">1</span>].ray_type, RayType::Streak);
+<a href=#1421 id=1421 data-nosnippet>1421</a>        <span class="macro">assert!</span>((clusters[<span class="number">1</span>].principal_eigenvalue_plus - <span class="number">2.5</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1422 id=1422 data-nosnippet>1422</a>        <span class="macro">assert!</span>(clusters[<span class="number">1</span>].principal_eigenvalue_minus.abs() &lt; <span class="number">1e-12</span>);
+<a href=#1423 id=1423 data-nosnippet>1423</a>        <span class="macro">assert!</span>((clusters[<span class="number">1</span>].principal_axis_angle_rad - std::f64::consts::FRAC_PI_4).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1424 id=1424 data-nosnippet>1424</a>
+<a href=#1425 id=1425 data-nosnippet>1425</a>        <span class="macro">assert_eq!</span>(clusters[<span class="number">2</span>].ray_type, RayType::Streak);
+<a href=#1426 id=1426 data-nosnippet>1426</a>        <span class="macro">assert!</span>((clusters[<span class="number">2</span>].principal_eigenvalue_plus - <span class="number">2.5</span>).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1427 id=1427 data-nosnippet>1427</a>        <span class="macro">assert!</span>(clusters[<span class="number">2</span>].principal_eigenvalue_minus.abs() &lt; <span class="number">1e-12</span>);
+<a href=#1428 id=1428 data-nosnippet>1428</a>        <span class="macro">assert!</span>((clusters[<span class="number">2</span>].principal_axis_angle_rad + std::f64::consts::FRAC_PI_4).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1429 id=1429 data-nosnippet>1429</a>
+<a href=#1430 id=1430 data-nosnippet>1430</a>        <span class="comment">// 2. Orthonormal Gr_R(2, 4) multi-spectral / multi-layer subspace projection:
+<a href=#1431 id=1431 data-nosnippet>1431</a>        // Idempotence P_U(P_U x) = P_U x, orthogonality &lt;P_U x, (I - P_U) x&gt; = 0, and Pythagorean energy
+<a href=#1432 id=1432 data-nosnippet>1432</a>        </span><span class="kw">let </span>u1 = <span class="macro">vec!</span>[<span class="number">0.5</span>, <span class="number">0.5</span>, <span class="number">0.5</span>, <span class="number">0.5</span>];
+<a href=#1433 id=1433 data-nosnippet>1433</a>        <span class="kw">let </span>u2 = <span class="macro">vec!</span>[<span class="number">0.5</span>, <span class="number">0.5</span>, -<span class="number">0.5</span>, -<span class="number">0.5</span>];
+<a href=#1434 id=1434 data-nosnippet>1434</a>        <span class="kw">let </span>basis = <span class="macro">vec!</span>[u1, u2];
+<a href=#1435 id=1435 data-nosnippet>1435</a>        <span class="kw">let </span>signal = <span class="macro">vec!</span>[<span class="number">10.0</span>, <span class="number">12.0</span>, <span class="number">4.0</span>, <span class="number">2.0</span>];
+<a href=#1436 id=1436 data-nosnippet>1436</a>        <span class="kw">let </span>(proj, res, e_par, e_perp) =
+<a href=#1437 id=1437 data-nosnippet>1437</a>            multispectral_grassmannian_subspace_project(<span class="kw-2">&amp;</span>basis, <span class="kw-2">&amp;</span>signal).unwrap();
+<a href=#1438 id=1438 data-nosnippet>1438</a>        <span class="kw">let </span>total_energy: f64 = signal.iter().map(|v| v * v).sum();
+<a href=#1439 id=1439 data-nosnippet>1439</a>        <span class="macro">assert!</span>((e_par + e_perp - total_energy).abs() &lt; <span class="number">1e-11</span>);
+<a href=#1440 id=1440 data-nosnippet>1440</a>
+<a href=#1441 id=1441 data-nosnippet>1441</a>        <span class="comment">// Orthogonality &lt;proj, res&gt; == 0
+<a href=#1442 id=1442 data-nosnippet>1442</a>        </span><span class="kw">let </span>dot_orth: f64 = proj.iter().zip(res.iter()).map(|(a, b)| a * b).sum();
+<a href=#1443 id=1443 data-nosnippet>1443</a>        <span class="macro">assert!</span>(dot_orth.abs() &lt; <span class="number">1e-11</span>);
+<a href=#1444 id=1444 data-nosnippet>1444</a>
+<a href=#1445 id=1445 data-nosnippet>1445</a>        <span class="comment">// Idempotence: projecting `proj` again gives `proj` with zero residual
+<a href=#1446 id=1446 data-nosnippet>1446</a>        </span><span class="kw">let </span>(proj2, _res2, _e_par2, e_perp2) =
+<a href=#1447 id=1447 data-nosnippet>1447</a>            multispectral_grassmannian_subspace_project(<span class="kw-2">&amp;</span>basis, <span class="kw-2">&amp;</span>proj).unwrap();
+<a href=#1448 id=1448 data-nosnippet>1448</a>        <span class="kw">for </span>(a, b) <span class="kw">in </span>proj.iter().zip(proj2.iter()) {
+<a href=#1449 id=1449 data-nosnippet>1449</a>            <span class="macro">assert!</span>((a - b).abs() &lt; <span class="number">1e-12</span>);
+<a href=#1450 id=1450 data-nosnippet>1450</a>        }
+<a href=#1451 id=1451 data-nosnippet>1451</a>        <span class="macro">assert!</span>(e_perp2.abs() &lt; <span class="number">1e-20</span>);
+<a href=#1452 id=1452 data-nosnippet>1452</a>    }
+<a href=#1453 id=1453 data-nosnippet>1453</a>}
+</code></pre></div></section></main></body></html>

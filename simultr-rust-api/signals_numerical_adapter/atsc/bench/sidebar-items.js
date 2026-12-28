@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["klein_quadric_residual","mcweeny_4x4","project_q4","qci_causal_asymmetry","run_gshp_osid_qci","run_lms_dfe","slice_8vsb","synth_atsc_channel"],"struct":["Plucker6"]};

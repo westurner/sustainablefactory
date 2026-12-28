@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["optimize_mpemba_siphon","run_mpemba_hairpin_benchmark","step_gksl_mpemba_rk2","trace_distance_hermitian"],"struct":["MpembaFoldingAudit"]};

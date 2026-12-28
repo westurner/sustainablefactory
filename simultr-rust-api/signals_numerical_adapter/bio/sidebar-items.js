@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["amyloid_orbifold_gebr","c64","gr_qscgrn","madness_pno_io","moire_polariton_biosensor","mpemba_optimizer","qci_osid_grn","repressilator_plabic_vrc","superradiant_bio","unification_benchmarks"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["PARTICLEWAVEFLUID_SIM_KEYS"],"fn":["simulator_catalog"],"struct":["SimulatorCatalogEntry"]};

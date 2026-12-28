@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sustainablefactory.tequila_signals_backend &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="../../_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="../../_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="../../_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    '../../',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="../../_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="../../_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="../../_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="../../_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="../../index.html" />
+    <link rel="up" title="Module code" href="../index.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="../../_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="../../_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="../../_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="../../index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+
+            
+              <li><a href="../../py-modindex.html" title="Python Module Index" >modules </a></li>
+              <li><a href="../../genindex.html" title="General Index" accesskey="I">index </a></li>
+              <li><a href="../index.html" accesskey="U">Module code</a></li>
+            
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="../../search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="../../search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <h1>Source code for sustainablefactory.tequila_signals_backend</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Tequila Quantum Simulation Backend in Rust (`PyO3` / `maturin`) and Python,</span>
+<span class="sd">powered by Complex Grassmannians $\\mathrm{Gr}_{\\mathbb{C}}(k,n)$, Layer-Coded Plabic</span>
+<span class="sd">Vector-Relation Configurations (`VRC`), Madelung / DDF / Turner Plücker $\\mathcal{Q}_4$</span>
+<span class="sd">Hydrodynamics, Quantum Causal Inference (`QCI`), Jeffrey's Probability Kinematics,</span>
+<span class="sd">and McWeeny Cubic Idempotency Purification.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Union</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">signals_numerical_adapter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sna</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.circuit._gates_impl</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ExponentialPauliGateImpl</span><span class="p">,</span>
+    <span class="n">PhaseGateImpl</span><span class="p">,</span>
+    <span class="n">RotationGateImpl</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.circuit.gates</span><span class="w"> </span><span class="kn">import</span> <span class="n">QubitExcitationImpl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.simulators</span><span class="w"> </span><span class="kn">import</span> <span class="n">simulator_api</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.simulators.simulator_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">BackendTypes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.simulators.simulator_base</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">BackendBraKet</span><span class="p">,</span>
+    <span class="n">BackendCircuit</span><span class="p">,</span>
+    <span class="n">BackendExpectationValue</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.simulators.simulator_symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DEFAULT_LAMBDIFY_BACKEND</span><span class="p">,</span>
+    <span class="n">BackendCircuitSymbolic</span><span class="p">,</span>
+    <span class="n">evaluate_sympy_with_lambdify</span><span class="p">,</span>
+    <span class="n">get_lambdified_gate_factors</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.utils.bitstrings</span><span class="w"> </span><span class="kn">import</span> <span class="n">reverse_int_bits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.utils.keymap</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeyMapRegisterToSubregister</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.wavefunction.density_matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">DensityMatrix</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">tequila</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila</span><span class="w"> </span><span class="kn">import</span> <span class="n">BitNumbering</span><span class="p">,</span> <span class="n">BitString</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">,</span> <span class="n">TequilaException</span>
+
+
+<div class="viewcode-block" id="TequilaSignalsException">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.TequilaSignalsException">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">TequilaSignalsException</span><span class="p">(</span><span class="n">TequilaException</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Error in signals Rust/PyO3 backend: "</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">message</span></div>
+
+
+
+<div class="viewcode-block" id="BackendCircuitSignals">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BackendCircuitSignals</span><span class="p">(</span><span class="n">BackendCircuit</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Compiled Tequila circuit backed by the native Rust/PyO3 `signals_numerical_adapter`</span>
+<span class="sd">    statevector, Grassmannian Plücker $\\mathrm{Gr}_{\\mathbb{C}}(k,n)$, Complex Plabic VRC,</span>
+<span class="sd">    and Quantum Causal Inference (`QCI`) engine.</span>
+<span class="sd">    """</span>
+
+    <span class="n">compiler_arguments</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"trotterized"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"swap"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"multitarget"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"controlled_rotation"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"generalized_rotation"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"exponential_pauli"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"controlled_exponential_pauli"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"phase"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"power"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"hadamard_power"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"controlled_power"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"controlled_phase"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"toffoli"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"phase_to_z"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"cc_max"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">}</span>
+
+    <span class="n">numbering</span> <span class="o">=</span> <span class="n">BitNumbering</span><span class="o">.</span><span class="n">MSB</span>
+    <span class="n">supports_sampling_initialization</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">supports_generic_initialization</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">lambdify_backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_LAMBDIFY_BACKEND</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">abstract_circuit</span><span class="p">,</span>
+        <span class="n">variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">qubit_map</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">noise</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">mcweeny_passes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1337</span><span class="p">,</span>
+        <span class="n">lambdify_backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">measurements</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">mcweeny_passes</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">mcweeny_passes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lambdify_backend</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span>
+            <span class="n">lambdify_backend</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="n">lambdify_backend</span> <span class="ow">or</span> <span class="n">DEFAULT_LAMBDIFY_BACKEND</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_param_callables</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_current_angles</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">abstract_circuit</span><span class="o">=</span><span class="n">abstract_circuit</span><span class="p">,</span>
+            <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span>
+            <span class="n">qubit_map</span><span class="o">=</span><span class="n">qubit_map</span><span class="p">,</span>
+            <span class="n">noise</span><span class="o">=</span><span class="n">noise</span><span class="p">,</span>
+            <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span>
+            <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="BackendCircuitSignals.set_lambdify_backend">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.set_lambdify_backend">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_lambdify_backend</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">lambdify_backend</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_LAMBDIFY_BACKEND</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="bp">cls</span><span class="o">.</span><span class="n">lambdify_backend</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">lambdify_backend</span> <span class="ow">or</span> <span class="n">DEFAULT_LAMBDIFY_BACKEND</span><span class="p">)</span>
+        <span class="n">BackendCircuitSymbolic</span><span class="o">.</span><span class="n">set_lambdify_backend</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">lambdify_backend</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">lambdify_backend</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.initialize_circuit">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.initialize_circuit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize_circuit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">[]</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.create_circuit">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.create_circuit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_circuit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">abstract_circuit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">circuit</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+    <span class="p">):</span>
+        <span class="k">if</span> <span class="n">abstract_circuit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">abstract_circuit</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">abstract_circuit</span>
+
+        <span class="n">is_primary</span> <span class="o">=</span> <span class="n">circuit</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">abstract_circuit</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">abstract_circuit</span>
+        <span class="k">if</span> <span class="n">is_primary</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">RustFastCircuit</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_param_callables</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_current_angles</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="n">result</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">circuit</span>
+            <span class="k">if</span> <span class="n">circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">initialize_circuit</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">abstract_circuit</span><span class="o">.</span><span class="n">gates</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_compile_single_gate</span><span class="p">(</span>
+                <span class="n">g</span><span class="p">,</span>
+                <span class="n">result</span><span class="p">,</span>
+                <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span>
+                <span class="n">rust_circuit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span> <span class="k">if</span> <span class="n">is_primary</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.update_variables">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.update_variables">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_variables</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">variables</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_current_angles</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_angle</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span> <span class="k">for</span> <span class="n">fn</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_param_callables</span>
+            <span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_circuit</span><span class="p">(</span>
+                <span class="n">abstract_circuit</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">abstract_circuit</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">variables</span>
+            <span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_angle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">param</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">param</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Basic</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span>
+                <span class="n">evaluate_sympy_with_lambdify</span><span class="p">(</span>
+                    <span class="n">param</span><span class="p">,</span>
+                    <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span>
+                    <span class="n">lambdify_backend</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">lambdify_backend</span><span class="p">,</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">param</span><span class="p">):</span>
+            <span class="n">raw</span> <span class="o">=</span> <span class="n">param</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Basic</span><span class="p">):</span>
+                <span class="k">return</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="n">evaluate_sympy_with_lambdify</span><span class="p">(</span>
+                        <span class="n">raw</span><span class="p">,</span>
+                        <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span>
+                        <span class="n">lambdify_backend</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">lambdify_backend</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">variables</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">:</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="n">variables</span><span class="p">[</span><span class="n">param</span><span class="p">]</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">sympy</span><span class="o">.</span><span class="n">Basic</span><span class="p">):</span>
+                <span class="k">return</span> <span class="nb">float</span><span class="p">(</span>
+                    <span class="n">evaluate_sympy_with_lambdify</span><span class="p">(</span>
+                        <span class="n">val</span><span class="p">,</span>
+                        <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span>
+                        <span class="n">lambdify_backend</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">lambdify_backend</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="p">)</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">param</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_register_angle</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">param</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">rust_circuit</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_angle</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">variables</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rust_circuit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">val</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="n">val</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_param_callables</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_param_callables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">param</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_current_angles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">val</span><span class="p">,</span> <span class="n">idx</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_mapped_targets</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit</span><span class="p">(</span><span class="n">t</span><span class="p">))</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">gate</span><span class="o">.</span><span class="n">target</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_mapped_controls</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gate</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">gate</span><span class="o">.</span><span class="n">is_controlled</span><span class="p">():</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="k">return</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit</span><span class="p">(</span><span class="n">c</span><span class="p">))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">gate</span><span class="o">.</span><span class="n">control</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_compile_single_gate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">gate</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rust_circuit</span><span class="o">=</span><span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">QubitExcitationImpl</span><span class="p">):</span>
+            <span class="n">compiled</span> <span class="o">=</span> <span class="n">gate</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">exponential_pauli</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">sub</span> <span class="ow">in</span> <span class="n">compiled</span><span class="o">.</span><span class="n">abstract_circuit</span><span class="o">.</span><span class="n">gates</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_compile_single_gate</span><span class="p">(</span>
+                    <span class="n">sub</span><span class="p">,</span> <span class="n">circuit</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span> <span class="n">rust_circuit</span><span class="o">=</span><span class="n">rust_circuit</span>
+                <span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="n">controls</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mapped_controls</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">ExponentialPauliGateImpl</span><span class="p">):</span>
+            <span class="n">angle</span><span class="p">,</span> <span class="n">param_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_register_angle</span><span class="p">(</span>
+                <span class="n">gate</span><span class="o">.</span><span class="n">parameter</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">rust_circuit</span>
+            <span class="p">)</span>
+            <span class="n">paulis</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit</span><span class="p">(</span><span class="n">q</span><span class="p">)),</span> <span class="nb">str</span><span class="p">(</span><span class="n">op</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+                <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">gate</span><span class="o">.</span><span class="n">paulistring</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="n">rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">rust_circuit</span><span class="o">.</span><span class="n">add_exp_pauli</span><span class="p">(</span><span class="n">paulis</span><span class="p">,</span> <span class="n">controls</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">param_idx</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"exp_pauli"</span><span class="p">,</span>
+                    <span class="s2">"paulis"</span><span class="p">:</span> <span class="n">paulis</span><span class="p">,</span>
+                    <span class="s2">"angle"</span><span class="p">:</span> <span class="n">angle</span><span class="p">,</span>
+                    <span class="s2">"controls"</span><span class="p">:</span> <span class="n">controls</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="n">targets</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mapped_targets</span><span class="p">(</span><span class="n">gate</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">RotationGateImpl</span><span class="p">):</span>
+            <span class="n">angle</span><span class="p">,</span> <span class="n">param_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_register_angle</span><span class="p">(</span>
+                <span class="n">gate</span><span class="o">.</span><span class="n">parameter</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">rust_circuit</span>
+            <span class="p">)</span>
+            <span class="n">axis_upper</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">gate</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">rust_circuit</span><span class="o">.</span><span class="n">add_rotation</span><span class="p">(</span>
+                    <span class="n">axis_upper</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">controls</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">param_idx</span>
+                <span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"rotation"</span><span class="p">,</span>
+                    <span class="s2">"axis"</span><span class="p">:</span> <span class="n">axis_upper</span><span class="p">,</span>
+                    <span class="s2">"angle"</span><span class="p">:</span> <span class="n">angle</span><span class="p">,</span>
+                    <span class="s2">"targets"</span><span class="p">:</span> <span class="n">targets</span><span class="p">,</span>
+                    <span class="s2">"controls"</span><span class="p">:</span> <span class="n">controls</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">PhaseGateImpl</span><span class="p">):</span>
+            <span class="n">angle</span><span class="p">,</span> <span class="n">param_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_register_angle</span><span class="p">(</span>
+                <span class="n">gate</span><span class="o">.</span><span class="n">parameter</span><span class="p">,</span> <span class="n">variables</span><span class="p">,</span> <span class="n">rust_circuit</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">rust_circuit</span><span class="o">.</span><span class="n">add_rotation</span><span class="p">(</span><span class="s2">"PHASE"</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">controls</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">param_idx</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"rotation"</span><span class="p">,</span>
+                    <span class="s2">"axis"</span><span class="p">:</span> <span class="s2">"PHASE"</span><span class="p">,</span>
+                    <span class="s2">"angle"</span><span class="p">:</span> <span class="n">angle</span><span class="p">,</span>
+                    <span class="s2">"targets"</span><span class="p">:</span> <span class="n">targets</span><span class="p">,</span>
+                    <span class="s2">"controls"</span><span class="p">:</span> <span class="n">controls</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+            <span class="k">return</span>
+
+        <span class="n">name_upper</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">gate</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">name_upper</span> <span class="o">==</span> <span class="s2">"SWAP"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">targets</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="n">rust_circuit</span><span class="o">.</span><span class="n">add_swap</span><span class="p">(</span><span class="n">targets</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">targets</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">controls</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"swap"</span><span class="p">,</span>
+                    <span class="s2">"targets"</span><span class="p">:</span> <span class="n">targets</span><span class="p">,</span>
+                    <span class="s2">"controls"</span><span class="p">:</span> <span class="n">controls</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">rust_circuit</span><span class="o">.</span><span class="n">add_basic</span><span class="p">(</span><span class="n">name_upper</span><span class="p">,</span> <span class="n">targets</span><span class="p">,</span> <span class="n">controls</span><span class="p">)</span>
+            <span class="n">circuit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"basic"</span><span class="p">,</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="n">name_upper</span><span class="p">,</span>
+                    <span class="s2">"targets"</span><span class="p">:</span> <span class="n">targets</span><span class="p">,</span>
+                    <span class="s2">"controls"</span><span class="p">:</span> <span class="n">controls</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+
+<div class="viewcode-block" id="BackendCircuitSignals.add_basic_gate">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.add_basic_gate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_basic_gate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gate</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_compile_single_gate</span><span class="p">(</span>
+            <span class="n">gate</span><span class="p">,</span> <span class="n">circuit</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"variables"</span><span class="p">,</span> <span class="p">{}),</span> <span class="n">rust_circuit</span><span class="o">=</span><span class="kc">None</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.add_parametrized_gate">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.add_parametrized_gate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_parametrized_gate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gate</span><span class="p">,</span> <span class="n">circuit</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_compile_single_gate</span><span class="p">(</span>
+            <span class="n">gate</span><span class="p">,</span> <span class="n">circuit</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"variables"</span><span class="p">,</span> <span class="p">{}),</span> <span class="n">rust_circuit</span><span class="o">=</span><span class="kc">None</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.add_measurement">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.add_measurement">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_measurement</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">circuit</span><span class="p">,</span> <span class="n">target_qubits</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">measurements</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">target_qubits</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">circuit</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_initial_state_re_im</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">initial_state</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+        <span class="n">dim</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">initial_state</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">):</span>
+            <span class="n">arr</span> <span class="o">=</span> <span class="n">initial_state</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">out_numbering</span><span class="o">=</span><span class="n">BitNumbering</span><span class="o">.</span><span class="n">MSB</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">[(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">c</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">c</span><span class="p">)))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">arr</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">initial_state</span><span class="p">,</span> <span class="n">BitString</span><span class="p">):</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">reverse_int_bits</span><span class="p">(</span><span class="n">initial_state</span><span class="o">.</span><span class="n">integer</span><span class="p">,</span> <span class="n">initial_state</span><span class="o">.</span><span class="n">nbits</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">initial_state</span><span class="o">.</span><span class="n">numbering</span> <span class="o">!=</span> <span class="n">BitNumbering</span><span class="o">.</span><span class="n">MSB</span>
+                <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">initial_state</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">initial_state</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">idx</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="n">init</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)]</span> <span class="o">*</span> <span class="n">dim</span>
+        <span class="n">init</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">init</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_initial_state_fast</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">initial_state</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">initial_state</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">):</span>
+            <span class="n">arr</span> <span class="o">=</span> <span class="n">initial_state</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">out_numbering</span><span class="o">=</span><span class="n">BitNumbering</span><span class="o">.</span><span class="n">MSB</span><span class="p">)</span>
+            <span class="n">flat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ascontiguousarray</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="n">flat</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">initial_state</span><span class="p">,</span> <span class="n">BitString</span><span class="p">):</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">reverse_int_bits</span><span class="p">(</span><span class="n">initial_state</span><span class="o">.</span><span class="n">integer</span><span class="p">,</span> <span class="n">initial_state</span><span class="o">.</span><span class="n">nbits</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">initial_state</span><span class="o">.</span><span class="n">numbering</span> <span class="o">!=</span> <span class="n">BitNumbering</span><span class="o">.</span><span class="n">MSB</span>
+                <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">initial_state</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">idx</span><span class="p">),</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">initial_state</span><span class="p">),</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="BackendCircuitSignals.simulate_statevector_re_im">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.simulate_statevector_re_im">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">simulate_statevector_re_im</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial_state</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">circuit_override</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">update_variables</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">circuit_override</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">init_idx</span><span class="p">,</span> <span class="n">init_flat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_initial_state_fast</span><span class="p">(</span><span class="n">initial_state</span><span class="p">)</span>
+            <span class="n">flat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span><span class="o">.</span><span class="n">simulate_flat_f64</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_current_angles</span><span class="p">,</span> <span class="n">init_idx</span><span class="p">,</span> <span class="n">init_flat</span>
+            <span class="p">)</span>
+            <span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">it</span><span class="p">,</span> <span class="n">it</span><span class="p">))</span>
+        <span class="n">ops</span> <span class="o">=</span> <span class="n">circuit_override</span> <span class="k">if</span> <span class="n">circuit_override</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span>
+        <span class="n">init_re_im</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_initial_state_re_im</span><span class="p">(</span><span class="n">initial_state</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_simulate_circuit_msb</span><span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span>
+            <span class="n">ops</span><span class="p">,</span>
+            <span class="n">init_re_im</span> <span class="k">if</span> <span class="n">init_re_im</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.do_simulate">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.do_simulate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">do_simulate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variables</span><span class="p">,</span>
+        <span class="n">initial_state</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QubitWaveFunction</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">update_variables</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">init_idx</span><span class="p">,</span> <span class="n">init_flat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_resolve_initial_state_fast</span><span class="p">(</span><span class="n">initial_state</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span> <span class="o">&gt;</span> <span class="mi">20</span> <span class="ow">and</span> <span class="n">init_flat</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">sparse_triples</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span><span class="o">.</span><span class="n">simulate_sparse_plucker</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_current_angles</span><span class="p">,</span> <span class="n">init_idx</span>
+                <span class="p">)</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">sparse_triples</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">262144</span><span class="p">:</span>
+                    <span class="n">wfn</span> <span class="o">=</span> <span class="n">QubitWaveFunction</span><span class="p">(</span>
+                        <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span> <span class="n">numbering</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">numbering</span><span class="p">,</span> <span class="n">dense</span><span class="o">=</span><span class="kc">False</span>
+                    <span class="p">)</span>
+                    <span class="n">wfn</span><span class="o">.</span><span class="n">_state</span> <span class="o">=</span> <span class="p">{</span>
+                        <span class="nb">int</span><span class="p">(</span><span class="n">idx</span><span class="p">):</span> <span class="nb">complex</span><span class="p">(</span><span class="n">re</span><span class="p">,</span> <span class="n">im</span><span class="p">)</span> <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">re</span><span class="p">,</span> <span class="n">im</span> <span class="ow">in</span> <span class="n">sparse_triples</span>
+                    <span class="p">}</span>
+                    <span class="k">return</span> <span class="n">wfn</span>
+            <span class="n">flat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span><span class="o">.</span><span class="n">simulate_flat_f64</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_current_angles</span><span class="p">,</span> <span class="n">init_idx</span><span class="p">,</span> <span class="n">init_flat</span>
+            <span class="p">)</span>
+            <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex128</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+            <span class="k">return</span> <span class="n">QubitWaveFunction</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span>
+                <span class="n">array</span><span class="o">=</span><span class="n">arr</span><span class="p">,</span> <span class="n">numbering</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">numbering</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span>
+            <span class="p">)</span>
+        <span class="n">re_im</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">simulate_statevector_re_im</span><span class="p">(</span>
+            <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span> <span class="n">initial_state</span><span class="o">=</span><span class="n">initial_state</span>
+        <span class="p">)</span>
+        <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">complex</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">re_im</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">QubitWaveFunction</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">array</span><span class="o">=</span><span class="n">arr</span><span class="p">,</span> <span class="n">numbering</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">numbering</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.do_sample">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.do_sample">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">do_sample</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">samples</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">circuit</span><span class="p">,</span>
+        <span class="n">noise_model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial_state</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QubitWaveFunction</span><span class="p">:</span>
+        <span class="n">override</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">circuit</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span> <span class="k">else</span> <span class="n">circuit</span>
+        <span class="k">if</span> <span class="n">noise_model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">active_noise</span> <span class="o">=</span> <span class="n">noise_model</span> <span class="k">if</span> <span class="n">noise_model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise</span>
+            <span class="n">dm</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">do_simulate_density</span><span class="p">(</span>
+                <span class="n">variables</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"variables"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="n">initial_state</span><span class="o">=</span><span class="n">initial_state</span><span class="p">,</span>
+                <span class="n">noise_model</span><span class="o">=</span><span class="n">active_noise</span><span class="p">,</span>
+                <span class="n">circuit_override</span><span class="o">=</span><span class="n">override</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">diag_probs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">dm</span><span class="o">.</span><span class="n">get_density_as_array</span><span class="p">())),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+            <span class="n">msb_re_im</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">(</span>
+                    <span class="nb">float</span><span class="p">(</span>
+                        <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
+                            <span class="n">diag_probs</span><span class="p">[</span><span class="n">reverse_int_bits</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">))]</span>
+                        <span class="p">)</span>
+                    <span class="p">),</span>
+                    <span class="mf">0.0</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">)</span>
+            <span class="p">]</span>
+            <span class="n">sampled_pairs</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_sample_statevector_msb</span><span class="p">(</span>
+                <span class="n">msb_re_im</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">samples</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">re_im</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">simulate_statevector_re_im</span><span class="p">(</span>
+                <span class="n">variables</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"variables"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                <span class="n">initial_state</span><span class="o">=</span><span class="n">initial_state</span><span class="p">,</span>
+                <span class="n">circuit_override</span><span class="o">=</span><span class="n">override</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">sampled_pairs</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_sample_statevector_msb</span><span class="p">(</span>
+                <span class="n">re_im</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">samples</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="n">result</span> <span class="o">=</span> <span class="n">QubitWaveFunction</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">numbering</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">basis_idx</span><span class="p">,</span> <span class="n">count</span> <span class="ow">in</span> <span class="n">sampled_pairs</span><span class="p">:</span>
+            <span class="n">result</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">basis_idx</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">count</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">measurements</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">measurements</span><span class="p">)</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">:</span>
+            <span class="n">mapped_target</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit_map</span><span class="p">[</span><span class="n">q</span><span class="p">]</span><span class="o">.</span><span class="n">number</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">measurements</span><span class="p">]</span>
+            <span class="n">mapped_full</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit_map</span><span class="p">[</span><span class="n">q</span><span class="p">]</span><span class="o">.</span><span class="n">number</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">abstract_qubits</span><span class="p">]</span>
+            <span class="n">keymap</span> <span class="o">=</span> <span class="n">KeyMapRegisterToSubregister</span><span class="p">(</span>
+                <span class="n">subregister</span><span class="o">=</span><span class="n">mapped_target</span><span class="p">,</span> <span class="n">register</span><span class="o">=</span><span class="n">mapped_full</span>
+            <span class="p">)</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">QubitWaveFunction</span><span class="o">.</span><span class="n">from_wavefunction</span><span class="p">(</span>
+                <span class="n">result</span><span class="p">,</span> <span class="n">keymap</span><span class="p">,</span> <span class="n">n_qubits</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">measurements</span><span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">result</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.do_simulate_density">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.do_simulate_density">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">do_simulate_density</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial_state</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">noise_model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">circuit_override</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">mcweeny_passes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DensityMatrix</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">update_variables</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+        <span class="n">ops</span> <span class="o">=</span> <span class="n">circuit_override</span> <span class="k">if</span> <span class="n">circuit_override</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span>
+        <span class="n">active_noise</span> <span class="o">=</span> <span class="n">noise_model</span> <span class="k">if</span> <span class="n">noise_model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise</span>
+        <span class="n">noise_channels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">active_noise</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">active_noise</span><span class="p">,</span> <span class="s2">"noises"</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">active_noise</span><span class="o">.</span><span class="n">noises</span><span class="p">:</span>
+                <span class="n">prob</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">probs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">probs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+                <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">)):</span>
+                    <span class="n">noise_channels</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">q</span><span class="p">),</span> <span class="n">prob</span><span class="p">))</span>
+
+        <span class="n">passes</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">mcweeny_passes</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">mcweeny_passes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mcweeny_passes</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">rho_re_im</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_simulate_noisy_density_msb</span><span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span> <span class="n">ops</span><span class="p">,</span> <span class="n">noise_channels</span><span class="p">,</span> <span class="n">passes</span>
+        <span class="p">)</span>
+        <span class="n">dim</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">)</span>
+        <span class="n">rho_msb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="nb">complex</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">rho_re_im</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">complex</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span>
+            <span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">DensityMatrix</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span>
+            <span class="n">density_matrix</span><span class="o">=</span><span class="n">rho_msb</span><span class="p">,</span>
+            <span class="n">n_qubits</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span>
+            <span class="n">numbering</span><span class="o">=</span><span class="n">BitNumbering</span><span class="o">.</span><span class="n">MSB</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.analyze_grassmann_qci">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.analyze_grassmann_qci">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">analyze_grassmann_qci</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">initial_state</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">soft_evidence_q</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.80</span><span class="p">,</span>
+        <span class="n">prior_p</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.50</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Extracts the Complex Grassmannian Plücker $\\mathrm{Gr}_{\\mathbb{C}}(2,4)$,</span>
+<span class="sd">        Homogeneous Complex VRC, Madelung/Bohm quantum pressure, QCI spin mutual</span>
+<span class="sd">        information, and Quantum Jeffrey Plücker kinematic diagnostics in Rust.</span>
+<span class="sd">        """</span>
+        <span class="n">re_im</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">simulate_statevector_re_im</span><span class="p">(</span>
+            <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span> <span class="n">initial_state</span><span class="o">=</span><span class="n">initial_state</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span>
+            <span class="n">sna</span><span class="o">.</span><span class="n">py_analyze_grassmann_qci_state</span><span class="p">(</span>
+                <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span> <span class="n">re_im</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">soft_evidence_q</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">prior_p</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.add_nonlinear_kerr_gate">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.add_nonlinear_kerr_gate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_nonlinear_kerr_gate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">chi3</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Appends an intensity-dependent self-Kerr / Gross–Pitaevskii nonlinear optical</span>
+<span class="sd">        phase gate $\\psi_x \\leftarrow \\exp(-i \\chi^{(3)} |\\psi_x|^2)\\psi_x$.</span>
+<span class="sd">        """</span>
+        <span class="n">t_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit</span><span class="p">(</span><span class="n">target</span><span class="p">))</span> <span class="k">if</span> <span class="n">target</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">qubit_map</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span><span class="o">.</span><span class="n">add_nonlinear_kerr</span><span class="p">(</span><span class="n">t_idx</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">chi3</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"nonlinear_kerr"</span><span class="p">,</span>
+                <span class="s2">"target"</span><span class="p">:</span> <span class="n">t_idx</span><span class="p">,</span>
+                <span class="s2">"chi3"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">chi3</span><span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.add_rydberg_blockade_gate">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.add_rydberg_blockade_gate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_rydberg_blockade_gate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">targets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">phi2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">saturated</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Appends a multi-qubit / multi-polariton Rydberg blockade phase gate</span>
+<span class="sd">        (Drori et al., Science 2023/2024): applies $\\phi_{\\mathrm{sat}}^{(k)} = (k-1)\\phi_2$</span>
+<span class="sd">        when `saturated=True` ($\\mathrm{Gr}_{\\mathbb{C}}(k,n)$ blockade-saturated vortex regime)</span>
+<span class="sd">        or pairwise Kerr $\\binom{k}{2}\\phi_2$ when `saturated=False`.</span>
+<span class="sd">        """</span>
+        <span class="n">mapped</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit</span><span class="p">(</span><span class="n">t</span><span class="p">))</span> <span class="k">if</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">qubit_map</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">targets</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_rust_circuit</span><span class="o">.</span><span class="n">add_rydberg_blockade_phase</span><span class="p">(</span>
+                <span class="n">mapped</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">phi2</span><span class="p">),</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">saturated</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"rydberg_blockade"</span><span class="p">,</span>
+                <span class="s2">"targets"</span><span class="p">:</span> <span class="n">mapped</span><span class="p">,</span>
+                <span class="s2">"phi2"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">phi2</span><span class="p">),</span>
+                <span class="s2">"saturated"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">saturated</span><span class="p">),</span>
+            <span class="p">}</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendCircuitSignals.simulate_quantum_trajectories">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendCircuitSignals.simulate_quantum_trajectories">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">simulate_quantum_trajectories</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">hamiltonians</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">noise_model</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">n_trajectories</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
+        <span class="n">unraveling_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"quantum_jump"</span><span class="p">,</span>
+        <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Simulates an $N_{\\mathrm{traj}}$-trajectory Monte Carlo Wave Function (`MCWF`),</span>
+<span class="sd">        diffusive homodyne (`"homodyne_meridian"` / `"homodyne_equator"`), or bi-orthogonal</span>
+<span class="sd">        `"heterodyne"` ensemble in Rust, returning both unconditional ensemble expectations</span>
+<span class="sd">        and heralded zero-jump expectations (`quantumJumpHeraldedGateFidelity`).</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">update_variables</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+        <span class="n">active_noise</span> <span class="o">=</span> <span class="n">noise_model</span> <span class="k">if</span> <span class="n">noise_model</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise</span>
+        <span class="n">noise_channels</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">active_noise</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="n">noise_channels</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">q</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">active_noise</span>
+            <span class="p">]</span>
+        <span class="k">elif</span> <span class="n">active_noise</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">active_noise</span><span class="p">,</span> <span class="s2">"noises"</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">active_noise</span><span class="o">.</span><span class="n">noises</span><span class="p">:</span>
+                <span class="n">prob</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">probs</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">probs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
+                <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">)):</span>
+                    <span class="n">noise_channels</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">str</span><span class="p">(</span><span class="n">n</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">q</span><span class="p">),</span> <span class="n">prob</span><span class="p">))</span>
+
+        <span class="n">raw_hams</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">if</span> <span class="n">hamiltonians</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">ham_iter</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">hamiltonians</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">hamiltonians</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span>
+                <span class="k">else</span> <span class="p">[</span><span class="n">hamiltonians</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="k">for</span> <span class="n">H</span> <span class="ow">in</span> <span class="n">ham_iter</span><span class="p">:</span>
+                <span class="n">terms</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">ps</span> <span class="ow">in</span> <span class="n">H</span><span class="o">.</span><span class="n">paulistrings</span><span class="p">:</span>
+                    <span class="n">coeff</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">ps</span><span class="o">.</span><span class="n">coeff</span><span class="p">)</span>
+                    <span class="n">ops</span> <span class="o">=</span> <span class="p">[</span>
+                        <span class="p">(</span>
+                            <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">qubit</span><span class="p">(</span><span class="n">q</span><span class="p">))</span> <span class="k">if</span> <span class="n">q</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">qubit_map</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">q</span><span class="p">),</span>
+                            <span class="nb">str</span><span class="p">(</span><span class="n">op</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">(),</span>
+                        <span class="p">)</span>
+                        <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">ps</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                    <span class="p">]</span>
+                    <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">coeff</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">coeff</span><span class="p">)),</span> <span class="n">ops</span><span class="p">))</span>
+                <span class="n">raw_hams</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">terms</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">raw_hams</span><span class="o">.</span><span class="n">append</span><span class="p">([(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">)])])</span>
+
+        <span class="n">use_seed</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span> <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span>
+            <span class="n">sna</span><span class="o">.</span><span class="n">py_simulate_quantum_trajectories_mcwf_msb</span><span class="p">(</span>
+                <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">circuit</span><span class="p">,</span>
+                <span class="n">noise_channels</span><span class="p">,</span>
+                <span class="n">raw_hams</span><span class="p">,</span>
+                <span class="nb">int</span><span class="p">(</span><span class="n">n_trajectories</span><span class="p">),</span>
+                <span class="nb">str</span><span class="p">(</span><span class="n">unraveling_mode</span><span class="p">),</span>
+                <span class="n">use_seed</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="BackendExpectationValueSignals">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendExpectationValueSignals">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BackendExpectationValueSignals</span><span class="p">(</span><span class="n">BackendExpectationValue</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Rayon-parallelized Rust/PyO3 ExpectationValue evaluator for Tequila.</span>
+<span class="sd">    """</span>
+
+    <span class="n">BackendCircuitType</span> <span class="o">=</span> <span class="n">BackendCircuitSignals</span>
+    <span class="n">use_mapping</span> <span class="o">=</span> <span class="kc">True</span>
+
+<div class="viewcode-block" id="BackendExpectationValueSignals.initialize_hamiltonian">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendExpectationValueSignals.initialize_hamiltonian">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize_hamiltonian</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hamiltonians</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+        <span class="n">converted</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">raw_hams</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">H</span> <span class="ow">in</span> <span class="n">hamiltonians</span><span class="p">:</span>
+            <span class="n">terms</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">ps</span> <span class="ow">in</span> <span class="n">H</span><span class="o">.</span><span class="n">paulistrings</span><span class="p">:</span>
+                <span class="n">coeff</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">ps</span><span class="o">.</span><span class="n">coeff</span><span class="p">)</span>
+                <span class="n">ops</span> <span class="o">=</span> <span class="p">[</span>
+                    <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">qubit</span><span class="p">(</span><span class="n">q</span><span class="p">)),</span> <span class="nb">str</span><span class="p">(</span><span class="n">op</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span> <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">ps</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+                <span class="p">]</span>
+                <span class="n">terms</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">coeff</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">coeff</span><span class="p">)),</span> <span class="n">ops</span><span class="p">))</span>
+            <span class="n">converted</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">H</span><span class="p">,</span> <span class="n">terms</span><span class="p">))</span>
+            <span class="n">raw_hams</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">terms</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rust_ham_set</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">RustFastHamiltonianSet</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span> <span class="n">raw_hams</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">converted</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendExpectationValueSignals.simulate">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendExpectationValueSignals.simulate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variables</span><span class="p">,</span>
+        <span class="n">initial_state</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">update_variables</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">_rust_circuit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_rust_ham_set"</span><span class="p">):</span>
+            <span class="n">init_idx</span><span class="p">,</span> <span class="n">init_flat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">_resolve_initial_state_fast</span><span class="p">(</span><span class="n">initial_state</span><span class="p">)</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">_rust_circuit</span><span class="o">.</span><span class="n">expectation_compiled</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">_current_angles</span><span class="p">,</span>
+                <span class="n">init_idx</span><span class="p">,</span>
+                <span class="n">init_flat</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_rust_ham_set</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">vals</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+        <span class="n">ket_re_im</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">simulate_statevector_re_im</span><span class="p">(</span>
+            <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span> <span class="n">initial_state</span><span class="o">=</span><span class="n">initial_state</span>
+        <span class="p">)</span>
+        <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">_H_orig</span><span class="p">,</span> <span class="n">rust_terms</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="p">:</span>
+            <span class="n">re_val</span><span class="p">,</span> <span class="n">_im_val</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_expectation_pauli_hamiltonian_msb</span><span class="p">(</span>
+                <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span> <span class="n">ket_re_im</span><span class="p">,</span> <span class="n">ket_re_im</span><span class="p">,</span> <span class="n">rust_terms</span>
+            <span class="p">)</span>
+            <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">re_val</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">results</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="BackendExpectationValueSignals.compute_natural_gradient">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendExpectationValueSignals.compute_natural_gradient">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_natural_gradient</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variables</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">ham_idx</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="n">eps_nodal</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-3</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Computes the exact parameter-shift Euclidean gradient $\\partial_\\mu E$,</span>
+<span class="sd">        diagonal Fubini–Study metric $g_{\\mu\\mu}^{\\mathrm{FS}}$, Quantum Fisher Information</span>
+<span class="sd">        Metric $F_{\\mu\\mu} = 4\\,g_{\\mu\\mu}^{\\mathrm{FS}}$, and Kähler-regularized</span>
+<span class="sd">        Quantum Natural Gradient (`QNG`) step $\\Delta\\theta_\\mu^{\\mathrm{QNG}}$ in Rust.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">update_variables</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">_rust_circuit</span><span class="o">.</span><span class="n">natural_gradient_compiled</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">U</span><span class="o">.</span><span class="n">_current_angles</span><span class="p">,</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_rust_ham_set</span><span class="p">,</span>
+                <span class="nb">int</span><span class="p">(</span><span class="n">ham_idx</span><span class="p">),</span>
+                <span class="nb">float</span><span class="p">(</span><span class="n">eps_nodal</span><span class="p">),</span>
+            <span class="p">)</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="BackendBraKetSignals">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendBraKetSignals">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BackendBraKetSignals</span><span class="p">(</span><span class="n">BackendBraKet</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Native Rust/PyO3 BraKet overlap `&lt;bra | ket&gt;` and transition element `&lt;bra | O | ket&gt;` evaluator.</span>
+<span class="sd">    """</span>
+
+    <span class="n">BackendCircuitType</span> <span class="o">=</span> <span class="n">BackendCircuitSignals</span>
+
+<div class="viewcode-block" id="BackendBraKetSignals.simulate">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.BackendBraKetSignals.simulate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">variables</span><span class="p">,</span>
+        <span class="n">initial_state</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">QubitWaveFunction</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">args</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">complex</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">update_variables</span><span class="p">(</span><span class="n">variables</span><span class="p">)</span>
+        <span class="n">ket_re_im</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">U_ket</span><span class="o">.</span><span class="n">simulate_statevector_re_im</span><span class="p">(</span>
+            <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span> <span class="n">initial_state</span><span class="o">=</span><span class="n">initial_state</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">U_bra</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">U_ket</span><span class="p">:</span>
+            <span class="n">bra_re_im</span> <span class="o">=</span> <span class="n">ket_re_im</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">bra_re_im</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">U_bra</span><span class="o">.</span><span class="n">simulate_statevector_re_im</span><span class="p">(</span>
+                <span class="n">variables</span><span class="o">=</span><span class="n">variables</span><span class="p">,</span> <span class="n">initial_state</span><span class="o">=</span><span class="n">initial_state</span>
+            <span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">operator</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">re_val</span><span class="p">,</span> <span class="n">im_val</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_expectation_pauli_hamiltonian_msb</span><span class="p">(</span>
+                <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span>
+                <span class="n">bra_re_im</span><span class="p">,</span>
+                <span class="n">ket_re_im</span><span class="p">,</span>
+                <span class="p">[(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">[])],</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="nb">complex</span><span class="p">(</span><span class="n">re_val</span><span class="p">,</span> <span class="n">im_val</span><span class="p">)</span>
+
+        <span class="n">rust_terms</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">ps</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">operator</span><span class="o">.</span><span class="n">paulistrings</span><span class="p">:</span>
+            <span class="n">coeff</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">ps</span><span class="o">.</span><span class="n">coeff</span><span class="p">)</span>
+            <span class="n">ops</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">U_ket</span><span class="o">.</span><span class="n">qubit</span><span class="p">(</span><span class="n">q</span><span class="p">)),</span> <span class="nb">str</span><span class="p">(</span><span class="n">op</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span> <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="n">op</span> <span class="ow">in</span> <span class="n">ps</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+            <span class="p">]</span>
+            <span class="n">rust_terms</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">real</span><span class="p">(</span><span class="n">coeff</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">coeff</span><span class="p">)),</span> <span class="n">ops</span><span class="p">))</span>
+
+        <span class="n">re_val</span><span class="p">,</span> <span class="n">im_val</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_expectation_pauli_hamiltonian_msb</span><span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_qubits</span><span class="p">),</span> <span class="n">bra_re_im</span><span class="p">,</span> <span class="n">ket_re_im</span><span class="p">,</span> <span class="n">rust_terms</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="nb">complex</span><span class="p">(</span><span class="n">re_val</span><span class="p">,</span> <span class="n">im_val</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="ensure_tequila_signals_backend_registered">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.ensure_tequila_signals_backend_registered">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ensure_tequila_signals_backend_registered</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Ensures that the Rust/PyO3 `signals` and `grassmann` backends are registered</span>
+<span class="sd">    in `tequila.simulators.simulator_api` for wavefunction simulation, shot sampling,</span>
+<span class="sd">    noisy sampling, and density-matrix simulation.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"grassmann"</span><span class="p">,</span> <span class="s2">"signals"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">simulator_api</span><span class="o">.</span><span class="n">SUPPORTED_BACKENDS</span><span class="p">:</span>
+            <span class="n">simulator_api</span><span class="o">.</span><span class="n">SUPPORTED_BACKENDS</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">simulator_api</span><span class="o">.</span><span class="n">SUPPORTED_BACKENDS</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">simulator_api</span><span class="o">.</span><span class="n">SUPPORTED_DENSITY_BACKENDS</span><span class="p">:</span>
+            <span class="n">simulator_api</span><span class="o">.</span><span class="n">SUPPORTED_DENSITY_BACKENDS</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">simulator_api</span><span class="o">.</span><span class="n">SUPPORTED_DENSITY_BACKENDS</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">simulator_api</span><span class="o">.</span><span class="n">SUPPORTED_NOISE_BACKENDS</span><span class="p">:</span>
+            <span class="n">simulator_api</span><span class="o">.</span><span class="n">SUPPORTED_NOISE_BACKENDS</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">simulator_api</span><span class="o">.</span><span class="n">SUPPORTED_NOISE_BACKENDS</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">btypes</span> <span class="o">=</span> <span class="n">BackendTypes</span><span class="p">(</span>
+            <span class="n">CircType</span><span class="o">=</span><span class="n">BackendCircuitSignals</span><span class="p">,</span>
+            <span class="n">ExpValueType</span><span class="o">=</span><span class="n">BackendExpectationValueSignals</span><span class="p">,</span>
+            <span class="n">BraKetType</span><span class="o">=</span><span class="n">BackendBraKetSignals</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">simulator_api</span><span class="o">.</span><span class="n">INSTALLED_SIMULATORS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">btypes</span>
+        <span class="n">simulator_api</span><span class="o">.</span><span class="n">INSTALLED_SAMPLERS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">btypes</span>
+        <span class="n">simulator_api</span><span class="o">.</span><span class="n">INSTALLED_NOISE_SAMPLERS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">btypes</span>
+        <span class="n">simulator_api</span><span class="o">.</span><span class="n">INSTALLED_BACKENDS</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="o">**</span><span class="n">simulator_api</span><span class="o">.</span><span class="n">INSTALLED_SIMULATORS</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">simulator_api</span><span class="o">.</span><span class="n">INSTALLED_SAMPLERS</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">simulator_api</span><span class="o">.</span><span class="n">INSTALLED_SIMULATORS</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
+
+
+
+<div class="viewcode-block" id="SignalsTequilaGrassmannSimulator">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.SignalsTequilaGrassmannSimulator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SignalsTequilaGrassmannSimulator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    High-level interface to the Rust/PyO3 (`signals_numerical_adapter`) Grassmannian,</span>
+<span class="sd">    Plabic VRC, Madelung/DDF, and Quantum Causal Inference backend for Tequila.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="SignalsTequilaGrassmannSimulator.simulate_plucker_hcb_wavefunction">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.SignalsTequilaGrassmannSimulator.simulate_plucker_hcb_wavefunction">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">simulate_plucker_hcb_wavefunction</span><span class="p">(</span>
+        <span class="n">n_occ</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">n_orb</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">rotations</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]],</span>
+        <span class="n">fermionic_jw_sign</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">QubitWaveFunction</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Evolves a particle-number-conserving $k$-pair / $k$-fermion state on</span>
+<span class="sd">        $\\mathrm{Gr}_{\\mathbb{C}}(n_{\\mathrm{occ}}, n_{\\mathrm{orb}})$ in Rust and returns</span>
+<span class="sd">        a Tequila `QubitWaveFunction` populated on the $\\binom{n_{\\mathrm{orb}}}{n_{\\mathrm{occ}}}$</span>
+<span class="sd">        Plücker basis states. When `fermionic_jw_sign=True`, evaluates the antisymmetric</span>
+<span class="sd">        Cauchy–Binet Slater determinant $\\det C[:, I]$; when `False`, evaluates the</span>
+<span class="sd">        symmetric Hard-Core Boson permanent $\\operatorname{perm} C[:, I]$.</span>
+<span class="sd">        """</span>
+        <span class="n">sparse_amps</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_simulate_grassmann_plucker_hcb</span><span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">n_occ</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_orb</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">rotations</span><span class="p">),</span> <span class="nb">bool</span><span class="p">(</span><span class="n">fermionic_jw_sign</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">wfn</span> <span class="o">=</span> <span class="n">QubitWaveFunction</span><span class="p">(</span><span class="n">n_qubits</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">n_orb</span><span class="p">),</span> <span class="n">numbering</span><span class="o">=</span><span class="n">BitNumbering</span><span class="o">.</span><span class="n">MSB</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">basis_idx</span><span class="p">,</span> <span class="n">re_val</span><span class="p">,</span> <span class="n">im_val</span> <span class="ow">in</span> <span class="n">sparse_amps</span><span class="p">:</span>
+            <span class="n">wfn</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">basis_idx</span><span class="p">)]</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">re_val</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">im_val</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">wfn</span></div>
+
+
+<div class="viewcode-block" id="SignalsTequilaGrassmannSimulator.evaluate_vqe_mra_pno_surrogate">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.SignalsTequilaGrassmannSimulator.evaluate_vqe_mra_pno_surrogate">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">evaluate_vqe_mra_pno_surrogate</span><span class="p">(</span>
+        <span class="n">h_tensor</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">g_tensor</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">pairinfo</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]],</span>
+        <span class="n">occinfo</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span>
+        <span class="n">nuclear_repulsion</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">datadir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">=</span> <span class="s2">".tmp/tequila_signals_vqe"</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"beh2_signals"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Runs an end-to-end MADNESS MRA-PNO surrogate + Tequila `HCB-SPA` circuit</span>
+<span class="sd">        simulation and VQE energy evaluation using the Rust/PyO3 `signals` backend.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sustainablefactory.qci_grassmannian_dft</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+            <span class="n">MadnessTequilaVRCQuantumChemistryEngine</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">ensure_tequila_signals_backend_registered</span><span class="p">()</span>
+        <span class="n">MadnessTequilaVRCQuantumChemistryEngine</span><span class="o">.</span><span class="n">export_and_load_madness_tequila_surrogate</span><span class="p">(</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">datadir</span><span class="o">=</span><span class="n">datadir</span><span class="p">,</span>
+            <span class="n">h_tensor</span><span class="o">=</span><span class="n">h_tensor</span><span class="p">,</span>
+            <span class="n">g_tensor</span><span class="o">=</span><span class="n">g_tensor</span><span class="p">,</span>
+            <span class="n">nuclear_repulsion</span><span class="o">=</span><span class="n">nuclear_repulsion</span><span class="p">,</span>
+            <span class="n">pairinfo</span><span class="o">=</span><span class="n">pairinfo</span><span class="p">,</span>
+            <span class="n">occinfo</span><span class="o">=</span><span class="n">occinfo</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">mol</span> <span class="o">=</span> <span class="n">tq</span><span class="o">.</span><span class="n">Molecule</span><span class="p">(</span>
+            <span class="n">geometry</span><span class="o">=</span><span class="s2">"Be 0.0 0.0 0.0</span><span class="se">\n</span><span class="s2">H 0.0 0.0 1.33</span><span class="se">\n</span><span class="s2">H 0.0 0.0 -1.33"</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">datadir</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">datadir</span><span class="p">),</span>
+            <span class="n">n_pno</span><span class="o">=</span><span class="s2">"read"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">H_hcb</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">make_hardcore_boson_hamiltonian</span><span class="p">()</span>
+        <span class="n">U_spa</span> <span class="o">=</span> <span class="n">mol</span><span class="o">.</span><span class="n">make_spa_ansatz</span><span class="p">(</span><span class="n">hcb</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">E_obj</span> <span class="o">=</span> <span class="n">tq</span><span class="o">.</span><span class="n">ExpectationValue</span><span class="p">(</span><span class="n">H</span><span class="o">=</span><span class="n">H_hcb</span><span class="p">,</span> <span class="n">U</span><span class="o">=</span><span class="n">U_spa</span><span class="p">)</span>
+
+        <span class="n">vars_zero</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">E_obj</span><span class="o">.</span><span class="n">extract_variables</span><span class="p">()}</span>
+        <span class="n">vars_corr</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="mf">0.25</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">E_obj</span><span class="o">.</span><span class="n">extract_variables</span><span class="p">()}</span>
+
+        <span class="n">e_hf_signals</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tq</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">E_obj</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">vars_zero</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"signals"</span><span class="p">))</span>
+        <span class="n">e_hf_symbolic</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+            <span class="n">tq</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">E_obj</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">vars_zero</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"symbolic"</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">e_corr_signals</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+            <span class="n">tq</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">E_obj</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">vars_corr</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"signals"</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">e_corr_symbolic</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+            <span class="n">tq</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">E_obj</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">vars_corr</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"symbolic"</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="n">compiled_u</span> <span class="o">=</span> <span class="n">tq</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">U_spa</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="n">vars_corr</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"signals"</span><span class="p">)</span>
+        <span class="n">diagnostics</span> <span class="o">=</span> <span class="n">compiled_u</span><span class="o">.</span><span class="n">analyze_grassmann_qci</span><span class="p">(</span><span class="n">variables</span><span class="o">=</span><span class="n">vars_corr</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"e_hf_signals"</span><span class="p">:</span> <span class="n">e_hf_signals</span><span class="p">,</span>
+            <span class="s2">"e_hf_symbolic"</span><span class="p">:</span> <span class="n">e_hf_symbolic</span><span class="p">,</span>
+            <span class="s2">"e_corr_signals"</span><span class="p">:</span> <span class="n">e_corr_signals</span><span class="p">,</span>
+            <span class="s2">"e_corr_symbolic"</span><span class="p">:</span> <span class="n">e_corr_symbolic</span><span class="p">,</span>
+            <span class="s2">"hf_abs_diff"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">e_hf_signals</span> <span class="o">-</span> <span class="n">e_hf_symbolic</span><span class="p">),</span>
+            <span class="s2">"corr_abs_diff"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">e_corr_signals</span> <span class="o">-</span> <span class="n">e_corr_symbolic</span><span class="p">),</span>
+            <span class="s2">"diagnostics"</span><span class="p">:</span> <span class="n">diagnostics</span><span class="p">,</span>
+        <span class="p">}</span></div>
+</div>
+
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">tequila.simulators.simulator_signals</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>  <span class="c1"># noqa: E402</span>
+    <span class="n">DEFAULT_CHEMISTRY_CONFIGS</span><span class="p">,</span>
+    <span class="n">DEFAULT_DENSE_CONFIGS</span><span class="p">,</span>
+    <span class="n">DEFAULT_MEMORY_WALL_QUBITS</span><span class="p">,</span>
+    <span class="n">QUICK_CHEMISTRY_CONFIGS</span><span class="p">,</span>
+    <span class="n">QUICK_DENSE_CONFIGS</span><span class="p">,</span>
+    <span class="n">QUICK_MEMORY_WALL_QUBITS</span><span class="p">,</span>
+    <span class="n">benchmark_dense_expectation_scaling</span><span class="p">,</span>
+    <span class="n">benchmark_dense_memory_wall_limit</span><span class="p">,</span>
+    <span class="n">benchmark_grassmann_plucker_permanent_vs_determinant</span><span class="p">,</span>
+    <span class="n">benchmark_plucker_hcb_chemistry_scaling</span><span class="p">,</span>
+    <span class="n">benchmark_vqe_optimization_and_wavefunction</span><span class="p">,</span>
+    <span class="n">build_arg_parser</span><span class="p">,</span>
+    <span class="n">build_dense_benchmark_circuit_and_hamiltonian</span><span class="p">,</span>
+    <span class="n">build_plucker_hcb_chemistry_circuit_and_hamiltonian</span><span class="p">,</span>
+    <span class="n">configure_logging</span><span class="p">,</span>
+    <span class="n">format_benchmark_markdown_tables</span><span class="p">,</span>
+    <span class="n">logger</span><span class="p">,</span>
+    <span class="n">main</span> <span class="k">as</span> <span class="n">_tequila_signals_main</span><span class="p">,</span>
+    <span class="n">run_all_benchmarks</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="main">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.tequila_signals_backend.main">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    CLI entry point for `python -m sustainablefactory.tequila_signals_backend`</span>
+<span class="sd">    and `python -m tequila.simulators.simulator_signals`.</span>
+<span class="sd">    """</span>
+    <span class="n">ensure_tequila_signals_backend_registered</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">_tequila_signals_main</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span></div>
+
+
+
+<span class="n">SignalsTequilaGrassmannSimulator</span><span class="o">.</span><span class="n">benchmark_dense_expectation_scaling</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span>
+    <span class="n">benchmark_dense_expectation_scaling</span>
+<span class="p">)</span>
+<span class="n">SignalsTequilaGrassmannSimulator</span><span class="o">.</span><span class="n">benchmark_dense_memory_wall_limit</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span>
+    <span class="n">benchmark_dense_memory_wall_limit</span>
+<span class="p">)</span>
+<span class="n">SignalsTequilaGrassmannSimulator</span><span class="o">.</span><span class="n">benchmark_plucker_hcb_chemistry_scaling</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span>
+    <span class="n">benchmark_plucker_hcb_chemistry_scaling</span>
+<span class="p">)</span>
+<span class="n">SignalsTequilaGrassmannSimulator</span><span class="o">.</span><span class="n">benchmark_vqe_optimization_and_wavefunction</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="nb">staticmethod</span><span class="p">(</span><span class="n">benchmark_vqe_optimization_and_wavefunction</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">SignalsTequilaGrassmannSimulator</span><span class="o">.</span><span class="n">benchmark_grassmann_plucker_permanent_vs_determinant</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="nb">staticmethod</span><span class="p">(</span><span class="n">benchmark_grassmann_plucker_permanent_vs_determinant</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">SignalsTequilaGrassmannSimulator</span><span class="o">.</span><span class="n">run_all_benchmarks</span> <span class="o">=</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">run_all_benchmarks</span><span class="p">)</span>
+
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"BackendBraKetSignals"</span><span class="p">,</span>
+    <span class="s2">"BackendCircuitSignals"</span><span class="p">,</span>
+    <span class="s2">"BackendCircuitSymbolic"</span><span class="p">,</span>
+    <span class="s2">"BackendExpectationValueSignals"</span><span class="p">,</span>
+    <span class="s2">"DEFAULT_CHEMISTRY_CONFIGS"</span><span class="p">,</span>
+    <span class="s2">"DEFAULT_DENSE_CONFIGS"</span><span class="p">,</span>
+    <span class="s2">"DEFAULT_LAMBDIFY_BACKEND"</span><span class="p">,</span>
+    <span class="s2">"DEFAULT_MEMORY_WALL_QUBITS"</span><span class="p">,</span>
+    <span class="s2">"QUICK_CHEMISTRY_CONFIGS"</span><span class="p">,</span>
+    <span class="s2">"QUICK_DENSE_CONFIGS"</span><span class="p">,</span>
+    <span class="s2">"QUICK_MEMORY_WALL_QUBITS"</span><span class="p">,</span>
+    <span class="s2">"SignalsTequilaGrassmannSimulator"</span><span class="p">,</span>
+    <span class="s2">"TequilaSignalsException"</span><span class="p">,</span>
+    <span class="s2">"benchmark_dense_expectation_scaling"</span><span class="p">,</span>
+    <span class="s2">"benchmark_dense_memory_wall_limit"</span><span class="p">,</span>
+    <span class="s2">"benchmark_grassmann_plucker_permanent_vs_determinant"</span><span class="p">,</span>
+    <span class="s2">"benchmark_plucker_hcb_chemistry_scaling"</span><span class="p">,</span>
+    <span class="s2">"benchmark_vqe_optimization_and_wavefunction"</span><span class="p">,</span>
+    <span class="s2">"build_arg_parser"</span><span class="p">,</span>
+    <span class="s2">"build_dense_benchmark_circuit_and_hamiltonian"</span><span class="p">,</span>
+    <span class="s2">"build_plucker_hcb_chemistry_circuit_and_hamiltonian"</span><span class="p">,</span>
+    <span class="s2">"configure_logging"</span><span class="p">,</span>
+    <span class="s2">"ensure_tequila_signals_backend_registered"</span><span class="p">,</span>
+    <span class="s2">"evaluate_sympy_with_lambdify"</span><span class="p">,</span>
+    <span class="s2">"format_benchmark_markdown_tables"</span><span class="p">,</span>
+    <span class="s2">"get_lambdified_gate_factors"</span><span class="p">,</span>
+    <span class="s2">"logger"</span><span class="p">,</span>
+    <span class="s2">"main"</span><span class="p">,</span>
+    <span class="s2">"run_all_benchmarks"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</pre></div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="../../index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="../../py-modindex.html" title="Python Module Index" >modules</a></li>
+        <li><a href="../../genindex.html" title="General Index" >index</a></li>
+        <li><a href="../index.html" >Module code</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

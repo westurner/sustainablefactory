@@ -3225,4 +3225,111 @@ theorem lhat_v3_v4_v5_critique_closure_identities
     solitonFullAdder_correct a b cin,
     hlif.1, hlif.2⟩
 
+/-! ## Standard Model-Telemetry Diagnostics & Regularized BBM–Boussinesq Symmetry -/
+
+/-- Dispersion relation squared $\omega^2(k) = \frac{c_0^2 k^2}{(1 + \mu k^2)^2}$ of the
+    Hamiltonian regularized BBM–Boussinesq solver using symmetric positive-definite smoothing
+    $K = (1 - \mu \partial_{xx})^{-1}$. Strictly nonnegative and uniformly bounded for all $k$. -/
+@[blueprint "def:signals-solitonbus-bbm-dispersion-freq-sq"
+  (title := "Regularized BBM-Boussinesq dispersion frequency squared")
+  (statement := /-- $\omega_{\mathrm{BBM}}^2(c_0, \mu, k) = \frac{c_0^2 k^2}{(1 + \mu k^2)^2}$. -/)]
+noncomputable def bbmDispersionFreqSq (c0 mu k : ℝ) : ℝ :=
+  (c0 ^ 2 * k ^ 2) / (1 + mu * k ^ 2) ^ 2
+
+/-- Dispersion relation squared $\omega^2(k) = k^2(c_0^2 - c_0 |\beta| k^2)$ of the ill-posed
+    "bad Boussinesq" form, which becomes strictly negative (Hadamard instability) for large $k$. -/
+def badBoussinesqDispersionFreqSq (c0 betaAbs k : ℝ) : ℝ :=
+  k ^ 2 * (c0 ^ 2 - c0 * betaAbs * k ^ 2)
+
+/-- Uniform upper bound $\omega_{\mathrm{BBM}}^2(k) \le \frac{c_0^2}{4\mu}$ and positivity
+    $0 \le \omega_{\mathrm{BBM}}^2(k)$ for all $k \in \mathbb{R}$ when $\mu > 0$. -/
+@[blueprint "thm:signals-solitonbus-bbm-dispersion-bounded"
+  (title := "Uniform positivity and Hadamard stability of BBM-Boussinesq dispersion")
+  (statement := /-- For $\mu > 0$ and all $k \in \mathbb{R}$,
+    $0 \le \omega_{\mathrm{BBM}}^2(c_0, \mu, k) \le \frac{c_0^2}{4\mu}$. -/)]
+theorem bbmDispersionFreqSq_nonneg_and_bounded (c0 mu k : ℝ) (hmu : 0 < mu) :
+    0 ≤ bbmDispersionFreqSq c0 mu k ∧
+    bbmDispersionFreqSq c0 mu k ≤ c0 ^ 2 / (4 * mu) := by
+  have hden_pos : 0 < 1 + mu * k ^ 2 := by positivity
+  have hden_sq_pos : 0 < (1 + mu * k ^ 2) ^ 2 := sq_pos_of_pos hden_pos
+  constructor
+  · unfold bbmDispersionFreqSq
+    exact div_nonneg (by positivity) hden_sq_pos.le
+  · unfold bbmDispersionFreqSq
+    have h4mu : 0 < 4 * mu := by linarith
+    rw [div_le_div_iff₀ hden_sq_pos h4mu]
+    have hsq : 0 ≤ c0 ^ 2 * (1 - mu * k ^ 2) ^ 2 := by positivity
+    nlinarith
+
+/-- Explicit Hadamard high-wavenumber blow-up witness for the ill-posed "bad Boussinesq" PDE:
+    whenever $c_0 > 0$, $|\beta| > 0$, and $c_0 < |\beta| k^2$, $\omega_{\mathrm{bad}}^2 < 0$. -/
+theorem badBoussinesqDispersionFreqSq_neg_of_high_k
+    (c0 betaAbs k : ℝ) (hc0 : 0 < c0) (hk : 0 < k ^ 2) (hhi : c0 < betaAbs * k ^ 2) :
+    badBoussinesqDispersionFreqSq c0 betaAbs k < 0 := by
+  unfold badBoussinesqDispersionFreqSq
+  have hneg : c0 ^ 2 - c0 * betaAbs * k ^ 2 < 0 := by nlinarith
+  exact mul_neg_of_pos_of_neg hk hneg
+
+/-- Discrete Hamiltonian energy rate $\langle p, -D_x K q \rangle + \langle q, -K D_x p \rangle$
+    vanishes identically whenever the discrete operator satisfies skew-symmetry
+    $\langle p, D_x K q \rangle = -\langle q, K D_x p \rangle$. -/
+theorem bbmSkewSymmetry_energy_conserved
+    (pDotDxKq qDotKDxp : ℝ) (hskew : pDotDxKq = -qDotKDxp) :
+    -pDotDxKq - qDotKDxp = 0 := by
+  linarith
+
+/-- Canonical telemetry diagnostic contract shared across Lean 4, Rust/PyO3, Python, and JS. -/
+@[blueprint "def:signals-solitonbus-model-telemetry-diagnostic"
+  (title := "Canonical model telemetry diagnostic record and gate predicate")
+  (statement := /-- Encodes finite-field, bounded-peak, non-increasing energy, mass conservation,
+    and reflective zero-flux wall invariants for wave/soliton solver runs. -/)]
+structure ModelTelemetrySnapshot where
+  allFinite : Bool
+  initialMass : ℝ
+  finalMass : ℝ
+  initialEnergy : ℝ
+  finalEnergy : ℝ
+  maxPeak : ℝ
+  clampCeiling : ℝ
+  maxEnergyRetention : ℝ
+  energyDriftTol : ℝ
+  massDriftTol : ℝ
+  reflectiveWallZeroFlux : Bool
+
+/-- Composite pass predicate matching JS `evaluateSolitonTelemetryDiagnostics`, Rust
+    `TelemetryDiagnosticReport`, and Python `test_soliton_telemetry_diagnostics.py`. -/
+def ModelTelemetrySnapshot.passes (s : ModelTelemetrySnapshot) : Prop :=
+  s.allFinite = true ∧
+  s.maxPeak < s.clampCeiling ∧
+  s.maxEnergyRetention ≤ 1 + s.energyDriftTol ∧
+  |s.finalMass - s.initialMass| ≤ s.massDriftTol * max 1 |s.initialMass| ∧
+  s.reflectiveWallZeroFlux = true
+
+/-- Any inviscid conservative BBM–Boussinesq step with exact mass/energy preservation and
+    bounded peak satisfies `ModelTelemetrySnapshot.passes` for every nonnegative tolerance. -/
+theorem inviscid_bbm_preserves_telemetry_diagnostics
+    (m0 e0 peak ceil eTol mTol : ℝ)
+    (hpeak : peak < ceil) (heTol : 0 ≤ eTol) (hmTol : 0 ≤ mTol) :
+    ({ allFinite := true
+       initialMass := m0
+       finalMass := m0
+       initialEnergy := e0
+       finalEnergy := e0
+       maxPeak := peak
+       clampCeiling := ceil
+       maxEnergyRetention := 1
+       energyDriftTol := eTol
+       massDriftTol := mTol
+       reflectiveWallZeroFlux := true } : ModelTelemetrySnapshot).passes := by
+  refine ⟨rfl, hpeak, by linarith, ?_, rfl⟩
+  simp only [sub_self, abs_zero]
+  exact mul_nonneg hmTol (le_trans zero_le_one (le_max_left 1 |m0|))
+
+/-- Exact reflective wall parity check: odd velocity ghost cell $v_{-1} = -v_1$ forces
+    wall velocity $v_0 = 0$ and symmetric wall gradient $D_x v_0 = v_1 / \Delta x$. -/
+theorem reflective_odd_velocity_gradient (v1 dx : ℝ) (hdx : dx ≠ 0) :
+    (v1 - (-v1)) / (2 * dx) = v1 / dx := by
+  field_simp [hdx]
+  ring
+
 end Signals.SolitonBus

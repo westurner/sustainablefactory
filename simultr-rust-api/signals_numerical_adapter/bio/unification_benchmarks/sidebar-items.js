@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["run_bio_qci_09_ggkba_chromatin","run_bio_qci_10_slavnov_dpp_perturb_seq","run_bio_qci_11_berry_bifurcation","run_bio_qci_12_landauer_bures_bound","run_bio_qci_13_twistor_knot_writhe","run_bio_qci_15_ddf_ntgs_idp_llps","run_bio_qci_16_cryptic_pocket_chaperonin"]};

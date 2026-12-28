@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["NociError"],"fn":["benchmark_stretched_h2_noci","jacobi_symmetric_eigen","solve_noci_generalized"],"struct":["NociSolution","StretchedH2NociBenchmark"]};

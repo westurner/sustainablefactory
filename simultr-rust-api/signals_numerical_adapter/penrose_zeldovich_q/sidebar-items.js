@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["compute_pz_design_q_factors"],"struct":["DesignQFactorRow"]};

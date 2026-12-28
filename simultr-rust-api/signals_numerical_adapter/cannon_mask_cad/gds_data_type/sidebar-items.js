@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ASCII","INT2","INT4","NO_DATA","REAL8"]};

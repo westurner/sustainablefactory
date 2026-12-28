@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["benchmark_dissipative_symplectic_systems"],"struct":["ConformalYoshidaBenchmark","DissipativeSymplecticReport","GddfTemAndTurner17Audit","LinearDragRow","MpembaDissipationAudit","PoiseuilleRow","QuadraticDragRow"]};

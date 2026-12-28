@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["evaluate_einstein_photoelectric","evaluate_enz_oam_photoemission","evaluate_keldysh_strong_field","evaluate_polariton_plasmon_photoemission","evaluate_soliton_two_pathway_photoemission"],"struct":["EinsteinPhotoelectricAudit","EnzOamPhotoemissionAudit","KeldyshStrongFieldAudit","PolaritonPlasmonPhotoemissionAudit","SolitonTwoPathwayAudit"]};

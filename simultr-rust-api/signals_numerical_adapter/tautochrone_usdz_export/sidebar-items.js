@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build_tautochrone_taper_mesh","build_three_petal_oam_mesh","export_tautochrone_oam_usdz"],"struct":["TriMesh"]};

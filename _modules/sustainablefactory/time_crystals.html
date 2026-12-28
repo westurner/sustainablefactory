@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sustainablefactory.time_crystals &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="../../_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="../../_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="../../_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="../../_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    '../../',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="../../_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="../../_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="../../_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="../../_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="../../index.html" />
+    <link rel="up" title="Module code" href="../index.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="../../_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="../../_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script type="module" >import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    
+  
+  <script src="../../_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="../../_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="../../index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+
+            
+              <li><a href="../../py-modindex.html" title="Python Module Index" >modules </a></li>
+              <li><a href="../../genindex.html" title="General Index" accesskey="I">index </a></li>
+              <li><a href="../index.html" accesskey="U">Module code</a></li>
+            
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="../../search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="../../search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <h1>Source code for sustainablefactory.time_crystals</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Symbolic (SymPy), 45-digit `mpmath`, and Rust/PyO3 (`signals_numerical_adapter`)</span>
+<span class="sd">verification and factored paper/library validation runner for Time Crystals,</span>
+<span class="sd">Optical Time-Reflection (`arXiv:2605.15632`), and Fresnel–Kirchhoff Huygens–Steiner</span>
+<span class="sd">corrections.</span>
+
+<span class="sd">Mirrors `Signals.TimeCrystals` and `Signals.Huygens` Section 9 (Lean 4),</span>
+<span class="sd">`src/signals/numerical_adapter/src/time_crystals.rs`, and</span>
+<span class="sd">`src/signals/numerical_adapter/src/double_slit.rs`.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">mpmath</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">signals_numerical_adapter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sna</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+
+<span class="n">TIME_CRYSTALS_CITATIONS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"segal_2026"</span><span class="p">:</span> <span class="s2">"O. Segal et al. (2026), About Time: Observation of Time-Reflection at Optical Frequencies, arXiv:2605.15632"</span><span class="p">,</span>
+    <span class="s2">"wu_2026"</span><span class="p">:</span> <span class="s2">"W.-J. Wu et al. (2026), Sustained macroscopic quantum coherence in a superradiant solid under ambient conditions, arXiv:2608.23748v1"</span><span class="p">,</span>
+    <span class="s2">"tirole_2023"</span><span class="p">:</span> <span class="s2">"R. Tirole et al. (2023), Double-slit time diffraction at optical frequencies, Nature Physics 19, 999-1002"</span><span class="p">,</span>
+    <span class="s2">"morgenthaler_1958"</span><span class="p">:</span> <span class="s2">"F. R. Morgenthaler (1958), Velocity Modulation of Electromagnetic Waves, IRE Trans. Microw. Theory Tech. 6(2), 167-172"</span><span class="p">,</span>
+    <span class="s2">"mendonca_2002"</span><span class="p">:</span> <span class="s2">"J. T. Mendonca &amp; P. K. Shukla (2002), Time Refraction and Time Reflection: Two Basic Concepts, Phys. Scr. 65(2), 160-163"</span><span class="p">,</span>
+    <span class="s2">"lustig_2018"</span><span class="p">:</span> <span class="s2">"E. Lustig, Y. Sharabi, &amp; M. Segev (2018), Topological aspects of photonic time crystals, Optica 5(11), 1390-1395"</span><span class="p">,</span>
+    <span class="s2">"lyubarov_2022"</span><span class="p">:</span> <span class="s2">"M. Lyubarov et al. (2022), Amplified emission and lasing in photonic time crystals, Science 377(6604), 425-428"</span><span class="p">,</span>
+    <span class="s2">"moussa_2023"</span><span class="p">:</span> <span class="s2">"H. Moussa et al. (2023), Observation of temporal reflection and broadband frequency translation at photonic time interfaces, Nature Physics 19, 863-868"</span><span class="p">,</span>
+    <span class="s2">"qian_2023"</span><span class="p">:</span> <span class="s2">"X.-F. Qian &amp; M. Izadi (2023), Bridging Coherence Optics and Classical Mechanics, Phys. Rev. Research 5(3), 033110"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">TIME_CRYSTALS_LEAN_TARGETS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"Signals.TimeCrystals"</span><span class="p">,</span>
+    <span class="s2">"Signals.Huygens"</span><span class="p">,</span>
+    <span class="s2">"Signals.Superradiance"</span><span class="p">,</span>
+    <span class="s2">"Signals.QuantumTrajectories"</span><span class="p">,</span>
+    <span class="s2">"Signals.DFT"</span><span class="p">,</span>
+    <span class="s2">"Signals.Pending"</span><span class="p">,</span>
+    <span class="s2">"SignalsTests"</span><span class="p">,</span>
+    <span class="s2">"SignalsPendingTests"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">TIME_CRYSTALS_RUST_FILTERS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"time_crystals"</span><span class="p">,</span>
+    <span class="s2">"double_slit"</span><span class="p">,</span>
+    <span class="s2">"superradiance"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">TIME_CRYSTALS_PAPER_FILES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"docs/grassmannian-time-crystals-optical-time-reflection-paper.md"</span><span class="p">,</span>
+    <span class="s2">"docs/grassmannian-huygens-double-slit-oam-paper.md"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">TIME_CRYSTALS_PYTEST_FILES</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"tests/test_time_crystals.py"</span><span class="p">,</span>
+    <span class="s2">"tests/test_superradiance.py"</span><span class="p">,</span>
+    <span class="s2">"tests/test_markdown_display_math_spacing.py"</span><span class="p">,</span>
+    <span class="s2">"tests/test_markdown_table_math_pipes.py"</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="verify_symbolic_time_crystals_identities">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.time_crystals.verify_symbolic_time_crystals_identities">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_symbolic_time_crystals_identities</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Run exact SymPy symbolic proofs mirroring `Signals.TimeCrystals` and `Signals.Huygens` Sec. 9."""</span>
+    <span class="n">results</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># 1. Segal et al. (2026): momentum conservation, temporal Fresnel D/E continuity, SU(1,1)</span>
+    <span class="n">n1</span><span class="p">,</span> <span class="n">n2</span><span class="p">,</span> <span class="n">w1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"n1 n2 w1"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">w2</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1</span> <span class="o">/</span> <span class="n">n2</span><span class="p">)</span> <span class="o">*</span> <span class="n">w1</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"segal_momentum_conservation"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">n2</span> <span class="o">*</span> <span class="n">w2</span> <span class="o">-</span> <span class="n">n1</span> <span class="o">*</span> <span class="n">w1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+    <span class="n">t_d</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1</span> <span class="o">+</span> <span class="n">n2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n1</span><span class="p">)</span>
+    <span class="n">r_d</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1</span> <span class="o">-</span> <span class="n">n2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n1</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"temporal_fresnel_d_continuity"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">t_d</span> <span class="o">+</span> <span class="n">r_d</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">t_d</span> <span class="o">-</span> <span class="n">r_d</span> <span class="o">-</span> <span class="n">n2</span> <span class="o">/</span> <span class="n">n1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="n">alpha_t</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1</span> <span class="o">+</span> <span class="n">n2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n1</span> <span class="o">*</span> <span class="n">n2</span><span class="p">))</span>
+    <span class="n">beta_t</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1</span> <span class="o">-</span> <span class="n">n2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n1</span> <span class="o">*</span> <span class="n">n2</span><span class="p">))</span>
+    <span class="n">u_ratio</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">n2</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n1</span> <span class="o">*</span> <span class="n">n2</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"su11_bogoliubov_symplectic_conservation"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">alpha_t</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">beta_t</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"su11_energy_amplification_identity"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">alpha_t</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">beta_t</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">u_ratio</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="ow">and</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">u_ratio</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="n">n1</span> <span class="o">-</span> <span class="n">n2</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n1</span> <span class="o">*</span> <span class="n">n2</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 2. PTC SL(2, R) Floquet monodromy, half-trace discriminant, and quarter-wave eigenvalues</span>
+    <span class="n">phi1</span><span class="p">,</span> <span class="n">phi2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"phi1 phi2"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">layer_mat</span><span class="p">(</span><span class="n">n</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">,</span> <span class="n">phi</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">Expr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">(</span>
+            <span class="p">[[</span><span class="n">sp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span> <span class="n">n</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">)],</span> <span class="p">[</span><span class="o">-</span><span class="n">sp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi</span><span class="p">)]]</span>
+        <span class="p">)</span>
+
+    <span class="n">m_t</span> <span class="o">=</span> <span class="n">layer_mat</span><span class="p">(</span><span class="n">n2</span><span class="p">,</span> <span class="n">phi2</span><span class="p">)</span> <span class="o">*</span> <span class="n">layer_mat</span><span class="p">(</span><span class="n">n1</span><span class="p">,</span> <span class="n">phi1</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"ptc_monodromy_sl2r_det_one"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">m_t</span><span class="o">.</span><span class="n">det</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="n">expected_ht</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">phi2</span><span class="p">)</span> <span class="o">-</span> <span class="n">u_ratio</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi1</span><span class="p">)</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">phi2</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"ptc_half_trace_formula"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">m_t</span><span class="o">.</span><span class="n">trace</span><span class="p">()</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">expected_ht</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+    <span class="n">m_qw</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">m_t</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">phi1</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">phi2</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">}))</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"ptc_quarter_wave_subharmonic_diagonal"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">m_qw</span> <span class="o">==</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([[</span><span class="o">-</span><span class="n">n2</span> <span class="o">/</span> <span class="n">n1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">n1</span> <span class="o">/</span> <span class="n">n2</span><span class="p">]])</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 3. Complex Plabic VRC band-edge QFIM = 4 * g^FS at x_X = -1</span>
+    <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"x1 x2"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">norm_sq_vrc</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">x2</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">x2</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">g_fs_vrc</span> <span class="o">=</span> <span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x2</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">x2</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">norm_sq_vrc</span><span class="o">**</span><span class="mi">2</span>
+    <span class="n">f_qfim_vrc</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">g_fs_vrc</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"vrc_band_edge_qfim_0_0_eq_two"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">f_qfim_vrc</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">x1</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="ow">and</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">g_fs_vrc</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">x1</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span> <span class="o">-</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 4. CTC Hopf limit cycle &amp; DTC CP^1 spin-flip matrix X_pi^2 = -I, X_pi^4 = I</span>
+    <span class="n">mu_c</span><span class="p">,</span> <span class="n">g_s</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"mu_c g_s"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">r2_ctc</span> <span class="o">=</span> <span class="n">mu_c</span> <span class="o">/</span> <span class="n">g_s</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"ctc_hopf_limit_cycle_equilibrium"</span><span class="p">]</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">mu_c</span> <span class="o">*</span> <span class="n">r2_ctc</span> <span class="o">-</span> <span class="n">g_s</span> <span class="o">*</span> <span class="n">r2_ctc</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+    <span class="n">x_pi</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">Matrix</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="n">sp</span><span class="o">.</span><span class="n">I</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"dtc_cp1_pi_pulse_period_doubling"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">x_pi</span> <span class="o">*</span> <span class="n">x_pi</span> <span class="o">==</span> <span class="o">-</span><span class="n">sp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="ow">and</span> <span class="n">x_pi</span><span class="o">**</span><span class="mi">4</span> <span class="o">==</span> <span class="n">sp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 5. Gr_C(2,4) vs Gr_&gt;0(2,4): causal lightcone interval &amp; off-shell Bohmian stress</span>
+    <span class="n">beta_v</span><span class="p">,</span> <span class="n">r_rho</span><span class="p">,</span> <span class="n">g_im</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span><span class="s2">"beta_v r_rho g_im"</span><span class="p">,</span> <span class="n">real</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">lc</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">beta_v</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">beta_v</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"gr_pos_vs_gr_c_lightcone_interval"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">lc</span> <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">beta_v</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+        <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">lc</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta_v</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)))</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+        <span class="ow">and</span> <span class="nb">float</span><span class="p">(</span><span class="n">lc</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">beta_v</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+    <span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"off_shell_bohm_stress_negativity"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="p">(</span><span class="n">r_rho</span> <span class="o">-</span> <span class="n">g_im</span><span class="p">)</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">g_im</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="n">r_rho</span>
+        <span class="ow">and</span> <span class="nb">float</span><span class="p">((</span><span class="n">r_rho</span> <span class="o">-</span> <span class="n">g_im</span><span class="p">)</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">r_rho</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="n">g_im</span><span class="p">:</span> <span class="mi">4</span><span class="p">}))</span> <span class="o">&lt;</span> <span class="mf">0.0</span>
+    <span class="p">)</span>
+
+    <span class="c1"># 6. Fresnel-Kirchhoff correction to Huygens-Steiner parallel-axis theorem</span>
+    <span class="n">w1_s</span><span class="p">,</span> <span class="n">w2_s</span><span class="p">,</span> <span class="n">th1</span><span class="p">,</span> <span class="n">th2</span><span class="p">,</span> <span class="n">r1_s</span><span class="p">,</span> <span class="n">r2_s</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">symbols</span><span class="p">(</span>
+        <span class="s2">"w1_s w2_s th1 th2 r1_s r2_s"</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span>
+    <span class="n">k1</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th1</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">k2</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">sp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">th2</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">a1</span> <span class="o">=</span> <span class="n">w1_s</span> <span class="o">*</span> <span class="p">(</span><span class="n">k1</span> <span class="o">/</span> <span class="n">r1_s</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">a2</span> <span class="o">=</span> <span class="n">w2_s</span> <span class="o">*</span> <span class="p">(</span><span class="n">k2</span> <span class="o">/</span> <span class="n">r2_s</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">d_fk</span> <span class="o">=</span> <span class="p">(</span><span class="n">a1</span> <span class="o">-</span> <span class="n">a2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">a1</span> <span class="o">+</span> <span class="n">a2</span><span class="p">)</span>
+    <span class="n">v_fk</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">a1</span> <span class="o">*</span> <span class="n">a2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">a1</span> <span class="o">+</span> <span class="n">a2</span><span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"fresnel_kirchhoff_pythagorean_steiner_circle"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">d_fk</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">v_fk</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"fresnel_kirchhoff_far_field_reduction"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">d_fk</span><span class="o">.</span><span class="n">subs</span><span class="p">({</span><span class="n">th1</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="n">th2</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="n">r2_s</span><span class="p">:</span> <span class="n">r1_s</span><span class="p">})</span> <span class="o">-</span> <span class="p">(</span><span class="n">w1_s</span> <span class="o">-</span> <span class="n">w2_s</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">w1_s</span> <span class="o">+</span> <span class="n">w2_s</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+    <span class="n">results</span><span class="p">[</span><span class="s2">"fresnel_kirchhoff_backward_extinction"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">k1</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">th1</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">k1</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">th1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">results</span></div>
+
+
+
+<div class="viewcode-block" id="run_pyo3_and_mpmath_time_crystals_audit">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.time_crystals.run_pyo3_and_mpmath_time_crystals_audit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_pyo3_and_mpmath_time_crystals_audit</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Cross-verify Rust/PyO3 time-crystal and FDTD/Floquet solvers against 45-digit `mpmath`."""</span>
+    <span class="n">mp</span><span class="o">.</span><span class="n">mp</span><span class="o">.</span><span class="n">dps</span> <span class="o">=</span> <span class="mi">45</span>
+    <span class="n">audit</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_audit_time_crystals</span><span class="p">()</span>
+    <span class="n">fk</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_audit_fresnel_kirchhoff_huygens_steiner</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>
+    <span class="n">fdtd_fast</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_simulate_segal_2026_time_reflection_fdtd</span><span class="p">(</span><span class="mf">1.70</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mi">1200</span><span class="p">)</span>
+    <span class="n">fdtd_slow</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_simulate_segal_2026_time_reflection_fdtd</span><span class="p">(</span><span class="mf">1.70</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">,</span> <span class="mf">2.00</span><span class="p">,</span> <span class="mi">1200</span><span class="p">)</span>
+    <span class="n">pol</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_simulate_circular_polarization_time_vs_space</span><span class="p">(</span><span class="mf">1.70</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">)</span>
+    <span class="n">ptc</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_simulate_ptc_floquet_k_gap</span><span class="p">(</span><span class="mf">1.70</span><span class="p">,</span> <span class="mf">1.05</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+    <span class="n">ctcdtc</span> <span class="o">=</span> <span class="n">sna</span><span class="o">.</span><span class="n">py_simulate_ctc_and_dtc_cp1_dynamics</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+
+    <span class="n">n1_mp</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"1.70"</span><span class="p">)</span>
+    <span class="n">n2_mp</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"1.05"</span><span class="p">)</span>
+    <span class="n">c_um_fs_mp</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"0.299792458"</span><span class="p">)</span>
+    <span class="n">cycle_mp</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="s2">"4.0"</span><span class="p">)</span> <span class="o">/</span> <span class="n">c_um_fs_mp</span>
+    <span class="n">blue_shift_mp</span> <span class="o">=</span> <span class="n">n1_mp</span> <span class="o">/</span> <span class="n">n2_mp</span>
+    <span class="n">alpha_mp</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1_mp</span> <span class="o">+</span> <span class="n">n2_mp</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n1_mp</span> <span class="o">*</span> <span class="n">n2_mp</span><span class="p">))</span>
+    <span class="n">beta_mp</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1_mp</span> <span class="o">-</span> <span class="n">n2_mp</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n1_mp</span> <span class="o">*</span> <span class="n">n2_mp</span><span class="p">))</span>
+    <span class="n">u_ratio_mp</span> <span class="o">=</span> <span class="p">(</span><span class="n">n1_mp</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">n2_mp</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n1_mp</span> <span class="o">*</span> <span class="n">n2_mp</span><span class="p">)</span>
+    <span class="n">omega1_mp</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">mp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">cycle_mp</span>
+    <span class="n">decay_mp</span> <span class="o">=</span> <span class="n">mp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">omega1_mp</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span> <span class="o">/</span> <span class="n">mp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">omega1_mp</span> <span class="o">*</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="n">k1_fk_mp</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">mp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">3</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">a1_fk_mp</span> <span class="o">=</span> <span class="p">(</span><span class="n">k1_fk_mp</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">a2_fk_mp</span> <span class="o">=</span> <span class="p">(</span><span class="n">mp</span><span class="o">.</span><span class="n">mpf</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">5</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">d_fk_mp</span> <span class="o">=</span> <span class="p">(</span><span class="n">a1_fk_mp</span> <span class="o">-</span> <span class="n">a2_fk_mp</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">a1_fk_mp</span> <span class="o">+</span> <span class="n">a2_fk_mp</span><span class="p">)</span>
+
+    <span class="n">checks</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"probe_cycle_rel_err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">audit</span><span class="p">[</span><span class="s2">"segal_probe_cycle_fs"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">cycle_mp</span><span class="p">))</span>
+        <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">cycle_mp</span><span class="p">),</span>
+        <span class="s2">"blue_shift_rel_err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">audit</span><span class="p">[</span><span class="s2">"segal_blue_shift_freq_ratio"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">blue_shift_mp</span><span class="p">))</span>
+        <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">blue_shift_mp</span><span class="p">),</span>
+        <span class="s2">"alpha_t_rel_err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">audit</span><span class="p">[</span><span class="s2">"segal_su11_alpha"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha_mp</span><span class="p">))</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">alpha_mp</span><span class="p">),</span>
+        <span class="s2">"beta_t_rel_err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">audit</span><span class="p">[</span><span class="s2">"segal_su11_beta"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">beta_mp</span><span class="p">))</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">beta_mp</span><span class="p">),</span>
+        <span class="s2">"energy_ratio_rel_err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span>
+            <span class="n">audit</span><span class="p">[</span><span class="s2">"segal_energy_amplification_ratio"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">u_ratio_mp</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">u_ratio_mp</span><span class="p">),</span>
+        <span class="s2">"rise_decay_rel_err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span>
+            <span class="n">audit</span><span class="p">[</span><span class="s2">"segal_rise_decay_8fs_to_40fs_ratio"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">decay_mp</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">decay_mp</span><span class="p">),</span>
+        <span class="s2">"ptc_half_trace_rel_err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span>
+            <span class="n">audit</span><span class="p">[</span><span class="s2">"ptc_quarter_wave_half_trace"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="n">u_ratio_mp</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">u_ratio_mp</span><span class="p">),</span>
+        <span class="s2">"fk_barycentric_shift_rel_err"</span><span class="p">:</span> <span class="nb">abs</span><span class="p">(</span><span class="n">fk</span><span class="p">[</span><span class="s2">"d_bary_fk"</span><span class="p">]</span> <span class="o">-</span> <span class="nb">float</span><span class="p">(</span><span class="n">d_fk_mp</span><span class="p">))</span>
+        <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">d_fk_mp</span><span class="p">)),</span>
+    <span class="p">}</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">err</span> <span class="ow">in</span> <span class="n">checks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">assert</span> <span class="n">err</span> <span class="o">&lt;</span> <span class="mf">1e-13</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"45-digit mpmath vs Rust mismatch on </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">err</span><span class="si">}</span><span class="s2">"</span>
+
+    <span class="k">assert</span> <span class="n">fk</span><span class="p">[</span><span class="s2">"pythagorean_err"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-15</span>
+    <span class="k">assert</span> <span class="n">audit</span><span class="p">[</span><span class="s2">"segal_su11_symplectic_err"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-14</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">audit</span><span class="p">[</span><span class="s2">"vrc_band_edge_qfim_0_0"</span><span class="p">]</span> <span class="o">-</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-14</span>
+    <span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">audit</span><span class="p">[</span><span class="s2">"euler_gimbal_lock_det_pi_div_2"</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-15</span>
+
+    <span class="k">assert</span> <span class="n">fdtd_fast</span><span class="p">[</span><span class="s2">"momentum_conservation_rel_err"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-2</span>
+    <span class="k">assert</span> <span class="n">fdtd_fast</span><span class="p">[</span><span class="s2">"tr_to_forward_energy_ratio"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">5.0</span> <span class="o">*</span> <span class="n">fdtd_slow</span><span class="p">[</span><span class="s2">"tr_to_forward_energy_ratio"</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="n">pol</span><span class="p">[</span><span class="s2">"temporal_retracted_handedness_preserved"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span>
+    <span class="k">assert</span> <span class="n">pol</span><span class="p">[</span><span class="s2">"spatial_reflected_helicity"</span><span class="p">]</span> <span class="o">==</span> <span class="o">-</span><span class="mf">1.0</span>
+    <span class="k">assert</span> <span class="n">pol</span><span class="p">[</span><span class="s2">"temporal_reflected_helicity"</span><span class="p">]</span> <span class="o">==</span> <span class="mf">1.0</span>
+    <span class="k">assert</span> <span class="n">ptc</span><span class="p">[</span><span class="s2">"det_monodromy_max_err"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-13</span>
+    <span class="k">assert</span> <span class="n">ptc</span><span class="p">[</span><span class="s2">"k_gap_sample_count"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">10</span>
+    <span class="k">assert</span> <span class="n">ctcdtc</span><span class="p">[</span><span class="s2">"ctc_radius_err"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-6</span>
+    <span class="k">assert</span> <span class="n">ctcdtc</span><span class="p">[</span><span class="s2">"dtc_odd_period_inversion_w"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">0.9</span>
+    <span class="k">assert</span> <span class="n">ctcdtc</span><span class="p">[</span><span class="s2">"dtc_even_period_recovery_w"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.9</span>
+    <span class="k">assert</span> <span class="n">ctcdtc</span><span class="p">[</span><span class="s2">"dtc_max_bloch_norm_err"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mf">1e-14</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"audit"</span><span class="p">:</span> <span class="n">audit</span><span class="p">,</span>
+        <span class="s2">"fresnel_kirchhoff"</span><span class="p">:</span> <span class="n">fk</span><span class="p">,</span>
+        <span class="s2">"fdtd_fast"</span><span class="p">:</span> <span class="n">fdtd_fast</span><span class="p">,</span>
+        <span class="s2">"fdtd_slow"</span><span class="p">:</span> <span class="n">fdtd_slow</span><span class="p">,</span>
+        <span class="s2">"polarization"</span><span class="p">:</span> <span class="n">pol</span><span class="p">,</span>
+        <span class="s2">"ptc"</span><span class="p">:</span> <span class="n">ptc</span><span class="p">,</span>
+        <span class="s2">"ctc_dtc"</span><span class="p">:</span> <span class="n">ctcdtc</span><span class="p">,</span>
+        <span class="s2">"mpmath_rel_errs"</span><span class="p">:</span> <span class="n">checks</span><span class="p">,</span>
+    <span class="p">}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_repo_root</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_resolve_tool</span><span class="p">(</span><span class="n">bin_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">fallback_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">bin_name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">found</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">found</span>
+    <span class="n">candidate</span> <span class="o">=</span> <span class="n">fallback_dir</span> <span class="o">/</span> <span class="n">bin_name</span>
+    <span class="k">if</span> <span class="n">candidate</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">candidate</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">bin_name</span>
+
+
+<div class="viewcode-block" id="build_validation_commands">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.time_crystals.build_validation_commands">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">build_validation_commands</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">python_exe</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">include_lean</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">include_rust</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">include_maturin</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">include_docs</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Build the ordered validation plan for the Time Crystals paper and `Signals` modules."""</span>
+    <span class="n">py</span> <span class="o">=</span> <span class="n">python_exe</span> <span class="ow">or</span> <span class="n">sys</span><span class="o">.</span><span class="n">executable</span>
+    <span class="n">cargo</span> <span class="o">=</span> <span class="n">_resolve_tool</span><span class="p">(</span><span class="s2">"cargo"</span><span class="p">,</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".cargo"</span> <span class="o">/</span> <span class="s2">"bin"</span><span class="p">)</span>
+    <span class="n">lake</span> <span class="o">=</span> <span class="n">_resolve_tool</span><span class="p">(</span><span class="s2">"lake"</span><span class="p">,</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".elan"</span> <span class="o">/</span> <span class="s2">"bin"</span><span class="p">)</span>
+    <span class="n">maturin</span> <span class="o">=</span> <span class="n">_resolve_tool</span><span class="p">(</span><span class="s2">"maturin"</span><span class="p">,</span> <span class="n">Path</span><span class="p">(</span><span class="n">py</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+
+    <span class="n">steps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">include_lean</span><span class="p">:</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"lean_signals_time_crystals"</span><span class="p">,</span>
+                <span class="s2">"cwd"</span><span class="p">:</span> <span class="s2">"src/signals"</span><span class="p">,</span>
+                <span class="s2">"cmd"</span><span class="p">:</span> <span class="p">[</span><span class="n">lake</span><span class="p">,</span> <span class="s2">"build"</span><span class="p">,</span> <span class="o">*</span><span class="n">TIME_CRYSTALS_LEAN_TARGETS</span><span class="p">],</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">include_rust</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">filt</span> <span class="ow">in</span> <span class="n">TIME_CRYSTALS_RUST_FILTERS</span><span class="p">:</span>
+            <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"rust_test_</span><span class="si">{</span><span class="n">filt</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="s2">"cwd"</span><span class="p">:</span> <span class="s2">"."</span><span class="p">,</span>
+                    <span class="s2">"cmd"</span><span class="p">:</span> <span class="p">[</span>
+                        <span class="n">cargo</span><span class="p">,</span>
+                        <span class="s2">"test"</span><span class="p">,</span>
+                        <span class="s2">"--manifest-path"</span><span class="p">,</span>
+                        <span class="s2">"src/signals/numerical_adapter/Cargo.toml"</span><span class="p">,</span>
+                        <span class="s2">"--lib"</span><span class="p">,</span>
+                        <span class="n">filt</span><span class="p">,</span>
+                    <span class="p">],</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+    <span class="k">if</span> <span class="n">include_maturin</span><span class="p">:</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"maturin_pyo3_develop"</span><span class="p">,</span>
+                <span class="s2">"cwd"</span><span class="p">:</span> <span class="s2">"src/signals/numerical_adapter"</span><span class="p">,</span>
+                <span class="s2">"cmd"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="n">maturin</span><span class="p">,</span>
+                    <span class="s2">"develop"</span><span class="p">,</span>
+                    <span class="s2">"--release"</span><span class="p">,</span>
+                    <span class="s2">"--features"</span><span class="p">,</span>
+                    <span class="s2">"extension-module"</span><span class="p">,</span>
+                <span class="p">],</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"python_pytest_suite"</span><span class="p">,</span>
+            <span class="s2">"cwd"</span><span class="p">:</span> <span class="s2">"."</span><span class="p">,</span>
+            <span class="s2">"cmd"</span><span class="p">:</span> <span class="p">[</span><span class="n">py</span><span class="p">,</span> <span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"pytest"</span><span class="p">,</span> <span class="s2">"-v"</span><span class="p">,</span> <span class="o">*</span><span class="n">TIME_CRYSTALS_PYTEST_FILES</span><span class="p">],</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">md_path</span> <span class="ow">in</span> <span class="n">TIME_CRYSTALS_PAPER_FILES</span><span class="p">:</span>
+        <span class="n">stem</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">md_path</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"markdown_pipes_</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"cwd"</span><span class="p">:</span> <span class="s2">"."</span><span class="p">,</span>
+                <span class="s2">"cmd"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="n">py</span><span class="p">,</span>
+                    <span class="s2">"tools/fix_markdown_table_math_pipes.py"</span><span class="p">,</span>
+                    <span class="s2">"--root"</span><span class="p">,</span>
+                    <span class="s2">"docs"</span><span class="p">,</span>
+                    <span class="s2">"--file"</span><span class="p">,</span>
+                    <span class="n">md_path</span><span class="p">,</span>
+                    <span class="s2">"--report"</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">".tmp/</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">-pipes.json"</span><span class="p">,</span>
+                <span class="p">],</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"markdown_display_math_</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"cwd"</span><span class="p">:</span> <span class="s2">"."</span><span class="p">,</span>
+                <span class="s2">"cmd"</span><span class="p">:</span> <span class="p">[</span>
+                    <span class="n">py</span><span class="p">,</span>
+                    <span class="s2">"tools/fix_markdown_display_math_spacing.py"</span><span class="p">,</span>
+                    <span class="s2">"--root"</span><span class="p">,</span>
+                    <span class="s2">"docs"</span><span class="p">,</span>
+                    <span class="s2">"--file"</span><span class="p">,</span>
+                    <span class="n">md_path</span><span class="p">,</span>
+                    <span class="s2">"--report"</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">".tmp/</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">-math.json"</span><span class="p">,</span>
+                <span class="p">],</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="n">include_docs</span><span class="p">:</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"sphinx_docs_html"</span><span class="p">,</span>
+                <span class="s2">"cwd"</span><span class="p">:</span> <span class="s2">"."</span><span class="p">,</span>
+                <span class="s2">"cmd"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"make"</span><span class="p">,</span> <span class="s2">"-C"</span><span class="p">,</span> <span class="s2">"docs"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">],</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+    <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"git_diff_check"</span><span class="p">,</span>
+            <span class="s2">"cwd"</span><span class="p">:</span> <span class="s2">"."</span><span class="p">,</span>
+            <span class="s2">"cmd"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"git"</span><span class="p">,</span> <span class="s2">"diff"</span><span class="p">,</span> <span class="s2">"--check"</span><span class="p">],</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">steps</span></div>
+
+
+
+<div class="viewcode-block" id="validate_time_crystals_paper_and_signals">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.time_crystals.validate_time_crystals_paper_and_signals">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_time_crystals_paper_and_signals</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">include_lean</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">include_rust</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">include_maturin</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">include_docs</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">dry_run</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="n">json_out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Execute the factored validation pipeline for the Time Crystals paper and `Signals` library."""</span>
+    <span class="n">root</span> <span class="o">=</span> <span class="n">_repo_root</span><span class="p">()</span>
+    <span class="n">tmp_dir</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="s2">".tmp"</span>
+    <span class="n">tmp_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">chmod</span><span class="p">(</span><span class="n">tmp_dir</span><span class="p">,</span> <span class="mo">0o1777</span><span class="p">)</span>
+
+    <span class="n">env</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">env</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"TMPDIR"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">tmp_dir</span><span class="p">))</span>
+    <span class="n">venv_dir</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">venv_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"pyvenv.cfg"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">env</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"VIRTUAL_ENV"</span><span class="p">,</span> <span class="n">venv_dir</span><span class="p">)</span>
+    <span class="n">extra_bins</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".cargo"</span> <span class="o">/</span> <span class="s2">"bin"</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".elan"</span> <span class="o">/</span> <span class="s2">"bin"</span><span class="p">)]</span>
+    <span class="n">env</span><span class="p">[</span><span class="s2">"PATH"</span><span class="p">]</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">pathsep</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="o">*</span><span class="n">extra_bins</span><span class="p">,</span> <span class="n">env</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"PATH"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)])</span>
+
+    <span class="n">sym_results</span> <span class="o">=</span> <span class="n">verify_symbolic_time_crystals_identities</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="n">sym_results</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="sa">f</span><span class="s2">"Symbolic verification failed: </span><span class="si">{</span><span class="n">sym_results</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">pyo3_audit</span> <span class="o">=</span> <span class="n">run_pyo3_and_mpmath_time_crystals_audit</span><span class="p">()</span>
+
+    <span class="n">steps</span> <span class="o">=</span> <span class="n">build_validation_commands</span><span class="p">(</span>
+        <span class="n">python_exe</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span>
+        <span class="n">include_lean</span><span class="o">=</span><span class="n">include_lean</span><span class="p">,</span>
+        <span class="n">include_rust</span><span class="o">=</span><span class="n">include_rust</span><span class="p">,</span>
+        <span class="n">include_maturin</span><span class="o">=</span><span class="n">include_maturin</span><span class="p">,</span>
+        <span class="n">include_docs</span><span class="o">=</span><span class="n">include_docs</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">executed</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">:</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">step</span><span class="p">[</span><span class="s2">"cmd"</span><span class="p">]]</span>  <span class="c1"># type: ignore[index]</span>
+        <span class="n">cwd</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="nb">str</span><span class="p">(</span><span class="n">step</span><span class="p">[</span><span class="s2">"cwd"</span><span class="p">])</span>
+        <span class="n">entry</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">step</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="s2">"cwd"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">cwd</span><span class="p">),</span> <span class="s2">"cmd"</span><span class="p">:</span> <span class="n">cmd</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">dry_run</span><span class="p">:</span>
+            <span class="n">entry</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"skipped_dry_run"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">proc</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">cwd</span><span class="o">=</span><span class="n">cwd</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="n">entry</span><span class="p">[</span><span class="s2">"returncode"</span><span class="p">]</span> <span class="o">=</span> <span class="n">proc</span><span class="o">.</span><span class="n">returncode</span>
+            <span class="k">if</span> <span class="n">proc</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">entry</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"failed"</span>
+                <span class="n">executed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Validation step </span><span class="si">{</span><span class="n">step</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2"> failed with exit code </span><span class="si">{</span><span class="n">proc</span><span class="o">.</span><span class="n">returncode</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">entry</span><span class="p">[</span><span class="s2">"status"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"passed"</span>
+        <span class="n">executed</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+
+    <span class="n">report</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"symbolic_checks"</span><span class="p">:</span> <span class="n">sym_results</span><span class="p">,</span>
+        <span class="s2">"mpmath_rel_errs"</span><span class="p">:</span> <span class="n">pyo3_audit</span><span class="p">[</span><span class="s2">"mpmath_rel_errs"</span><span class="p">],</span>
+        <span class="s2">"steps"</span><span class="p">:</span> <span class="n">executed</span><span class="p">,</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"passed"</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">if</span> <span class="n">json_out</span><span class="p">:</span>
+        <span class="n">out_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">json_out</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">out_path</span><span class="o">.</span><span class="n">is_absolute</span><span class="p">():</span>
+            <span class="n">out_path</span> <span class="o">=</span> <span class="n">root</span> <span class="o">/</span> <span class="n">out_path</span>
+        <span class="n">out_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">out_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">report</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">report</span></div>
+
+
+
+<div class="viewcode-block" id="main">
+<a class="viewcode-back" href="../../simultr/api-python.html#sustainablefactory.time_crystals.main">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Validate the Time Crystals / Optical Time-Reflection paper and Signals modules."</span>
+    <span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--skip-lean"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Skip Lean 4 Lake build."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--skip-rust"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Skip Rust cargo tests."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--with-maturin"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Rebuild PyO3 wheel via maturin."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--skip-docs"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Skip Sphinx HTML docs build."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--dry-run"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Print steps after in-process audits."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--json-out"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Optional JSON report path (e.g. .tmp/time-crystals-validation.json)."</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+
+    <span class="n">report</span> <span class="o">=</span> <span class="n">validate_time_crystals_paper_and_signals</span><span class="p">(</span>
+        <span class="n">include_lean</span><span class="o">=</span><span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">skip_lean</span><span class="p">,</span>
+        <span class="n">include_rust</span><span class="o">=</span><span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">skip_rust</span><span class="p">,</span>
+        <span class="n">include_maturin</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">with_maturin</span><span class="p">,</span>
+        <span class="n">include_docs</span><span class="o">=</span><span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">skip_docs</span><span class="p">,</span>
+        <span class="n">dry_run</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">dry_run</span><span class="p">,</span>
+        <span class="n">json_out</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">json_out</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Validated </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s1">'symbolic_checks'</span><span class="p">])</span><span class="si">}</span><span class="s2"> SymPy identities and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">report</span><span class="p">[</span><span class="s1">'steps'</span><span class="p">])</span><span class="si">}</span><span class="s2"> pipeline steps."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">0</span></div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</pre></div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="../../index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="../../py-modindex.html" title="Python Module Index" >modules</a></li>
+        <li><a href="../../genindex.html" title="General Index" >index</a></li>
+        <li><a href="../index.html" >Module code</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

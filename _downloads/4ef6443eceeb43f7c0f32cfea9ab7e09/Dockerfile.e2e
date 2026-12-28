@@ -153,6 +153,8 @@ RUN --mount=type=cache,target=/var/lib/apt/lists,id=apt-cache-lists \
     \
     podman-remote \
     \
+    libsoapysdr-dev \
+    \
     --no-install-recommends && \
     rm -rf /var/lib/apt/lists/*
 

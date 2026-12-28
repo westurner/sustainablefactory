@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["invert_real_matrix","jacobi_symmetric_eigen"],"struct":["C64"]};

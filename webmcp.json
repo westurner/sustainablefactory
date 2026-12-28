@@ -66,6 +66,7 @@
       "grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper",
       "grassmannian-multispectral-hubble-medical-nanoimaging-paper",
       "grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper",
+      "grassmannian-nash-equilibrium-plucker-qfim-paper",
       "grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper",
       "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper",
       "grassmannian-phase-retrieval-from-intensity-over-time-paper",
@@ -148,6 +149,10 @@
       "search",
       "signals-blueprint",
       "signals-simultr-plan",
+      "simultr/api-lean",
+      "simultr/api-python",
+      "simultr/api-rust",
+      "simultr/index",
       "software-plans",
       "soliton-bus",
       "sphinx-meilisearch-architecture",
@@ -218919,6 +218924,150 @@
     },
     {
       "children": [],
+      "docname": "grassmannian-nash-equilibrium-plucker-qfim-paper",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "grassmannian-nash-equilibria-zampetakis-2612-06298v1-algebraic-verification-and-certified-hybrid-solvers-in-lean-4-rust-pyo3-and-python-sympy",
+              "grassmannian-nash-equilibria-zampetakis-261206298v1-algebraic-verification-and-certified-hybrid-solvers-in-lean-4-rustpyo3-and-pythonsympy"
+            ],
+            "level": 1,
+            "title": "Grassmannian Nash Equilibria, Zampetakis (2612.06298v1) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/PyO3, and Python/SymPy"
+          },
+          {
+            "ids": [
+              "abstract"
+            ],
+            "level": 2,
+            "title": "Abstract"
+          },
+          {
+            "ids": [
+              "check-figures-evidence-boundary-summary",
+              "check-figures--evidence-boundary-summary"
+            ],
+            "level": 2,
+            "title": "Check Figures & Evidence Boundary Summary"
+          },
+          {
+            "ids": [
+              "projective-geometry-of-bimatrix-nash-equilibria",
+              "1-projective-geometry-of-bimatrix-nash-equilibria"
+            ],
+            "level": 2,
+            "title": "1. Projective Geometry of Bimatrix Nash Equilibria"
+          },
+          {
+            "ids": [
+              "the-segre-embedding-and-the-klein-quadric-2-times-2",
+              "11-the-segre-embedding-and-the-klein-quadric-"
+            ],
+            "level": 3,
+            "title": "1.1 The Segre Embedding and the Klein Quadric (2 \\times 2)"
+          },
+          {
+            "ids": [
+              "plucker-coordinates-for-general-m-times-n-supports",
+              "12-pl\u00fccker-coordinates-for-general--supports"
+            ],
+            "level": 3,
+            "title": "1.2 Pl\u00fccker Coordinates for General m \\times n Supports"
+          },
+          {
+            "ids": [
+              "zampetakis-2612-06298v1-factoring-reduction-verified-algebra-red-team-audit",
+              "2-zampetakis-261206298v1-factoring-reduction-verified-algebra--red-team-audit"
+            ],
+            "level": 2,
+            "title": "2. Zampetakis (2612.06298v1) Factoring Reduction: Verified Algebra & Red-Team Audit"
+          },
+          {
+            "ids": [
+              "formally-verified-core-identities-zero-sorry",
+              "21-formally-verified-core-identities-zero-sorry"
+            ],
+            "level": 3,
+            "title": "2.1 Formally Verified Core Identities (Zero sorry)"
+          },
+          {
+            "ids": [
+              "red-team-complexity-boundary",
+              "22-red-team-complexity-boundary"
+            ],
+            "level": 3,
+            "title": "2.2 Red-Team Complexity Boundary"
+          },
+          {
+            "ids": [
+              "sato-grassmannian-tau-function-strong-mpembaqfim-warm-start",
+              "3-sato-grassmannian--function--strong-mpembaqfim-warm-start"
+            ],
+            "level": 2,
+            "title": "3. Sato Grassmannian \\tau-Function & Strong Mpemba\u2013QFIM Warm-Start"
+          },
+          {
+            "ids": [
+              "division-free-2-times-2-spinor-phase-diagram-reversible-grover-oracle",
+              "4-division-free--spinor-phase-diagram--reversible-grover-oracle"
+            ],
+            "level": 2,
+            "title": "4. Division-Free 2 \\times 2 Spinor Phase Diagram & Reversible Grover Oracle"
+          },
+          {
+            "ids": [
+              "multi-equilibrium-g-ebr-slavnovgram-dpp-iharaselberg-schwinger-cocycles",
+              "5-multi-equilibrium-g-ebr--slavnovgram-dpp--iharaselberg--schwinger-cocycles"
+            ],
+            "level": 2,
+            "title": "5. Multi-Equilibrium G-EBR + Slavnov\u2013Gram DPP + Ihara\u2013Selberg & Schwinger Cocycles"
+          },
+          {
+            "ids": [
+              "qci-gxc-homotopy-continuation-complex-plabic-vrc-regularization",
+              "6-qci-gxc-homotopy-continuation--complex-plabic-vrc-regularization"
+            ],
+            "level": 2,
+            "title": "6. QCI-GXC Homotopy Continuation & Complex Plabic VRC Regularization"
+          },
+          {
+            "ids": [
+              "open-epistemic-boundaries-non-claims",
+              "7-open-epistemic-boundaries--non-claims"
+            ],
+            "level": 2,
+            "title": "7. Open Epistemic Boundaries & Non-Claims"
+          },
+          {
+            "ids": [
+              "scholarly-references"
+            ],
+            "level": 3,
+            "title": "Scholarly References"
+          },
+          {
+            "ids": [
+              "bibtex"
+            ],
+            "level": 3,
+            "title": "BibTeX"
+          },
+          {
+            "ids": [
+              "json-ld-schema-org",
+              "json-ld-schemaorg"
+            ],
+            "level": 3,
+            "title": "JSON-LD (schema.org)"
+          }
+        ]
+      },
+      "source": "grassmannian-nash-equilibrium-plucker-qfim-paper.md",
+      "title": "Grassmannian Nash Equilibria, Zampetakis (2612.06298v1) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/PyO3, and Python/SymPy",
+      "url": "grassmannian-nash-equilibrium-plucker-qfim-paper.html"
+    },
+    {
+      "children": [],
       "docname": "grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper",
       "doctree": {
         "headings": [
@@ -227944,6 +228093,7 @@
         "grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper",
         "grassmannian-multispectral-hubble-medical-nanoimaging-paper",
         "grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper",
+        "grassmannian-nash-equilibrium-plucker-qfim-paper",
         "grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper",
         "grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper",
         "grassmannian-phase-retrieval-from-intensity-over-time-paper",
@@ -228026,6 +228176,10 @@
         "search",
         "signals-blueprint",
         "signals-simultr-plan",
+        "simultr/api-lean",
+        "simultr/api-python",
+        "simultr/api-rust",
+        "simultr/index",
         "software-plans",
         "soliton-bus",
         "sphinx-meilisearch-architecture",
@@ -231456,6 +231610,393 @@
       "source": "signals-tvtuner-video-decode-plan.md",
       "title": "Written Plan: Real MPEG-2 TS / CMAF Video Decoding & Display via oxideav and wgpu",
       "url": "signals-tvtuner-video-decode-plan.html"
+    },
+    {
+      "children": [],
+      "docname": "simultr/api-lean",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "simultr-api-lean",
+              "lean-4-api-reference-signals-doc-gen4",
+              "lean-4-api-reference-signals--doc-gen4"
+            ],
+            "level": 1,
+            "title": "Lean 4 API Reference (Signals / doc-gen4)"
+          },
+          {
+            "ids": [
+              "simultr-backing-lean-4-modules"
+            ],
+            "level": 2,
+            "title": "simultr-Backing Lean 4 Modules"
+          },
+          {
+            "ids": [
+              "rebuild-commands"
+            ],
+            "level": 2,
+            "title": "Rebuild Commands"
+          },
+          {
+            "ids": [
+              "embedded-doc-gen4-preview"
+            ],
+            "level": 2,
+            "title": "Embedded doc-gen4 Preview"
+          }
+        ]
+      },
+      "source": "simultr/api-lean.md",
+      "title": "Lean 4 API Reference (Signals / doc-gen4)",
+      "url": "simultr/api-lean.html"
+    },
+    {
+      "children": [],
+      "docname": "simultr/api-python",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "simultr-api-python",
+              "python-autodoc-api-reference"
+            ],
+            "level": 1,
+            "title": "Python Autodoc API Reference"
+          },
+          {
+            "ids": [
+              "native-pyo3-extension-signals-numerical-adapter",
+              "native-pyo3-extension-signals_numerical_adapter"
+            ],
+            "level": 2,
+            "title": "Native PyO3 Extension (signals_numerical_adapter)"
+          },
+          {
+            "ids": [
+              "circuit-simulator-soliton-bus-phase-retrieval",
+              "circuit-simulator-soliton-bus--phase-retrieval"
+            ],
+            "level": 2,
+            "title": "Circuit Simulator, Soliton Bus, & Phase Retrieval"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.grassmannian_circuit_sim",
+              "sustainablefactory-grassmannian-circuit-sim",
+              "sustainablefactorygrassmannian_circuit_sim"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.grassmannian_circuit_sim"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.phase_retrieval",
+              "sustainablefactory-phase-retrieval",
+              "sustainablefactoryphase_retrieval"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.phase_retrieval"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.stratton_chu_fdtd",
+              "sustainablefactory-stratton-chu-fdtd",
+              "sustainablefactorystratton_chu_fdtd"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.stratton_chu_fdtd"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.lhat_spiking",
+              "sustainablefactory-lhat-spiking",
+              "sustainablefactorylhat_spiking"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.lhat_spiking"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.tequila_signals_backend",
+              "sustainablefactory-tequila-signals-backend",
+              "sustainablefactorytequila_signals_backend"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.tequila_signals_backend"
+          },
+          {
+            "ids": [
+              "optics-gravity-swirl-models",
+              "optics-gravity--swirl-models"
+            ],
+            "level": 2,
+            "title": "Optics, Gravity, & Swirl Models"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.turner_model_19",
+              "sustainablefactory-turner-model-19",
+              "sustainablefactoryturner_model_19"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.turner_model_19"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.turner_model_18",
+              "sustainablefactory-turner-model-18",
+              "sustainablefactoryturner_model_18"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.turner_model_18"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.tangential_swirl",
+              "sustainablefactory-tangential-swirl",
+              "sustainablefactorytangential_swirl"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.tangential_swirl"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.quantum_gravity_sufficiency",
+              "sustainablefactory-quantum-gravity-sufficiency",
+              "sustainablefactoryquantum_gravity_sufficiency"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.quantum_gravity_sufficiency"
+          },
+          {
+            "ids": [
+              "fluids-time-crystals-superradiance-3d-reactors",
+              "fluids-time-crystals-superradiance--3d-reactors"
+            ],
+            "level": 2,
+            "title": "Fluids, Time Crystals, Superradiance, & 3D Reactors"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.navier_stokes",
+              "sustainablefactory-navier-stokes",
+              "sustainablefactorynavier_stokes"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.navier_stokes"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.sato_grassmannian",
+              "sustainablefactory-sato-grassmannian",
+              "sustainablefactorysato_grassmannian"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.sato_grassmannian"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.time_crystals",
+              "sustainablefactory-time-crystals",
+              "sustainablefactorytime_crystals"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.time_crystals"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.superradiance",
+              "sustainablefactory-superradiance",
+              "sustainablefactorysuperradiance"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.superradiance"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.carbon_qc_tc",
+              "sustainablefactory-carbon-qc-tc",
+              "sustainablefactorycarbon_qc_tc"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.carbon_qc_tc"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.wakefield_reactor",
+              "sustainablefactory-wakefield-reactor",
+              "sustainablefactorywakefield_reactor"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.wakefield_reactor"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.fusion_reactor_3d",
+              "sustainablefactory-fusion-reactor-3d",
+              "sustainablefactoryfusion_reactor_3d"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.fusion_reactor_3d"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.magnetics_and_metals",
+              "sustainablefactory-magnetics-and-metals",
+              "sustainablefactorymagnetics_and_metals"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.magnetics_and_metals"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.dissipative_symplectic_benchmark",
+              "sustainablefactory-dissipative-symplectic-benchmark",
+              "sustainablefactorydissipative_symplectic_benchmark"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.dissipative_symplectic_benchmark"
+          },
+          {
+            "ids": [
+              "module-sustainablefactory.tautochrone_focal_waist_cad",
+              "sustainablefactory-tautochrone-focal-waist-cad",
+              "sustainablefactorytautochrone_focal_waist_cad"
+            ],
+            "level": 3,
+            "title": "sustainablefactory.tautochrone_focal_waist_cad"
+          }
+        ]
+      },
+      "source": "simultr/api-python.md",
+      "title": "Python Autodoc API Reference",
+      "url": "simultr/api-python.html"
+    },
+    {
+      "children": [],
+      "docname": "simultr/api-rust",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "simultr-api-rust",
+              "rust-api-reference-signals-simultr-signals-numerical-adapter",
+              "rust-api-reference-signals-simultr--signals-numerical-adapter"
+            ],
+            "level": 1,
+            "title": "Rust API Reference (signals-simultr & signals-numerical-adapter)"
+          },
+          {
+            "ids": [
+              "signals-simultr-crate-modules",
+              "signals_simultr-crate-modules"
+            ],
+            "level": 2,
+            "title": "signals_simultr Crate Modules"
+          },
+          {
+            "ids": [
+              "core-signals-numerical-adapter-modules-used-by-simultr",
+              "core-signals_numerical_adapter-modules-used-by-simultr"
+            ],
+            "level": 2,
+            "title": "Core signals_numerical_adapter Modules Used by simultr"
+          },
+          {
+            "ids": [
+              "wasm-api-exports-features-wasm-22-functions",
+              "wasm_api-exports---features-wasm-22-functions"
+            ],
+            "level": 2,
+            "title": "wasm_api Exports (--features wasm, 22 Functions)"
+          },
+          {
+            "ids": [
+              "rebuild-commands"
+            ],
+            "level": 2,
+            "title": "Rebuild Commands"
+          },
+          {
+            "ids": [
+              "embedded-rustdoc-preview"
+            ],
+            "level": 2,
+            "title": "Embedded rustdoc Preview"
+          }
+        ]
+      },
+      "source": "simultr/api-rust.md",
+      "title": "Rust API Reference (signals-simultr & signals-numerical-adapter)",
+      "url": "simultr/api-rust.html"
+    },
+    {
+      "children": [],
+      "docname": "simultr/index",
+      "doctree": {
+        "headings": [
+          {
+            "ids": [
+              "simultr-docs",
+              "signals-simultr-documentation-api-reference",
+              "signals-simultr-documentation--api-reference"
+            ],
+            "level": 1,
+            "title": "signals-simultr Documentation & API Reference"
+          },
+          {
+            "ids": [
+              "api-documentation"
+            ],
+            "level": 2,
+            "title": "API Documentation"
+          },
+          {
+            "ids": [
+              "quickstart-cli",
+              "quickstart--cli"
+            ],
+            "level": 2,
+            "title": "Quickstart & CLI"
+          },
+          {
+            "ids": [
+              "cargo-feature-matrix"
+            ],
+            "level": 2,
+            "title": "Cargo Feature Matrix"
+          },
+          {
+            "ids": [
+              "http-api-endpoints-server-rs-12-routes-13-handlers",
+              "http-api-endpoints-serverrs-12-routes--13-handlers"
+            ],
+            "level": 2,
+            "title": "HTTP API Endpoints (server.rs, 12 Routes / 13 Handlers)"
+          },
+          {
+            "ids": [
+              "clustered-simulator-catalog-catalog-rs-11-clusters",
+              "clustered-simulator-catalog-catalogrs-11-clusters"
+            ],
+            "level": 2,
+            "title": "Clustered Simulator Catalog (catalog.rs, 11 Clusters)"
+          },
+          {
+            "ids": [
+              "related-design-papers-plans",
+              "related-design-papers--plans"
+            ],
+            "level": 2,
+            "title": "Related Design Papers & Plans"
+          }
+        ]
+      },
+      "source": "simultr/index.md",
+      "title": "signals-simultr Documentation & API Reference",
+      "url": "simultr/index.html"
     },
     {
       "children": [],

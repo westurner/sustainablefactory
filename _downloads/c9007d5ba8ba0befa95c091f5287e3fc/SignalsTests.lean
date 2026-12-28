@@ -11150,6 +11150,112 @@ example (x : Bool × Bool × Bool) (a b cin : Bool)
     x a b cin v_prev f_leak i_in v_th hv hf hi hth
   exact ⟨h.2.1, h.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2⟩
 
+example (c0 mu k v1 dx : ℝ) (hmu : 0 < mu) (hdx : dx ≠ 0) :
+    0 ≤ Signals.SolitonBus.bbmDispersionFreqSq c0 mu k ∧
+      Signals.SolitonBus.bbmDispersionFreqSq c0 mu k ≤ c0 ^ 2 / (4 * mu) ∧
+      Signals.SolitonBus.badBoussinesqDispersionFreqSq 2 (1 / 4) 10 < 0 ∧
+      (v1 - (-v1)) / (2 * dx) = v1 / dx ∧
+      ({ allFinite := true
+         initialMass := (34766 / 10000 : ℝ)
+         finalMass := 34766 / 10000
+         initialEnergy := 91005 / 10000
+         finalEnergy := 91005 / 10000
+         maxPeak := 14 / 10
+         clampCeiling := 248 / 100
+         maxEnergyRetention := 1
+         energyDriftTol := 1 / 1000
+         massDriftTol := 1 / 1000
+         reflectiveWallZeroFlux := true } :
+        Signals.SolitonBus.ModelTelemetrySnapshot).passes := by
+  have hbbm := Signals.SolitonBus.bbmDispersionFreqSq_nonneg_and_bounded c0 mu k hmu
+  have hbad := Signals.SolitonBus.badBoussinesqDispersionFreqSq_neg_of_high_k 2 (1 / 4) 10
+    (by norm_num) (by norm_num) (by norm_num)
+  have hwall := Signals.SolitonBus.reflective_odd_velocity_gradient v1 dx hdx
+  have htel := Signals.SolitonBus.inviscid_bbm_preserves_telemetry_diagnostics
+    (34766 / 10000) (91005 / 10000) (14 / 10) (248 / 100) (1 / 1000) (1 / 1000)
+    (by norm_num) (by norm_num) (by norm_num)
+  exact ⟨hbbm.1, hbbm.2, hbad, hwall, htel⟩
+
 end ATSCTests
+
+namespace NashEquilibriumTests
+
+open Signals.NashEquilibrium
+
+example :
+    let M : Matrix (Fin 2) (Fin 3) ℚ := !![1, -1, -1; -1, 1, -1]
+    M.mulVec (pluckerKernelVec M) = 0 :=
+  mulVec_pluckerKernelVec_eq_zero _
+
+example :
+    let M : Matrix (Fin 2) (Fin 3) ℚ := !![2, 0, -1; 0, 1, -1]
+    StrictlyPositiveOnSupport M ∧
+    (∑ j : Fin 2, pluckerMinor M j.castSucc / (∑ i : Fin 2, pluckerMinor M i.castSucc) = 1) := by
+  dsimp only
+  have hpos : StrictlyPositiveOnSupport (!![(2 : ℚ), 0, -1; 0, 1, -1]) := by
+    left
+    intro j
+    fin_cases j <;> simp [pluckerMinor, dropCol, Matrix.det_fin_two]
+  exact ⟨hpos, (plucker_probs_sum_one _ hpos (by decide)).2.2⟩
+
+example :
+    (0 ≤ (1 : ℚ) * (2 - 1) ↔ (1 : ℚ) / 3 ≤ 2 / 3) ∧
+    (0 ≤ (-1 : ℚ) * ((-2) - (-1)) ↔ (-1 : ℚ) / (-3) ≤ (-2) / (-3)) :=
+  ⟨division_free_br_iff (1 : ℚ) 3 2 1 (Or.inl rfl) (by norm_num),
+   division_free_br_iff (-1 : ℚ) (-3) (-2) (-1) (Or.inr rfl) (by norm_num)⟩
+
+example :
+    ((1 + (2 : ℚ) * 3 ^ 2) / (1 - 2 * 3 ^ 2)) ^ 2 -
+    2 * ((2 * (3 : ℚ)) / (1 - 2 * 3 ^ 2)) ^ 2 = 1 ∧
+    ((2 * (3 : ℚ)) / (1 - 2 * 3 ^ 2)) /
+    ((1 + (2 : ℚ) * 3 ^ 2) / (1 - 2 * 3 ^ 2) + 1) = 3 :=
+  ⟨conic_norm_eq_one (2 : ℚ) 3 (by norm_num),
+   conic_inverse_round_trip (2 : ℚ) 3 (by norm_num) (by norm_num)⟩
+
+example :
+    ∃ k : ℤ, (k = -1 ∨ k = 0 ∨ k = 1) ∧ 1 + (1 : ℤ) + 1 + (-3) = k * 15 :=
+  projective_charge_identity 15 (by omega) 1 1 14 1 1 (-3)
+    (by decide) (by decide) (by decide) (by decide)
+    (by omega) (by omega) (by omega)
+
+example (A dA : Matrix (Fin 2) (Fin 2) ℚ) (w dw : Fin 2 → ℚ) (ε : ℚ)
+    (hw : A.mulVec w = fun _ => 1)
+    (hdw : A.mulVec dw = -(dA.mulVec w)) :
+    (A + ε • dA).mulVec (w + ε • dw) - (fun _ => 1) = (ε ^ 2) • (dA.mulVec dw) :=
+  gxc_first_order_shift_residual A dA w dw ε hw hdw
+
+example :
+    let bos_u0 := (2 : ℚ) * (1 / 3) + 0 * (2 / 3)
+    let bos_u1 := (0 : ℚ) * (1 / 3) + 1 * (2 / 3)
+    let bos_v0 := (1 : ℚ) * (2 / 3) + 0 * (1 / 3)
+    let bos_v1 := (0 : ℚ) * (2 / 3) + 2 * (1 / 3)
+    let rps_u0 := (0 : ℚ) * (1 / 3) + (-1) * (1 / 3) + 1 * (1 / 3)
+    let mp_u0 := (1 : ℚ) * (1 / 2) + (-1) * (1 / 2)
+    bos_u0 = 2 / 3 ∧ bos_u1 = 2 / 3 ∧ bos_v0 = 2 / 3 ∧ bos_v1 = 2 / 3 ∧
+    rps_u0 = 0 ∧ mp_u0 = 0 :=
+  certified_check_figures
+
+example (p00 p01 p10 p11 : ℝ)
+    (hQ : p00 * p11 - p01 * p10 = 0)
+    (hH1 : (p00 - p01) + (p10 - p11) = 0)
+    (hH2 : (p00 - p10) + (p01 - p11) = 0)
+    (hNorm : p00 + p01 + p10 + p11 = 1) :
+    p00 = 1 / 4 ∧ p01 = 1 / 4 ∧ p10 = 1 / 4 ∧ p11 = 1 / 4 :=
+  matching_pennies_unique_intersection p00 p01 p10 p11 hQ hH1 hH2 hNorm
+
+example : L_count (15 : ℤ) = 3360 ∧ H_count (15 : ℤ) = 3390 ∧
+    2 * (15 : ℤ) ^ 3 * (H_count 15 - L_count 15) -
+    (H_count 15 * (H_count 15 - 1) - L_count 15 * (L_count 15 - 1)) = 30 := by
+  refine ⟨by decide, by decide, ?_⟩
+  simpa using signed_excess_two_mul (15 : ℤ)
+
+example :
+    ((-1 : ℤ) * (-1) * 1 = 1) ∧
+    (schwinger2Cocycle (-1) (-1) * schwinger2Cocycle (-1) 1 * schwinger2Cocycle 1 (-1) = -1) ∧
+    defaultPendingBoundary.claimsWorstCasePolyTimePPAD = false :=
+  ⟨holonomy_separation_3cycle.1, holonomy_separation_3cycle.2,
+    defaultPendingBoundary_no_poly_ppad_claim⟩
+
+end NashEquilibriumTests
 
 end SignalsTests

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Model19Branch"],"fn":["allows_chiral_slip","chiral_slip_weight","ddf_visibility","fk_obliquity","fk_vs_rs1_rel_error","fraunhofer_obliquity","model19_admissible_swirl","rs1_obliquity","rs2_obliquity","run_turner_model_19_audit"],"struct":["TurnerModel19Audit"]};

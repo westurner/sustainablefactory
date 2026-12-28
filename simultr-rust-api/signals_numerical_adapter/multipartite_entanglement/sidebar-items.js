@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["audit_multipartite_entanglement_and_entropy_siphoning","ckw_three_tangle","gjw_trimodal_cayley_contrast","solve_werner_negative_entropy_threshold","werner_conditional_entropy_bits"],"struct":["DispersiveSyndromeReadout","MultipartiteEntropySiphoningReport"]};

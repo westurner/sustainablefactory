@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["nqueens_continuous_energy_and_grad","projector_idempotency_residual","run_ebr_nqueens_benchmark"],"struct":["EbrBenchmarkReport"]};

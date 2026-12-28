@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ALL_80_LAYER_GROUPS"],"enum":["CrystalSystem"],"fn":["generate_group_elements","get_layer_group","layer_group_orbit","verify_layer_group"],"struct":["LayerGroupSpec","LayerGroupVerification","LayerOp"]};

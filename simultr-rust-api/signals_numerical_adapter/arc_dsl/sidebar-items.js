@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["GridOp"],"fn":["apply_grid_op_via_tequila_circuit","apply_op","apply_program","extract_objects","grid_op_to_layer_op","grid_op_to_tequila_gates","synthesize_grid_program"],"struct":["GridObject","GridProgram"],"type":["Grid"]};
