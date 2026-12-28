@@ -675,3 +675,6 @@ carbon_qc_tc_pytest:
 carbon_qc_tc_paper:
 	@echo "carbon_qc_tc_paper  #  Run factored validation pipeline in sustainablefactory.carbon_qc_tc"
 	$(PYTHON) -m sustainablefactory.carbon_qc_tc --json-out .tmp/carbon-qc-tc-validation.json
+
+serve-particlewavefluid:
+	cd src/particlewavefluid/src/subwaysim2 && npm run dev
