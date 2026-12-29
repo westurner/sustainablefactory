@@ -13,6 +13,8 @@ import pytest
 import signals_numerical_adapter as sna
 import sympy as sp
 
+from sustainablefactory.nash_equilibrium import enumerate_plucker_nash
+from sustainablefactory.nautilus_option_adapter import run_nautilus_walk_forward_backtest
 from sustainablefactory.option_pricing_game import (
     bs_call,
     cole_hopf_burgers_multi_shock,
@@ -281,3 +283,28 @@ def test_dual_schubert_qho_fit_and_gddf_flux_audit():
     osid = sna.py_option_g_shp_osid_recovery(0.05, 0.04, 0.30, 161, 2.0)
     assert osid["tau_q_rel_err"] < 0.05
     assert osid["d_rel_err"] < 0.02
+
+
+def test_phase_abc_cn_uvm_3x3_basket_and_nautilus_backtest():
+    # Phase B1: Rannacher Crank-Nicolson UVM BSB grid refinement
+    cn_241 = sna.py_option_uvm_bsb_butterfly_cn(100.0, 90.0, 100.0, 110.0, 0.10, 0.25, 0.15, 0.25, 241, 150, 200.0)
+    cn_481 = sna.py_option_uvm_bsb_butterfly_cn(100.0, 90.0, 100.0, 110.0, 0.10, 0.25, 0.15, 0.25, 481, 200, 200.0)
+    assert cn_481["bid_price"] <= cn_481["constant_vol_price"] <= cn_481["ask_price"]
+    assert abs(cn_481["bid_price"] - 2.29769) < 0.015
+    assert abs(cn_481["bid_price"] - cn_241["bid_price"]) < 0.02
+
+    # Phase B2: 3x3 multi-strike hedging game via enumerate_plucker_nash
+    A3 = sp.Matrix([[1, 4, 2], [3, 1, 5], [2, 3, 1]])
+    eqs3 = enumerate_plucker_nash(A3, -A3)
+    assert len(eqs3) >= 1
+    assert sum(eqs3[0]["x"]) == 1
+    assert sum(eqs3[0]["y"]) == 1
+
+    # Phase A + C: NautilusTrader walk-forward backtest
+    bt = run_nautilus_walk_forward_backtest(n_bars=180, seed=42)
+    assert bt["bars_processed"] == 180
+    assert bt["rebalance_steps"] >= 10
+    assert bt["uvm_containment_rate"] == 1.0
+    assert bt["gddf_flux_ceiling_respected"] is True
+    assert bt["min_dual_schubert_density"] > 0.0
+    assert bt["frey_stremme_elliptic_fraction"] > 0.5

@@ -5820,6 +5820,33 @@ fn py_option_g_shp_osid_recovery<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (s0=100.0, k1=90.0, k2=100.0, k3=110.0, r=0.10, t_horizon=0.25, sigma_min=0.15, sigma_max=0.25, ns=481, nt=200, s_max=200.0))]
+fn py_option_uvm_bsb_butterfly_cn<'py>(
+    py: Python<'py>,
+    s0: f64,
+    k1: f64,
+    k2: f64,
+    k3: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+    ns: usize,
+    nt: usize,
+    s_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = nash_equilibrium::solve_uvm_bsb_butterfly_cn(
+        s0, k1, k2, k3, r, t_horizon, sigma_min, sigma_max, ns, nt, s_max,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("bid_price", res.bid_price)?;
+    dict.set_item("ask_price", res.ask_price)?;
+    dict.set_item("constant_vol_price", res.constant_vol_price)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -6639,6 +6666,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_option_gddf_vs_lord_shulman, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_gddf_tem_pde, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_g_shp_osid_recovery, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_uvm_bsb_butterfly_cn, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

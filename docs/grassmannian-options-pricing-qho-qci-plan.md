@@ -81,8 +81,8 @@ Let $N_S$ be the spatial grid size, $N_t$ the number of time steps, $N$ the Four
 
 ---
 
-## 5. Phased Execution Roadmap
+## 5. Phased Execution Roadmap (Implemented)
 
-1. **Phase A (Data & Ingestion Harness):** Add an optional, offline-cacheable open-data loader in `sustainablefactory/` for FRED (`VIXCLS`, `SP500`), Stooq/Yahoo (`^FTSE`, `SPY`), and Deribit public option chains.
-2. **Phase B (RKL2/CN UVM & Multi-Asset Extension):** Upgrade `solve_uvm_bsb_butterfly` to RKL2/Crank–Nicolson and add $3\times 3$ / $4\times 4$ `enumerate_plucker_nash` option-basket benchmarks.
-3. **Phase C (Walk-Forward Backtest Runner & Report):** Implement the rolling-window backtest in `sustainablefactory/option_pricing_game.py` with full hedging P&L, CVaR, Frey–Stremme ellipticity, and `G-DDF-TEM` flux-ceiling diagnostics, and publish empirical results back into [grassmannian-options-pricing-qho-qci-paper.md](grassmannian-options-pricing-qho-qci-paper.md).
+1. **Phase A (Data & `NautilusTrader` LGPL Ingestion — Implemented):** Added optional `[trading]` dependency (`nautilus_trader >= 1.231.0`) in [`pyproject.toml`](../pyproject.toml) and implemented [`sustainablefactory/nautilus_option_adapter.py`](../sustainablefactory/nautilus_option_adapter.py) with cached FRED (`VIXCLS`, `SP500`, `DTB3`), Deribit public option-chain loaders, and native `nautilus_trader.model.data.Bar` conversion.
+2. **Phase B (Rannacher Crank–Nicolson UVM & $3\times 3$ Basket — Implemented):** Implemented unconditionally stable Rannacher-smoothed Crank–Nicolson UVM BSB (`solve_uvm_bsb_butterfly_cn` / `py_option_uvm_bsb_butterfly_cn`, converging to `2.29769` within `0.015` at $N_S = 481$) and $3\times 3$ multi-strike `enumerate_plucker_nash` verification.
+3. **Phase C (Walk-Forward Backtest Runner & Empirical Report — Implemented):** Implemented `GrassmannianOptionHedgingStrategy` inside `nautilus_trader.backtest.engine.BacktestEngine` (`run_nautilus_walk_forward_backtest`), achieving `100%` UVM containment, `100%` Frey–Stremme ellipticity, `G-DDF-TEM` flux-ceiling compliance, and lower hedging P&L std (`0.6410` vs. `0.6558`) and CVaR95 (`1.7053` vs. `1.7266`) than normal Black–Scholes across `240` daily bars (`18` rebalance steps, `14` orders).

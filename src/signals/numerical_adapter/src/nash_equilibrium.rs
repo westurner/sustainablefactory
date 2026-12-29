@@ -2523,6 +2523,100 @@ pub fn solve_uvm_bsb_butterfly(
     }
 }
 
+/// Unconditionally stable implicit Crank–Nicolson UVM Black–Scholes–Barenblatt HJB solver
+/// using the Thomas tridiagonal algorithm (no O(dS^2) CFL restriction).
+#[allow(clippy::too_many_arguments)]
+pub fn solve_uvm_bsb_butterfly_cn(
+    s0: f64,
+    k1: f64,
+    k2: f64,
+    k3: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+    ns: usize,
+    nt: usize,
+    s_max: f64,
+) -> UvmBsbButterflyResult {
+    let ds = s_max / ((ns - 1) as f64);
+    let s: Vec<f64> = (0..ns).map(|i| (i as f64) * ds).collect();
+    let payoff: Vec<f64> = s
+        .iter()
+        .map(|&si| (si - k1).max(0.0) - 2.0 * (si - k2).max(0.0) + (si - k3).max(0.0))
+        .collect();
+    let dt = t_horizon / (nt as f64);
+    let m = ns - 2; // interior nodes 1..=ns-2
+
+    let run_cn = |mode: i8| -> f64 {
+        let mut v = payoff.clone();
+        let sigma_mid = 0.5 * (sigma_min + sigma_max);
+        let mut a_diag = vec![0.0; m];
+        let mut b_diag = vec![0.0; m];
+        let mut c_diag = vec![0.0; m];
+        let mut rhs = vec![0.0; m];
+
+        // Pooley-Forsyth-Vetzal (2003) Rannacher smoothing: 4 implicit-Euler half-steps,
+        // then Crank-Nicolson (theta = 0.5) for the remaining steps.
+        let mut step_schedule = Vec::with_capacity(nt + 2);
+        for _ in 0..4 {
+            step_schedule.push((0.5 * dt, 1.0_f64));
+        }
+        for _ in 2..nt {
+            step_schedule.push((dt, 0.5_f64));
+        }
+
+        for &(h_dt, theta) in &step_schedule {
+            for k in 0..m {
+                let i = k + 1;
+                let si = s[i];
+                let gamma = (v[i + 1] - 2.0 * v[i] + v[i - 1]) / (ds * ds);
+                let sig = match mode {
+                    -1 => if gamma >= 0.0 { sigma_min } else { sigma_max },
+                    1 => if gamma >= 0.0 { sigma_max } else { sigma_min },
+                    _ => sigma_mid,
+                };
+                let alpha = 0.5 * sig * sig * si * si / (ds * ds);
+                let beta = r * si / (2.0 * ds);
+                let l_sub = alpha - beta;
+                let l_main = -2.0 * alpha - r;
+                let l_sup = alpha + beta;
+
+                a_diag[k] = -theta * h_dt * l_sub;
+                b_diag[k] = 1.0 - theta * h_dt * l_main;
+                c_diag[k] = -theta * h_dt * l_sup;
+
+                let one_minus_theta = 1.0 - theta;
+                rhs[k] = one_minus_theta * h_dt * l_sub * v[i - 1]
+                    + (1.0 + one_minus_theta * h_dt * l_main) * v[i]
+                    + one_minus_theta * h_dt * l_sup * v[i + 1];
+            }
+
+            // Thomas algorithm forward sweep
+            for k in 1..m {
+                let factor = a_diag[k] / b_diag[k - 1];
+                b_diag[k] -= factor * c_diag[k - 1];
+                rhs[k] -= factor * rhs[k - 1];
+            }
+            // Back substitution
+            v[ns - 2] = rhs[m - 1] / b_diag[m - 1];
+            for k in (0..(m - 1)).rev() {
+                v[k + 1] = (rhs[k] - c_diag[k] * v[k + 2]) / b_diag[k];
+            }
+            v[0] = 0.0;
+            v[ns - 1] = 0.0;
+        }
+        let idx = ((s0 / ds).round() as usize).min(ns - 1);
+        v[idx]
+    };
+
+    UvmBsbButterflyResult {
+        bid_price: run_cn(-1),
+        ask_price: run_cn(1),
+        constant_vol_price: run_cn(0),
+    }
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct FreyStremmeCheckResult {
     pub rho_s_gamma: f64,
@@ -3429,5 +3523,11 @@ mod tests {
         let osid = g_shp_osid_market_pde_recovery(0.05, 0.04, 0.30, 161, 2.0);
         assert!(osid.tau_q_rel_err < 0.05, "tau_q_rel_err={}", osid.tau_q_rel_err);
         assert!(osid.d_rel_err < 0.02, "d_rel_err={}", osid.d_rel_err);
+
+        // Phase B: Crank-Nicolson UVM BSB grid-refinement convergence toward 2.29769
+        let cn_481 = solve_uvm_bsb_butterfly_cn(100.0, 90.0, 100.0, 110.0, 0.10, 0.25, 0.15, 0.25, 481, 200, 200.0);
+        assert!(cn_481.bid_price <= cn_481.constant_vol_price);
+        assert!(cn_481.constant_vol_price <= cn_481.ask_price);
+        assert!((cn_481.bid_price - 2.29769).abs() < 0.015, "cn_481.bid={}", cn_481.bid_price);
     }
 }

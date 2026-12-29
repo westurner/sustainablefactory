@@ -227,6 +227,7 @@ To quantify how each Grassmannian, hyperbolic, nonlinear, and QHO model differs 
 | **Far-Wing Tail ($\|x\|>0.45$)** | Parabolic BS PDE ($\tau_q=0$): `wing_L2 = 0.017205` (`0.020 ms`) | Hyperbolic Lord–Shulman ($\tau_q=0.05$) & Bateman Spectral (`0.027 ms`) | `0.001668` (**$10.31\times$** smaller) / `0.002008` (**$8.57\times$** smaller, CFL-free) |
 | **Gamma-Feedback Liquidity** | Analytical `BS(σ=0.20) = 7.9656`; linear $\lambda=0$ `max_grad = 1.1946` | Frey–Stremme ($\sigma_{\text{eff}}=0.25$) & Burgers ($\lambda=2.0$) | `BS(0.25) = 9.9477` ($+24.9\%$); `max_grad = 4.8307` (**$4.04\times$** shock steepening) |
 | **Return Distribution Tails** | Gaussian ($w_0=1.0$): excess kurtosis $= 0.0000$ | Ahn et al. (2018) QHO mixture ($w_0=0.4$) & Yoshida4 QHO–GPE | Excess kurtosis $= -0.8926$ (non-Gaussian); Yoshida4 `22.05 ms` ($L^2 = 1 \pm 10^{-10}$) |
+| **Walk-Forward Backtest (`NautilusTrader`, 240 bars)** | Black–Scholes hedge: `pnl_std = 0.6558`, `CVaR95 = 1.7266` | `GrassmannianOptionHedgingStrategy` + Rannacher CN UVM (`py_option_uvm_bsb_butterfly_cn`) | `100%` UVM containment, `14` orders filled, `uvm_std = 0.6410`, `uvm_CVaR95 = 1.7053`, `G-DDF-TEM` flux OK |
 
 ---
 

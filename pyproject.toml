@@ -31,6 +31,9 @@ dependencies = [
 [project.scripts]
 sfcli = "sustainablefactory.cli:main"
 
+[project.optional-dependencies]
+trading = ["nautilus_trader>=1.231.0"]
+
 [tool.setuptools]
 packages = ["sustainablefactory"]
 
