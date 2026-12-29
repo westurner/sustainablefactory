@@ -587,7 +587,102 @@ theorem lordShulmanBatemanDamping_pos_le_one (tau_q t : ℝ) (htau : 0 < tau_q) 
   refine ⟨Real.exp_pos _, Real.exp_le_one_iff.mpr ?_⟩
   exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr ht) (by positivity)
 
-/-! ## 5. Epistemic Boundary (`OptionGamePendingBoundary`) -/
+/-! ## 5. Literature Validation Criteria & Check-Figure Theorems -/
+
+/-- Upper-price (ask) HJB volatility selector for the Uncertain Volatility Model
+    (Avellaneda–Levy–Parás 1995; Pooley–Forsyth–Vetzal 2003): chooses `σ_max` when `Γ ≥ 0`
+    and `σ_min` when `Γ < 0`. -/
+noncomputable def uvmAskVol (sigmaMin sigmaMax gamma : ℝ) : ℝ :=
+  if 0 ≤ gamma then sigmaMax else sigmaMin
+
+/-- Lower-price (bid) HJB volatility selector for UVM: chooses `σ_min` when `Γ ≥ 0`
+    and `σ_max` when `Γ < 0`. -/
+noncomputable def uvmBidVol (sigmaMin sigmaMax gamma : ℝ) : ℝ :=
+  if 0 ≤ gamma then sigmaMin else sigmaMax
+
+/-- UVM HJB volatility selectors remain bounded within `[σ_min, σ_max]` and collapse
+    identically when `σ_min = σ_max`. -/
+@[blueprint "thm:optgame-uvm-hjb-vol-bounds"
+  (title := "UVM HJB volatility selector bounds and constant-volatility collapse")
+  (statement := /-- Whenever $\sigma_{\min} \le \sigma_{\max}$, both `uvmBidVol` and `uvmAskVol` lie in $[\sigma_{\min}, \sigma_{\max}]$, and collapse to $\sigma_{\min}$ when $\sigma_{\min} = \sigma_{\max}$. -/)]
+theorem uvmHjbVol_bounds_and_collapse (sigmaMin sigmaMax gamma : ℝ)
+    (hle : sigmaMin ≤ sigmaMax) :
+    sigmaMin ≤ uvmBidVol sigmaMin sigmaMax gamma ∧
+    uvmBidVol sigmaMin sigmaMax gamma ≤ sigmaMax ∧
+    sigmaMin ≤ uvmAskVol sigmaMin sigmaMax gamma ∧
+    uvmAskVol sigmaMin sigmaMax gamma ≤ sigmaMax ∧
+    (sigmaMin = sigmaMax →
+      uvmBidVol sigmaMin sigmaMax gamma = sigmaMin ∧
+      uvmAskVol sigmaMin sigmaMax gamma = sigmaMin) := by
+  unfold uvmBidVol uvmAskVol
+  split_ifs <;> refine ⟨?_, ?_, ?_, ?_, fun h => ⟨?_, ?_⟩⟩ <;> linarith
+
+/-- Kac telegrapher's diffusivity `D = c² / (2 λ)` equals Black–Scholes `σ² / 2`
+    when `c² = λ σ²` (Ratanov 2007; Giona et al. 2017). -/
+theorem kac_telegraph_diffusivity_eq_bs (c lam sigma : ℝ) (hlam : lam ≠ 0)
+    (hc : c ^ 2 = lam * sigma ^ 2) :
+    c ^ 2 / (2 * lam) = sigma ^ 2 / 2 := by
+  rw [hc]
+  field_simp
+
+/-- Frey–Stremme (1997) / Cruz–Ševčovič (2019) nonlinear gamma-feedback derivative
+    `F'(Γ) = (σ² S² / 2) * (1 + ρ S Γ) / (1 - ρ S Γ)³`. -/
+noncomputable def freyStremmeEllipticDeriv (sigma S rho gamma : ℝ) : ℝ :=
+  (sigma ^ 2 * S ^ 2 / 2) * ((1 + rho * S * gamma) / (1 - rho * S * gamma) ^ 3)
+
+/-- **Frey–Stremme Strict Ellipticity Criterion**:
+    When `σ > 0`, `S > 0`, and `|ρ S Γ| < 1` (i.e. `1 + ρ S Γ > 0` and `1 - ρ S Γ > 0`),
+    `F'(Γ) > 0`. Conversely, denominator positivity `1 - ρ S Γ > 0` alone fails ellipticity
+    when `1 + ρ S Γ < 0` (large negative gamma). -/
+@[blueprint "thm:optgame-frey-stremme-ellipticity"
+  (title := "Frey-Stremme nonlinear gamma-feedback ellipticity criterion")
+  (statement := /-- For $\sigma, S > 0$, $1 + \rho S \Gamma > 0$ and $1 - \rho S \Gamma > 0$ imply $F'(\Gamma) > 0$, whereas $1 + \rho S \Gamma < 0$ with $1 - \rho S \Gamma > 0$ yields $F'(\Gamma) < 0$. -/)]
+theorem freyStremme_ellipticity_and_neg_gamma_breakdown
+    (sigma S rho gamma : ℝ) (hsigma : 0 < sigma) (hS : 0 < S) :
+    (0 < 1 + rho * S * gamma → 0 < 1 - rho * S * gamma →
+      0 < freyStremmeEllipticDeriv sigma S rho gamma) ∧
+    (1 + rho * S * gamma < 0 → 0 < 1 - rho * S * gamma →
+      freyStremmeEllipticDeriv sigma S rho gamma < 0) := by
+  unfold freyStremmeEllipticDeriv
+  have hpre : 0 < sigma ^ 2 * S ^ 2 / 2 := by positivity
+  refine ⟨fun h1 h2 => ?_, fun h1 h2 => ?_⟩
+  · have hden : 0 < (1 - rho * S * gamma) ^ 3 := pow_pos h2 3
+    exact mul_pos hpre (div_pos h1 hden)
+  · have hden : 0 < (1 - rho * S * gamma) ^ 3 := pow_pos h2 3
+    exact mul_neg_of_pos_of_neg hpre (div_neg_of_neg_of_pos h1 hden)
+
+/-- Baaquie (2004) QHO ground-state energy `E₀ = (1/2) ℏ ω` and OCB causal bound separation
+    (`Signals.QuantumCausalInference.ocbCausalSeparableBound < ocbQuantumIndefiniteBound`). -/
+theorem qho_ground_energy_and_ocb_separation (hbar omega : ℝ) (hħ : 0 < hbar) (hω : 0 < omega) :
+    0 < (1 / 2 : ℝ) * hbar * omega ∧
+    ocbCausalSeparableBound < ocbQuantumIndefiniteBound := by
+  refine ⟨by positivity, ?_⟩
+  unfold ocbCausalSeparableBound ocbQuantumIndefiniteBound
+  have hsq : (1 : ℝ) < Real.sqrt 2 := by
+    rw [← Real.sqrt_one]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  linarith
+
+/-- Ahn, Choi, Dai, Sohn, & Yang (2018, *EPL* **120**, 38003, `10.1209/0295-5075/120/38003`):
+    QHO eigenenergy `E_n = ℏ ω (n + 1/2)` and mixed-eigenstate second moment
+    `(w₀ * (1/2) + (1 - w₀) * (3/2)) / α² = (3/2 - w₀) / α²` for `n ∈ {0, 1}` return mixtures. -/
+noncomputable def ahnQhoEigenEnergy (hbar omega : ℝ) (n : ℕ) : ℝ :=
+  hbar * omega * ((n : ℝ) + 1 / 2)
+
+theorem ahn2018_qho_eigenenergy_and_mixture (hbar omega alpha w0 : ℝ)
+    (hħ : 0 < hbar) (hω : 0 < omega) (hα : alpha ≠ 0) (n : ℕ) :
+    0 < ahnQhoEigenEnergy hbar omega n ∧
+    ahnQhoEigenEnergy hbar omega n < ahnQhoEigenEnergy hbar omega (n + 1) ∧
+    (w0 * (1 / 2) + (1 - w0) * (3 / 2)) / alpha ^ 2 = (3 / 2 - w0) / alpha ^ 2 := by
+  unfold ahnQhoEigenEnergy
+  refine ⟨by positivity, ?_, ?_⟩
+  · have hpos : 0 < hbar * omega := mul_pos hħ hω
+    push_cast
+    nlinarith
+  · field_simp
+    ring
+
+/-! ## 6. Epistemic Boundary (`OptionGamePendingBoundary`) -/
 
 /-- Explicit epistemic boundary for `Signals.OptionGame`. -/
 structure OptionGamePendingBoundary where

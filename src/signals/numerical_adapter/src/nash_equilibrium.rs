@@ -2457,6 +2457,272 @@ pub fn akns_nls_bright_soliton(
     }
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct UvmBsbButterflyResult {
+    pub bid_price: f64,
+    pub ask_price: f64,
+    pub constant_vol_price: f64,
+}
+
+/// Pooley–Forsyth–Vetzal (2003) / Avellaneda–Levy–Parás (1995) 1D Black–Scholes–Barenblatt
+/// HJB PDE solver for a butterfly spread (`K1=90, K2=100, K3=110`, `T=0.25`, `r=0.10`).
+#[allow(clippy::too_many_arguments)]
+pub fn solve_uvm_bsb_butterfly(
+    s0: f64,
+    k1: f64,
+    k2: f64,
+    k3: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+    ns: usize,
+    s_max: f64,
+) -> UvmBsbButterflyResult {
+    let ds = s_max / ((ns - 1) as f64);
+    let s: Vec<f64> = (0..ns).map(|i| (i as f64) * ds).collect();
+    let payoff: Vec<f64> = s
+        .iter()
+        .map(|&si| (si - k1).max(0.0) - 2.0 * (si - k2).max(0.0) + (si - k3).max(0.0))
+        .collect();
+
+    let dt_max = 0.45 * ds * ds / (sigma_max * sigma_max * s_max * s_max);
+    let nt = (t_horizon / dt_max).ceil().max(1.0) as usize;
+    let dt = t_horizon / (nt as f64);
+
+    let run_hjb = |mode: i8| -> f64 {
+        // mode: -1 = bid (worst-long), 0 = constant mid, +1 = ask (best-long)
+        let mut v = payoff.clone();
+        let mut v_next = vec![0.0; ns];
+        let sigma_mid = 0.5 * (sigma_min + sigma_max);
+        for _ in 0..nt {
+            v_next[0] = 0.0;
+            v_next[ns - 1] = 0.0;
+            for i in 1..(ns - 1) {
+                let si = s[i];
+                let delta = (v[i + 1] - v[i - 1]) / (2.0 * ds);
+                let gamma = (v[i + 1] - 2.0 * v[i] + v[i - 1]) / (ds * ds);
+                let sig = match mode {
+                    -1 => if gamma >= 0.0 { sigma_min } else { sigma_max },
+                    1 => if gamma >= 0.0 { sigma_max } else { sigma_min },
+                    _ => sigma_mid,
+                };
+                let rhs = 0.5 * sig * sig * si * si * gamma + r * si * delta - r * v[i];
+                v_next[i] = v[i] + dt * rhs;
+            }
+            v.copy_from_slice(&v_next);
+        }
+        let idx = ((s0 / ds).round() as usize).min(ns - 1);
+        v[idx]
+    };
+
+    UvmBsbButterflyResult {
+        bid_price: run_hjb(-1),
+        ask_price: run_hjb(1),
+        constant_vol_price: run_hjb(0),
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct FreyStremmeCheckResult {
+    pub rho_s_gamma: f64,
+    pub sigma_eff: f64,
+    pub f_prime: f64,
+    pub is_elliptic: bool,
+}
+
+/// Frey–Stremme (1997) / Cruz–Ševčovič (2019) nonlinear gamma-feedback ellipticity check.
+pub fn frey_stremme_ellipticity_check(
+    sigma: f64,
+    s: f64,
+    rho: f64,
+    gamma: f64,
+) -> FreyStremmeCheckResult {
+    let rsg = rho * s * gamma;
+    let one_minus = 1.0 - rsg;
+    let one_plus = 1.0 + rsg;
+    let sigma_eff = sigma / one_minus.abs();
+    let f_prime = 0.5 * sigma * sigma * s * s * one_plus / one_minus.powi(3);
+    FreyStremmeCheckResult {
+        rho_s_gamma: rsg,
+        sigma_eff,
+        f_prime,
+        is_elliptic: one_plus > 0.0 && one_minus > 0.0,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct LuRazMpembaResult {
+    pub lambda2: f64,
+    pub lambda3: f64,
+    pub abs_a2_hot: f64,
+    pub abs_a2_cold: f64,
+    pub mpemba_criteria_met: bool,
+}
+
+/// Lu & Raz (2017, PNAS 114, 5083) 3-state Arrhenius Markovian Mpemba benchmark:
+/// `E = [0.0, 0.1, 0.7]`, `B = [(0,1):1.5, (0,2):0.8, (1,2):1.2]`, `T_b=0.1, T_c=0.42, T_h=1.3`.
+pub fn lu_raz_2017_mpemba_check(t_b: f64, t_c: f64, t_h: f64) -> LuRazMpembaResult {
+    let e = [0.0_f64, 0.1, 0.7];
+    let b = [[0.0, 1.5, 0.8], [1.5, 0.0, 1.2], [0.8, 1.2, 0.0]];
+
+    // Build Markov rate matrix W (columns sum to 0): W_{ij} = exp(-(B_{ij} - E_j)/T_b) for i != j
+    let mut w = [[0.0_f64; 3]; 3];
+    for j in 0..3 {
+        let mut col_sum = 0.0;
+        for i in 0..3 {
+            if i != j {
+                w[i][j] = (-(b[i][j] - e[j]) / t_b).exp();
+                col_sum += w[i][j];
+            }
+        }
+        w[j][j] = -col_sum;
+    }
+
+    // Symmetrize via detailed balance: S_{ij} = pi_i^{-1/2} W_{ij} pi_j^{1/2}
+    let mut pi_b = [0.0_f64; 3];
+    let mut z_b = 0.0;
+    for i in 0..3 {
+        pi_b[i] = (-e[i] / t_b).exp();
+        z_b += pi_b[i];
+    }
+    for i in 0..3 {
+        pi_b[i] /= z_b;
+    }
+    let mut s_mat = [[0.0_f64; 3]; 3];
+    for i in 0..3 {
+        for j in 0..3 {
+            s_mat[i][j] = (pi_b[j] / pi_b[i]).sqrt() * w[i][j];
+        }
+    }
+
+    // Jacobi eigenvalue iteration on symmetric 3x3 s_mat
+    let mut v = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+    for _ in 0..40 {
+        for p in 0..3 {
+            for q in (p + 1)..3 {
+                let apq = s_mat[p][q];
+                if apq.abs() < 1e-15 {
+                    continue;
+                }
+                let tau = (s_mat[q][q] - s_mat[p][p]) / (2.0 * apq);
+                let t = if tau >= 0.0 {
+                    1.0 / (tau + (1.0 + tau * tau).sqrt())
+                } else {
+                    -1.0 / (-tau + (1.0 + tau * tau).sqrt())
+                };
+                let c = 1.0 / (1.0 + t * t).sqrt();
+                let s = t * c;
+                let app = s_mat[p][p] - t * apq;
+                let aqq = s_mat[q][q] + t * apq;
+                s_mat[p][p] = app;
+                s_mat[q][q] = aqq;
+                s_mat[p][q] = 0.0;
+                s_mat[q][p] = 0.0;
+                for r in 0..3 {
+                    if r != p && r != q {
+                        let arp = s_mat[r][p];
+                        let arq = s_mat[r][q];
+                        s_mat[r][p] = c * arp - s * arq;
+                        s_mat[p][r] = s_mat[r][p];
+                        s_mat[r][q] = s * arp + c * arq;
+                        s_mat[q][r] = s_mat[r][q];
+                    }
+                    let vrp = v[r][p];
+                    let vrq = v[r][q];
+                    v[r][p] = c * vrp - s * vrq;
+                    v[r][q] = s * vrp + c * vrq;
+                }
+            }
+        }
+    }
+
+    let mut idx = [0usize, 1, 2];
+    idx.sort_by(|&i, &j| s_mat[j][j].partial_cmp(&s_mat[i][i]).unwrap());
+    let lambda2 = s_mat[idx[1]][idx[1]];
+    let lambda3 = s_mat[idx[2]][idx[2]];
+
+    // Left eigenvector of W for mode 2 is l2_i = v[i][idx[1]] * pi_b[i]^{-1/2}
+    let boltzmann = |temp: f64| -> [f64; 3] {
+        let mut p = [0.0; 3];
+        let mut z = 0.0;
+        for i in 0..3 {
+            p[i] = (-e[i] / temp).exp();
+            z += p[i];
+        }
+        for i in 0..3 {
+            p[i] /= z;
+        }
+        p
+    };
+    let p_c = boltzmann(t_c);
+    let p_h = boltzmann(t_h);
+    let mut a2_c = 0.0;
+    let mut a2_h = 0.0;
+    for i in 0..3 {
+        let l2_i = v[i][idx[1]] / pi_b[i].sqrt();
+        a2_c += l2_i * (p_c[i] - pi_b[i]);
+        a2_h += l2_i * (p_h[i] - pi_b[i]);
+    }
+    let abs_a2_cold = a2_c.abs();
+    let abs_a2_hot = a2_h.abs();
+
+    LuRazMpembaResult {
+        lambda2,
+        lambda3,
+        abs_a2_hot,
+        abs_a2_cold,
+        mpemba_criteria_met: abs_a2_hot < abs_a2_cold && lambda2 > lambda3,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Ahn2018QhoMixtureResult {
+    pub psi0_zero: f64,
+    pub e0: f64,
+    pub e1: f64,
+    pub l2_norm: f64,
+    pub second_moment: f64,
+    pub excess_kurtosis: f64,
+}
+
+/// Ahn et al. (2018, EPL 120, 38003) QHO mixed-eigenstate (`n=0,1`) return distribution.
+pub fn ahn2018_qho_return_mixture(
+    hbar: f64,
+    omega: f64,
+    alpha: f64,
+    w0: f64,
+    n_grid: usize,
+    r_half: f64,
+) -> Ahn2018QhoMixtureResult {
+    let dr = (2.0 * r_half) / (n_grid as f64);
+    let inv_pi_4th = std::f64::consts::PI.powf(-0.25);
+    let psi0_zero = alpha.sqrt() * inv_pi_4th;
+    let mut l2_norm = 0.0;
+    let mut m2 = 0.0;
+    let mut m4 = 0.0;
+    for i in 0..n_grid {
+        let r = -r_half + (i as f64) * dr;
+        let x = alpha * r;
+        let gauss = (-x * x).exp();
+        let rho0 = (alpha / std::f64::consts::PI.sqrt()) * gauss;
+        let rho1 = (2.0 * alpha / std::f64::consts::PI.sqrt()) * x * x * gauss;
+        let rho = w0 * rho0 + (1.0 - w0) * rho1;
+        l2_norm += rho * dr;
+        m2 += r * r * rho * dr;
+        m4 += r.powi(4) * rho * dr;
+    }
+    let excess_kurtosis = m4 / (m2 * m2) - 3.0;
+    Ahn2018QhoMixtureResult {
+        psi0_zero,
+        e0: 0.5 * hbar * omega,
+        e1: 1.5 * hbar * omega,
+        l2_norm,
+        second_moment: m2,
+        excess_kurtosis,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2637,5 +2903,35 @@ mod tests {
         let akns = akns_nls_bright_soliton(1.5, 0.5, 0.3, 1024, 12.0);
         assert!((akns.l2_norm - 4.0 * 1.5).abs() < 1e-6);
         assert!((akns.peak_rho - 2.0 * 1.5 * 1.5).abs() < 1e-3);
+    }
+
+    #[test]
+    fn test_literature_check_figures_uvm_frey_lu_raz_ahn() {
+        // Pooley-Forsyth-Vetzal (2003) / Le Floc'h (2021) butterfly worst-long ~ 2.29769
+        let bsb = solve_uvm_bsb_butterfly(100.0, 90.0, 100.0, 110.0, 0.10, 0.25, 0.15, 0.25, 241, 200.0);
+        assert!(bsb.bid_price <= bsb.constant_vol_price);
+        assert!(bsb.constant_vol_price <= bsb.ask_price);
+        assert!((bsb.bid_price - 2.29769).abs() < 0.05, "bid={}", bsb.bid_price);
+
+        // Frey-Stremme (1997) / Cruz-Sevcovic (2019)
+        let fs = frey_stremme_ellipticity_check(0.2, 100.0, 0.1, 0.02);
+        assert!((fs.rho_s_gamma - 0.2).abs() < 1e-12);
+        assert!((fs.sigma_eff - 0.25).abs() < 1e-12);
+        assert!(fs.is_elliptic);
+        let fs_bad = frey_stremme_ellipticity_check(0.2, 100.0, 0.1, -0.15);
+        assert!(!fs_bad.is_elliptic);
+        assert!(fs_bad.f_prime < 0.0);
+
+        // Lu & Raz (2017) 3-state Arrhenius Mpemba
+        let lr = lu_raz_2017_mpemba_check(0.1, 0.42, 1.3);
+        assert!(lr.mpemba_criteria_met);
+
+        // Ahn et al. (2018, EPL 120, 38003) QHO ground state & mixture
+        let ahn = ahn2018_qho_return_mixture(1.0, 1.0, 1.0, 1.0, 2001, 10.0);
+        assert!((ahn.psi0_zero - std::f64::consts::PI.powf(-0.25)).abs() < 1e-12);
+        assert!((ahn.e0 - 0.5).abs() < 1e-12);
+        assert!((ahn.l2_norm - 1.0).abs() < 1e-6);
+        assert!((ahn.second_moment - 0.5).abs() < 1e-6);
+        assert!(ahn.excess_kurtosis.abs() < 1e-6);
     }
 }

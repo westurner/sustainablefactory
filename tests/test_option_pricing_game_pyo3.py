@@ -26,6 +26,7 @@ from sustainablefactory.option_pricing_game import (
     solve_coupled_lord_shulman,
     solve_lord_shulman_bateman_spectral,
     solve_lord_shulman_bs,
+    verify_literature_criteria_sympy,
 )
 
 
@@ -185,3 +186,43 @@ def test_lord_shulman_bateman_spectral_and_akns_soliton():
     akns = sna.py_option_akns_nls_soliton(amp=1.5, vel=0.5, t=0.3)
     assert abs(akns["l2_norm"] - 4.0 * 1.5) < 1e-6
     assert abs(akns["velocity"] - 1.0) < 1e-12
+
+
+def test_literature_criteria_sympy_and_pyo3():
+    sym = verify_literature_criteria_sympy()
+    assert sym["frey_stremme_dF_match"] is True
+    assert sym["kac_diffusivity_match"] is True
+    assert sym["ocb_violation_positive"] is True
+    assert abs(sym["ocb_exact_value"] - 0.8535533906) < 1e-8
+    assert sym["ahn2018_second_moment_match"] is True
+    assert abs(sym["ahn2018_psi0_zero"] - 0.7511255445) < 1e-8
+
+    # Pooley-Forsyth-Vetzal (2003) / Le Floc'h (2021) butterfly worst-long ~ 2.29769
+    bsb = sna.py_option_uvm_bsb_butterfly(100.0, 90.0, 100.0, 110.0, 0.10, 0.25, 0.15, 0.25, 241, 200.0)
+    assert bsb["bid_price"] <= bsb["constant_vol_price"] <= bsb["ask_price"]
+    assert abs(bsb["bid_price"] - 2.29769) < 0.05
+
+    # Frey-Stremme (1997) / Cruz-Sevcovic (2019)
+    fs_ok = sna.py_option_frey_stremme_check(0.2, 100.0, 0.1, 0.02)
+    assert abs(fs_ok["rho_s_gamma"] - 0.2) < 1e-12
+    assert abs(fs_ok["sigma_eff"] - 0.25) < 1e-12
+    assert fs_ok["is_elliptic"] is True
+
+    fs_bad = sna.py_option_frey_stremme_check(0.2, 100.0, 0.1, -0.15)
+    assert fs_bad["is_elliptic"] is False
+    assert fs_bad["f_prime"] < 0.0
+
+    # Lu & Raz (2017) 3-state Arrhenius Mpemba
+    lr = sna.py_option_lu_raz_mpemba(0.1, 0.42, 1.3)
+    assert lr["mpemba_criteria_met"] is True
+    assert lr["abs_a2_hot"] < lr["abs_a2_cold"]
+
+    # Ahn et al. (2018, EPL 120, 38003) QHO mixture
+    ahn_g = sna.py_option_ahn2018_qho_mixture(1.0, 1.0, 1.0, 1.0, 2001, 10.0)
+    assert abs(ahn_g["psi0_zero"] - sym["ahn2018_psi0_zero"]) < 1e-10
+    assert abs(ahn_g["e0"] - 0.5) < 1e-12
+    assert abs(ahn_g["second_moment"] - 0.5) < 1e-6
+
+    ahn_mix = sna.py_option_ahn2018_qho_mixture(1.0, 1.0, 1.0, 0.4, 2001, 10.0)
+    assert abs(ahn_mix["second_moment"] - (1.5 - 0.4)) < 1e-5
+    assert abs(ahn_mix["l2_norm"] - 1.0) < 1e-5

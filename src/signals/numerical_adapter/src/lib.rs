@@ -5621,6 +5621,93 @@ fn py_option_akns_nls_soliton<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (s0=100.0, k1=90.0, k2=100.0, k3=110.0, r=0.10, t_horizon=0.25, sigma_min=0.15, sigma_max=0.25, ns=241, s_max=200.0))]
+fn py_option_uvm_bsb_butterfly<'py>(
+    py: Python<'py>,
+    s0: f64,
+    k1: f64,
+    k2: f64,
+    k3: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+    ns: usize,
+    s_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = nash_equilibrium::solve_uvm_bsb_butterfly(
+        s0, k1, k2, k3, r, t_horizon, sigma_min, sigma_max, ns, s_max,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("bid_price", res.bid_price)?;
+    dict.set_item("ask_price", res.ask_price)?;
+    dict.set_item("constant_vol_price", res.constant_vol_price)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (sigma=0.2, s=100.0, rho=0.1, gamma=0.02))]
+fn py_option_frey_stremme_check<'py>(
+    py: Python<'py>,
+    sigma: f64,
+    s: f64,
+    rho: f64,
+    gamma: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = nash_equilibrium::frey_stremme_ellipticity_check(sigma, s, rho, gamma);
+    let dict = PyDict::new(py);
+    dict.set_item("rho_s_gamma", res.rho_s_gamma)?;
+    dict.set_item("sigma_eff", res.sigma_eff)?;
+    dict.set_item("f_prime", res.f_prime)?;
+    dict.set_item("is_elliptic", res.is_elliptic)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (t_b=0.1, t_c=0.42, t_h=1.3))]
+fn py_option_lu_raz_mpemba<'py>(
+    py: Python<'py>,
+    t_b: f64,
+    t_c: f64,
+    t_h: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = nash_equilibrium::lu_raz_2017_mpemba_check(t_b, t_c, t_h);
+    let dict = PyDict::new(py);
+    dict.set_item("lambda2", res.lambda2)?;
+    dict.set_item("lambda3", res.lambda3)?;
+    dict.set_item("abs_a2_hot", res.abs_a2_hot)?;
+    dict.set_item("abs_a2_cold", res.abs_a2_cold)?;
+    dict.set_item("mpemba_criteria_met", res.mpemba_criteria_met)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (hbar=1.0, omega=1.0, alpha=1.0, w0=1.0, n_grid=2001, r_half=10.0))]
+fn py_option_ahn2018_qho_mixture<'py>(
+    py: Python<'py>,
+    hbar: f64,
+    omega: f64,
+    alpha: f64,
+    w0: f64,
+    n_grid: usize,
+    r_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = nash_equilibrium::ahn2018_qho_return_mixture(hbar, omega, alpha, w0, n_grid, r_half);
+    let dict = PyDict::new(py);
+    dict.set_item("psi0_zero", res.psi0_zero)?;
+    dict.set_item("e0", res.e0)?;
+    dict.set_item("e1", res.e1)?;
+    dict.set_item("l2_norm", res.l2_norm)?;
+    dict.set_item("second_moment", res.second_moment)?;
+    dict.set_item("excess_kurtosis", res.excess_kurtosis)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -6431,6 +6518,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_option_qho_gpe_yoshida4, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_lord_shulman_bateman_spectral, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_akns_nls_soliton, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_uvm_bsb_butterfly, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_frey_stremme_check, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_lu_raz_mpemba, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_ahn2018_qho_mixture, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

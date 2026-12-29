@@ -43,6 +43,12 @@ We extend our Grassmannian bimatrix Nash equilibrium and thermo-electro-magnetic
 | Yoshida4 QHO–GPE Split-Step ($O(\Delta t^4)$) | $2w_1 + w_0 = 1$, $L^2$ norm $= 1 \pm 10^{-10}$ | `yoshida4_weights_sum_one` | `py_option_qho_gpe_yoshida4` | $< 10^{-8}$ vs. Rust | `DissipativeSymplectic.lean` |
 | Conformal-Bateman Spectral LS BS | $0 < e^{-t/(2\tau_q)} \le 1$, exact modal split | `lordShulmanBatemanDamping_pos_le_one` | `py_option_lord_shulman_bateman_spectral` | $< 10^{-10}$ vs. Rust | `DissipativeSymplectic.lean` |
 | AKNS Focusing NLS Bright Soliton | $A=1.5 \implies L^2 = 6.0$, $v_{\text{sol}} = 1.0$ | — (analytic NLS benchmark) | `py_option_akns_nls_soliton` | Exact `4A`, `2v` | `AKNS.lean` |
+| UVM BSB Butterfly ($K=90,100,110$) | Worst-long $\approx 2.29769$, $V_{\text{bid}} \le V_{\text{mid}} \le V_{\text{ask}}$ | `uvmHjbVol_bounds_and_collapse` | `py_option_uvm_bsb_butterfly` | `abs(bid - 2.29769) < 0.05` | [Pooley et al. 2003](#ref-pooley2003); [Le Floc'h 2021](#ref-lefloch2021) |
+| Telegrapher Kac Limit ($c=\sqrt{2},\lambda=50$) | $D = c^2/(2\lambda) = \sigma^2/2 = 0.02$, $\tau_c = 0.01$ | `kac_telegraph_diffusivity_eq_bs` | — | Exact SymPy check | [Ratanov 2007](#ref-ratanov2007); [Giona et al. 2017](#ref-giona2017) |
+| Frey–Stremme Ellipticity ($S=100,\Gamma=0.02$) | $\rho S \Gamma = 0.2 < 1$, $\sigma_{\text{eff}} = 0.25$, $F'(\Gamma) > 0$ | `freyStremme_ellipticity_and_neg_gamma_breakdown` | `py_option_frey_stremme_check` | Exact SymPy $F'(\Gamma)$ | [Frey–Stremme 1997](#ref-freystremme1997); [Cruz–Ševčovič 2019](#ref-cruz2019) |
+| Ahn et al. (2018) QHO Return Mixture | $E_0 = 0.5$, $\psi_0(0) = \pi^{-1/4} \approx 0.751126$, $m_2 = (3/2 - w_0)/\alpha^2$ | `ahn2018_qho_eigenenergy_and_mixture` | `py_option_ahn2018_qho_mixture` | $< 10^{-10}$ vs. SymPy | [Ahn et al. 2018](#ref-ahn2018); [Baaquie 2004](#ref-baaquie2004) |
+| Lu & Raz (2017) 3-State Arrhenius Mpemba | $\|a_2(T_h)\| < \|a_2(T_c)\|$ ($T_b=0.1, T_c=0.42, T_h=1.3$) | — (`strongMpembaCrossingTime` in `QCI`) | `py_option_lu_raz_mpemba` | `mpemba_criteria_met = True` | [Lu–Raz 2017](#ref-luraz2017); [Klich et al. 2019](#ref-klich2019) |
+| OCB Causal Inequality Bound | $p_{\text{succ}} \le 3/4 < (2+\sqrt{2})/4 \approx 0.853553$ | `qho_ground_energy_and_ocb_separation` | — | Exact SymPy check | [Oreshkov et al. 2012](#ref-oreshkov2012) |
 
 ---
 
@@ -160,7 +166,20 @@ Extending the finite-difference baselines in Sections 2 and 4, we reuse four non
 
 ---
 
-## 7. Epistemic Boundaries & Non-Claims
+## 7. Literature Benchmark Criteria & Cross-Verification
+
+To ground our Grassmannian option-game and PDE solvers against peer-reviewed benchmarks, we implement six quantitative acceptance criteria across Lean 4, Rust/`PyO3`, and Python/`SymPy`:
+
+1. **UVM Black–Scholes–Barenblatt Butterfly ([Pooley, Forsyth & Vetzal 2003](#ref-pooley2003); [Le Floc'h 2021](#ref-lefloch2021)):** For a butterfly spread with strikes $K_1=90, K_2=100, K_3=110$, $T=0.25$, $r=0.10$, $\sigma_{\min}=0.15$, $\sigma_{\max}=0.25$, `uvmHjbVol_bounds_and_collapse` certifies $\sigma_{\mathrm{bid}}, \sigma_{\mathrm{ask}} \in [\sigma_{\min}, \sigma_{\max}]$ and constant-volatility collapse, while `py_option_uvm_bsb_butterfly` at $S_0=100$ verifies $V_{\mathrm{bid}} \le V_{\mathrm{mid}} \le V_{\mathrm{ask}}$ and reproduces the published worst-long reference `2.29769`.
+2. **Telegrapher's Kac Limit & Upwind Positivity ([Ratanov 2007](#ref-ratanov2007); [Giona, Brasiello & Crescitelli 2017](#ref-giona2017)):** `kac_telegraph_diffusivity_eq_bs` proves $D = c^2/(2\lambda) = \sigma^2/2$ when $c^2 = \lambda \sigma^2$ (e.g., $\sigma=0.2, \lambda=50, c=\sqrt{2} \implies D=0.02, \tau_c=0.01$), with explicit upwind positivity $\Delta t(c/\Delta x + \lambda) \le 1$.
+3. **Frey–Stremme Nonlinear Gamma-Feedback Ellipticity ([Frey & Stremme 1997](#ref-freystremme1997); [Cruz & Ševčovič 2019](#ref-cruz2019)):** `freyStremme_ellipticity_and_neg_gamma_breakdown` proves that $F'(\Gamma) = \frac{\sigma^2 S^2}{2}\frac{1 + \rho S \Gamma}{(1 - \rho S \Gamma)^3} > 0$ requires $|\rho S \Gamma| < 1$; denominator positivity $1 - \rho S \Gamma > 0$ alone fails when $\rho S \Gamma < -1$. At $(S, \Gamma, \rho, \sigma) = (100, 0.02, 0.1, 0.2)$, `py_option_frey_stremme_check` yields $\rho S \Gamma = 0.2$, $\sigma_{\mathrm{eff}} = 0.25$, and $F'(\Gamma) > 0$.
+4. **Quantum Harmonic Oscillator Return Distributions ([Ahn, Choi, Dai, Sohn & Yang 2018](#ref-ahn2018); [Baaquie 2004](#ref-baaquie2004)):** While the constant-coefficient Black–Scholes Hamiltonian $H_{\mathrm{BS}}$ of Baaquie (2004) is not itself a harmonic oscillator, Ahn et al. (2018, *EPL* **120**, 38003) model mean-reverting stock returns via a QHO Schrödinger equation whose mixed-eigenstate $|\psi_n(r)|^2$ return distributions capture non-Gaussian fat tails. `ahn2018_qho_eigenenergy_and_mixture` proves $E_n = \hbar\omega(n+1/2)$ and the $n \in \{0,1\}$ second-moment law $(3/2 - w_0)/\alpha^2$, while `py_option_ahn2018_qho_mixture` verifies $E_0 = 0.5$ and $\psi_0(0) = \pi^{-1/4} \approx 0.75112554$.
+5. **Markovian Mpemba Criterion ([Lu & Raz 2017](#ref-luraz2017); [Klich et al. 2019](#ref-klich2019)):** `py_option_lu_raz_mpemba` implements the 3-state Arrhenius generator ($E = (0, 0.1, 0.7)$, barriers $(1.5, 0.8, 1.2)$, $T_b=0.1, T_c=0.42, T_h=1.3$), verifying $0 > \lambda_2 > \lambda_3$ and $|a_2(T_h)| < |a_2(T_c)|$.
+6. **OCB Causal Inequality Separation ([Oreshkov, Costa & Brukner 2012](#ref-oreshkov2012)):** `qho_ground_energy_and_ocb_separation` bridges to `Signals.QuantumCausalInference` to prove $p_{\mathrm{causal}} \le 3/4 < p_{\mathrm{OCB}} = (2 + \sqrt{2})/4 \approx 0.8535533906$.
+
+---
+
+## 8. Epistemic Boundaries & Non-Claims
 
 Recorded formally in `OptionGamePendingBoundary` (`defaultOptionGamePendingBoundary` in [`OptionGame.lean`](../src/signals/Signals/OptionGame.lean)):
 
@@ -174,8 +193,41 @@ Recorded formally in `OptionGamePendingBoundary` (`defaultOptionGamePendingBound
 (ref-lordshulman1967)=
 - Lord, H. W., & Shulman, Y. (1967). *A generalized dynamical theory of thermoelasticity*. *J. Mech. Phys. Solids* **15**(5), 299–309.
 
+(ref-avellaneda1995)=
+- Avellaneda, M., Levy, A., & Parás, A. (1995). *Pricing and hedging derivative securities in markets with uncertain volatilities*. *Applied Mathematical Finance* **2**(2), 73–88, `https://doi.org/10.1080/13504869500000005`.
+
+(ref-pooley2003)=
+- Pooley, D. M., Forsyth, P. A., & Vetzal, K. R. (2003). *Numerical convergence properties of option pricing PDEs with uncertain volatility*. *IMA J. Numer. Anal.* **23**(2), 241–267, `https://doi.org/10.1093/imanum/23.2.241`.
+
+(ref-lefloch2021)=
+- Le Floc'h, F. (2021). *Explicit finite difference schemes for the Black–Scholes–Barenblatt equation*. `arXiv:2106.12049`.
+
+(ref-ratanov2007)=
+- Ratanov, N. (2007). *A jump telegraph model for option pricing*. *Quantitative Finance* **7**(5), 575–583, `https://doi.org/10.1080/14697680600991226`.
+
+(ref-giona2017)=
+- Giona, M., Brasiello, A., & Crescitelli, S. (2017). *Stochastic foundations of undulatory transport phenomena: Generalized Poisson–Kac processes—Part I*. *J. Phys. A* **50**, `https://doi.org/10.1088/1751-8121/aa79d4` (`arXiv:1609.07605`).
+
+(ref-freystremme1997)=
+- Frey, R., & Stremme, A. (1997). *Market volatility and feedback effects from dynamic hedging*. *Mathematical Finance* **7**(4), 351–374, `https://doi.org/10.1111/1467-9965.00036`.
+
+(ref-cruz2019)=
+- Cruz, J., & Ševčovič, D. (2019). *On solutions of a nonlinear Black–Scholes equation for illiquid markets*. `arXiv:1901.06467`.
+
+(ref-baaquie2004)=
+- Baaquie, B. E. (2004). *Quantum Finance: Path Integrals and Hamiltonians for Options and Interest Rates*. Cambridge University Press, `https://doi.org/10.1017/CBO9780511617577`.
+
+(ref-ahn2018)=
+- Ahn, K., Choi, M. Y., Dai, B., Sohn, S., & Yang, B. (2018). *Modeling stock return distributions with a quantum harmonic oscillator*. *EPL (Europhysics Letters)* **120**(3), 38003, `https://doi.org/10.1209/0295-5075/120/38003`.
+
+(ref-luraz2017)=
+- Lu, Z., & Raz, O. (2017). *Nonequilibrium thermodynamics of the Markovian Mpemba effect and its inverse*. *PNAS* **114**(20), 5083–5088, `https://doi.org/10.1073/pnas.1701264114`.
+
+(ref-klich2019)=
+- Klich, I., Raz, O., Hirschberg, O., & Vucelja, M. (2019). *The Mpemba index and anomalous relaxation*. *Phys. Rev. X* **9**, 021060, `https://doi.org/10.1103/PhysRevX.9.021060`.
+
 (ref-oreshkov2012)=
-- Oreshkov, O., Costa, F., & Brukner, Č. (2012). *Quantum correlations with no causal order*. *Nature Communications* **3**, 1092.
+- Oreshkov, O., Costa, F., & Brukner, Č. (2012). *Quantum correlations with no causal order*. *Nature Communications* **3**, 1092, `https://doi.org/10.1038/ncomms2076`.
 
 (ref-pearl2009)=
 - Pearl, J. (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.

@@ -11305,6 +11305,25 @@ example (tau_q t : ℝ) (htau : 0 < tau_q) (ht : 0 ≤ t) :
    (lordShulmanBatemanDamping_pos_le_one tau_q t htau ht).1,
    (lordShulmanBatemanDamping_pos_le_one tau_q t htau ht).2⟩
 
+example (sigmaMin sigmaMax gamma c lam sigma S rho : ℝ)
+    (hle : sigmaMin ≤ sigmaMax) (hlam : lam ≠ 0) (hc : c ^ 2 = lam * sigma ^ 2)
+    (hsigma : 0 < sigma) (hS : 0 < S) :
+    uvmBidVol sigmaMin sigmaMax gamma ≤ sigmaMax ∧
+    c ^ 2 / (2 * lam) = sigma ^ 2 / 2 ∧
+    (0 < 1 + rho * S * gamma → 0 < 1 - rho * S * gamma →
+      0 < freyStremmeEllipticDeriv sigma S rho gamma) ∧
+    Signals.QuantumCausalInference.ocbCausalSeparableBound <
+      Signals.QuantumCausalInference.ocbQuantumIndefiniteBound :=
+  ⟨(uvmHjbVol_bounds_and_collapse sigmaMin sigmaMax gamma hle).2.1,
+   kac_telegraph_diffusivity_eq_bs c lam sigma hlam hc,
+   (freyStremme_ellipticity_and_neg_gamma_breakdown sigma S rho gamma hsigma hS).1,
+   (qho_ground_energy_and_ocb_separation (1 : ℝ) 1 one_pos one_pos).2⟩
+
+example :
+    ahnQhoEigenEnergy 1 1 0 = 1 / 2 ∧
+    ahnQhoEigenEnergy 1 1 1 = 3 / 2 := by
+  refine ⟨?_, ?_⟩ <;> (unfold ahnQhoEigenEnergy; norm_num)
+
 end OptionGameTests
 
 end SignalsTests

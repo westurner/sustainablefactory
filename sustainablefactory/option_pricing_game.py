@@ -439,6 +439,32 @@ def solve_lord_shulman_bateman_spectral(
     }
 
 
+def verify_literature_criteria_sympy() -> dict[str, Any]:
+    """Symbolic verification of literature check-figure criteria using SymPy."""
+    sigma, S, rho, gamma = sp.symbols("sigma S rho gamma", real=True)
+    F = sp.Rational(1, 2) * sigma**2 * S**2 * gamma / (1 - rho * S * gamma) ** 2
+    dF = sp.factor(sp.diff(F, gamma))
+    expected_dF = sp.Rational(1, 2) * sigma**2 * S**2 * (1 + rho * S * gamma) / (1 - rho * S * gamma) ** 3
+
+    c, lam = sp.symbols("c lam", positive=True)
+    kac_ok = sp.simplify((lam * sigma**2) / (2 * lam) - sigma**2 / 2) == 0
+
+    ocb_gap = sp.simplify((2 + sp.sqrt(2)) / 4 - sp.Rational(3, 4))
+
+    w0, alpha = sp.symbols("w0 alpha", real=True)
+    ahn_m2 = sp.simplify(w0 * sp.Rational(1, 2) / alpha**2 + (1 - w0) * sp.Rational(3, 2) / alpha**2)
+    ahn_m2_expected = (sp.Rational(3, 2) - w0) / alpha**2
+
+    return {
+        "frey_stremme_dF_match": sp.simplify(dF - expected_dF) == 0,
+        "kac_diffusivity_match": kac_ok,
+        "ocb_violation_positive": bool(ocb_gap > 0),
+        "ocb_exact_value": float(((2 + sp.sqrt(2)) / 4).evalf()),
+        "ahn2018_second_moment_match": sp.simplify(ahn_m2 - ahn_m2_expected) == 0,
+        "ahn2018_psi0_zero": float((sp.pi ** sp.Rational(-1, 4)).evalf()),
+    }
+
+
 def run_pyo3_and_python_option_game_audit() -> dict[str, Any]:
     """Cross-check Python/SymPy option-game results against Rust/PyO3."""
     A_spread = sp.Matrix([[sp.Rational(2), sp.Rational(8)], [sp.Rational(6), sp.Rational(1)]])
