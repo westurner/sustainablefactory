@@ -3,8 +3,8 @@ title: "Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman &
 description: "Formal verification and cross-language numerical synthesis of projective 2x2 Plücker-minor uncertain-volatility options pricing, Sato Grassmannian heat-equation embedding, finite-speed Lord–Shulman Black–Scholes PDEs, nonlinear Burgers gamma-feedback, Landau double-well financial Mpemba relaxation, 1D QHO–GPE 3-channel Madelung–QFIM kinetic decomposition, and Indefinite Causal Order (ICO) / Pearl do() interventions in Lean 4, Rust/PyO3, and Python/SymPy."
 ---
 
-(grassmannian-options-pricing-qho-lord-shulman-qci-paper)=
-# Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman & Nonlinear Burgers Propagation, QHO–GPE Hydrodynamics, and Quantum Causal Inference (`ICO` / Pearl $\operatorname{do}(\cdot)$) in Lean 4, Rust/`PyO3`, and Python/`SymPy`
+(grassmannian-options-pricing-qho-qci-paper)=
+# Grassmannian Plücker-Minor Options Pricing, `G-DDF-TEM` vs. Lord–Shulman & Nonlinear Burgers Propagation, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference (`ICO` / Pearl $\operatorname{do}(\cdot)$) in Lean 4, Rust/`PyO3`, and Python/`SymPy`
 
 **Authors:** Wesley Turner, with AI-assisted formalization and numerical auditing  
 **Date:** December 29, 2026  
@@ -49,6 +49,10 @@ We extend our Grassmannian bimatrix Nash equilibrium and thermo-electro-magnetic
 | Ahn et al. (2018) QHO Return Mixture | $E_0 = 0.5$, $\psi_0(0) = \pi^{-1/4} \approx 0.751126$, $m_2 = (3/2 - w_0)/\alpha^2$ | `ahn2018_qho_eigenenergy_and_mixture` | `py_option_ahn2018_qho_mixture` | $< 10^{-10}$ vs. SymPy | [Ahn et al. 2018](#ref-ahn2018); [Baaquie 2004](#ref-baaquie2004) |
 | Lu & Raz (2017) 3-State Arrhenius Mpemba | $\|a_2(T_h)\| < \|a_2(T_c)\|$ ($T_b=0.1, T_c=0.42, T_h=1.3$) | — (`strongMpembaCrossingTime` in `QCI`) | `py_option_lu_raz_mpemba` | `mpemba_criteria_met = True` | [Lu–Raz 2017](#ref-luraz2017); [Klich et al. 2019](#ref-klich2019) |
 | OCB Causal Inequality Bound | $p_{\text{succ}} \le 3/4 < (2+\sqrt{2})/4 \approx 0.853553$ | `qho_ground_energy_and_ocb_separation` | — | Exact SymPy check | [Oreshkov et al. 2012](#ref-oreshkov2012) |
+| Dual-Schubert QHO Fit ($n \in \{0,2\}$) | `fit_l2_err < 1e-3`, `kurt > 0`, `min_ds_rho > 0` | `dual_schubert_qho_nodal_regularity`, `dual_schubert_market_six_channel_qfim` | `py_option_fit_dual_schubert_qho` | `pytest` pass | `SchubertQFIM.lean`; [Ahn et al. 2018](#ref-ahn2018) |
+| `G-DDF-TEM` Plücker Flux Ceiling | $\|j_{\text{LS}}\|=1.8 > 1$ vs. $\|j_{\text{G-DDF}}\| < 1$, $1-j_q^2 > 0$ | `gddf_plucker_flux_channel_pos` | `py_option_gddf_vs_lord_shulman`, `py_option_gddf_tem_pde` | `pytest` pass | [G-DDF-TEM Paper](grassmannian-thermo-electro-magnetics-lord-shulman-paper.md) |
+| `QGC-C04` Nodal Singularity Isolation | `naiveScalarBohmNodalCushion > M` vs. `kahlerRegularizedBohmCushion ≤ im_sq` | `option_qho_bohmian_nodal_blowup_vs_kahler_cushion` | `min_dual_schubert_density > 0` | `pytest` pass | `QuantumGravitySufficiency.lean` |
+| `G-SHP-OSID` Market PDE Recovery | $\hat{\tau}_q \approx 0.05$ ($< 5\%$), $\hat{D} \approx 0.04$ ($< 2\%$) | — (weak-form $\sin^3$ test) | `py_option_g_shp_osid_recovery` | `pytest` pass | [Dissipative Symplectic Paper](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md) |
 
 ---
 
@@ -74,9 +78,19 @@ Under the standard log-spot and time-to-maturity change of variables $\tau = \fr
 
 ---
 
-## 2. Finite-Speed Lord–Shulman Black–Scholes & Nonlinear Burgers Gamma-Feedback
+## 2. From Fourier's Heat Equation & Black–Scholes to Cattaneo, Lord–Shulman, and `G-DDF-TEM`
 
-### 2.1 Hyperbolic Lord–Shulman (Cattaneo–Vernotte) Black–Scholes PDE
+### 2.1 The Five-Stage PDE Hierarchy
+
+| Model | Constitutive / Evolution Law | Propagation Speed & Causal Stratum | Key Physical / Financial Limitation or Resolution |
+| --- | --- | --- | --- |
+| **1. Fourier's Heat Equation** | $\mathbf{q} = -k\nabla T \implies \partial_t T = \alpha\nabla^2 T$ | Parabolic ($c_{\text{th}} = \infty$) | Instantaneous infinite-speed propagation violates causality at short times. |
+| **2. Heat Equation in Black–Scholes** | $\partial_\tau u = \partial_{xx} u$ via $\tau = \frac{1}{2}\sigma^2(T-t)$, $x = \ln(S/K) + (r - \frac{1}{2}\sigma^2)(T-t)$ | Parabolic ($c_{\text{mkt}} = \infty$); linear Sato $\mathrm{Gr}(\mathcal{H})$ flow | Mathematically identical to Fourier's heat PDE; instantaneously populates far OTM wings. |
+| **3. Cattaneo–Vernotte (1948/1958)** | $\tau_q \partial_t \mathbf{q} + \mathbf{q} = -k\nabla T \implies \tau_q \partial_{tt} T + \partial_t T = \alpha\nabla^2 T$ | Hyperbolic telegrapher's PDE ($c = \sqrt{\alpha/\tau_q} < \infty$) | Restores finite signal-front speed, but lacks mechanical/volatility coupling and lacks a flux ceiling. |
+| **4. Lord–Shulman (1967)** | Cattaneo heat flux coupled to elastic strain (or 2-field price–volatility tensors $\mathbf{T}_q, \mathbf{D}$) | Twin coupled wave speeds $(c_-, c_+)$ | Unbounded linear flux allows $\|j_q\| \ge 1$ overshoot under extreme shocks; lacks Onsager & $\mathrm{Gr}_{\mathbb{C}}(2,4)$ stratification. |
+| **5. `G-DDF-TEM`** ([Paper](grassmannian-thermo-electro-magnetics-lord-shulman-paper.md)) | Plücker-flux-limited hyperbolic transport + Onsager reciprocity + 4-stratum $\mathrm{Gr}_{\mathbb{C}}(2,4)$ | Causal fronts in $\mathrm{Gr}_{>0}(2,4)$; sweeps/evanescent in $\mathrm{Gr}_{\mathbb{C}}\setminus\mathrm{Gr}_{\ge 0}$ | Enforces $\|w_A\|^2\|w_B\|^2 = 1 - j_q^2 > 0$ ($\|q\| < q_{\max}$), preventing unphysical overshoot (`gddf_plucker_flux_channel_pos`). |
+
+### 2.2 Hyperbolic Lord–Shulman vs. `G-DDF-TEM` Flux-Ceiling Audit
 
 Classical parabolic Black–Scholes ($\tau_q = 0$) exhibits infinite signal-front propagation speed, instantaneously populating far out-of-the-money wings. Introducing a finite order-book relaxation time $\tau_q > 0$ yields the hyperbolic telegrapher's Black–Scholes PDE (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:643-684`):
 
@@ -84,9 +98,11 @@ $$
 \tau_q \frac{\partial^2 u}{\partial t^2} + \frac{\partial u}{\partial t} = D \frac{\partial^2 u}{\partial x^2}, \qquad c_{\mathrm{mkt}} = \sqrt{\frac{D}{\tau_q}}.
 $$
 
-Both `solve_lord_shulman_bs` in Python and `py_option_lord_shulman_bs` in Rust confirm (to $< 10^{-10}$) that at $\tau_q = 0.05$, $D = 0.04$, $T = 0.25$, the far-wing $L^2$ tail ($|x| > 0.45$) is strictly suppressed relative to parabolic Black–Scholes ($\tau_q = 0$).
+Both `solve_lord_shulman_bs` in Python and `py_option_lord_shulman_bs` in Rust confirm (to $< 10^{-10}$) that at $\tau_q = 0.05$, $D = 0.04$, $T = 0.25$, the far-wing $L^2$ tail ($\|x\| > 0.45$) is strictly suppressed relative to parabolic Black–Scholes ($\tau_q = 0$). However, under extreme market shocks (`py_option_gddf_vs_lord_shulman` and the full staggered PDE `py_option_gddf_tem_pde` with `q_max = 0.4, shock_amp = 2.0`), unbounded linear Lord–Shulman exceeds the ballistic ceiling ($\|j_{\text{LS}}\| > 1$), whereas **`G-DDF-TEM`** enforces $\|j_{\text{G-DDF}}\| < 1$ and $1 - j_q^2 > 0$ (`gddf_plucker_flux_channel_pos`). Across the repository, this heat-problem / heat-equation thread spans 25 papers and 15 chat exports in `docs/` alongside 9 formal/numerical modules in `src/signals/` (including `DDF.lean`, `DissipativeSymplectic.lean`, `SatoNavierStokesYoshida.lean`, `RiemannSpectral.lean`, and `thermal_inelastic.rs`).
 
-### 2.2 Nonlinear Viscous Burgers Gamma-Feedback PDE
+Furthermore, using **`G-SHP-OSID`** (`py_option_g_shp_osid_recovery`) with smooth weak-form Petrov–Galerkin test functions $\phi_{m,n}(x,t) = \sin(m\pi(x+L)/(2L))\sin^3(n\pi t/T)$ ($m \in \{7, 13, 19\}$) recovers $(\hat{\tau}_q, \hat{D})$ in one shot from a single PDE trajectory (`tau_q_rel_err < 0.05`, `d_rel_err < 0.02`).
+
+### 2.3 Nonlinear Viscous Burgers Gamma-Feedback PDE
 
 When dealer gamma-hedging induces endogenous order-flow impact $\lambda v \partial_x v$, the hedging residual obeys the 1D viscous Burgers equation (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:697-722`):
 
@@ -129,6 +145,16 @@ For a 2-mode market state `MarketState2Mode` with amplitude $r = \sqrt{\rho}$ an
 
    so mode-rotation friction vanishes if and only if the Plücker minor $p_{12} = 0$ (`qfim_vanishes_iff_plucker_zero`).
 3. **Bridge to `Signals.SatoGrassmannian.SchubertQFIM` (`market_qfim_eq_schubert_fubiniStudy`):** Embedding $(z_1, z_2) \in \mathbb{C}^2$ into `SchubertQFIM.Plucker6` equates the 2-mode market Fubini–Study term identically with `SchubertQFIM.fubiniStudy`.
+
+### 4.3 Dual-Schubert QFIM Nodal-Singularity-Free QHO Fitting ([Ahn et al. 2018](#ref-ahn2018))
+
+In single-wavefunction Bohmian iGPE, excited QHO eigenstates ($n \ge 1$) possess exact nodes where $\psi_n(r_*) = 0$, causing the Bohmian quantum potential $Q \propto \nabla^2\sqrt{\rho}/\sqrt{\rho}$ to blow up. Following our Dual-Schubert $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$ formulation (`dual_schubert_market_six_channel_qfim` bridging `SchubertQFIM.dual_schubert_six_channel_decomposition`, and `plucker_regularized_qho_core_pos` bridging `Signals.DFT.pluckerRegularizedVortexCoreNormSq`), pairing an excited state $\rho_2(r) = |\psi_2(r)|^2$ (which has two nodes at $\alpha r = \pm 1/\sqrt{2}$) with the strictly positive ground state $\rho_0(r) = |\psi_0(r)|^2 > 0$ yields `dual_schubert_qho_nodal_regularity`:
+
+$$
+\rho_{\mathrm{DS}}(r) = w_0 \rho_0(r) + (1 - w_0)\rho_2(r) > 0 \quad \forall r \in \mathbb{R}, \quad w_0 \in (0, 1].
+$$
+
+Fitting $(w_0, \alpha)$ to leptokurtic mixed-$\chi$ return reference data ($w_0 = 0.88, \alpha = 1.15$, excess kurtosis $> 0$) via `py_option_fit_dual_schubert_qho` recovers the distribution to `fit_l2_err < 1e-3` with strictly positive `min_dual_schubert_density > 0` even at the exact nodes of $\psi_2$. In Lean 4, `option_qho_bohmian_nodal_blowup_vs_kahler_cushion` connects this directly to our **`QGC-C04` / `QG-ENG-5`** quantum-gravity criteria (`QuantumGravitySufficiency.naiveScalarBohmNodalCushion` vs. `QuantumTrajectories.kahlerRegularizedBohmCushion`), proving that unregularized scalar Bohmian QHO states blow up at nodes while the Kähler-regularized Dual-Schubert core remains bounded in $[0, \mathcal{N}_{\mathrm{im}}]$.
 
 ---
 

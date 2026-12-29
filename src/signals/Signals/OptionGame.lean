@@ -5,6 +5,8 @@ public import Signals.NashEquilibrium
 public import Signals.DFT
 public import Signals.DissipativeSymplectic
 public import Signals.QuantumCausalInference
+public import Signals.QuantumGravitySufficiency
+public import Signals.QuantumTrajectories
 public import Signals.SatoGrassmannian.SchubertQFIM
 public import Signals.SatoNavierStokesYoshida
 
@@ -16,6 +18,8 @@ open Signals.NashEquilibrium
 open Signals.DFT
 open Signals.DissipativeSymplectic
 open Signals.QuantumCausalInference
+open Signals.QuantumGravitySufficiency
+open Signals.QuantumTrajectories
 open Signals.SatoGrassmannian.SchubertQFIM
 open Signals.SatoNavierStokesYoshida
 
@@ -308,6 +312,84 @@ theorem market_qfim_eq_schubert_fubiniStudy (z1 z2 dz1 dz2 : ℂ) :
     ring
   rw [hnorm_v, hinner]
   simp [Complex.normSq_eq_norm_sq]
+
+/-- Dual-Schubert QHO mixed-eigenstate total density `w₀ ρ₀ + (1 - w₀) ρ₁`. -/
+def dualSchubertQhoTotalDensity (w0 rho0 rho1 : ℝ) : ℝ :=
+  w0 * rho0 + (1 - w0) * rho1
+
+/-- **Nodal-Singularity-Free Dual-Schubert QHO Regularity**:
+    Even when an excited QHO eigenstate `ρ₁` vanishes at a node (`ρ₁ = 0`, where single-mode
+    Bohmian `1 / √ρ₁` blows up), pairing with a strictly positive ground-state component
+    `0 < ρ₀` (`0 < w₀ ≤ 1`) keeps `dualSchubertQhoTotalDensity` strictly positive everywhere. -/
+@[blueprint "thm:optgame-dual-schubert-nodal-regularity"
+  (title := "Dual-Schubert QHO mixture eliminates Bohmian nodal singularities")
+  (statement := /-- For $0 < w_0 \le 1$, $0 < \rho_0$, and $0 \le \rho_1$, the Dual-Schubert QHO density $w_0\rho_0 + (1-w_0)\rho_1$ is strictly positive even at nodes where $\rho_1 = 0$. -/)]
+theorem dual_schubert_qho_nodal_regularity (w0 rho0 rho1 : ℝ)
+    (hw0_pos : 0 < w0) (hw0_le : w0 ≤ 1) (hrho0 : 0 < rho0) (hrho1 : 0 ≤ rho1) :
+    0 < dualSchubertQhoTotalDensity w0 rho0 rho1 := by
+  unfold dualSchubertQhoTotalDensity
+  have h1 : 0 < w0 * rho0 := mul_pos hw0_pos hrho0
+  have h2 : 0 ≤ (1 - w0) * rho1 := mul_nonneg (sub_nonneg.mpr hw0_le) hrho1
+  linarith
+
+/-- **Six-Channel Dual-Schubert Market QFIM Decomposition**:
+    Direct instantiation of `SchubertQFIM.dual_schubert_six_channel_decomposition` on
+    `Gr_ℂ(2,4) × Gr_ℂ(2,4)∨` for primal/dual market spinors `(Ψ₁, Ψ₂)`. -/
+theorem dual_schubert_market_six_channel_qfim
+    {ρ₁ dρ₁ ρ₂ dρ₂ : ℝ} (hρ₁ : 0 < ρ₁) (hρ₂ : 0 < ρ₂)
+    {p₁ dp₁ p₂ dp₂ : Plucker6}
+    (hp₁ : ‖p₁‖ = 1) (hp₂ : ‖p₂‖ = 1)
+    (ht₁ : (inner ℂ p₁ dp₁).re = 0) (ht₂ : (inner ℂ p₂ dp₂).re = 0) :
+    let dΨ₁ : Plucker6 := (((dρ₁ / (2 * Real.sqrt ρ₁) : ℝ) : ℂ) • p₁) + ((Real.sqrt ρ₁ : ℂ) • dp₁)
+    let dΨ₂ : Plucker6 := (((dρ₂ / (2 * Real.sqrt ρ₂) : ℝ) : ℂ) • p₂) + ((Real.sqrt ρ₂ : ℂ) • dp₂)
+    ‖dΨ₁‖ ^ 2 + ‖dΨ₂‖ ^ 2 =
+      (ρ₁ * (inner ℂ p₁ dp₁).im ^ 2 + ρ₂ * (inner ℂ p₂ dp₂).im ^ 2) +
+      (dρ₁ ^ 2 / (4 * ρ₁) + dρ₂ ^ 2 / (4 * ρ₂)) +
+      (ρ₁ * (qfim p₁ dp₁ / 4) + ρ₂ * (qfim p₂ dp₂ / 4)) :=
+  dual_schubert_six_channel_decomposition hρ₁ hρ₂ hp₁ hp₂ ht₁ ht₂
+
+/-- **G-DDF-TEM vs. Lord–Shulman Plücker-Flux-Limited Channel Positivity**:
+    When the normalized market flux ratio `j_q = q / q_max` satisfies `|j_q| < 1` (`j_q² < 1`),
+    the `Gr_ℂ(2,4)` Plücker channel product `1 - j_q²` is strictly positive, enforcing the
+    causal ballistic ceiling that unbounded linear Lord–Shulman violates under extreme shocks. -/
+theorem gddf_plucker_flux_channel_pos (j_q : ℝ) (hj : j_q ^ 2 < 1) :
+    0 < 1 - j_q ^ 2 := sub_pos.mpr hj
+
+/-- Bridge to `Signals.DFT.pluckerRegularizedVortexCoreNormSq`:
+    the regularized Plücker core norm squared is always `≥ 1` when `w_norm_sq, det_w_norm_sq ≥ 0`. -/
+theorem plucker_regularized_qho_core_pos (w_norm_sq det_w_norm_sq : ℝ)
+    (hw : 0 ≤ w_norm_sq) (hd : 0 ≤ det_w_norm_sq) :
+    1 ≤ pluckerRegularizedVortexCoreNormSq w_norm_sq det_w_norm_sq := by
+  unfold pluckerRegularizedVortexCoreNormSq
+  linarith
+
+/-- **`QGC-C04` / `QG-ENG-5` Bohmian Nodal-Singularity Isolation for Market QHO**:
+    Bridges directly to `QuantumGravitySufficiency.qg_eng5_bohmian_nodal_singularity_free_core_audit`:
+    naive 1-channel scalar Bohmian QHO states (`naiveScalarBohmNodalCushion`) blow up as `ρ₀ → 0⁺`
+    at excited-state nodes, whereas Kähler-regularized Dual-Schubert QHO (`kahlerRegularizedBohmCushion`)
+    remains bounded in `[0, im_sq]` everywhere. -/
+theorem option_qho_bohmian_nodal_blowup_vs_kahler_cushion
+    (im_sq m_ceil w_hs_sq det_w : ℝ)
+    (him : 0 < im_sq) (hm : 0 < m_ceil) (hw : 0 ≤ w_hs_sq) :
+    (∃ rho0 : ℝ, 0 < rho0 ∧ m_ceil < naiveScalarBohmNodalCushion im_sq rho0) ∧
+    0 ≤ kahlerRegularizedBohmCushion im_sq w_hs_sq det_w ∧
+    kahlerRegularizedBohmCushion im_sq w_hs_sq det_w ≤ im_sq := by
+  refine ⟨⟨Real.sqrt (im_sq / (2 * m_ceil)), Real.sqrt_pos.mpr (by positivity), ?_⟩, ?_, ?_⟩
+  · unfold naiveScalarBohmNodalCushion
+    have hsq : Real.sqrt (im_sq / (2 * m_ceil)) ^ 2 = im_sq / (2 * m_ceil) :=
+      Real.sq_sqrt (by positivity)
+    rw [hsq]
+    have hne : im_sq ≠ 0 := him.ne'
+    have hmne : m_ceil ≠ 0 := hm.ne'
+    field_simp
+    linarith
+  · unfold kahlerRegularizedBohmCushion
+    positivity
+  · unfold kahlerRegularizedBohmCushion
+    have hden : 1 ≤ (1 + w_hs_sq + det_w ^ 2) ^ 2 := by
+      have h1 : 1 ≤ 1 + w_hs_sq + det_w ^ 2 := by linarith [sq_nonneg det_w]
+      nlinarith
+    exact div_le_self him.le hden
 
 /-! ## 3. Coupled 2-Field Lord–Shulman Tensor, ICO Causal Switch & Pearl `do()` -/
 

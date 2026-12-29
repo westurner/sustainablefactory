@@ -246,3 +246,34 @@ def test_benchmark_against_normal_black_scholes():
     assert bm["burgers_nonlinear_max_grad"] / bm["burgers_linear_max_grad"] > 4.0
     assert abs(bm["bs_gaussian_kurtosis"]) < 1e-10
     assert abs(bm["ahn_qho_mixed_kurtosis"]) > 0.5
+
+
+def test_dual_schubert_qho_fit_and_gddf_flux_audit():
+    r_grid = np.linspace(-5.0, 5.0, 401)
+    alpha_true, w0_true = 1.15, 0.88
+    x = alpha_true * r_grid
+    g = np.exp(-(x**2))
+    rho0 = (alpha_true / np.sqrt(np.pi)) * g
+    rho2 = (alpha_true / (8.0 * np.sqrt(np.pi))) * ((4.0 * x**2 - 2.0) ** 2) * g
+    rho_ref = w0_true * rho0 + (1.0 - w0_true) * rho2
+
+    fit = sna.py_option_fit_dual_schubert_qho(r_grid.tolist(), rho_ref.tolist())
+    assert fit["fit_l2_err"] < 1e-3
+    assert fit["excess_kurtosis"] > 0.0
+    assert fit["min_excited_density"] < 1e-3
+    assert fit["min_dual_schubert_density"] > 0.0
+    assert fit["qfim_channel_sum"] > 0.0
+
+    flux = sna.py_option_gddf_vs_lord_shulman(1.8)
+    assert flux["ls_exceeds_ballistic_ceiling"] is True
+    assert flux["gddf_respects_ceiling"] is True
+    assert flux["min_plucker_channel_product"] > 0.0
+
+    gddf_pde = sna.py_option_gddf_tem_pde(0.05, 0.04, 0.4, 2.0, 0.15, 201, 2.0)
+    assert gddf_pde["ls_max_flux_ratio"] > 1.0
+    assert gddf_pde["gddf_max_flux_ratio"] < 1.0
+    assert gddf_pde["min_plucker_product"] > 0.0
+
+    osid = sna.py_option_g_shp_osid_recovery(0.05, 0.04, 0.30, 161, 2.0)
+    assert osid["tau_q_rel_err"] < 0.05
+    assert osid["d_rel_err"] < 0.02

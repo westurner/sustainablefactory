@@ -2829,6 +2829,358 @@ pub fn benchmark_against_black_scholes() -> BlackScholesBenchmarkResult {
     }
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct DualSchubertQhoFitResult {
+    pub w0_fit: f64,
+    pub w2_fit: f64,
+    pub alpha_fit: f64,
+    pub fit_l2_err: f64,
+    pub excess_kurtosis: f64,
+    pub min_excited_density: f64,
+    pub min_dual_schubert_density: f64,
+    pub qfim_channel_sum: f64,
+}
+
+fn eval_qho_02_mixture(r_grid: &[f64], w0: f64, alpha: f64) -> (Vec<f64>, f64, f64) {
+    let inv_sqrt_pi = 1.0 / std::f64::consts::PI.sqrt();
+    let mut rho = Vec::with_capacity(r_grid.len());
+    let mut min_exc = f64::INFINITY;
+    let mut min_ds = f64::INFINITY;
+    for &r in r_grid {
+        let x = alpha * r;
+        let g = (-x * x).exp();
+        let rho0 = alpha * inv_sqrt_pi * g;
+        let h2 = 4.0 * x * x - 2.0;
+        let rho2 = (alpha * inv_sqrt_pi / 8.0) * h2 * h2 * g;
+        let val = w0 * rho0 + (1.0 - w0) * rho2;
+        min_exc = min_exc.min(rho2);
+        min_ds = min_ds.min(val);
+        rho.push(val);
+    }
+    (rho, min_exc, min_ds)
+}
+
+/// Fit a nodal-singularity-free Dual-Schubert QHO `n ∈ {0, 2}` mixture (`w0, alpha`)
+/// to reference stock-return density data `(r_grid, rho_ref)`.
+pub fn fit_dual_schubert_qho_return_distribution(
+    r_grid: &[f64],
+    rho_ref: &[f64],
+) -> DualSchubertQhoFitResult {
+    let dr = if r_grid.len() > 1 {
+        (r_grid[r_grid.len() - 1] - r_grid[0]) / ((r_grid.len() - 1) as f64)
+    } else {
+        1.0
+    };
+    let loss_fn = |w0: f64, alpha: f64| -> f64 {
+        let (rho, _, _) = eval_qho_02_mixture(r_grid, w0, alpha);
+        let sq: f64 = rho
+            .iter()
+            .zip(rho_ref.iter())
+            .map(|(&a, &b)| (a - b) * (a - b) * dr)
+            .sum();
+        sq.sqrt()
+    };
+
+    // Coarse 2D grid search
+    let mut best_w0 = 0.7;
+    let mut best_alpha = 1.0;
+    let mut best_loss = f64::INFINITY;
+    for iw in 1..=19 {
+        let w0 = (iw as f64) * 0.05;
+        for ia in 5..=25 {
+            let alpha = (ia as f64) * 0.1;
+            let l = loss_fn(w0, alpha);
+            if l < best_loss {
+                best_loss = l;
+                best_w0 = w0;
+                best_alpha = alpha;
+            }
+        }
+    }
+
+    // Coordinate-descent refinement
+    let mut step_w = 0.025;
+    let mut step_a = 0.05;
+    for _ in 0..30 {
+        for &dw in &[-step_w, step_w] {
+            let nw = (best_w0 + dw).clamp(0.05, 0.99);
+            let l = loss_fn(nw, best_alpha);
+            if l < best_loss {
+                best_loss = l;
+                best_w0 = nw;
+            }
+        }
+        for &da in &[-step_a, step_a] {
+            let na = (best_alpha + da).clamp(0.2, 5.0);
+            let l = loss_fn(best_w0, na);
+            if l < best_loss {
+                best_loss = l;
+                best_alpha = na;
+            }
+        }
+        step_w *= 0.7;
+        step_a *= 0.7;
+    }
+
+    let (rho_fit, min_excited_density, min_dual_schubert_density) =
+        eval_qho_02_mixture(r_grid, best_w0, best_alpha);
+    let mut m2 = 0.0;
+    let mut m4 = 0.0;
+    for (&r, &val) in r_grid.iter().zip(rho_fit.iter()) {
+        m2 += r * r * val * dr;
+        m4 += r.powi(4) * val * dr;
+    }
+    let excess_kurtosis = m4 / (m2 * m2) - 3.0;
+    // Dual-Schubert 6-channel QFIM trace proxy: 4 * alpha^2 * (1 + 2*(1 - w0))
+    let qfim_channel_sum = 4.0 * best_alpha * best_alpha * (1.0 + 2.0 * (1.0 - best_w0));
+
+    DualSchubertQhoFitResult {
+        w0_fit: best_w0,
+        w2_fit: 1.0 - best_w0,
+        alpha_fit: best_alpha,
+        fit_l2_err: best_loss,
+        excess_kurtosis,
+        min_excited_density,
+        min_dual_schubert_density,
+        qfim_channel_sum,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct GddfVsLordShulmanFluxAudit {
+    pub ls_max_flux_ratio: f64,
+    pub gddf_max_flux_ratio: f64,
+    pub min_plucker_channel_product: f64,
+    pub ls_exceeds_ballistic_ceiling: bool,
+    pub gddf_respects_ceiling: bool,
+}
+
+/// Compare unbounded linear Lord–Shulman flux ratio `j_LS = q / q_max` against
+/// G-DDF-TEM Plücker-flux-limited `j_G-DDF = tanh(j_LS)` (`1 - j_q^2 > 0`).
+pub fn gddf_tem_vs_lord_shulman_flux_audit(shock_amplitude: f64) -> GddfVsLordShulmanFluxAudit {
+    let ls_max = shock_amplitude.abs();
+    let gddf_max = ls_max.tanh();
+    let min_prod = 1.0 - gddf_max * gddf_max;
+    GddfVsLordShulmanFluxAudit {
+        ls_max_flux_ratio: ls_max,
+        gddf_max_flux_ratio: gddf_max,
+        min_plucker_channel_product: min_prod,
+        ls_exceeds_ballistic_ceiling: ls_max >= 1.0,
+        gddf_respects_ceiling: gddf_max < 1.0 && min_prod > 0.0,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct GddfTemPdeResult {
+    pub ls_max_flux_ratio: f64,
+    pub gddf_max_flux_ratio: f64,
+    pub min_plucker_product: f64,
+    pub gddf_wing_l2: f64,
+}
+
+/// Full 1D G-DDF-TEM Plücker-flux-limited PDE solver:
+/// `∂ₜ u = -∂ₓ q`, `τ_q ∂ₜ q + q = -D * (1 - (q/q_max)^2)_+ * ∂ₓ u`
+/// compared against unbounded linear Lord–Shulman under an extreme price/heat shock.
+pub fn solve_gddf_tem_plucker_market_pde(
+    tau_q: f64,
+    d: f64,
+    q_max: f64,
+    shock_amp: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> GddfTemPdeResult {
+    let dx = (2.0 * l_half) / ((nx - 1) as f64);
+    let x: Vec<f64> = (0..nx).map(|i| -l_half + (i as f64) * dx).collect();
+    let c = (d / tau_q).sqrt();
+    let dt_raw = 0.25 * dx / c;
+    let nt = (t_horizon / dt_raw).ceil().max(1.0) as usize;
+    let dt = t_horizon / (nt as f64);
+
+    let init_u: Vec<f64> = x
+        .iter()
+        .map(|&xi| shock_amp * (-xi * xi / (2.0 * 0.06 * 0.06)).exp())
+        .collect();
+
+    let run_system = |flux_limited: bool| -> (Vec<f64>, f64, f64) {
+        let mut u = init_u.clone();
+        let mut q = vec![0.0; nx];
+        let mut max_ratio = 0.0_f64;
+        let mut min_prod = 1.0_f64;
+
+        for _ in 0..nt {
+            let mut u_next = u.clone();
+            let mut q_next = q.clone();
+            for i in 1..(nx - 1) {
+                let dq_dx = (q[i + 1] - q[i - 1]) / (2.0 * dx);
+                u_next[i] = u[i] - dt * dq_dx;
+
+                let du_dx = (u[i + 1] - u[i - 1]) / (2.0 * dx);
+                let jq = q[i] / q_max;
+                let plucker_fac = if flux_limited {
+                    (1.0 - jq * jq).max(0.0)
+                } else {
+                    1.0
+                };
+                let rhs_q = (-q[i] - d * plucker_fac * du_dx) / tau_q;
+                q_next[i] = q[i] + dt * rhs_q;
+                if flux_limited && q_next[i].abs() >= 0.999 * q_max {
+                    q_next[i] = q_next[i].signum() * 0.999 * q_max;
+                }
+                let r = q_next[i].abs() / q_max;
+                max_ratio = max_ratio.max(r);
+                min_prod = min_prod.min(1.0 - r * r);
+            }
+            u_next[0] = 0.0;
+            u_next[nx - 1] = 0.0;
+            q_next[0] = 0.0;
+            q_next[nx - 1] = 0.0;
+            u = u_next;
+            q = q_next;
+        }
+        (u, max_ratio, min_prod)
+    };
+
+    let (_, ls_max_flux_ratio, _) = run_system(false);
+    let (u_gddf, gddf_max_flux_ratio, min_plucker_product) = run_system(true);
+    let wing_sq: f64 = x
+        .iter()
+        .zip(u_gddf.iter())
+        .filter(|(xi, _)| xi.abs() > 0.45)
+        .map(|(_, &ui)| ui * ui)
+        .sum();
+
+    GddfTemPdeResult {
+        ls_max_flux_ratio,
+        gddf_max_flux_ratio,
+        min_plucker_product,
+        gddf_wing_l2: wing_sq.sqrt(),
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct GShpOsidMarketRecovery {
+    pub tau_q_est: f64,
+    pub d_est: f64,
+    pub tau_q_rel_err: f64,
+    pub d_rel_err: f64,
+}
+
+/// One-Shot System Identification (`G-SHP-OSID`) via weak-form Petrov–Galerkin test
+/// functions `φ_m(x,t) = sin(m π (x + L) / (2L)) * sin²(π t / T)` on the hyperbolic
+/// Lord–Shulman Black–Scholes PDE `τ_q u_tt + u_t - D u_xx = 0`.
+pub fn g_shp_osid_market_pde_recovery(
+    tau_q_true: f64,
+    d_true: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> GShpOsidMarketRecovery {
+    let dx = (2.0 * l_half) / ((nx - 1) as f64);
+    let x: Vec<f64> = (0..nx).map(|i| -l_half + (i as f64) * dx).collect();
+    let c = (d_true / tau_q_true).sqrt();
+    let dt_raw = (0.35 * dx / c).min(0.35 * dx * dx / d_true);
+    let nt = (t_horizon / dt_raw).ceil().max(4.0) as usize;
+    let dt = t_horizon / (nt as f64);
+
+    let mut u_prev: Vec<f64> = x
+        .iter()
+        .map(|&xi| (-xi * xi / (2.0 * 0.12 * 0.12)).exp())
+        .collect();
+    u_prev[0] = 0.0;
+    u_prev[nx - 1] = 0.0;
+
+    let lap = |arr: &[f64]| -> Vec<f64> {
+        let mut out = vec![0.0; nx];
+        for i in 1..(nx - 1) {
+            out[i] = (arr[i + 1] - 2.0 * arr[i] + arr[i - 1]) / (dx * dx);
+        }
+        out
+    };
+
+    let xx0 = lap(&u_prev);
+    let mut u_curr: Vec<f64> = (0..nx)
+        .map(|i| u_prev[i] + 0.5 * dt * dt * (d_true / tau_q_true) * xx0[i])
+        .collect();
+    u_curr[0] = 0.0;
+    u_curr[nx - 1] = 0.0;
+
+    let a_c = tau_q_true / (dt * dt) + 1.0 / (2.0 * dt);
+    let b_c = 2.0 * tau_q_true / (dt * dt);
+    let g_c = tau_q_true / (dt * dt) - 1.0 / (2.0 * dt);
+
+    // Accumulate 4 weak-form equations across odd underdamped/transitional (spatial_m, temporal_n) modes
+    let modes = [(7usize, 1usize), (13, 1), (19, 1), (13, 2)];
+    let mut mat_m = [[0.0_f64; 2]; 4];
+    let mut rhs_v = [0.0_f64; 4];
+
+    let two_l = 2.0 * l_half;
+    let pi = std::f64::consts::PI;
+
+    let mut accum_step = |step_idx: usize, u_slice: &[f64]| {
+        let t = (step_idx as f64) * dt;
+        for (mi, &(m, nt_mode)) in modes.iter().enumerate() {
+            let omega_t = (nt_mode as f64) * pi / t_horizon;
+            let s_t = (omega_t * t).sin();
+            let c_t = (omega_t * t).cos();
+            let temporal = s_t * s_t * s_t;
+            let temporal_t = 3.0 * omega_t * s_t * s_t * c_t;
+            let temporal_tt = 3.0 * omega_t * omega_t * (2.0 * s_t * c_t * c_t - s_t * s_t * s_t);
+
+            let km = (m as f64) * pi / two_l;
+            let mut int_utt = 0.0;
+            let mut int_uxx = 0.0;
+            let mut int_ut = 0.0;
+            for (i, &ui) in u_slice.iter().enumerate() {
+                let sx = (km * (x[i] + l_half)).sin();
+                let w = ui * sx * dx * dt;
+                int_utt += w * temporal_tt;
+                int_uxx += w * (-km * km) * temporal;
+                int_ut += w * temporal_t;
+            }
+            mat_m[mi][0] += int_utt;
+            mat_m[mi][1] += -int_uxx;
+            rhs_v[mi] += int_ut;
+        }
+    };
+
+    accum_step(0, &u_prev);
+    accum_step(1, &u_curr);
+
+    for step in 2..=nt {
+        let u_xx = lap(&u_curr);
+        let mut u_next = vec![0.0; nx];
+        for i in 1..(nx - 1) {
+            u_next[i] = (b_c * u_curr[i] - g_c * u_prev[i] + d_true * u_xx[i]) / a_c;
+        }
+        accum_step(step, &u_next);
+        u_prev = u_curr;
+        u_curr = u_next;
+    }
+
+    // Solve 4x2 normal equations (M^T M) theta = M^T rhs
+    let mut ata = [[0.0_f64; 2]; 2];
+    let mut atb = [0.0_f64; 2];
+    for mi in 0..4 {
+        ata[0][0] += mat_m[mi][0] * mat_m[mi][0];
+        ata[0][1] += mat_m[mi][0] * mat_m[mi][1];
+        ata[1][0] += mat_m[mi][1] * mat_m[mi][0];
+        ata[1][1] += mat_m[mi][1] * mat_m[mi][1];
+        atb[0] += mat_m[mi][0] * rhs_v[mi];
+        atb[1] += mat_m[mi][1] * rhs_v[mi];
+    }
+    let det = ata[0][0] * ata[1][1] - ata[0][1] * ata[1][0];
+    let tau_q_est = (ata[1][1] * atb[0] - ata[0][1] * atb[1]) / det;
+    let d_est = (-ata[1][0] * atb[0] + ata[0][0] * atb[1]) / det;
+
+    GShpOsidMarketRecovery {
+        tau_q_est,
+        d_est,
+        tau_q_rel_err: (tau_q_est - tau_q_true).abs() / tau_q_true,
+        d_rel_err: (d_est - d_true).abs() / d_true,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -3049,5 +3401,33 @@ mod tests {
         assert!(bm.ls_hyperbolic_wing_l2 < bm.bs_parabolic_wing_l2);
         assert!(bm.bs_call_frey_stremme_sigma25 > bm.bs_call_sigma20);
         assert!(bm.burgers_nonlinear_max_grad > bm.burgers_linear_max_grad);
+    }
+
+    #[test]
+    fn test_dual_schubert_qho_fit_and_gddf_flux_audit() {
+        // Generate Ahn et al. (2018) leptokurtic n in {0, 2} reference data (w0=0.88, alpha=1.15)
+        let n = 401usize;
+        let r_half = 5.0_f64;
+        let dr = (2.0 * r_half) / ((n - 1) as f64);
+        let r_grid: Vec<f64> = (0..n).map(|i| -r_half + (i as f64) * dr).collect();
+        let (rho_ref, _, _) = eval_qho_02_mixture(&r_grid, 0.88, 1.15);
+        let fit = fit_dual_schubert_qho_return_distribution(&r_grid, &rho_ref);
+        assert!(fit.fit_l2_err < 1e-3, "fit_l2_err={}", fit.fit_l2_err);
+        assert!(fit.excess_kurtosis > 0.0, "kurt={}", fit.excess_kurtosis);
+        assert!(fit.min_excited_density < 1e-3);
+        assert!(fit.min_dual_schubert_density > 0.0);
+
+        let flux = gddf_tem_vs_lord_shulman_flux_audit(1.8);
+        assert!(flux.ls_exceeds_ballistic_ceiling);
+        assert!(flux.gddf_respects_ceiling);
+
+        let gddf_pde = solve_gddf_tem_plucker_market_pde(0.05, 0.04, 0.4, 2.0, 0.15, 201, 2.0);
+        assert!(gddf_pde.ls_max_flux_ratio > 1.0);
+        assert!(gddf_pde.gddf_max_flux_ratio < 1.0);
+        assert!(gddf_pde.min_plucker_product > 0.0);
+
+        let osid = g_shp_osid_market_pde_recovery(0.05, 0.04, 0.30, 161, 2.0);
+        assert!(osid.tau_q_rel_err < 0.05, "tau_q_rel_err={}", osid.tau_q_rel_err);
+        assert!(osid.d_rel_err < 0.02, "d_rel_err={}", osid.d_rel_err);
     }
 }

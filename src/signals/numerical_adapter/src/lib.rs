@@ -5734,6 +5734,92 @@ fn py_option_benchmark_vs_bs<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_option_fit_dual_schubert_qho<'py>(
+    py: Python<'py>,
+    r_grid: Vec<f64>,
+    rho_ref: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    if r_grid.len() != rho_ref.len() || r_grid.len() < 3 {
+        return Err(PyValueError::new_err("r_grid and rho_ref must have matching length >= 3"));
+    }
+    let res = nash_equilibrium::fit_dual_schubert_qho_return_distribution(&r_grid, &rho_ref);
+    let d = PyDict::new(py);
+    d.set_item("w0_fit", res.w0_fit)?;
+    d.set_item("w2_fit", res.w2_fit)?;
+    d.set_item("alpha_fit", res.alpha_fit)?;
+    d.set_item("fit_l2_err", res.fit_l2_err)?;
+    d.set_item("excess_kurtosis", res.excess_kurtosis)?;
+    d.set_item("min_excited_density", res.min_excited_density)?;
+    d.set_item("min_dual_schubert_density", res.min_dual_schubert_density)?;
+    d.set_item("qfim_channel_sum", res.qfim_channel_sum)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (shock_amplitude=1.8))]
+fn py_option_gddf_vs_lord_shulman<'py>(
+    py: Python<'py>,
+    shock_amplitude: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = nash_equilibrium::gddf_tem_vs_lord_shulman_flux_audit(shock_amplitude);
+    let d = PyDict::new(py);
+    d.set_item("ls_max_flux_ratio", res.ls_max_flux_ratio)?;
+    d.set_item("gddf_max_flux_ratio", res.gddf_max_flux_ratio)?;
+    d.set_item("min_plucker_channel_product", res.min_plucker_channel_product)?;
+    d.set_item("ls_exceeds_ballistic_ceiling", res.ls_exceeds_ballistic_ceiling)?;
+    d.set_item("gddf_respects_ceiling", res.gddf_respects_ceiling)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_q=0.05, d=0.04, q_max=1.0, shock_amp=2.0, t_horizon=0.15, nx=201, l_half=2.0))]
+fn py_option_gddf_tem_pde<'py>(
+    py: Python<'py>,
+    tau_q: f64,
+    d: f64,
+    q_max: f64,
+    shock_amp: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::solve_gddf_tem_plucker_market_pde(
+        tau_q, d, q_max, shock_amp, t_horizon, nx, l_half,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("ls_max_flux_ratio", r.ls_max_flux_ratio)?;
+    dict.set_item("gddf_max_flux_ratio", r.gddf_max_flux_ratio)?;
+    dict.set_item("min_plucker_product", r.min_plucker_product)?;
+    dict.set_item("gddf_wing_l2", r.gddf_wing_l2)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_q_true=0.05, d_true=0.04, t_horizon=0.30, nx=161, l_half=2.0))]
+fn py_option_g_shp_osid_recovery<'py>(
+    py: Python<'py>,
+    tau_q_true: f64,
+    d_true: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::g_shp_osid_market_pde_recovery(
+        tau_q_true, d_true, t_horizon, nx, l_half,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("tau_q_est", r.tau_q_est)?;
+    dict.set_item("d_est", r.d_est)?;
+    dict.set_item("tau_q_rel_err", r.tau_q_rel_err)?;
+    dict.set_item("d_rel_err", r.d_rel_err)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -6549,6 +6635,10 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_option_lu_raz_mpemba, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_ahn2018_qho_mixture, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_benchmark_vs_bs, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_fit_dual_schubert_qho, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_gddf_vs_lord_shulman, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_gddf_tem_pde, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_g_shp_osid_recovery, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

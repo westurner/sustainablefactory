@@ -11321,8 +11321,21 @@ example (sigmaMin sigmaMax gamma c lam sigma S rho : ℝ)
 
 example :
     ahnQhoEigenEnergy 1 1 0 = 1 / 2 ∧
-    ahnQhoEigenEnergy 1 1 1 = 3 / 2 := by
-  refine ⟨?_, ?_⟩ <;> (unfold ahnQhoEigenEnergy; norm_num)
+    ahnQhoEigenEnergy 1 1 1 = 3 / 2 ∧
+    0 < dualSchubertQhoTotalDensity (1 / 2) 1 0 ∧
+    0 < 1 - (3 / 5 : ℝ) ^ 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold ahnQhoEigenEnergy; norm_num
+  · unfold ahnQhoEigenEnergy; norm_num
+  · exact dual_schubert_qho_nodal_regularity (1 / 2) 1 0 (by norm_num) (by norm_num) (by norm_num) le_rfl
+  · exact gddf_plucker_flux_channel_pos (3 / 5) (by norm_num)
+
+example (im_sq m_ceil w_hs_sq det_w : ℝ)
+    (him : 0 < im_sq) (hm : 0 < m_ceil) (hw : 0 ≤ w_hs_sq) :
+    (∃ rho0 : ℝ, 0 < rho0 ∧ m_ceil < Signals.QuantumGravitySufficiency.naiveScalarBohmNodalCushion im_sq rho0) ∧
+    0 ≤ Signals.QuantumTrajectories.kahlerRegularizedBohmCushion im_sq w_hs_sq det_w :=
+  let h := option_qho_bohmian_nodal_blowup_vs_kahler_cushion im_sq m_ceil w_hs_sq det_w him hm hw
+  ⟨h.1, h.2.1⟩
 
 end OptionGameTests
 
