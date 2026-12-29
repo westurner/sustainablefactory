@@ -15,6 +15,7 @@ description: "Formal verification and cross-language numerical synthesis of proj
 - **Python/`SymPy`:** [`sustainablefactory/option_pricing_game.py`](../sustainablefactory/option_pricing_game.py) (reusing [`sustainablefactory/nash_equilibrium.py`](../sustainablefactory/nash_equilibrium.py))
 - **Parameterized Tests:** [`tests/test_option_pricing_game_pyo3.py`](../tests/test_option_pricing_game_pyo3.py)
 - **Companion Papers:**
+  - [Research, Validation, Backtesting, Open-Data Benchmarking, and Complexity Plan](grassmannian-options-pricing-qho-qci-plan.md)
   - [Grassmannian Nash Equilibria, Zampetakis (`2612.06298v1`) Algebraic Verification, and Certified Hybrid Solvers](grassmannian-nash-equilibrium-plucker-qfim-paper.md)
   - [Grassmannian–DDF Thermo-Electro-Magnetics (`G-DDF-TEM`) as a Complete Alternative to Lord–Shulman](grassmannian-thermo-electro-magnetics-lord-shulman-paper.md)
   - [Unconditionally Stable Symplectic, Least-Squares Variational, and Conformal-Bateman Integrators for Navier–Stokes, `G-DDF-TEM`, Turner Models `17a`/`17b`, and Dissipative Systems](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md)
