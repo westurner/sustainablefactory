@@ -1478,6 +1478,985 @@ pub fn audit_nash_equilibrium_check_figures() -> NashCheckFiguresAudit {
     }
 }
 
+// ============================================================================
+// Options Pricing, Lord–Shulman, Burgers Gamma-Feedback, Mpemba, QHO-GPE & ICO
+// Source provenance: `data/chats/Grassmannian-Nash-Equilibrium-applied.md`
+// ============================================================================
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct OptionPlucker2x2Result {
+    pub is_interior: bool,
+    pub p: [f64; 2],
+    pub q: [f64; 2],
+    pub value: f64,
+    pub upper_val: f64,
+    pub lower_val: f64,
+    pub p_minors: [f64; 2],
+    pub q_minors: [f64; 2],
+    pub det: f64,
+    pub denom: f64,
+}
+
+/// Solve a 2x2 zero-sum option hedging game via signed Plücker kernel minors.
+pub fn option_plucker_zero_sum_2x2(a: [f64; 4]) -> OptionPlucker2x2Result {
+    let (a00, a01, a10, a11) = (a[0], a[1], a[2], a[3]);
+    let det = a00 * a11 - a01 * a10;
+    let denom = a00 - a01 - a10 + a11;
+    let p_minors = [a11 - a10, a00 - a01];
+    let q_minors = [a11 - a01, a00 - a10];
+    let same_p = p_minors[0] * p_minors[1] > 0.0;
+    let same_q = q_minors[0] * q_minors[1] > 0.0;
+    let upper_val = a00.max(a01).min(a10.max(a11));
+    let lower_val = a00.min(a10).max(a01.min(a11));
+
+    if denom.abs() > 1e-14 && same_p && same_q {
+        let p = [p_minors[0] / denom, p_minors[1] / denom];
+        let q = [q_minors[0] / denom, q_minors[1] / denom];
+        let val = det / denom;
+        OptionPlucker2x2Result {
+            is_interior: true,
+            p,
+            q,
+            value: val,
+            upper_val,
+            lower_val,
+            p_minors,
+            q_minors,
+            det,
+            denom,
+        }
+    } else {
+        let p = if a00.max(a01) <= a10.max(a11) {
+            [1.0, 0.0]
+        } else {
+            [0.0, 1.0]
+        };
+        let q = if a00.min(a10) >= a01.min(a11) {
+            [1.0, 0.0]
+        } else {
+            [0.0, 1.0]
+        };
+        OptionPlucker2x2Result {
+            is_interior: false,
+            p,
+            q,
+            value: upper_val,
+            upper_val,
+            lower_val,
+            p_minors,
+            q_minors,
+            det,
+            denom,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct LordShulmanBsResult {
+    pub x: Vec<f64>,
+    pub u: Vec<f64>,
+    pub wing_l2: f64,
+    pub wave_speed: f64,
+}
+
+/// 1D hyperbolic Lord–Shulman (Cattaneo–Vernotte) Black–Scholes PDE solver.
+/// When `tau_q == 0.0`, reduces to explicit parabolic diffusion.
+pub fn solve_lord_shulman_bs(
+    tau_q: f64,
+    d: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+    wing_cutoff: f64,
+) -> LordShulmanBsResult {
+    let dx = (2.0 * l_half) / ((nx - 1) as f64);
+    let mut x = Vec::with_capacity(nx);
+    for i in 0..nx {
+        x.push(-l_half + (i as f64) * dx);
+    }
+
+    let c = if tau_q > 0.0 { (d / tau_q).sqrt() } else { f64::INFINITY };
+    let dt_raw = if tau_q > 0.0 {
+        (0.4 * dx / c).min(0.4 * dx * dx / d)
+    } else {
+        0.4 * dx * dx / d
+    };
+    let nt = (t_horizon / dt_raw).ceil().max(1.0) as usize;
+    let dt = t_horizon / (nt as f64);
+
+    let mut u_prev: Vec<f64> = x
+        .iter()
+        .map(|&xi| (-xi * xi / (2.0 * 0.08 * 0.08)).exp())
+        .collect();
+
+    let laplacian = |arr: &[f64]| -> Vec<f64> {
+        let mut out = vec![0.0; nx];
+        for i in 0..nx {
+            let left = if i == 0 { arr[nx - 1] } else { arr[i - 1] };
+            let right = if i + 1 == nx { arr[0] } else { arr[i + 1] };
+            out[i] = (right - 2.0 * arr[i] + left) / (dx * dx);
+        }
+        out
+    };
+
+    let u_final = if tau_q <= 0.0 {
+        let mut u = u_prev;
+        for _ in 0..nt {
+            let u_xx = laplacian(&u);
+            for i in 0..nx {
+                u[i] += dt * d * u_xx[i];
+            }
+            u[0] = 0.0;
+            u[nx - 1] = 0.0;
+        }
+        u
+    } else {
+        let u_xx0 = laplacian(&u_prev);
+        let mut u_curr: Vec<f64> = (0..nx)
+            .map(|i| u_prev[i] + 0.5 * dt * dt * (d / tau_q) * u_xx0[i])
+            .collect();
+        let a = tau_q / (dt * dt) + 1.0 / (2.0 * dt);
+        let b = 2.0 * tau_q / (dt * dt);
+        let g = tau_q / (dt * dt) - 1.0 / (2.0 * dt);
+        for _ in 1..nt {
+            let u_xx = laplacian(&u_curr);
+            let mut u_next = vec![0.0; nx];
+            for i in 0..nx {
+                u_next[i] = (b * u_curr[i] - g * u_prev[i] + d * u_xx[i]) / a;
+            }
+            u_next[0] = 0.0;
+            u_next[nx - 1] = 0.0;
+            u_prev = u_curr;
+            u_curr = u_next;
+        }
+        u_curr
+    };
+
+    let wing_sq: f64 = x
+        .iter()
+        .zip(u_final.iter())
+        .filter(|(xi, _)| xi.abs() > wing_cutoff)
+        .map(|(_, &ui)| ui * ui)
+        .sum();
+    LordShulmanBsResult {
+        x,
+        u: u_final,
+        wing_l2: wing_sq.sqrt(),
+        wave_speed: c,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct BurgersGammaResult {
+    pub x: Vec<f64>,
+    pub v: Vec<f64>,
+    pub max_grad: f64,
+}
+
+/// 1D nonlinear viscous Burgers / Navier–Stokes gamma-feedback hedging PDE solver.
+pub fn solve_burgers_gamma_feedback(
+    lam: f64,
+    nu: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> BurgersGammaResult {
+    let dx = (2.0 * l_half) / ((nx - 1) as f64);
+    let x: Vec<f64> = (0..nx).map(|i| -l_half + (i as f64) * dx).collect();
+    let dt_raw = (0.25 * dx * dx / nu).min(0.25 * dx / lam.abs().max(1e-6));
+    let nt = (t_horizon / dt_raw).ceil().max(1.0) as usize;
+    let dt = t_horizon / (nt as f64);
+
+    let mut v: Vec<f64> = x
+        .iter()
+        .map(|&xi| -0.8 * (std::f64::consts::PI * xi / l_half).sin() * (-xi * xi).exp())
+        .collect();
+
+    for _ in 0..nt {
+        let mut v_next = vec![0.0; nx];
+        for i in 0..nx {
+            let left = if i == 0 { v[nx - 1] } else { v[i - 1] };
+            let right = if i + 1 == nx { v[0] } else { v[i + 1] };
+            let vxx = (right - 2.0 * v[i] + left) / (dx * dx);
+            let vx_up = if v[i] >= 0.0 {
+                (v[i] - left) / dx
+            } else {
+                (right - v[i]) / dx
+            };
+            v_next[i] = v[i] + dt * (-lam * v[i] * vx_up + nu * vxx);
+        }
+        v_next[0] = 0.0;
+        v_next[nx - 1] = 0.0;
+        v = v_next;
+    }
+
+    let mut max_grad = 0.0_f64;
+    for i in 0..nx {
+        let grad = if i == 0 {
+            (v[1] - v[0]) / dx
+        } else if i + 1 == nx {
+            (v[nx - 1] - v[nx - 2]) / dx
+        } else {
+            (v[i + 1] - v[i - 1]) / (2.0 * dx)
+        };
+        max_grad = max_grad.max(grad.abs());
+    }
+    BurgersGammaResult { x, v, max_grad }
+}
+
+/// 1D Landau double-well free-energy relaxation (financial Mpemba effect).
+pub fn landau_mpemba_relax(
+    phi0: f64,
+    a: f64,
+    h: f64,
+    gamma: f64,
+    dt: f64,
+    steps: usize,
+    target_phi: f64,
+    tol: f64,
+) -> (f64, f64) {
+    let mut phi = phi0;
+    for n in 0..steps {
+        let df = a * phi * (phi * phi - 1.0) - h;
+        phi -= gamma * df * dt;
+        if (phi - target_phi).abs() < tol {
+            return ((n as f64) * dt, phi);
+        }
+    }
+    ((steps as f64) * dt, phi)
+}
+
+/// In-place radix-2 Cooley–Tukey FFT (`n` must be a power of two).
+fn fft_radix2(re: &mut [f64], im: &mut [f64], inverse: bool) {
+    let n = re.len();
+    debug_assert!(n.is_power_of_two() && im.len() == n);
+    let mut j = 0usize;
+    for i in 1..n {
+        let mut bit = n >> 1;
+        while j & bit != 0 {
+            j ^= bit;
+            bit >>= 1;
+        }
+        j ^= bit;
+        if i < j {
+            re.swap(i, j);
+            im.swap(i, j);
+        }
+    }
+    let sign = if inverse { 1.0 } else { -1.0 };
+    let mut len = 2usize;
+    while len <= n {
+        let half = len >> 1;
+        let ang = sign * 2.0 * std::f64::consts::PI / (len as f64);
+        let wlen_re = ang.cos();
+        let wlen_im = ang.sin();
+        for i in (0..n).step_by(len) {
+            let (mut w_re, mut w_im) = (1.0, 0.0);
+            for k in 0..half {
+                let u_re = re[i + k];
+                let u_im = im[i + k];
+                let v_re = re[i + k + half] * w_re - im[i + k + half] * w_im;
+                let v_im = re[i + k + half] * w_im + im[i + k + half] * w_re;
+                re[i + k] = u_re + v_re;
+                im[i + k] = u_im + v_im;
+                re[i + k + half] = u_re - v_re;
+                im[i + k + half] = u_im - v_im;
+                let next_w_re = w_re * wlen_re - w_im * wlen_im;
+                w_im = w_re * wlen_im + w_im * wlen_re;
+                w_re = next_w_re;
+            }
+        }
+        len <<= 1;
+    }
+    if inverse {
+        let inv_n = 1.0 / (n as f64);
+        for (r, im_v) in re.iter_mut().zip(im.iter_mut()) {
+            *r *= inv_n;
+            *im_v *= inv_n;
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct QhoGpeMarketResult {
+    pub peak_rho: f64,
+    pub max_v: f64,
+    pub e_hydro: f64,
+    pub e_fisher: f64,
+    pub e_impact: f64,
+}
+
+/// Split-step Fourier (Strang splitting) simulation of a 1D QHO with GPE market-impact nonlinearity.
+#[allow(clippy::too_many_arguments)]
+pub fn simulate_qho_gpe_market(
+    g: f64,
+    hbar: f64,
+    m: f64,
+    omega: f64,
+    l_half: f64,
+    n_grid: usize,
+    t_horizon: f64,
+    dt: f64,
+) -> QhoGpeMarketResult {
+    let n = n_grid.next_power_of_two();
+    let dx = (2.0 * l_half) / (n as f64);
+    let x: Vec<f64> = (0..n).map(|i| -l_half + (i as f64) * dx).collect();
+    let dk = 2.0 * std::f64::consts::PI / (2.0 * l_half);
+    let k_vec: Vec<f64> = (0..n)
+        .map(|i| {
+            let idx = if i < n / 2 { i as isize } else { (i as isize) - (n as isize) };
+            (idx as f64) * dk
+        })
+        .collect();
+
+    let v_trap: Vec<f64> = x.iter().map(|&xi| 0.5 * m * omega * omega * xi * xi).collect();
+    let (x0, p0, w0) = (0.6, -0.4, 0.35);
+    let mut psi_re = vec![0.0; n];
+    let mut psi_im = vec![0.0; n];
+    let mut norm_sq = 0.0;
+    for i in 0..n {
+        let env = (-(x[i] - x0).powi(2) / (2.0 * w0 * w0)).exp();
+        let phase = p0 * x[i] / hbar;
+        psi_re[i] = env * phase.cos();
+        psi_im[i] = env * phase.sin();
+        norm_sq += env * env;
+    }
+    let norm = (norm_sq * dx).sqrt();
+    for i in 0..n {
+        psi_re[i] /= norm;
+        psi_im[i] /= norm;
+    }
+
+    let t_op_re: Vec<f64> = k_vec
+        .iter()
+        .map(|&ki| (-0.5 * hbar * ki * ki * dt / m).cos())
+        .collect();
+    let t_op_im: Vec<f64> = k_vec
+        .iter()
+        .map(|&ki| (-0.5 * hbar * ki * ki * dt / m).sin())
+        .collect();
+
+    let steps = (t_horizon / dt).round().max(1.0) as usize;
+    let half_dt_hbar = 0.5 * dt / hbar;
+
+    for _ in 0..steps {
+        for i in 0..n {
+            let rho = psi_re[i] * psi_re[i] + psi_im[i] * psi_im[i];
+            let ang = -(v_trap[i] + g * rho) * half_dt_hbar;
+            let (c, s) = (ang.cos(), ang.sin());
+            let r = psi_re[i] * c - psi_im[i] * s;
+            let im = psi_re[i] * s + psi_im[i] * c;
+            psi_re[i] = r;
+            psi_im[i] = im;
+        }
+        fft_radix2(&mut psi_re, &mut psi_im, false);
+        for i in 0..n {
+            let r = psi_re[i] * t_op_re[i] - psi_im[i] * t_op_im[i];
+            let im = psi_re[i] * t_op_im[i] + psi_im[i] * t_op_re[i];
+            psi_re[i] = r;
+            psi_im[i] = im;
+        }
+        fft_radix2(&mut psi_re, &mut psi_im, true);
+        for i in 0..n {
+            let rho = psi_re[i] * psi_re[i] + psi_im[i] * psi_im[i];
+            let ang = -(v_trap[i] + g * rho) * half_dt_hbar;
+            let (c, s) = (ang.cos(), ang.sin());
+            let r = psi_re[i] * c - psi_im[i] * s;
+            let im = psi_re[i] * s + psi_im[i] * c;
+            psi_re[i] = r;
+            psi_im[i] = im;
+        }
+    }
+
+    let mut spec_re = psi_re.clone();
+    let mut spec_im = psi_im.clone();
+    fft_radix2(&mut spec_re, &mut spec_im, false);
+    let mut dpsi_re = vec![0.0; n];
+    let mut dpsi_im = vec![0.0; n];
+    for i in 0..n {
+        // multiply by i * k_i
+        dpsi_re[i] = -k_vec[i] * spec_im[i];
+        dpsi_im[i] = k_vec[i] * spec_re[i];
+    }
+    fft_radix2(&mut dpsi_re, &mut dpsi_im, true);
+
+    let eps = 1e-10;
+    let mut rho = vec![0.0; n];
+    let mut v = vec![0.0; n];
+    let mut peak_rho = 0.0_f64;
+    let mut max_v = 0.0_f64;
+    let mut e_hydro = 0.0;
+    let mut e_impact = 0.0;
+    for i in 0..n {
+        rho[i] = psi_re[i] * psi_re[i] + psi_im[i] * psi_im[i];
+        let imag_conj_dpsi = psi_re[i] * dpsi_im[i] - psi_im[i] * dpsi_re[i];
+        v[i] = (hbar / m) * imag_conj_dpsi / (rho[i] + eps);
+        peak_rho = peak_rho.max(rho[i]);
+        if rho[i] > 0.05 {
+            max_v = max_v.max(v[i].abs());
+        }
+        e_hydro += 0.5 * m * rho[i] * v[i] * v[i] * dx;
+        e_impact += 0.5 * g * rho[i] * rho[i] * dx;
+    }
+    let sqrt_rho: Vec<f64> = rho.iter().map(|&r| (r + eps).sqrt()).collect();
+    let mut e_fisher = 0.0;
+    for i in 0..n {
+        let dr = if i == 0 {
+            (sqrt_rho[1] - sqrt_rho[0]) / dx
+        } else if i + 1 == n {
+            (sqrt_rho[n - 1] - sqrt_rho[n - 2]) / dx
+        } else {
+            (sqrt_rho[i + 1] - sqrt_rho[i - 1]) / (2.0 * dx)
+        };
+        e_fisher += (hbar * hbar / (2.0 * m)) * dr * dr * dx;
+    }
+
+    QhoGpeMarketResult {
+        peak_rho,
+        max_v,
+        e_hydro,
+        e_fisher,
+        e_impact,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct CoupledLordShulmanResult {
+    pub c_minus: f64,
+    pub c_plus: f64,
+    pub max_leak_sigma: f64,
+}
+
+/// 2x2 matrix eigenvalues (real parts sorted) for `T_q^{-1} D`.
+fn coupled_2x2_wave_speeds(tq: [f64; 4], d_mat: [f64; 4]) -> Option<(f64, f64)> {
+    let det_t = tq[0] * tq[3] - tq[1] * tq[2];
+    if det_t.abs() < 1e-15 {
+        return None;
+    }
+    let t_inv = [
+        tq[3] / det_t,
+        -tq[1] / det_t,
+        -tq[2] / det_t,
+        tq[0] / det_t,
+    ];
+    let m00 = t_inv[0] * d_mat[0] + t_inv[1] * d_mat[2];
+    let m01 = t_inv[0] * d_mat[1] + t_inv[1] * d_mat[3];
+    let m10 = t_inv[2] * d_mat[0] + t_inv[3] * d_mat[2];
+    let m11 = t_inv[2] * d_mat[1] + t_inv[3] * d_mat[3];
+
+    let tr = m00 + m11;
+    let det = m00 * m11 - m01 * m10;
+    let disc = tr * tr - 4.0 * det;
+    if disc < 0.0 {
+        return None;
+    }
+    let s = disc.sqrt();
+    let lam1 = 0.5 * (tr - s);
+    let lam2 = 0.5 * (tr + s);
+    if lam1 <= 0.0 || lam2 <= 0.0 {
+        return None;
+    }
+    Some((lam1.sqrt(), lam2.sqrt()))
+}
+
+/// Coupled 2-field Lord–Shulman relaxation tensor PDE solver (price & implied volatility).
+#[allow(clippy::too_many_arguments)]
+pub fn solve_coupled_lord_shulman(
+    tau_s: f64,
+    tau_sig: f64,
+    tau_coup: f64,
+    d_s: f64,
+    d_sig: f64,
+    d_coup: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> Option<CoupledLordShulmanResult> {
+    let tq = [tau_s, tau_coup, tau_coup, tau_sig];
+    let d_mat = [d_s, d_coup, d_coup, d_sig];
+    let (c_minus, c_plus) = coupled_2x2_wave_speeds(tq, d_mat)?;
+
+    let dx = (2.0 * l_half) / ((nx - 1) as f64);
+    let x: Vec<f64> = (0..nx).map(|i| -l_half + (i as f64) * dx).collect();
+    let dt_raw = 0.35 * dx / c_plus;
+    let nt = (t_horizon / dt_raw).ceil().max(1.0) as usize;
+    let dt = t_horizon / (nt as f64);
+
+    let mut u_prev0: Vec<f64> = x
+        .iter()
+        .map(|&xi| (-xi * xi / (2.0 * 0.08 * 0.08)).exp())
+        .collect();
+    let mut u_prev1 = vec![0.0; nx];
+
+    let det_t = tq[0] * tq[3] - tq[1] * tq[2];
+    let t_inv = [tq[3] / det_t, -tq[1] / det_t, -tq[2] / det_t, tq[0] / det_t];
+
+    let lap = |arr: &[f64]| -> Vec<f64> {
+        let mut out = vec![0.0; nx];
+        for i in 0..nx {
+            let left = if i == 0 { arr[nx - 1] } else { arr[i - 1] };
+            let right = if i + 1 == nx { arr[0] } else { arr[i + 1] };
+            out[i] = (right - 2.0 * arr[i] + left) / (dx * dx);
+        }
+        out
+    };
+
+    let xx0 = lap(&u_prev0);
+    let xx1 = lap(&u_prev1);
+    let mut u_curr0 = vec![0.0; nx];
+    let mut u_curr1 = vec![0.0; nx];
+    for i in 0..nx {
+        let dxx0 = d_mat[0] * xx0[i] + d_mat[1] * xx1[i];
+        let dxx1 = d_mat[2] * xx0[i] + d_mat[3] * xx1[i];
+        u_curr0[i] = u_prev0[i] + 0.5 * dt * dt * (t_inv[0] * dxx0 + t_inv[1] * dxx1);
+        u_curr1[i] = u_prev1[i] + 0.5 * dt * dt * (t_inv[2] * dxx0 + t_inv[3] * dxx1);
+    }
+    u_curr0[0] = 0.0;
+    u_curr0[nx - 1] = 0.0;
+    u_curr1[0] = 0.0;
+    u_curr1[nx - 1] = 0.0;
+
+    let inv_dt2 = 1.0 / (dt * dt);
+    let inv_2dt = 1.0 / (2.0 * dt);
+    let a_mat = [
+        tq[0] * inv_dt2 + inv_2dt,
+        tq[1] * inv_dt2,
+        tq[2] * inv_dt2,
+        tq[3] * inv_dt2 + inv_2dt,
+    ];
+    let det_a = a_mat[0] * a_mat[3] - a_mat[1] * a_mat[2];
+    let a_inv = [
+        a_mat[3] / det_a,
+        -a_mat[1] / det_a,
+        -a_mat[2] / det_a,
+        a_mat[0] / det_a,
+    ];
+    let b_mat = [
+        2.0 * tq[0] * inv_dt2,
+        2.0 * tq[1] * inv_dt2,
+        2.0 * tq[2] * inv_dt2,
+        2.0 * tq[3] * inv_dt2,
+    ];
+    let g_mat = [
+        tq[0] * inv_dt2 - inv_2dt,
+        tq[1] * inv_dt2,
+        tq[2] * inv_dt2,
+        tq[3] * inv_dt2 - inv_2dt,
+    ];
+
+    for _ in 1..nt {
+        let cxx0 = lap(&u_curr0);
+        let cxx1 = lap(&u_curr1);
+        let mut u_next0 = vec![0.0; nx];
+        let mut u_next1 = vec![0.0; nx];
+        for i in 0..nx {
+            let rhs0 = (b_mat[0] * u_curr0[i] + b_mat[1] * u_curr1[i])
+                - (g_mat[0] * u_prev0[i] + g_mat[1] * u_prev1[i])
+                + (d_mat[0] * cxx0[i] + d_mat[1] * cxx1[i]);
+            let rhs1 = (b_mat[2] * u_curr0[i] + b_mat[3] * u_curr1[i])
+                - (g_mat[2] * u_prev0[i] + g_mat[3] * u_prev1[i])
+                + (d_mat[2] * cxx0[i] + d_mat[3] * cxx1[i]);
+            u_next0[i] = a_inv[0] * rhs0 + a_inv[1] * rhs1;
+            u_next1[i] = a_inv[2] * rhs0 + a_inv[3] * rhs1;
+        }
+        u_next0[0] = 0.0;
+        u_next0[nx - 1] = 0.0;
+        u_next1[0] = 0.0;
+        u_next1[nx - 1] = 0.0;
+        u_prev0 = u_curr0;
+        u_prev1 = u_curr1;
+        u_curr0 = u_next0;
+        u_curr1 = u_next1;
+    }
+
+    let max_leak_sigma = u_curr1.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
+    Some(CoupledLordShulmanResult {
+        c_minus,
+        c_plus,
+        max_leak_sigma,
+    })
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct IcoLordShulmanNashResult {
+    pub hyperbolic: bool,
+    pub c_minus: f64,
+    pub c_plus: f64,
+    pub det_tq: f64,
+    pub k_eff: f64,
+    pub p1_minor: f64,
+    pub q1_minor: f64,
+    pub interior_gr_pos: bool,
+    pub p_star: [f64; 2],
+    pub q_star: [f64; 2],
+}
+
+/// Evaluate ICO-coupled 2-field Lord–Shulman tensor and 2x2 bimatrix Nash equilibrium.
+#[allow(clippy::too_many_arguments)]
+pub fn ico_lord_shulman_and_nash(
+    w: f64,
+    eta: f64,
+    tau_s: f64,
+    tau_sig: f64,
+    tau_c: f64,
+    tau_int: f64,
+    d_s: f64,
+    d_sig: f64,
+    d_c: f64,
+    kappa0: f64,
+    gamma: f64,
+) -> IcoLordShulmanNashResult {
+    let t01 = (1.0 - w) * tau_c + eta * tau_int;
+    let t10 = w * tau_c + eta * tau_int;
+    let tq = [tau_s, t01, t10, tau_sig];
+    let det_tq = tau_s * tau_sig - t01 * t10;
+    let d_mat = [d_s, (1.0 - w) * d_c, w * d_c, d_sig];
+
+    let (hyperbolic, c_minus, c_plus) = match coupled_2x2_wave_speeds(tq, d_mat) {
+        Some((cm, cp)) => (true, cm, cp),
+        None => (false, f64::NAN, f64::NAN),
+    };
+
+    let k_eff = kappa0 * (4.0 * w * (1.0 - w) + gamma * eta);
+    let p1_minor = 2.0 - k_eff;
+    let p2_minor = 2.0;
+    let q1_minor = 3.0 + k_eff;
+    let q2_minor = 3.0;
+
+    let (interior_gr_pos, p_star, q_star) = if p1_minor > 0.0 && q1_minor > 0.0 {
+        (
+            true,
+            [p1_minor / (p1_minor + p2_minor), p2_minor / (p1_minor + p2_minor)],
+            [q1_minor / (q1_minor + q2_minor), q2_minor / (q1_minor + q2_minor)],
+        )
+    } else {
+        (false, [0.0, 1.0], [1.0, 0.0])
+    };
+
+    IcoLordShulmanNashResult {
+        hyperbolic,
+        c_minus,
+        c_plus,
+        det_tq,
+        k_eff,
+        p1_minor,
+        q1_minor,
+        interior_gr_pos,
+        p_star,
+        q_star,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct ColeHopfBurgersResult {
+    pub x: Vec<f64>,
+    pub v: Vec<f64>,
+    pub tau_min: f64,
+    pub max_grad: f64,
+}
+
+/// Exact CFL-free Cole–Hopf Sato multi-shock solver for λ-scaled viscous Burgers
+/// gamma-feedback: `v(x, t) = -(2 ν / λ) (∂ₓ τ / τ)` with `τ = ∑ c_i exp(α_i x + ν α_i² t)`.
+pub fn cole_hopf_burgers_multi_shock(
+    c_weights: &[f64],
+    alphas: &[f64],
+    lam: f64,
+    nu: f64,
+    t: f64,
+    nx: usize,
+    l_half: f64,
+) -> ColeHopfBurgersResult {
+    let dx = (2.0 * l_half) / ((nx - 1) as f64);
+    let x: Vec<f64> = (0..nx).map(|i| -l_half + (i as f64) * dx).collect();
+    let mut v = vec![0.0; nx];
+    let mut tau_min = f64::INFINITY;
+
+    for (idx, &xi) in x.iter().enumerate() {
+        let mut max_exp = f64::NEG_INFINITY;
+        for (&ci, &ai) in c_weights.iter().zip(alphas.iter()) {
+            if ci > 0.0 {
+                max_exp = max_exp.max(ci.ln() + ai * xi + nu * ai * ai * t);
+            }
+        }
+        let mut tau_scaled = 0.0;
+        let mut tau_x_scaled = 0.0;
+        for (&ci, &ai) in c_weights.iter().zip(alphas.iter()) {
+            if ci > 0.0 {
+                let term = (ci.ln() + ai * xi + nu * ai * ai * t - max_exp).exp();
+                tau_scaled += term;
+                tau_x_scaled += ai * term;
+            }
+        }
+        let tau_val = tau_scaled * max_exp.exp();
+        tau_min = tau_min.min(tau_val);
+        v[idx] = -(2.0 * nu / lam) * (tau_x_scaled / tau_scaled);
+    }
+
+    let mut max_grad = 0.0_f64;
+    for i in 0..nx {
+        let grad = if i == 0 {
+            (v[1] - v[0]) / dx
+        } else if i + 1 == nx {
+            (v[nx - 1] - v[nx - 2]) / dx
+        } else {
+            (v[i + 1] - v[i - 1]) / (2.0 * dx)
+        };
+        max_grad = max_grad.max(grad.abs());
+    }
+    ColeHopfBurgersResult {
+        x,
+        v,
+        tau_min,
+        max_grad,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct QhoGpeYoshida4Result {
+    pub peak_rho: f64,
+    pub max_v: f64,
+    pub e_hydro: f64,
+    pub e_fisher: f64,
+    pub e_impact: f64,
+    pub l2_norm: f64,
+}
+
+/// 4th-order Yoshida symplectic split-step Fourier solver for 1D QHO–GPE market impact.
+#[allow(clippy::too_many_arguments)]
+pub fn simulate_qho_gpe_yoshida4(
+    g: f64,
+    hbar: f64,
+    m: f64,
+    omega: f64,
+    l_half: f64,
+    n_grid: usize,
+    t_horizon: f64,
+    dt: f64,
+) -> QhoGpeYoshida4Result {
+    let n = n_grid.next_power_of_two();
+    let dx = (2.0 * l_half) / (n as f64);
+    let x: Vec<f64> = (0..n).map(|i| -l_half + (i as f64) * dx).collect();
+    let dk = 2.0 * std::f64::consts::PI / (2.0 * l_half);
+    let k_vec: Vec<f64> = (0..n)
+        .map(|i| {
+            let idx = if i < n / 2 { i as isize } else { (i as isize) - (n as isize) };
+            (idx as f64) * dk
+        })
+        .collect();
+
+    let v_trap: Vec<f64> = x.iter().map(|&xi| 0.5 * m * omega * omega * xi * xi).collect();
+    let (x0, p0, w0) = (0.6, -0.4, 0.35);
+    let mut psi_re = vec![0.0; n];
+    let mut psi_im = vec![0.0; n];
+    let mut norm_sq = 0.0;
+    for i in 0..n {
+        let env = (-(x[i] - x0).powi(2) / (2.0 * w0 * w0)).exp();
+        let phase = p0 * x[i] / hbar;
+        psi_re[i] = env * phase.cos();
+        psi_im[i] = env * phase.sin();
+        norm_sq += env * env;
+    }
+    let norm = (norm_sq * dx).sqrt();
+    for i in 0..n {
+        psi_re[i] /= norm;
+        psi_im[i] /= norm;
+    }
+
+    let cbrt2 = 2.0_f64.cbrt();
+    let w1 = 1.0 / (2.0 - cbrt2);
+    let w0_y = -cbrt2 / (2.0 - cbrt2);
+    let substeps = [w1 * dt, w0_y * dt, w1 * dt];
+
+    let strang_step = |re: &mut [f64], im: &mut [f64], h: f64| {
+        let half_h_hbar = 0.5 * h / hbar;
+        for i in 0..n {
+            let rho = re[i] * re[i] + im[i] * im[i];
+            let ang = -(v_trap[i] + g * rho) * half_h_hbar;
+            let (c, s) = (ang.cos(), ang.sin());
+            let nr = re[i] * c - im[i] * s;
+            let ni = re[i] * s + im[i] * c;
+            re[i] = nr;
+            im[i] = ni;
+        }
+        fft_radix2(re, im, false);
+        for i in 0..n {
+            let ang = -0.5 * hbar * k_vec[i] * k_vec[i] * h / m;
+            let (c, s) = (ang.cos(), ang.sin());
+            let nr = re[i] * c - im[i] * s;
+            let ni = re[i] * s + im[i] * c;
+            re[i] = nr;
+            im[i] = ni;
+        }
+        fft_radix2(re, im, true);
+        for i in 0..n {
+            let rho = re[i] * re[i] + im[i] * im[i];
+            let ang = -(v_trap[i] + g * rho) * half_h_hbar;
+            let (c, s) = (ang.cos(), ang.sin());
+            let nr = re[i] * c - im[i] * s;
+            let ni = re[i] * s + im[i] * c;
+            re[i] = nr;
+            im[i] = ni;
+        }
+    };
+
+    let steps = (t_horizon / dt).round().max(1.0) as usize;
+    for _ in 0..steps {
+        for &sub_h in &substeps {
+            strang_step(&mut psi_re, &mut psi_im, sub_h);
+        }
+    }
+
+    let mut spec_re = psi_re.clone();
+    let mut spec_im = psi_im.clone();
+    fft_radix2(&mut spec_re, &mut spec_im, false);
+    let mut dpsi_re = vec![0.0; n];
+    let mut dpsi_im = vec![0.0; n];
+    for i in 0..n {
+        dpsi_re[i] = -k_vec[i] * spec_im[i];
+        dpsi_im[i] = k_vec[i] * spec_re[i];
+    }
+    fft_radix2(&mut dpsi_re, &mut dpsi_im, true);
+
+    let eps = 1e-10;
+    let mut rho = vec![0.0; n];
+    let mut peak_rho = 0.0_f64;
+    let mut max_v = 0.0_f64;
+    let mut e_hydro = 0.0;
+    let mut e_impact = 0.0;
+    let mut l2_norm = 0.0;
+    for i in 0..n {
+        rho[i] = psi_re[i] * psi_re[i] + psi_im[i] * psi_im[i];
+        l2_norm += rho[i] * dx;
+        let imag_conj_dpsi = psi_re[i] * dpsi_im[i] - psi_im[i] * dpsi_re[i];
+        let vi = (hbar / m) * imag_conj_dpsi / (rho[i] + eps);
+        peak_rho = peak_rho.max(rho[i]);
+        if rho[i] > 0.05 {
+            max_v = max_v.max(vi.abs());
+        }
+        e_hydro += 0.5 * m * rho[i] * vi * vi * dx;
+        e_impact += 0.5 * g * rho[i] * rho[i] * dx;
+    }
+    let sqrt_rho: Vec<f64> = rho.iter().map(|&r| (r + eps).sqrt()).collect();
+    let mut e_fisher = 0.0;
+    for i in 0..n {
+        let dr = if i == 0 {
+            (sqrt_rho[1] - sqrt_rho[0]) / dx
+        } else if i + 1 == n {
+            (sqrt_rho[n - 1] - sqrt_rho[n - 2]) / dx
+        } else {
+            (sqrt_rho[i + 1] - sqrt_rho[i - 1]) / (2.0 * dx)
+        };
+        e_fisher += (hbar * hbar / (2.0 * m)) * dr * dr * dx;
+    }
+
+    QhoGpeYoshida4Result {
+        peak_rho,
+        max_v,
+        e_hydro,
+        e_fisher,
+        e_impact,
+        l2_norm,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct BatemanSpectralLsResult {
+    pub wing_l2: f64,
+    pub l2_norm: f64,
+    pub underdamped_modes: usize,
+}
+
+/// Exact CFL-free Conformal-Bateman spectral solver for 1D Lord–Shulman Black–Scholes.
+pub fn solve_lord_shulman_bateman_spectral(
+    tau_q: f64,
+    d: f64,
+    t_horizon: f64,
+    n_grid: usize,
+    l_half: f64,
+    wing_cutoff: f64,
+) -> BatemanSpectralLsResult {
+    let n = n_grid.next_power_of_two();
+    let dx = (2.0 * l_half) / (n as f64);
+    let x: Vec<f64> = (0..n).map(|i| -l_half + (i as f64) * dx).collect();
+    let dk = 2.0 * std::f64::consts::PI / (2.0 * l_half);
+
+    let mut re: Vec<f64> = x
+        .iter()
+        .map(|&xi| (-xi * xi / (2.0 * 0.08 * 0.08)).exp())
+        .collect();
+    let mut im = vec![0.0; n];
+    fft_radix2(&mut re, &mut im, false);
+
+    let gamma = 1.0 / (2.0 * tau_q);
+    let damp = (-gamma * t_horizon).exp();
+    let mut underdamped_modes = 0usize;
+
+    for i in 0..n {
+        let idx = if i < n / 2 { i as isize } else { (i as isize) - (n as isize) };
+        let k = (idx as f64) * dk;
+        let disc = 4.0 * d * tau_q * k * k - 1.0;
+        let factor = if disc > 1e-12 {
+            underdamped_modes += 1;
+            let omega = disc.sqrt() / (2.0 * tau_q);
+            damp * ((omega * t_horizon).cos() + (gamma / omega) * (omega * t_horizon).sin())
+        } else if disc < -1e-12 {
+            let mu = (-disc).sqrt() / (2.0 * tau_q);
+            damp * ((mu * t_horizon).cosh() + (gamma / mu) * (mu * t_horizon).sinh())
+        } else {
+            damp * (1.0 + gamma * t_horizon)
+        };
+        re[i] *= factor;
+        im[i] *= factor;
+    }
+
+    fft_radix2(&mut re, &mut im, true);
+    let mut wing_sq = 0.0;
+    let mut l2_sq = 0.0;
+    for (&xi, &ui) in x.iter().zip(re.iter()) {
+        l2_sq += ui * ui * dx;
+        if xi.abs() > wing_cutoff {
+            wing_sq += ui * ui;
+        }
+    }
+    BatemanSpectralLsResult {
+        wing_l2: wing_sq.sqrt(),
+        l2_norm: l2_sq.sqrt(),
+        underdamped_modes,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct AknsNlsSolitonResult {
+    pub peak_rho: f64,
+    pub l2_norm: f64,
+    pub velocity: f64,
+}
+
+/// Exact focusing (g = -1) AKNS / NLS 1-soliton benchmark on `[-L, L)`.
+pub fn akns_nls_bright_soliton(
+    amp: f64,
+    vel: f64,
+    t: f64,
+    n_grid: usize,
+    l_half: f64,
+) -> AknsNlsSolitonResult {
+    let dx = (2.0 * l_half) / (n_grid as f64);
+    let mut peak_rho = 0.0_f64;
+    let mut l2_norm = 0.0;
+    for i in 0..n_grid {
+        let xi = -l_half + (i as f64) * dx;
+        let sech = 1.0 / (amp * (xi - 2.0 * vel * t)).cosh();
+        let rho = 2.0 * amp * amp * sech * sech;
+        peak_rho = peak_rho.max(rho);
+        l2_norm += rho * dx;
+    }
+    AknsNlsSolitonResult {
+        peak_rho,
+        l2_norm,
+        velocity: 2.0 * vel,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1580,5 +2559,83 @@ mod tests {
             }
             assert!(dot.abs() < 1e-11, "row {r} residual = {dot}");
         }
+    }
+
+    #[test]
+    fn test_option_plucker_call_spread_interior() {
+        let res = option_plucker_zero_sum_2x2([2.0, 8.0, 6.0, 1.0]);
+        assert!(res.is_interior);
+        assert!((res.p[0] - 5.0 / 11.0).abs() < 1e-12);
+        assert!((res.p[1] - 6.0 / 11.0).abs() < 1e-12);
+        assert!((res.q[0] - 7.0 / 11.0).abs() < 1e-12);
+        assert!((res.q[1] - 4.0 / 11.0).abs() < 1e-12);
+        assert!((res.value - 46.0 / 11.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn test_lord_shulman_bs_suppresses_wing_tail() {
+        let parabolic = solve_lord_shulman_bs(0.0, 0.04, 0.25, 201, 2.0, 0.45);
+        let ls = solve_lord_shulman_bs(0.05, 0.04, 0.25, 201, 2.0, 0.45);
+        assert!(ls.wing_l2 < parabolic.wing_l2 * 0.5);
+    }
+
+    #[test]
+    fn test_burgers_gamma_feedback_steepens_gradient() {
+        let lin = solve_burgers_gamma_feedback(0.0, 0.015, 0.4, 201, 2.0);
+        let nonlin = solve_burgers_gamma_feedback(2.0, 0.015, 0.4, 201, 2.0);
+        assert!(nonlin.max_grad > lin.max_grad);
+    }
+
+    #[test]
+    fn test_landau_mpemba_high_stress_beats_mild() {
+        let (t_mild, _) = landau_mpemba_relax(-0.35, 1.0, 0.25, 1.0, 0.01, 600, 1.107, 0.02);
+        let (t_shock, _) = landau_mpemba_relax(2.20, 1.0, 0.25, 1.0, 0.01, 600, 1.107, 0.02);
+        assert!(t_shock < t_mild);
+    }
+
+    #[test]
+    fn test_qho_gpe_market_channels() {
+        let res_rep = simulate_qho_gpe_market(2.0, 0.1, 1.0, 1.0, 4.0, 512, 2.0, 0.005);
+        let res_att = simulate_qho_gpe_market(-1.5, 0.1, 1.0, 1.0, 4.0, 512, 2.0, 0.005);
+        assert!(res_att.peak_rho > res_rep.peak_rho);
+        assert!(res_rep.e_hydro >= 0.0);
+        assert!(res_rep.e_fisher >= 0.0);
+        assert!(res_rep.e_impact > 0.0);
+        assert!(res_att.e_impact < 0.0);
+    }
+
+    #[test]
+    fn test_coupled_lord_shulman_and_ico_crossing() {
+        let coupled = solve_coupled_lord_shulman(0.04, 0.16, 0.02, 0.04, 0.01, 0.014, 0.20, 201, 2.0).unwrap();
+        assert!(coupled.c_plus > coupled.c_minus);
+        assert!(coupled.max_leak_sigma > 0.0);
+
+        let definite = ico_lord_shulman_and_nash(1.0, 0.0, 0.04, 0.16, 0.04, 0.02, 0.04, 0.01, 0.016, 1.6, 0.5);
+        assert!(definite.hyperbolic);
+        assert!(definite.interior_gr_pos);
+
+        let ico_pos = ico_lord_shulman_and_nash(0.5, 0.6, 0.04, 0.16, 0.04, 0.02, 0.04, 0.01, 0.016, 1.6, 0.5);
+        assert!(ico_pos.p1_minor < 0.0);
+        assert!(!ico_pos.interior_gr_pos);
+    }
+
+    #[test]
+    fn test_nonlinear_sato_and_conformal_bateman_pdes() {
+        let ch = cole_hopf_burgers_multi_shock(&[1.0, 2.5, 0.8], &[-1.5, 0.5, 2.5], 2.0, 0.015, 0.4, 201, 2.0);
+        assert!(ch.tau_min > 0.0);
+        assert!(ch.max_grad > 0.0);
+
+        let y4 = simulate_qho_gpe_yoshida4(2.0, 0.1, 1.0, 1.0, 4.0, 512, 2.0, 0.01);
+        assert!((y4.l2_norm - 1.0).abs() < 1e-10);
+        assert!(y4.e_hydro >= 0.0 && y4.e_fisher >= 0.0 && y4.e_impact > 0.0);
+
+        let ls_spec = solve_lord_shulman_bateman_spectral(0.05, 0.04, 0.25, 256, 2.0, 0.45);
+        assert!(ls_spec.underdamped_modes > 0);
+        assert!(ls_spec.wing_l2 < 0.05);
+        assert!(ls_spec.l2_norm > 0.0);
+
+        let akns = akns_nls_bright_soliton(1.5, 0.5, 0.3, 1024, 12.0);
+        assert!((akns.l2_norm - 4.0 * 1.5).abs() < 1e-6);
+        assert!((akns.peak_rho - 2.0 * 1.5 * 1.5).abs() < 1e-3);
     }
 }

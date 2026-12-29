@@ -11258,4 +11258,53 @@ example :
 
 end NashEquilibriumTests
 
+namespace OptionGameTests
+
+open Signals.OptionGame
+
+example :
+    let g : HedgingGame2x2 := ⟨2, 8, 6, 1⟩
+    g.denom = -11 ∧ g.det = -46 ∧ g.p1 = 5 / 11 ∧ g.p2 = 6 / 11 ∧ g.nashValue = 46 / 11 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    (simp [HedgingGame2x2.denom, HedgingGame2x2.det, HedgingGame2x2.p1,
+      HedgingGame2x2.p2, HedgingGame2x2.nashValue]; norm_num)
+
+example (g : HedgingGame2x2) (hD : g.denom ≠ 0) (q1 q2 : ℝ) (hq : q1 + q2 = 1) :
+    g.expectedCost g.p1 g.p2 q1 q2 ≤ g.nashValue :=
+  super_replication_bound g hD q1 q2 hq
+
+example (s : MarketState2Mode) :
+    0 ≤ s.hydroEnergy ∧ 0 ≤ s.fisherEnergy ∧ 0 ≤ s.qfimEnergy :=
+  three_channel_energy_bounds s
+
+example (z1 z2 dz1 dz2 : ℂ) (hnorm : Complex.normSq z1 + Complex.normSq z2 = 1) :
+    (Complex.normSq dz1 + Complex.normSq dz2) -
+      Complex.normSq (starRingEnd ℂ z1 * dz1 + starRingEnd ℂ z2 * dz2) =
+    Complex.normSq (pluckerMinor2Mode z1 z2 dz1 dz2) :=
+  qfim_eq_pluckerMinor_normSq z1 z2 dz1 dz2 hnorm
+
+example (p : ICOCouplingParams) (t : RelaxationTensorParams) :
+    0 < p.p1Minor (1 / 2) 0 ∧
+    (∃ eta : ℝ, 0 < eta ∧ p.p1Minor (1 / 2) eta < 0) ∧
+    (∃ eta : ℝ, 0 < eta ∧ t.det (1 / 2) eta < 0) ∧
+    0 < t.det 1 0 ∧
+    0 < p.p1Minor 1 0 ∧
+    defaultOptionGamePendingBoundary.claimsEmpiricalMarketCompleteness = false :=
+  ⟨(ico_coherence_crosses_boundary p).1,
+   (ico_coherence_crosses_boundary p).2,
+   det_neg_under_strong_ico t,
+   (det_pos_definite_causal_order t).2,
+   classical_stays_in_Gr_pos p 1,
+   defaultOptionGamePendingBoundary_conservative.1⟩
+
+example (tau_q t : ℝ) (htau : 0 < tau_q) (ht : 0 ≤ t) :
+    2 * yoshida4Weight1 + yoshida4Weight0 = 1 ∧
+    0 < lordShulmanBatemanDampingFactor tau_q t ∧
+    lordShulmanBatemanDampingFactor tau_q t ≤ 1 :=
+  ⟨yoshida4_weights_sum_one,
+   (lordShulmanBatemanDamping_pos_le_one tau_q t htau ht).1,
+   (lordShulmanBatemanDamping_pos_le_one tau_q t htau ht).2⟩
+
+end OptionGameTests
+
 end SignalsTests

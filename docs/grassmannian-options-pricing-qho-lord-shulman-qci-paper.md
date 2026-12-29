@@ -1,0 +1,209 @@
+---
+title: "Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman & Nonlinear Burgers Propagation, QHO–GPE Hydrodynamics, and Quantum Causal Inference (ICO / Pearl do()) in Lean 4, Rust/PyO3, and Python/SymPy"
+description: "Formal verification and cross-language numerical synthesis of projective 2x2 Plücker-minor uncertain-volatility options pricing, Sato Grassmannian heat-equation embedding, finite-speed Lord–Shulman Black–Scholes PDEs, nonlinear Burgers gamma-feedback, Landau double-well financial Mpemba relaxation, 1D QHO–GPE 3-channel Madelung–QFIM kinetic decomposition, and Indefinite Causal Order (ICO) / Pearl do() interventions in Lean 4, Rust/PyO3, and Python/SymPy."
+---
+
+(grassmannian-options-pricing-qho-lord-shulman-qci-paper)=
+# Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman & Nonlinear Burgers Propagation, QHO–GPE Hydrodynamics, and Quantum Causal Inference (`ICO` / Pearl $\operatorname{do}(\cdot)$) in Lean 4, Rust/`PyO3`, and Python/`SymPy`
+
+**Authors:** Wesley Turner, with AI-assisted formalization and numerical auditing  
+**Date:** December 29, 2026  
+**Source Provenance:** `data/chats/Grassmannian-Nash-Equilibrium-applied.md`  
+**Formal & Executable Artifacts:**
+- **Lean 4:** [`src/signals/Signals/OptionGame.lean`](../src/signals/Signals/OptionGame.lean) (bridging [`NashEquilibrium.lean`](../src/signals/Signals/NashEquilibrium.lean), [`DFT.lean`](../src/signals/Signals/DFT.lean), [`DissipativeSymplectic.lean`](../src/signals/Signals/DissipativeSymplectic.lean), [`SatoNavierStokesYoshida.lean`](../src/signals/Signals/SatoNavierStokesYoshida.lean), [`QuantumCausalInference.lean`](../src/signals/Signals/QuantumCausalInference.lean), and [`SchubertQFIM.lean`](../src/signals/Signals/SatoGrassmannian/SchubertQFIM.lean)) & [`src/signals/SignalsTests.lean`](../src/signals/SignalsTests.lean)
+- **Rust/`PyO3`:** [`src/signals/numerical_adapter/src/nash_equilibrium.rs`](../src/signals/numerical_adapter/src/nash_equilibrium.rs) & [`src/signals/numerical_adapter/src/lib.rs`](../src/signals/numerical_adapter/src/lib.rs)
+- **Python/`SymPy`:** [`sustainablefactory/option_pricing_game.py`](../sustainablefactory/option_pricing_game.py) (reusing [`sustainablefactory/nash_equilibrium.py`](../sustainablefactory/nash_equilibrium.py))
+- **Parameterized Tests:** [`tests/test_option_pricing_game_pyo3.py`](../tests/test_option_pricing_game_pyo3.py)
+- **Companion Papers:**
+  - [Grassmannian Nash Equilibria, Zampetakis (`2612.06298v1`) Algebraic Verification, and Certified Hybrid Solvers](grassmannian-nash-equilibrium-plucker-qfim-paper.md)
+  - [Grassmannian–DDF Thermo-Electro-Magnetics (`G-DDF-TEM`) as a Complete Alternative to Lord–Shulman](grassmannian-thermo-electro-magnetics-lord-shulman-paper.md)
+
+---
+
+## Abstract
+
+We extend our Grassmannian bimatrix Nash equilibrium and thermo-electro-magnetic frameworks to **linear, nonlinear, quantum-harmonic-oscillator (QHO), and quantum-causal-inference (QCI) options pricing**, verified across **Lean 4** (zero `sorry`), **Rust/`PyO3`**, and **Python/`SymPy`**. First, we model $2 \times 2$ uncertain-volatility (UVM) hedging games via signed Plücker kernel minors (`HedgingGame2x2`), proving both the interior mixed positroid super-replication bound (`super_replication_bound`) and boundary pure-strategy dominance (`dominant_col1_minimax_bound`), and embedding the Black–Scholes heat equation into the Sato Grassmannian $\mathrm{Gr}(\mathcal{H})$. Second, we replace instantaneous parabolic Black–Scholes diffusion with a **finite-speed hyperbolic Lord–Shulman (Cattaneo–Vernotte) PDE** that suppresses far-wing tail overshoot, alongside a **nonlinear viscous Burgers gamma-feedback PDE** capturing dealer-hedging shock steepening and a **1D Landau double-well financial Mpemba model** in which high-stress shocks relax faster than mild perturbations. Third, we simulate a **1D QHO with Gross–Pitaevskii (GPE) market-impact nonlinearity** via Strang split-step Fourier evolution and prove in Lean 4 that its kinetic energy splits orthogonally into hydrodynamic, scalar Fisher/Bohm, and projective Fubini–Study/QFIM channels (`three_channel_energy_bounds`), equating the 2-mode $\mathbb{C}^2$ QFIM term to the squared Plücker minor $|z_1 dz_2 - z_2 dz_1|^2$ (`qfim_eq_pluckerMinor_normSq`) and bridging it directly to `Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy` (`market_qfim_eq_schubert_fubiniStudy`). Fourth, we couple price and implied volatility through a **2-field Lord–Shulman relaxation tensor $\mathbf{T}_q(w, \eta)$** driven by **Indefinite Causal Order (ICO)** coherence $\eta$: we prove that classical causal mixtures ($\eta = 0$) remain strictly hyperbolic ($\det(\mathbf{T}_q) > 0$) and inside $\mathrm{Gr}_{>0}$ (`classical_stays_in_Gr_pos`), whereas constructive ICO coherence $\eta > 0$ drives the Plücker minor negative (`ico_coherence_crosses_boundary`) and breaks hyperbolicity (`det_neg_under_strong_ico`), while a **Pearl $\operatorname{do}(\cdot)$ surgical intervention** (`do_intervention_restores_hyperbolicity_and_Gr_pos`) severs confounding and feedback loops to restore both. Throughout, we maintain a strict epistemic boundary (`OptionGamePendingBoundary`): **verified finite algebra and PDE/QHO simulations do not claim empirical market completeness, real-money arbitrage-free calibration, or physical ICO/QHO realization in financial order books.**
+
+---
+
+## Check Figures & Evidence Boundary Summary
+
+| Component | Verified Check Figure | Lean 4 Status | Rust/`PyO3` Status | Python/`SymPy` Status | Source Citation |
+| --- | --- | --- | --- | --- | --- |
+| Non-convex Call Spread ($2\times 2$) | $p=(5/11,6/11)$, $q=(7/11,4/11)$, $v^*=46/11$ | `OptionGameTests` (`norm_num`) | `py_option_plucker_2x2` ($< 10^{-12}$) | Exact `Rational(46, 11)` | `Grassmannian-Nash-Equilibrium-applied.md:522-573` |
+| UVM Super-Replication & Boundary | `expectedCost ≤ nashValue`, `≤ min b d` | `super_replication_bound`, `dominant_col1_minimax_bound` | `option_plucker_zero_sum_2x2` | `plucker_zero_sum_2x2` | `Grassmannian-Nash-Equilibrium-applied.md:344-514` |
+| Lord–Shulman Black–Scholes PDE | Hyperbolic $\tau_q=0.05$ wing $L^2 < 0.5\times$ parabolic | `decoupled_relaxation_tensor_matches_lordShulman_prod` | `py_option_lord_shulman_bs` | $< 10^{-10}$ vs. Rust | `Grassmannian-Nash-Equilibrium-applied.md:643-684` |
+| Burgers Gamma-Feedback PDE | Nonlinear $\lambda=2.0$ max gradient $>$ linear $\lambda=0$ | — (nonlinear PDE) | `py_option_burgers_gamma_feedback` | $< 10^{-10}$ vs. Rust | `Grassmannian-Nash-Equilibrium-applied.md:697-722` |
+| Landau Double-Well Mpemba | Shock $\phi_0=2.20$ equilibrates faster than $\phi_0=-0.35$ | — (ODE/free energy) | `py_option_landau_mpemba_relax` | $< 10^{-12}$ vs. Rust | `Grassmannian-Nash-Equilibrium-applied.md:737-753` |
+| 1D QHO–GPE Split-Step ($g \in \{0, 2, -1.5\}$) | $E_{\text{hydro}}, E_{\text{fisher}} \ge 0$; $g=-1.5$ squeezes peak $\rho$ | `three_channel_energy_bounds`, `qfim_eq_pluckerMinor_normSq` | `py_option_qho_gpe_market` (radix-2 FFT) | $< 10^{-8}$ vs. Rust | `Grassmannian-Nash-Equilibrium-applied.md:822-985` |
+| 2-Mode QFIM $\leftrightarrow$ `SchubertQFIM` | $\|z'\|^2 - \|\langle z, z'\rangle\|^2 = \mathrm{fubiniStudy}$ | `market_qfim_eq_schubert_fubiniStudy` | — (exact identity) | — | `SchubertQFIM.lean`, `OptionGame.lean` |
+| Coupled 2-Field Lord–Shulman PDE | $c_+ > c_- > 0$, $\sigma$-leakage $> 0$ for $D_{\text{coup}} > 0$ | `det_pos_definite_causal_order` | `py_option_coupled_lord_shulman` | $< 10^{-10}$ vs. Rust | `Grassmannian-Nash-Equilibrium-applied.md:1117-1169` |
+| ICO Boundary Crossing & $\operatorname{do}(\cdot)$ | $(w,\eta)=(0.5, 0.6) \implies p_1 < 0$; $\operatorname{do}(1,0)$ restores | `ico_coherence_crosses_boundary`, `do_intervention_restores_hyperbolicity_and_Gr_pos` | `py_option_ico_lord_shulman_nash` | $< 10^{-12}$ vs. Rust | `Grassmannian-Nash-Equilibrium-applied.md:1270-1571` |
+| Cole–Hopf Sato Multi-Shock Burgers | $\tau_{\min} > 0$, exact CFL-free shock profile | `coleHopf_gamma_feedback_pos_and_heat` | `py_option_cole_hopf_burgers` | $< 10^{-12}$ vs. Rust | `SatoNavierStokesYoshida.lean` |
+| Yoshida4 QHO–GPE Split-Step ($O(\Delta t^4)$) | $2w_1 + w_0 = 1$, $L^2$ norm $= 1 \pm 10^{-10}$ | `yoshida4_weights_sum_one` | `py_option_qho_gpe_yoshida4` | $< 10^{-8}$ vs. Rust | `DissipativeSymplectic.lean` |
+| Conformal-Bateman Spectral LS BS | $0 < e^{-t/(2\tau_q)} \le 1$, exact modal split | `lordShulmanBatemanDamping_pos_le_one` | `py_option_lord_shulman_bateman_spectral` | $< 10^{-10}$ vs. Rust | `DissipativeSymplectic.lean` |
+| AKNS Focusing NLS Bright Soliton | $A=1.5 \implies L^2 = 6.0$, $v_{\text{sol}} = 1.0$ | — (analytic NLS benchmark) | `py_option_akns_nls_soliton` | Exact `4A`, `2v` | `AKNS.lean` |
+
+---
+
+## 1. Projective $2 \times 2$ Plücker-Minor Options Pricing & Sato Grassmannian Embedding
+
+### 1.1 Uncertain-Volatility Hedging Games on $\mathrm{Gr}_{>0}$ and Boundary Cells
+
+Consider a $2 \times 2$ zero-sum hedging game (`HedgingGame2x2` in [`OptionGame.lean`](../src/signals/Signals/OptionGame.lean)) with cost matrix $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, where rows index hedger strategies and columns index market volatility regimes $\{\sigma_{\min}, \sigma_{\max}\}$ (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:242-304`, `344-407`). Using the signed Plücker kernel minors $p_1 = (d - c)/D$, $p_2 = (a - b)/D$ with $D = a - b - c + d \neq 0$:
+
+- **Interior positroid cell ($\mathrm{Gr}_{>0}$):** When $(d - c)$ and $(a - b)$ share the same strict sign (and similarly for the market minors $d - b$ and $a - c$), `plucker_prob_sum_one` and `super_replication_bound` prove $p_1 + p_2 = 1$ and
+
+  $$
+  \operatorname{expectedCost}(p_1, p_2, q_1, q_2) \le v^* = \frac{ad - bc}{a - b - c + d}
+  $$
+
+  for every market mix $(q_1, q_2)$ on the 1-simplex. For the stylized non-convex call-spread payoff matrix $A_{\text{spread}} = \begin{pmatrix} 2 & 8 \\ 6 & 1 \end{pmatrix}$ (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:522-573`), `plucker_zero_sum_2x2` and `py_option_plucker_2x2` both return the exact interior equilibrium $p = (5/11, 6/11)$, $q = (7/11, 4/11)$, and $v^* = 46/11 \approx 4.1818$.
+- **Boundary (pure-strategy) cell:** For a convex European call where $\sigma_{\max}$ dominates $\sigma_{\min}$ in every hedging state ($a \le b$ and $c \le d$), `dominant_col1_minimax_bound` proves that a pure hedge $(1, 0)$ or $(0, 1)$ achieves the minimax super-replication bound $\min(b, d)$.
+- **Klein quadric bridge:** `hedging_payoff_segre_quadric` reuses `Signals.NashEquilibrium.segre_plucker_quadric` to certify that any outer product $(p_1 q_1, p_1 q_2, p_2 q_1, p_2 q_2)$ lies identically on the Klein quadric.
+
+### 1.2 Embedding Black–Scholes into the Sato Grassmannian $\mathrm{Gr}(\mathcal{H})$
+
+Under the standard log-spot and time-to-maturity change of variables $\tau = \frac{1}{2}\sigma^2(T - t)$, $x = \ln(S/K) + (r/\sigma^2 - 1/2)\sigma^2(T - t)$, the linear Black–Scholes PDE reduces to the 1D heat equation $\partial_\tau u = \partial_{xx} u$. Inside the Sato Grassmannian $\mathrm{Gr}(\mathcal{H})$ (`Signals.SatoGrassmannian`), this corresponds to the linear KP-hierarchy flow $t_2 = 0$, $t_1 = x$, $t_3 = 0$ on the vacuum point $W_0 = \mathbb{C}[z]$, where the $\tau$-function $\tau(x, \tau)$ generates the heat kernel without nonlinear soliton dressing.
+
+---
+
+## 2. Finite-Speed Lord–Shulman Black–Scholes & Nonlinear Burgers Gamma-Feedback
+
+### 2.1 Hyperbolic Lord–Shulman (Cattaneo–Vernotte) Black–Scholes PDE
+
+Classical parabolic Black–Scholes ($\tau_q = 0$) exhibits infinite signal-front propagation speed, instantaneously populating far out-of-the-money wings. Introducing a finite order-book relaxation time $\tau_q > 0$ yields the hyperbolic telegrapher's Black–Scholes PDE (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:643-684`):
+
+$$
+\tau_q \frac{\partial^2 u}{\partial t^2} + \frac{\partial u}{\partial t} = D \frac{\partial^2 u}{\partial x^2}, \qquad c_{\mathrm{mkt}} = \sqrt{\frac{D}{\tau_q}}.
+$$
+
+Both `solve_lord_shulman_bs` in Python and `py_option_lord_shulman_bs` in Rust confirm (to $< 10^{-10}$) that at $\tau_q = 0.05$, $D = 0.04$, $T = 0.25$, the far-wing $L^2$ tail ($|x| > 0.45$) is strictly suppressed relative to parabolic Black–Scholes ($\tau_q = 0$).
+
+### 2.2 Nonlinear Viscous Burgers Gamma-Feedback PDE
+
+When dealer gamma-hedging induces endogenous order-flow impact $\lambda v \partial_x v$, the hedging residual obeys the 1D viscous Burgers equation (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:697-722`):
+
+$$
+\frac{\partial v}{\partial t} + \lambda v \frac{\partial v}{\partial x} = \nu \frac{\partial^2 v}{\partial x^2}.
+$$
+
+Upwind-stabilized Python and Rust solvers (`py_option_burgers_gamma_feedback`) agree to $< 10^{-10}$ that nonlinear gamma feedback ($\lambda = 2.0$) strictly steepens the maximum gradient $\max |\partial_x v|$ compared to linear diffusion ($\lambda = 0.0$).
+
+---
+
+## 3. Non-Equilibrium Rebalancing: 1D Landau Double-Well Financial Mpemba Effect
+
+In a tilted Landau double-well free energy $F(\phi) = \frac{a}{4}(\phi^2 - 1)^2 - h\phi$ (`Signals.QuantumCausalInference.landauFreeEnergy`), relaxational rebalancing $\dot{\phi} = -\gamma \partial_\phi F$ exhibits a **financial Mpemba effect** (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:737-753`): a high-stress initial state ($\phi_0 = 2.20$) slides down the steep quartic wall into the target equilibrium ($\phi^* \approx 1.107$) strictly faster than a milder negative-side perturbation ($\phi_0 = -0.35$) that must cross the flat central plateau. Both `landau_mpemba_relax` and `py_option_landau_mpemba_relax` match to $< 10^{-12}$.
+
+---
+
+## 4. Whole-Exchange QHO–GPE Hydrodynamics & Three-Channel QFIM Decomposition
+
+### 4.1 1D QHO with Gross–Pitaevskii Market-Impact Nonlinearity
+
+Modeling an order-book density $\rho(x, t) = |\psi(x, t)|^2$ confined by a harmonic mean-reversion trap $V_{\mathrm{trap}}(x) = \frac{1}{2} m \omega^2 x^2$ with cubic market-impact nonlinearity $g|\psi|^2$ (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:926-985`):
+
+$$
+i\hbar \frac{\partial \psi}{\partial t} = \left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + \frac{1}{2}m\omega^2 x^2 + g|\psi|^2\right)\psi.
+$$
+
+Our Strang split-step Fourier solvers (`simulate_qho_gpe_market` in Python and `py_option_qho_gpe_market` with a zero-dependency radix-2 FFT in Rust) agree to $< 10^{-8}$ across $g \in \{0.0, +2.0, -1.5\}$, demonstrating repulsive defocusing ($g > 0$, $E_{\text{impact}} > 0$) versus attractive squeezing ($g < 0$, $E_{\text{impact}} < 0$, higher peak $\rho$).
+
+### 4.2 Three-Channel Madelung–QFIM Decomposition & `SchubertQFIM` Bridge
+
+For a 2-mode market state `MarketState2Mode` with amplitude $r = \sqrt{\rho}$ and unit-norm internal mode vector $z = (z_1, z_2) \in \mathbb{C}^2$ (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:822-914`, `1064-1107`), Lean 4 proves:
+
+1. **Three-channel non-negativity (`three_channel_energy_bounds`):** `hydroEnergy ≥ 0`, `fisherEnergy ≥ 0`, and `qfimEnergy ≥ 0`, with `fisher_density_equiv` equating the amplitude and density Fisher forms.
+2. **Complex Lagrange / Plücker-minor identity (`qfim_eq_pluckerMinor_normSq`):** On $|z_1|^2 + |z_2|^2 = 1$,
+
+   $$
+   \|z'\|^2 - |\langle z, z'\rangle|^2 = |z_1 dz_2 - z_2 dz_1|^2 = |p_{12}|^2,
+   $$
+
+   so mode-rotation friction vanishes if and only if the Plücker minor $p_{12} = 0$ (`qfim_vanishes_iff_plucker_zero`).
+3. **Bridge to `Signals.SatoGrassmannian.SchubertQFIM` (`market_qfim_eq_schubert_fubiniStudy`):** Embedding $(z_1, z_2) \in \mathbb{C}^2$ into `SchubertQFIM.Plucker6` equates the 2-mode market Fubini–Study term identically with `SchubertQFIM.fubiniStudy`.
+
+---
+
+## 5. Coupled 2-Field Lord–Shulman Tensor, ICO Causal Switch, & Pearl $\operatorname{do}(\cdot)$
+
+### 5.1 Coupled Price–Volatility Relaxation Tensor $\mathbf{T}_q(w, \eta)$
+
+Coupling log-price $u_S$ and implied volatility $u_\sigma$ via a $2 \times 2$ Lord–Shulman relaxation tensor $\mathbf{T}_q$ and diffusivity tensor $\mathbf{D}$ (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:1117-1169`, `1270-1320`):
+
+$$
+\mathbf{T}_q(w, \eta) = \begin{pmatrix} \tau_S & (1-w)\tau_c + \eta \tau_{\mathrm{int}} \\ w\tau_c + \eta \tau_{\mathrm{int}} & \tau_\sigma \end{pmatrix}, \qquad
+\mathbf{D}(w) = \begin{pmatrix} D_S & (1-w) D_c \\ w D_c & D_\sigma \end{pmatrix},
+$$
+
+splits propagation into fast ($c_+$) and slow ($c_-$) characteristic wave speeds whenever $\det(\mathbf{T}_q) > 0$ and $\mathbf{T}_q^{-1}\mathbf{D}$ has positive real eigenvalues. In the decoupled definite-causal limit ($w=1, \eta=0$), `decoupled_relaxation_tensor_matches_lordShulman_prod` bridges $\mathbf{T}_q$ directly to `Signals.DFT.lordShulmanWaveSpeedProd`.
+
+### 5.2 ICO Phase Transition ($\mathrm{Gr}_{>0} \to \mathrm{Gr}_{\mathbb{C}} \setminus \mathrm{Gr}_{\ge 0}$) & Pearl $\operatorname{do}(\cdot)$ Restoration
+
+Driving a $2 \times 2$ bimatrix hedging game with effective ICO coupling $\kappa_{\mathrm{eff}}(w, \eta) = \kappa_0 (4w(1-w) + \gamma\eta)$ for $\kappa_0 \in (0, 2)$ (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:1337-1571`):
+
+- **Classical interiority (`classical_stays_in_Gr_pos`):** For $\eta = 0$, $p_1(w, 0) = 2 - \kappa_0 \cdot 4w(1-w) > 0$ for all $w \in [0, 1]$, and `det_pos_definite_causal_order` proves $\det(\mathbf{T}_q) > 0$ at $w \in \{0, 1\}$.
+- **ICO boundary crossing (`ico_coherence_crosses_boundary`, `det_neg_under_strong_ico`):** At balanced superposition $w = 1/2$, constructive ICO coherence $\eta > 0$ drives $p_1(1/2, \eta) < 0$ (exiting $\mathrm{Gr}_{>0}$ while $q_1$ stays positive, `ico_crossing_preserves_q1Minor`) and strong $\eta$ drives $\det(\mathbf{T}_q(1/2, \eta)) < 0$ (breaking PDE hyperbolicity).
+- **Pearl $\operatorname{do}(\cdot)$ surgical restoration (`do_intervention_restores_hyperbolicity_and_Gr_pos`):** Bridging to `Signals.QuantumCausalInference.causalInterventionalDoTransfer` and `causalConfoundingBias`, applying $\operatorname{do}(S \to \sigma)$ ($w := 1, \eta := 0$) severs both observational backdoor confounding and ICO feedback, simultaneously restoring $\det(\mathbf{T}_q) > 0$ and $p_1 > 0$.
+
+---
+
+## 6. Nonlinear Integrable & Conformal-Symplectic PDE Solvers from `Signals`
+
+Extending the finite-difference baselines in Sections 2 and 4, we reuse four nonlinear and conformal-symplectic PDE solvers already formalized in [`SatoNavierStokesYoshida.lean`](../src/signals/Signals/SatoNavierStokesYoshida.lean), [`DissipativeSymplectic.lean`](../src/signals/Signals/DissipativeSymplectic.lean), and [`AKNS.lean`](../src/signals/Signals/SatoGrassmannian/AKNS.lean):
+
+1. **Cole–Hopf Sato Multi-Shock Burgers Solver (`coleHopf_gamma_feedback_pos_and_heat`):** Bridging to `SatoNavierStokesYoshida.coleHopf_plabic_sato_burgers_shock_equivalence`, any positive multi-shock exponential $\tau$-function $\tau(x,t) = \sum_{i\in S} c_i \exp(\alpha_i x + \nu\alpha_i^2 t)$ ($c_i > 0$) solves the 1D heat equation globally, yielding an exact CFL-free solution $v(x,t) = -\frac{2\nu}{\lambda}\frac{\tau_x}{\tau}$ for $\lambda$-scaled Burgers gamma-feedback (`py_option_cole_hopf_burgers`, agreeing with Python to $< 10^{-12}$).
+2. **Yoshida 4th-Order Symplectic QHO–GPE Splitting (`yoshida4_weights_sum_one`):** Replacing 2nd-order Strang splitting with the symmetric 3-stage Yoshida4 composition ($2w_1 + w_0 = 1$, `py_option_qho_gpe_yoshida4`) preserves $L^2$ mass to $< 10^{-10}$ and achieves $O(\Delta t^4)$ accuracy.
+3. **Conformal-Bateman Spectral Lord–Shulman Solver (`lordShulmanBatemanDamping_pos_le_one`):** Solving $\tau_q u_{tt} + u_t = D u_{xx}$ in Fourier space with exact Bateman damping $0 < e^{-t/(2\tau_q)} \le 1$ (`py_option_lord_shulman_bateman_spectral`) separates underdamped oscillatory modes ($4 D \tau_q k^2 > 1$) from overdamped diffusive modes with zero CFL restriction.
+4. **AKNS Focusing NLS Bright Soliton (`py_option_akns_nls_soliton`):** Provides an exact $g < 0$ focusing-NLS $\operatorname{sech}$ liquidity-pulse benchmark ($\|\psi\|_{L^2}^2 = 4A$, soliton velocity $2v$).
+
+---
+
+## 7. Epistemic Boundaries & Non-Claims
+
+Recorded formally in `OptionGamePendingBoundary` (`defaultOptionGamePendingBoundary` in [`OptionGame.lean`](../src/signals/Signals/OptionGame.lean)):
+
+1. **No empirical market completeness:** Algebraic super-replication bounds hold only within the stylized $2 \times 2$ payoff matrix; they do not prove market completeness or real-money arbitrage-free pricing.
+2. **No physical QHO or ICO claim in financial order books:** The QHO–GPE simulator and ICO parameter $\eta$ are mathematical and numerical models of nonlinear impact and causal-order mixing, not claims of physical quantum coherence or indefinite causal order in exchanges.
+
+---
+
+### Scholarly References
+
+(ref-lordshulman1967)=
+- Lord, H. W., & Shulman, Y. (1967). *A generalized dynamical theory of thermoelasticity*. *J. Mech. Phys. Solids* **15**(5), 299–309.
+
+(ref-oreshkov2012)=
+- Oreshkov, O., Costa, F., & Brukner, Č. (2012). *Quantum correlations with no causal order*. *Nature Communications* **3**, 1092.
+
+(ref-pearl2009)=
+- Pearl, J. (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.
+
+### BibTeX
+
+```bibtex
+@misc{chat_grassmannian_nash_applied,
+  author       = {Turner, Wesley and Google Gemini},
+  title        = {Grassmannian Nash Equilibrium applied},
+  year         = {2026},
+  howpublished = {AI chat log},
+  note         = {Source: data/chats/Grassmannian-Nash-Equilibrium-applied.md, lines 242-1571}
+}
+```
+
+### JSON-LD
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman & Nonlinear Burgers Propagation, QHO–GPE Hydrodynamics, and Quantum Causal Inference (ICO / Pearl do())",
+  "isBasedOn": [
+    "data/chats/Grassmannian-Nash-Equilibrium-applied.md",
+    "docs/grassmannian-nash-equilibrium-plucker-qfim-paper.md",
+    "docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md"
+  ],
+  "dateModified": "2026-12-29"
+}
+```

@@ -5353,6 +5353,274 @@ fn py_audit_nash_equilibrium<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_option_plucker_2x2<'py>(py: Python<'py>, a: Vec<f64>) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != 4 {
+        return Err(PyValueError::new_err("a must have 4 elements"));
+    }
+    let r = nash_equilibrium::option_plucker_zero_sum_2x2([a[0], a[1], a[2], a[3]]);
+    let d = PyDict::new(py);
+    d.set_item("is_interior", r.is_interior)?;
+    d.set_item("p", r.p.to_vec())?;
+    d.set_item("q", r.q.to_vec())?;
+    d.set_item("value", r.value)?;
+    d.set_item("upper_val", r.upper_val)?;
+    d.set_item("lower_val", r.lower_val)?;
+    d.set_item("p_minors", r.p_minors.to_vec())?;
+    d.set_item("q_minors", r.q_minors.to_vec())?;
+    d.set_item("det", r.det)?;
+    d.set_item("denom", r.denom)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_q=0.05, d=0.04, t_horizon=0.25, nx=201, l_half=2.0, wing_cutoff=0.45))]
+fn py_option_lord_shulman_bs<'py>(
+    py: Python<'py>,
+    tau_q: f64,
+    d: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+    wing_cutoff: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if nx < 3 {
+        return Err(PyValueError::new_err("nx must be >= 3"));
+    }
+    let r = nash_equilibrium::solve_lord_shulman_bs(tau_q, d, t_horizon, nx, l_half, wing_cutoff);
+    let dict = PyDict::new(py);
+    dict.set_item("x", r.x)?;
+    dict.set_item("u", r.u)?;
+    dict.set_item("wing_l2", r.wing_l2)?;
+    dict.set_item("wave_speed", r.wave_speed)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (lam=1.5, nu=0.015, t_horizon=0.4, nx=201, l_half=2.0))]
+fn py_option_burgers_gamma_feedback<'py>(
+    py: Python<'py>,
+    lam: f64,
+    nu: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if nx < 3 {
+        return Err(PyValueError::new_err("nx must be >= 3"));
+    }
+    let r = nash_equilibrium::solve_burgers_gamma_feedback(lam, nu, t_horizon, nx, l_half);
+    let dict = PyDict::new(py);
+    dict.set_item("x", r.x)?;
+    dict.set_item("v", r.v)?;
+    dict.set_item("max_grad", r.max_grad)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (phi0, a=1.0, h=0.25, gamma=1.0, dt=0.01, steps=600, target_phi=1.107, tol=0.02))]
+fn py_option_landau_mpemba_relax<'py>(
+    py: Python<'py>,
+    phi0: f64,
+    a: f64,
+    h: f64,
+    gamma: f64,
+    dt: f64,
+    steps: usize,
+    target_phi: f64,
+    tol: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (t_eq, final_phi) =
+        nash_equilibrium::landau_mpemba_relax(phi0, a, h, gamma, dt, steps, target_phi, tol);
+    let dict = PyDict::new(py);
+    dict.set_item("t_eq", t_eq)?;
+    dict.set_item("final_phi", final_phi)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (g=2.0, hbar=0.1, m=1.0, omega=1.0, l_half=4.0, n_grid=512, t_horizon=2.0, dt=0.005))]
+fn py_option_qho_gpe_market<'py>(
+    py: Python<'py>,
+    g: f64,
+    hbar: f64,
+    m: f64,
+    omega: f64,
+    l_half: f64,
+    n_grid: usize,
+    t_horizon: f64,
+    dt: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::simulate_qho_gpe_market(
+        g, hbar, m, omega, l_half, n_grid, t_horizon, dt,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("peak_rho", r.peak_rho)?;
+    dict.set_item("max_v", r.max_v)?;
+    dict.set_item("e_hydro", r.e_hydro)?;
+    dict.set_item("e_fisher", r.e_fisher)?;
+    dict.set_item("e_impact", r.e_impact)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_s=0.04, tau_sig=0.16, tau_coup=0.0, d_s=0.04, d_sig=0.01, d_coup=0.0, t_horizon=0.20, nx=201, l_half=2.0))]
+fn py_option_coupled_lord_shulman<'py>(
+    py: Python<'py>,
+    tau_s: f64,
+    tau_sig: f64,
+    tau_coup: f64,
+    d_s: f64,
+    d_sig: f64,
+    d_coup: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::solve_coupled_lord_shulman(
+        tau_s, tau_sig, tau_coup, d_s, d_sig, d_coup, t_horizon, nx, l_half,
+    )
+    .ok_or_else(|| PyValueError::new_err("Non-hyperbolic coupled system"))?;
+    let dict = PyDict::new(py);
+    dict.set_item("c_minus", r.c_minus)?;
+    dict.set_item("c_plus", r.c_plus)?;
+    dict.set_item("max_leak_sigma", r.max_leak_sigma)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (w=0.5, eta=0.0, tau_s=0.04, tau_sig=0.16, tau_c=0.04, tau_int=0.02, d_s=0.04, d_sig=0.01, d_c=0.016, kappa0=1.6, gamma=0.5))]
+fn py_option_ico_lord_shulman_nash<'py>(
+    py: Python<'py>,
+    w: f64,
+    eta: f64,
+    tau_s: f64,
+    tau_sig: f64,
+    tau_c: f64,
+    tau_int: f64,
+    d_s: f64,
+    d_sig: f64,
+    d_c: f64,
+    kappa0: f64,
+    gamma: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::ico_lord_shulman_and_nash(
+        w, eta, tau_s, tau_sig, tau_c, tau_int, d_s, d_sig, d_c, kappa0, gamma,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("hyperbolic", r.hyperbolic)?;
+    dict.set_item("c_minus", r.c_minus)?;
+    dict.set_item("c_plus", r.c_plus)?;
+    dict.set_item("det_tq", r.det_tq)?;
+    dict.set_item("k_eff", r.k_eff)?;
+    dict.set_item("p1_minor", r.p1_minor)?;
+    dict.set_item("q1_minor", r.q1_minor)?;
+    dict.set_item("interior_gr_pos", r.interior_gr_pos)?;
+    dict.set_item("p_star", r.p_star.to_vec())?;
+    dict.set_item("q_star", r.q_star.to_vec())?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (c_weights, alphas, lam=2.0, nu=0.015, t=0.4, nx=201, l_half=2.0))]
+fn py_option_cole_hopf_burgers<'py>(
+    py: Python<'py>,
+    c_weights: Vec<f64>,
+    alphas: Vec<f64>,
+    lam: f64,
+    nu: f64,
+    t: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if c_weights.len() != alphas.len() || c_weights.is_empty() {
+        return Err(PyValueError::new_err("c_weights and alphas must have matching non-zero length"));
+    }
+    let r = nash_equilibrium::cole_hopf_burgers_multi_shock(&c_weights, &alphas, lam, nu, t, nx, l_half);
+    let dict = PyDict::new(py);
+    dict.set_item("x", r.x)?;
+    dict.set_item("v", r.v)?;
+    dict.set_item("tau_min", r.tau_min)?;
+    dict.set_item("max_grad", r.max_grad)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (g=2.0, hbar=0.1, m=1.0, omega=1.0, l_half=4.0, n_grid=512, t_horizon=2.0, dt=0.01))]
+fn py_option_qho_gpe_yoshida4<'py>(
+    py: Python<'py>,
+    g: f64,
+    hbar: f64,
+    m: f64,
+    omega: f64,
+    l_half: f64,
+    n_grid: usize,
+    t_horizon: f64,
+    dt: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::simulate_qho_gpe_yoshida4(
+        g, hbar, m, omega, l_half, n_grid, t_horizon, dt,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("peak_rho", r.peak_rho)?;
+    dict.set_item("max_v", r.max_v)?;
+    dict.set_item("e_hydro", r.e_hydro)?;
+    dict.set_item("e_fisher", r.e_fisher)?;
+    dict.set_item("e_impact", r.e_impact)?;
+    dict.set_item("l2_norm", r.l2_norm)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_q=0.05, d=0.04, t_horizon=0.25, n_grid=256, l_half=2.0, wing_cutoff=0.45))]
+fn py_option_lord_shulman_bateman_spectral<'py>(
+    py: Python<'py>,
+    tau_q: f64,
+    d: f64,
+    t_horizon: f64,
+    n_grid: usize,
+    l_half: f64,
+    wing_cutoff: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::solve_lord_shulman_bateman_spectral(
+        tau_q, d, t_horizon, n_grid, l_half, wing_cutoff,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("wing_l2", r.wing_l2)?;
+    dict.set_item("l2_norm", r.l2_norm)?;
+    dict.set_item("underdamped_modes", r.underdamped_modes)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (amp=1.5, vel=0.5, t=0.3, n_grid=1024, l_half=12.0))]
+fn py_option_akns_nls_soliton<'py>(
+    py: Python<'py>,
+    amp: f64,
+    vel: f64,
+    t: f64,
+    n_grid: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::akns_nls_bright_soliton(amp, vel, t, n_grid, l_half);
+    let dict = PyDict::new(py);
+    dict.set_item("peak_rho", r.peak_rho)?;
+    dict.set_item("l2_norm", r.l2_norm)?;
+    dict.set_item("velocity", r.velocity)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -6152,6 +6420,17 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_nash_zampetakis_n_sources, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_grover_qubit_estimate, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_nash_equilibrium, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_plucker_2x2, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_lord_shulman_bs, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_burgers_gamma_feedback, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_landau_mpemba_relax, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_qho_gpe_market, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_coupled_lord_shulman, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_ico_lord_shulman_nash, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_cole_hopf_burgers, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_qho_gpe_yoshida4, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_lord_shulman_bateman_spectral, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_akns_nls_soliton, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

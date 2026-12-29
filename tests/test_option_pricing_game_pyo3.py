@@ -1,0 +1,187 @@
+"""Parameterized pytest suite validating Grassmannian options pricing,
+Lord–Shulman Black–Scholes PDE, Burgers gamma-feedback, Landau double-well
+Mpemba relaxation, QHO–GPE 3-channel decomposition, and ICO / Pearl do()
+interventions across Python/SymPy and Rust/PyO3.
+
+Source provenance: ``data/chats/Grassmannian-Nash-Equilibrium-applied.md``.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+import signals_numerical_adapter as sna
+import sympy as sp
+
+from sustainablefactory.option_pricing_game import (
+    bs_call,
+    cole_hopf_burgers_multi_shock,
+    ico_lord_shulman_and_nash,
+    landau_mpemba_relax,
+    plucker_zero_sum_2x2,
+    run_pyo3_and_python_option_game_audit,
+    simulate_qho_gpe_market,
+    simulate_qho_gpe_yoshida4,
+    solve_burgers_gamma_feedback,
+    solve_coupled_lord_shulman,
+    solve_lord_shulman_bateman_spectral,
+    solve_lord_shulman_bs,
+)
+
+
+def test_call_spread_interior_positroid_sympy_and_pyo3():
+    A_spread = sp.Matrix([[sp.Rational(2), sp.Rational(8)], [sp.Rational(6), sp.Rational(1)]])
+    sym = plucker_zero_sum_2x2(A_spread)
+    rust = sna.py_option_plucker_2x2([2.0, 8.0, 6.0, 1.0])
+
+    assert sym["regime"] == "interior (mixed positroid cell)"
+    assert sym["p"] == (sp.Rational(5, 11), sp.Rational(6, 11))
+    assert sym["q"] == (sp.Rational(7, 11), sp.Rational(4, 11))
+    assert sym["value"] == sp.Rational(46, 11)
+
+    assert rust["is_interior"] is True
+    assert np.allclose(rust["p"], [5.0 / 11.0, 6.0 / 11.0], atol=1e-12)
+    assert np.allclose(rust["q"], [7.0 / 11.0, 4.0 / 11.0], atol=1e-12)
+    assert abs(rust["value"] - 46.0 / 11.0) < 1e-12
+
+
+def test_bs_call_monotonic_check_figures():
+    c_min = bs_call(100.0, 100.0, 0.0, 0.15, 1.0)
+    c_mid = bs_call(100.0, 100.0, 0.0, 0.25, 1.0)
+    c_max = bs_call(100.0, 100.0, 0.0, 0.35, 1.0)
+    assert 5.9 < c_min < c_mid < c_max < 14.0
+
+
+def test_lord_shulman_bs_python_vs_rust():
+    x_py, u_par_py = solve_lord_shulman_bs(tau_q=0.0, D=0.04, T=0.25)
+    _, u_ls_py = solve_lord_shulman_bs(tau_q=0.05, D=0.04, T=0.25)
+
+    r_par = sna.py_option_lord_shulman_bs(0.0, 0.04, 0.25, 201, 2.0, 0.45)
+    r_ls = sna.py_option_lord_shulman_bs(0.05, 0.04, 0.25, 201, 2.0, 0.45)
+
+    wing_idx = np.abs(x_py) > 0.45
+    assert abs(np.linalg.norm(u_par_py[wing_idx]) - r_par["wing_l2"]) < 1e-10
+    assert abs(np.linalg.norm(u_ls_py[wing_idx]) - r_ls["wing_l2"]) < 1e-10
+    assert r_ls["wing_l2"] < r_par["wing_l2"] * 0.5
+
+
+def test_burgers_gamma_feedback_python_vs_rust():
+    x_py, v_lin = solve_burgers_gamma_feedback(lam=0.0, nu=0.015)
+    _, v_gam = solve_burgers_gamma_feedback(lam=2.0, nu=0.015)
+
+    r_lin = sna.py_option_burgers_gamma_feedback(0.0, 0.015, 0.4, 201, 2.0)
+    r_gam = sna.py_option_burgers_gamma_feedback(2.0, 0.015, 0.4, 201, 2.0)
+
+    assert abs(float(np.max(np.abs(np.gradient(v_lin, x_py)))) - r_lin["max_grad"]) < 1e-10
+    assert abs(float(np.max(np.abs(np.gradient(v_gam, x_py)))) - r_gam["max_grad"]) < 1e-10
+    assert r_gam["max_grad"] > r_lin["max_grad"]
+
+
+def test_landau_mpemba_python_vs_rust():
+    t_mild_py, phi_mild_py = landau_mpemba_relax(-0.35)
+    t_shock_py, phi_shock_py = landau_mpemba_relax(2.20)
+    r_mild = sna.py_option_landau_mpemba_relax(-0.35)
+    r_shock = sna.py_option_landau_mpemba_relax(2.20)
+
+    assert abs(t_mild_py - r_mild["t_eq"]) < 1e-12
+    assert abs(t_shock_py - r_shock["t_eq"]) < 1e-12
+    assert abs(phi_mild_py - r_mild["final_phi"]) < 1e-12
+    assert abs(phi_shock_py - r_shock["final_phi"]) < 1e-12
+    assert t_shock_py < t_mild_py
+
+
+@pytest.mark.parametrize("g_val", [0.0, 2.0, -1.5])
+def test_qho_gpe_market_python_vs_rust(g_val: float):
+    _, _, _, diag = simulate_qho_gpe_market(g=g_val)
+    rust = sna.py_option_qho_gpe_market(g=g_val)
+
+    assert abs(diag["peak_rho"] - rust["peak_rho"]) < 1e-8
+    assert abs(diag["E_hydro"] - rust["e_hydro"]) < 1e-8
+    assert abs(diag["E_fisher"] - rust["e_fisher"]) < 1e-8
+    assert abs(diag["E_impact"] - rust["e_impact"]) < 1e-8
+
+
+@pytest.mark.parametrize(
+    "d_coup,tau_coup",
+    [(0.0, 0.0), (0.008, 0.01), (0.014, 0.02)],
+)
+def test_coupled_lord_shulman_python_vs_rust(d_coup: float, tau_coup: float):
+    _, u_py, (cm_py, cp_py) = solve_coupled_lord_shulman(D_coup=d_coup, tau_coup=tau_coup)
+    rust = sna.py_option_coupled_lord_shulman(d_coup=d_coup, tau_coup=tau_coup)
+
+    assert abs(cm_py - rust["c_minus"]) < 1e-10
+    assert abs(cp_py - rust["c_plus"]) < 1e-10
+    assert abs(float(np.max(np.abs(u_py[1]))) - rust["max_leak_sigma"]) < 1e-10
+
+
+@pytest.mark.parametrize(
+    "w,eta,expect_interior,expect_hyperbolic",
+    [
+        (1.0, 0.0, True, True),
+        (0.5, 0.0, True, True),
+        (0.5, 0.6, False, True),
+        (0.5, -0.6, True, True),
+        (0.5, 4.0, False, False),
+    ],
+)
+def test_ico_lord_shulman_and_do_restoration(
+    w: float,
+    eta: float,
+    expect_interior: bool,
+    expect_hyperbolic: bool,
+):
+    py = ico_lord_shulman_and_nash(w=w, eta=eta)
+    rust = sna.py_option_ico_lord_shulman_nash(w=w, eta=eta)
+
+    assert py["hyperbolic"] is expect_hyperbolic
+    assert rust["hyperbolic"] is expect_hyperbolic
+    assert (py["regime"] == "interior (Gr>0)") is expect_interior
+    assert rust["interior_gr_pos"] is expect_interior
+    assert abs(py["p1_minor"] - rust["p1_minor"]) < 1e-12
+    assert abs(py["det_tq"] - rust["det_tq"]) < 1e-12
+
+
+def test_audit_helper():
+    a = run_pyo3_and_python_option_game_audit()
+    assert a["sym_spread_value"] == sp.Rational(46, 11)
+    assert abs(a["rust_spread_value"] - 46.0 / 11.0) < 1e-12
+    assert a["full_enum_count"] == 1
+    assert a["ico_interior_gr_pos"] is False
+
+
+def test_cole_hopf_burgers_python_vs_rust():
+    c_w = [1.0, 2.5, 0.8]
+    alphas = [-1.5, 0.5, 2.5]
+    x_py, v_py, tau_min_py = cole_hopf_burgers_multi_shock(c_w, alphas, lam=2.0, nu=0.015, t=0.4)
+    rust = sna.py_option_cole_hopf_burgers(c_w, alphas, lam=2.0, nu=0.015, t=0.4)
+
+    assert tau_min_py > 0.0
+    assert abs(tau_min_py - rust["tau_min"]) < 1e-12
+    assert np.allclose(v_py, rust["v"], atol=1e-12)
+    assert abs(float(np.max(np.abs(np.gradient(v_py, x_py)))) - rust["max_grad"]) < 1e-10
+
+
+@pytest.mark.parametrize("g_val", [0.0, 2.0, -1.5])
+def test_qho_gpe_yoshida4_python_vs_rust(g_val: float):
+    py = simulate_qho_gpe_yoshida4(g=g_val, dt=0.01)
+    rust = sna.py_option_qho_gpe_yoshida4(g=g_val, dt=0.01)
+
+    assert abs(py["l2_norm"] - 1.0) < 1e-10
+    assert abs(rust["l2_norm"] - 1.0) < 1e-10
+    assert abs(py["peak_rho"] - rust["peak_rho"]) < 1e-8
+    assert abs(py["E_hydro"] - rust["e_hydro"]) < 1e-8
+    assert abs(py["E_fisher"] - rust["e_fisher"]) < 1e-8
+    assert abs(py["E_impact"] - rust["e_impact"]) < 1e-8
+
+
+def test_lord_shulman_bateman_spectral_and_akns_soliton():
+    py_spec = solve_lord_shulman_bateman_spectral(tau_q=0.05, D=0.04, T=0.25)
+    rust_spec = sna.py_option_lord_shulman_bateman_spectral(tau_q=0.05, d=0.04, t_horizon=0.25)
+
+    assert py_spec["underdamped_modes"] == rust_spec["underdamped_modes"]
+    assert abs(py_spec["wing_l2"] - rust_spec["wing_l2"]) < 1e-10
+    assert abs(py_spec["l2_norm"] - rust_spec["l2_norm"]) < 1e-10
+
+    akns = sna.py_option_akns_nls_soliton(amp=1.5, vel=0.5, t=0.3)
+    assert abs(akns["l2_norm"] - 4.0 * 1.5) < 1e-6
+    assert abs(akns["velocity"] - 1.0) < 1e-12
