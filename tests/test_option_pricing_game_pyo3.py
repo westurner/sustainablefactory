@@ -14,7 +14,11 @@ import signals_numerical_adapter as sna
 import sympy as sp
 
 from sustainablefactory.nash_equilibrium import enumerate_plucker_nash
-from sustainablefactory.nautilus_option_adapter import run_nautilus_walk_forward_backtest
+from sustainablefactory.nautilus_option_adapter import (
+    fetch_deribit_option_chain,
+    fetch_fred_csv,
+    run_nautilus_walk_forward_backtest,
+)
 from sustainablefactory.option_pricing_game import (
     bs_call,
     cole_hopf_burgers_multi_shock,
@@ -300,11 +304,29 @@ def test_phase_abc_cn_uvm_3x3_basket_and_nautilus_backtest():
     assert sum(eqs3[0]["x"]) == 1
     assert sum(eqs3[0]["y"]) == 1
 
-    # Phase A + C: NautilusTrader walk-forward backtest
+    # Phase A + C: NautilusTrader walk-forward backtest + cached open-data loaders
     bt = run_nautilus_walk_forward_backtest(n_bars=180, seed=42)
     assert bt["bars_processed"] == 180
     assert bt["rebalance_steps"] >= 10
+    assert bt["ending_balance_usd"] > 0.0
     assert bt["uvm_containment_rate"] == 1.0
     assert bt["gddf_flux_ceiling_respected"] is True
     assert bt["min_dual_schubert_density"] > 0.0
     assert bt["frey_stremme_elliptic_fraction"] > 0.5
+
+
+def test_cached_fred_and_deribit_loaders(tmp_path):
+    fred_file = tmp_path / "fred_VIXCLS.csv"
+    fred_file.write_text("DATE,VIXCLS\n2025-01-02,16.5\n2025-01-03,17.2\n", encoding="utf-8")
+    df_fred = fetch_fred_csv("VIXCLS", cache_dir=tmp_path, allow_network=False)
+    assert len(df_fred) == 2
+    assert float(df_fred["VIXCLS"].iloc[-1]) == 17.2
+
+    deribit_file = tmp_path / "deribit_BTC_options.json"
+    deribit_file.write_text(
+        '{"result": [{"instrument_name": "BTC-28MAR25-100000-C", "mark_iv": 62.5}]}',
+        encoding="utf-8",
+    )
+    chain = fetch_deribit_option_chain("BTC", cache_dir=tmp_path, allow_network=False)
+    assert len(chain) == 1
+    assert chain[0]["mark_iv"] == 62.5

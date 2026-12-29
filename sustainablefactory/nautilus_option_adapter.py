@@ -24,7 +24,6 @@ from nautilus_trader.model.data import Bar, BarType
 from nautilus_trader.model.enums import AccountType, OmsType, OrderSide
 from nautilus_trader.model.identifiers import InstrumentId, TraderId, Venue
 from nautilus_trader.model.objects import Money
-from nautilus_trader.persistence.wranglers import BarDataWrangler
 from nautilus_trader.test_kit.providers import TestInstrumentProvider
 from nautilus_trader.trading.strategy import Strategy
 
@@ -167,29 +166,47 @@ class GrassmannianOptionHedgingStrategy(Strategy):
         centers = 0.5 * (edges[:-1] + edges[1:])
         qho_fit = sna.py_option_fit_dual_schubert_qho(centers.tolist(), counts.tolist())
 
-        # 2. Frey-Stremme ellipticity & G-DDF-TEM flux-ceiling check
-        fs = sna.py_option_frey_stremme_check(ann_vol, s_now, 0.05, 0.015)
-        gddf = sna.py_option_gddf_tem_pde(0.05, 0.04, 0.4, 2.0, 0.10, 121, 2.0)
-
-        # 3. UVM Crank-Nicolson BSB butterfly bounds vs. analytical Black-Scholes
+        # 2. UVM Crank-Nicolson BSB butterfly bounds vs. analytical Black-Scholes
         k1, k2, k3 = 0.9 * s_now, s_now, 1.1 * s_now
         bsb = sna.py_option_uvm_bsb_butterfly_cn(
             s_now, k1, k2, k3, 0.04, 0.25, sig_min, sig_max, 241, 80, 2.0 * s_now
+        )
+        bsb_up = sna.py_option_uvm_bsb_butterfly_cn(
+            s_now * 1.01, k1, k2, k3, 0.04, 0.25, sig_min, sig_max, 241, 80, 2.0 * s_now
+        )
+        bsb_dn = sna.py_option_uvm_bsb_butterfly_cn(
+            s_now * 0.99, k1, k2, k3, 0.04, 0.25, sig_min, sig_max, 241, 80, 2.0 * s_now
         )
         bs_mid = (
             bs_call(s_now, k1, 0.04, ann_vol, 0.25)
             - 2.0 * bs_call(s_now, k2, 0.04, ann_vol, 0.25)
             + bs_call(s_now, k3, 0.04, ann_vol, 0.25)
         )
-
-        # 4. Compute delta-hedging proxy and submit order via NautilusTrader
         bs_up = (
             bs_call(s_now * 1.01, k1, 0.04, ann_vol, 0.25)
             - 2.0 * bs_call(s_now * 1.01, k2, 0.04, ann_vol, 0.25)
             + bs_call(s_now * 1.01, k3, 0.04, ann_vol, 0.25)
         )
-        delta_bs = (bs_up - bs_mid) / (0.01 * s_now)
-        desired_pos = int(round(-delta_bs * self.config.trade_size))
+        bs_dn = (
+            bs_call(s_now * 0.99, k1, 0.04, ann_vol, 0.25)
+            - 2.0 * bs_call(s_now * 0.99, k2, 0.04, ann_vol, 0.25)
+            + bs_call(s_now * 0.99, k3, 0.04, ann_vol, 0.25)
+        )
+        ds_fd = 0.01 * s_now
+        delta_bs = (bs_up - bs_dn) / (2.0 * ds_fd)
+        gamma_bs = (bs_up - 2.0 * bs_mid + bs_dn) / (ds_fd * ds_fd)
+        uvm_up_mid = 0.5 * (bsb_up["bid_price"] + bsb_up["ask_price"])
+        uvm_dn_mid = 0.5 * (bsb_dn["bid_price"] + bsb_dn["ask_price"])
+        delta_uvm = (uvm_up_mid - uvm_dn_mid) / (2.0 * ds_fd)
+
+        # 3. Data-driven Frey-Stremme ellipticity & G-DDF-TEM flux-ceiling check
+        fs = sna.py_option_frey_stremme_check(ann_vol, s_now, 0.05, gamma_bs)
+        d_bar = max(1e-4, 0.5 * ann_vol * ann_vol)
+        shock_amp = max(0.5, float(np.max(np.abs(z_rets))))
+        gddf = sna.py_option_gddf_tem_pde(0.05, d_bar, 0.4, shock_amp, 0.10, 121, 2.0)
+
+        # 4. Submit delta-rebalance order via NautilusTrader
+        desired_pos = int(round(-delta_uvm * self.config.trade_size))
         diff = desired_pos - self.target_pos
         if diff != 0:
             side = OrderSide.BUY if diff > 0 else OrderSide.SELL
@@ -215,6 +232,7 @@ class GrassmannianOptionHedgingStrategy(Strategy):
                 "frey_stremme_elliptic": fs["is_elliptic"],
                 "gddf_flux_ok": gddf["gddf_max_flux_ratio"] < 1.0,
                 "delta_bs": delta_bs,
+                "delta_uvm": delta_uvm,
             }
         )
 
@@ -265,11 +283,12 @@ def run_nautilus_walk_forward_backtest(n_bars: int = 240, seed: int = 42) -> dic
     spots = np.array([r["spot"] for r in recs], dtype=float)
     bs_mids = np.array([r["bs_mid"] for r in recs], dtype=float)
     uvm_mids = np.array([0.5 * (r["uvm_bid"] + r["uvm_ask"]) for r in recs], dtype=float)
-    deltas = np.array([r["delta_bs"] for r in recs], dtype=float)
+    deltas_bs = np.array([r["delta_bs"] for r in recs], dtype=float)
+    deltas_uvm = np.array([r["delta_uvm"] for r in recs], dtype=float)
     if len(spots) > 1:
         ds = np.diff(spots)
-        bs_pnl = np.diff(bs_mids) - deltas[:-1] * ds
-        uvm_pnl = np.diff(uvm_mids) - deltas[:-1] * ds
+        bs_pnl = np.diff(bs_mids) - deltas_bs[:-1] * ds
+        uvm_pnl = np.diff(uvm_mids) - deltas_uvm[:-1] * ds
         bs_std = float(np.std(bs_pnl))
         uvm_std = float(np.std(uvm_pnl))
         bs_cvar95 = float(-np.mean(np.sort(bs_pnl)[: max(1, len(bs_pnl) // 20)]))
@@ -278,12 +297,17 @@ def run_nautilus_walk_forward_backtest(n_bars: int = 240, seed: int = 42) -> dic
         bs_std = uvm_std = bs_cvar95 = uvm_cvar95 = 0.0
 
     orders_count = len(engine.cache.orders())
+    account = engine.portfolio.account(venue)
+    ending_balance_usd = (
+        float(account.balance_total(USD).as_double()) if account is not None else 1_000_000.0
+    )
     engine.dispose()
 
     return {
         "bars_processed": len(bars),
         "rebalance_steps": len(recs),
         "orders_submitted": orders_count,
+        "ending_balance_usd": ending_balance_usd,
         "uvm_containment_rate": containment,
         "frey_stremme_elliptic_fraction": elliptic_frac,
         "gddf_flux_ceiling_respected": gddf_ok,
