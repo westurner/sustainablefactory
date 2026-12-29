@@ -11343,6 +11343,11 @@ example (m00 m01 m10 m11 tau_q d : ℝ) (hdet : m00 * m11 - m01 * m10 ≠ 0) :
     (m11 * r0 - m01 * r1) / (m00 * m11 - m01 * m10) = tau_q :=
   (g_shp_osid_exact_weak_form_recovery m00 m01 m10 m11 tau_q d hdet).1
 
+example (gamma12 : ℝ) :
+    0 < 1 - (uvmCorrBid (-1 / 2) (1 / 2) gamma12) ^ 2 ∧
+    0 < 1 - (uvmCorrAsk (-1 / 2) (1 / 2) gamma12) ^ 2 :=
+  uvmCorr_bounds_and_plucker_psd (-1 / 2) (1 / 2) gamma12 (by norm_num) (by norm_num) (by norm_num)
+
 end OptionGameTests
 
 end SignalsTests

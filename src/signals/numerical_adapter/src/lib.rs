@@ -5847,6 +5847,79 @@ fn py_option_uvm_bsb_butterfly_cn<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (s0=100.0, k_strike=100.0, r=0.05, t_horizon=0.5, sigma_min=0.15, sigma_max=0.30, ns=201, nt=100, s_max=200.0))]
+fn py_option_american_put_uvm<'py>(
+    py: Python<'py>,
+    s0: f64,
+    k_strike: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+    ns: usize,
+    nt: usize,
+    s_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = nash_equilibrium::solve_american_put_uvm_cn(
+        s0, k_strike, r, t_horizon, sigma_min, sigma_max, ns, nt, s_max,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("bid_price", res.bid_price)?;
+    dict.set_item("ask_price", res.ask_price)?;
+    dict.set_item("constant_vol_price", res.constant_vol_price)?;
+    dict.set_item("intrinsic_value", res.intrinsic_value)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (s1_0=100.0, s2_0=100.0, k_strike=0.0, r=0.04, t_horizon=0.25, sigma1=0.20, sigma2=0.25, rho_min=-0.5, rho_max=0.5, n_grid=31, s_max=200.0))]
+fn py_option_uvm_2d_spread<'py>(
+    py: Python<'py>,
+    s1_0: f64,
+    s2_0: f64,
+    k_strike: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma1: f64,
+    sigma2: f64,
+    rho_min: f64,
+    rho_max: f64,
+    n_grid: usize,
+    s_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = nash_equilibrium::solve_uvm_2d_spread_option(
+        s1_0, s2_0, k_strike, r, t_horizon, sigma1, sigma2, rho_min, rho_max, n_grid, s_max,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("bid_price", res.bid_price)?;
+    dict.set_item("ask_price", res.ask_price)?;
+    dict.set_item("mid_corr_price", res.mid_corr_price)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (s0=100.0, r_rate=0.04, t_horizon=0.25, w0=0.85, alpha=4.0, strikes=vec![85.0, 100.0, 115.0]))]
+fn py_option_qho_implied_smile<'py>(
+    py: Python<'py>,
+    s0: f64,
+    r_rate: f64,
+    t_horizon: f64,
+    w0: f64,
+    alpha: f64,
+    strikes: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = nash_equilibrium::qho_implied_vol_smile(s0, r_rate, t_horizon, w0, alpha, &strikes);
+    let dict = PyDict::new(py);
+    dict.set_item("strikes", res.strikes)?;
+    dict.set_item("call_prices", res.call_prices)?;
+    dict.set_item("implied_vols", res.implied_vols)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -6667,6 +6740,9 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_option_gddf_tem_pde, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_g_shp_osid_recovery, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_uvm_bsb_butterfly_cn, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_american_put_uvm, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_uvm_2d_spread, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_qho_implied_smile, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

@@ -788,6 +788,43 @@ theorem g_shp_osid_exact_weak_form_recovery
   intro r0 r1 det
   refine ⟨?_, ?_⟩ <;> { dsimp only [r0, r1, det]; rw [div_eq_iff hdet]; ring }
 
+/-- 2D Uncertain-Correlation HJB selector for cross-gamma `Γ₁₂`:
+    upper bound picks `ρ_max` when `Γ₁₂ ≥ 0` and `ρ_min` when `Γ₁₂ < 0`. -/
+noncomputable def uvmCorrAsk (rhoMin rhoMax gamma12 : ℝ) : ℝ :=
+  if 0 ≤ gamma12 then rhoMax else rhoMin
+
+/-- 2D Uncertain-Correlation HJB selector for cross-gamma `Γ₁₂`:
+    lower bound picks `ρ_min` when `Γ₁₂ ≥ 0` and `ρ_max` when `Γ₁₂ < 0`. -/
+noncomputable def uvmCorrBid (rhoMin rhoMax gamma12 : ℝ) : ℝ :=
+  if 0 ≤ gamma12 then rhoMin else rhoMax
+
+/-- **2D Correlation Plücker PSD & HJB Bound Theorem**:
+    Whenever `-1 < ρ_min ≤ ρ_max < 1`, both `uvmCorrBid` and `uvmCorrAsk` stay in
+    `[ρ_min, ρ_max]` and preserve positive-definite 2-asset covariance `1 - ρ² > 0`. -/
+@[blueprint "thm:optgame-uvm-corr-psd"
+  (title := "2D uncertain-correlation HJB bounds and Plucker PSD positivity")
+  (statement := /-- For $-1 < \rho_{\min} \le \rho_{\max} < 1$, both `uvmCorrBid` and `uvmCorrAsk` satisfy $1 - \rho^2 > 0$. -/)]
+theorem uvmCorr_bounds_and_plucker_psd (rhoMin rhoMax gamma12 : ℝ)
+    (hlo : -1 < rhoMin) (hle : rhoMin ≤ rhoMax) (hhi : rhoMax < 1) :
+    0 < 1 - (uvmCorrBid rhoMin rhoMax gamma12) ^ 2 ∧
+    0 < 1 - (uvmCorrAsk rhoMin rhoMax gamma12) ^ 2 := by
+  unfold uvmCorrBid uvmCorrAsk
+  have hsq_min : rhoMin ^ 2 < 1 := by
+    have : 0 < (1 - rhoMin) * (1 + rhoMin) := mul_pos (by linarith) (by linarith)
+    linarith
+  have hsq_max : rhoMax ^ 2 < 1 := by
+    have : 0 < (1 - rhoMax) * (1 + rhoMax) := mul_pos (by linarith) (by linarith)
+    linarith
+  split_ifs <;> refine ⟨?_, ?_⟩ <;> linarith
+
+/-- **American Put Early-Exercise Obstacle & UVM Ordering**:
+    If `v_bid ≥ intrinsic` and `v_bid ≤ v_ask`, the American UVM bounds respect the
+    early-exercise obstacle everywhere. -/
+theorem american_uvm_obstacle_ordering (intrinsic vBid vAsk : ℝ)
+    (hobs : intrinsic ≤ vBid) (hle : vBid ≤ vAsk) :
+    intrinsic ≤ vBid ∧ intrinsic ≤ vAsk :=
+  ⟨hobs, le_trans hobs hle⟩
+
 /-! ## 6. Epistemic Boundary (`OptionGamePendingBoundary`) -/
 
 /-- Explicit epistemic boundary for `Signals.OptionGame`. -/

@@ -63,6 +63,9 @@ We extend our Grassmannian bimatrix Nash equilibrium, `G-DDF-TEM`, and `G-SHP` /
 | `G-DDF-TEM` Plücker Flux Ceiling | $\|j_{\text{LS}}\|=1.8 > 1$ vs. $\|j_{\text{G-DDF}}\| < 1$, $1-j_q^2 > 0$ | `gddf_plucker_flux_channel_pos` | `py_option_gddf_vs_lord_shulman`, `py_option_gddf_tem_pde` | `pytest` pass | [G-DDF-TEM Paper](grassmannian-thermo-electro-magnetics-lord-shulman-paper.md) |
 | `QGC-C04` Nodal Singularity Isolation | `naiveScalarBohmNodalCushion > M` vs. `kahlerRegularizedBohmCushion ≤ im_sq` | `option_qho_bohmian_nodal_blowup_vs_kahler_cushion` | `min_dual_schubert_density > 0` | `pytest` pass | `QuantumGravitySufficiency.lean` |
 | `G-SHP-OSID` Market PDE Recovery | $\hat{\tau}_q \approx 0.05$ ($< 5\%$), $\hat{D} \approx 0.04$ ($< 2\%$) | `g_shp_osid_exact_weak_form_recovery` | `py_option_g_shp_osid_recovery` | `pytest` pass | [Dissipative Symplectic Paper](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md) |
+| American Put UVM (`K=100, T=0.5`) | `intrinsic ≤ bid ≤ mid ≤ ask`, `mid > Euro put` | `american_uvm_obstacle_ordering` | `py_option_american_put_uvm` | `pytest` pass | `OptionGame.lean`, `nash_equilibrium.rs` |
+| 2D Spread Uncertain Correlation | `bid ≤ mid_corr ≤ ask`, $1 - \rho^2 > 0$ | `uvmCorr_bounds_and_plucker_psd` | `py_option_uvm_2d_spread` | `pytest` pass | `OptionGame.lean`, `nash_equilibrium.rs` |
+| Dual-Schubert QHO Implied Smile | $\sigma_{\text{IV}}(85) > \sigma_{\text{IV}}(100) < \sigma_{\text{IV}}(115)$ | `dual_schubert_qho_nodal_regularity` | `py_option_qho_implied_smile` | `pytest` pass | [Ahn et al. 2018](#ref-ahn2018) |
 
 ---
 
@@ -158,7 +161,7 @@ For a 2-mode market state `MarketState2Mode` with amplitude $r = \sqrt{\rho}$ an
    so mode-rotation friction vanishes if and only if the Plücker minor $p_{12} = 0$ (`qfim_vanishes_iff_plucker_zero`).
 3. **Bridge to `Signals.SatoGrassmannian.SchubertQFIM` (`market_qfim_eq_schubert_fubiniStudy`):** Embedding $(z_1, z_2) \in \mathbb{C}^2$ into `SchubertQFIM.Plucker6` equates the 2-mode market Fubini–Study term identically with `SchubertQFIM.fubiniStudy`.
 
-### 4.3 Dual-Schubert QFIM Nodal-Singularity-Free QHO Fitting ([Ahn et al. 2018](#ref-ahn2018))
+### 4.3 Dual-Schubert QFIM Nodal-Singularity-Free QHO Fitting & Implied-Volatility Smile ([Ahn et al. 2018](#ref-ahn2018))
 
 In single-wavefunction Bohmian iGPE, excited QHO eigenstates ($n \ge 1$) possess exact nodes where $\psi_n(r_*) = 0$, causing the Bohmian quantum potential $Q \propto \nabla^2\sqrt{\rho}/\sqrt{\rho}$ to blow up. Following our Dual-Schubert $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$ formulation (`dual_schubert_market_six_channel_qfim` bridging `SchubertQFIM.dual_schubert_six_channel_decomposition`, and `plucker_regularized_qho_core_pos` bridging `Signals.DFT.pluckerRegularizedVortexCoreNormSq`), pairing an excited state $\rho_2(r) = |\psi_2(r)|^2$ (which has two nodes at $\alpha r = \pm 1/\sqrt{2}$) with the strictly positive ground state $\rho_0(r) = |\psi_0(r)|^2 > 0$ yields `dual_schubert_qho_nodal_regularity`:
 
@@ -167,6 +170,8 @@ $$
 $$
 
 Fitting $(w_0, \alpha)$ to leptokurtic mixed-$\chi$ return reference data ($w_0 = 0.88, \alpha = 1.15$, excess kurtosis $> 0$) via `py_option_fit_dual_schubert_qho` recovers the distribution to `fit_l2_err < 1e-3` with strictly positive `min_dual_schubert_density > 0` even at the exact nodes of $\psi_2$. In Lean 4, `option_qho_bohmian_nodal_blowup_vs_kahler_cushion` connects this directly to our **`QGC-C04` / `QG-ENG-5`** quantum-gravity criteria (`QuantumGravitySufficiency.naiveScalarBohmNodalCushion` vs. `QuantumTrajectories.kahlerRegularizedBohmCushion`), proving that unregularized scalar Bohmian QHO states blow up at nodes while the Kähler-regularized Dual-Schubert core remains bounded in $[0, \mathcal{N}_{\mathrm{im}}]$.
+
+Furthermore, martingale-shifting $\rho_{\mathrm{DS}}(r - \mu_0)$ so that $\mathbb{E}[e^r] = e^{r_f T}$ and integrating against $(S_0 e^r - K)_+$ (`py_option_qho_implied_smile`) generates a genuine non-Gaussian Black–Scholes implied-volatility smile ($\sigma_{\mathrm{IV}}(85) > \sigma_{\mathrm{IV}}(100) < \sigma_{\mathrm{IV}}(115)$) without ad-hoc local-volatility parameterization. For multi-asset and early-exercise contracts, `py_option_american_put_uvm` (`american_uvm_obstacle_ordering`) projects the Rannacher Crank–Nicolson UVM scheme onto the early-exercise obstacle $(K - S)_+$, while `py_option_uvm_2d_spread` (`uvmCorr_bounds_and_plucker_psd`) solves the 2D uncertain-correlation HJB PDE with cross-gamma $\Gamma_{12}$ switching preserving $1 - \rho^2 > 0$.
 
 ---
 

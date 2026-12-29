@@ -3275,6 +3275,265 @@ pub fn g_shp_osid_market_pde_recovery(
     }
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct AmericanPutUvmResult {
+    pub bid_price: f64,
+    pub ask_price: f64,
+    pub constant_vol_price: f64,
+    pub intrinsic_value: f64,
+}
+
+/// Rannacher-smoothed Crank–Nicolson American Put UVM solver with early-exercise projection.
+#[allow(clippy::too_many_arguments)]
+pub fn solve_american_put_uvm_cn(
+    s0: f64,
+    k_strike: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+    ns: usize,
+    nt: usize,
+    s_max: f64,
+) -> AmericanPutUvmResult {
+    let ds = s_max / ((ns - 1) as f64);
+    let s: Vec<f64> = (0..ns).map(|i| (i as f64) * ds).collect();
+    let payoff: Vec<f64> = s.iter().map(|&si| (k_strike - si).max(0.0)).collect();
+    let dt = t_horizon / (nt as f64);
+    let m = ns - 2;
+
+    let run_am = |mode: i8| -> f64 {
+        let mut v = payoff.clone();
+        let sigma_mid = 0.5 * (sigma_min + sigma_max);
+        let mut a_diag = vec![0.0; m];
+        let mut b_diag = vec![0.0; m];
+        let mut c_diag = vec![0.0; m];
+        let mut rhs = vec![0.0; m];
+
+        let mut step_schedule = Vec::with_capacity(nt + 2);
+        for _ in 0..4 {
+            step_schedule.push((0.5 * dt, 1.0_f64));
+        }
+        for _ in 2..nt {
+            step_schedule.push((dt, 0.5_f64));
+        }
+
+        for &(h_dt, theta) in &step_schedule {
+            for k in 0..m {
+                let i = k + 1;
+                let si = s[i];
+                let gamma = (v[i + 1] - 2.0 * v[i] + v[i - 1]) / (ds * ds);
+                let sig = match mode {
+                    -1 => if gamma >= 0.0 { sigma_min } else { sigma_max },
+                    1 => if gamma >= 0.0 { sigma_max } else { sigma_min },
+                    _ => sigma_mid,
+                };
+                let alpha = 0.5 * sig * sig * si * si / (ds * ds);
+                let beta = r * si / (2.0 * ds);
+                let l_sub = alpha - beta;
+                let l_main = -2.0 * alpha - r;
+                let l_sup = alpha + beta;
+
+                a_diag[k] = -theta * h_dt * l_sub;
+                b_diag[k] = 1.0 - theta * h_dt * l_main;
+                c_diag[k] = -theta * h_dt * l_sup;
+
+                let omt = 1.0 - theta;
+                rhs[k] = omt * h_dt * l_sub * v[i - 1]
+                    + (1.0 + omt * h_dt * l_main) * v[i]
+                    + omt * h_dt * l_sup * v[i + 1];
+                if k == 0 {
+                    rhs[k] += theta * h_dt * l_sub * k_strike;
+                }
+            }
+
+            for k in 1..m {
+                let factor = a_diag[k] / b_diag[k - 1];
+                b_diag[k] -= factor * c_diag[k - 1];
+                rhs[k] -= factor * rhs[k - 1];
+            }
+            v[ns - 2] = (rhs[m - 1] / b_diag[m - 1]).max(payoff[ns - 2]);
+            for k in (0..(m - 1)).rev() {
+                let val = (rhs[k] - c_diag[k] * v[k + 2]) / b_diag[k];
+                v[k + 1] = val.max(payoff[k + 1]);
+            }
+            v[0] = k_strike;
+            v[ns - 1] = 0.0;
+        }
+        let idx = ((s0 / ds).round() as usize).min(ns - 1);
+        v[idx]
+    };
+
+    AmericanPutUvmResult {
+        bid_price: run_am(-1),
+        ask_price: run_am(1),
+        constant_vol_price: run_am(0),
+        intrinsic_value: (k_strike - s0).max(0.0),
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Uvm2dSpreadResult {
+    pub bid_price: f64,
+    pub ask_price: f64,
+    pub mid_corr_price: f64,
+}
+
+/// 2D Uncertain-Correlation Black–Scholes–Barenblatt HJB PDE for a spread option
+/// `max(S1 - S2 - K, 0)` with `ρ ∈ [rho_min, rho_max]`.
+#[allow(clippy::too_many_arguments)]
+pub fn solve_uvm_2d_spread_option(
+    s1_0: f64,
+    s2_0: f64,
+    k_strike: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma1: f64,
+    sigma2: f64,
+    rho_min: f64,
+    rho_max: f64,
+    n_grid: usize,
+    s_max: f64,
+) -> Uvm2dSpreadResult {
+    let ds = s_max / ((n_grid - 1) as f64);
+    let dt_max = 0.20 * ds * ds / ((sigma1 * sigma1 + sigma2 * sigma2) * s_max * s_max);
+    let nt = (t_horizon / dt_max).ceil().max(1.0) as usize;
+    let dt = t_horizon / (nt as f64);
+
+    let mut init_v = vec![0.0; n_grid * n_grid];
+    for i in 0..n_grid {
+        let s1 = (i as f64) * ds;
+        for j in 0..n_grid {
+            let s2 = (j as f64) * ds;
+            init_v[i * n_grid + j] = (s1 - s2 - k_strike).max(0.0);
+        }
+    }
+
+    let run_2d = |mode: i8| -> f64 {
+        let mut v = init_v.clone();
+        let mut v_next = vec![0.0; n_grid * n_grid];
+        let rho_mid = 0.5 * (rho_min + rho_max);
+        for step in 0..nt {
+            let tau = (step as f64) * dt;
+            let disc_k = k_strike * (-r * tau).exp();
+            v_next.copy_from_slice(&v);
+            for i in 1..(n_grid - 1) {
+                let s1 = (i as f64) * ds;
+                for j in 1..(n_grid - 1) {
+                    let s2 = (j as f64) * ds;
+                    let idx = i * n_grid + j;
+                    let d1 = (v[(i + 1) * n_grid + j] - v[(i - 1) * n_grid + j]) / (2.0 * ds);
+                    let d2 = (v[i * n_grid + (j + 1)] - v[i * n_grid + (j - 1)]) / (2.0 * ds);
+                    let g11 = (v[(i + 1) * n_grid + j] - 2.0 * v[idx] + v[(i - 1) * n_grid + j]) / (ds * ds);
+                    let g22 = (v[i * n_grid + (j + 1)] - 2.0 * v[idx] + v[i * n_grid + (j - 1)]) / (ds * ds);
+                    let g12 = (v[(i + 1) * n_grid + (j + 1)] - v[(i + 1) * n_grid + (j - 1)]
+                        - v[(i - 1) * n_grid + (j + 1)] + v[(i - 1) * n_grid + (j - 1)])
+                        / (4.0 * ds * ds);
+                    let rho = match mode {
+                        -1 => if g12 >= 0.0 { rho_min } else { rho_max },
+                        1 => if g12 >= 0.0 { rho_max } else { rho_min },
+                        _ => rho_mid,
+                    };
+                    let rhs = 0.5 * sigma1 * sigma1 * s1 * s1 * g11
+                        + 0.5 * sigma2 * sigma2 * s2 * s2 * g22
+                        + rho * sigma1 * sigma2 * s1 * s2 * g12
+                        + r * s1 * d1
+                        + r * s2 * d2
+                        - r * v[idx];
+                    v_next[idx] = v[idx] + dt * rhs;
+                }
+            }
+            // Linear far-field / boundary conditions
+            for i in 0..n_grid {
+                let s1 = (i as f64) * ds;
+                v_next[i * n_grid] = (s1 - disc_k).max(0.0);
+                v_next[i * n_grid + (n_grid - 1)] = (s1 - s_max - disc_k).max(0.0);
+            }
+            for j in 0..n_grid {
+                v_next[j] = 0.0;
+                v_next[(n_grid - 1) * n_grid + j] = (s_max - (j as f64) * ds - disc_k).max(0.0);
+            }
+            v.copy_from_slice(&v_next);
+        }
+        let i0 = ((s1_0 / ds).round() as usize).min(n_grid - 1);
+        let j0 = ((s2_0 / ds).round() as usize).min(n_grid - 1);
+        v[i0 * n_grid + j0]
+    };
+
+    Uvm2dSpreadResult {
+        bid_price: run_2d(-1),
+        ask_price: run_2d(1),
+        mid_corr_price: run_2d(0),
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct QhoSmileResult {
+    pub strikes: Vec<f64>,
+    pub call_prices: Vec<f64>,
+    pub implied_vols: Vec<f64>,
+}
+
+/// Risk-neutralized Dual-Schubert QHO (`n ∈ {0, 2}`) option pricer and BS implied-volatility smile.
+pub fn qho_implied_vol_smile(
+    s0: f64,
+    r_rate: f64,
+    t_horizon: f64,
+    w0: f64,
+    alpha: f64,
+    strikes: &[f64],
+) -> QhoSmileResult {
+    let n_pts = 1001usize;
+    let r_half = 5.0_f64 / alpha.max(0.2);
+    let dr = (2.0 * r_half) / ((n_pts - 1) as f64);
+    let r_grid: Vec<f64> = (0..n_pts).map(|i| -r_half + (i as f64) * dr).collect();
+    let (mut rho, _, _) = eval_qho_02_mixture(&r_grid, w0, alpha);
+    let norm: f64 = rho.iter().sum::<f64>() * dr;
+    for val in &mut rho {
+        *val /= norm;
+    }
+
+    // Martingale shift mu0 so E[exp(r + mu0)] = exp(r_rate * T)
+    let exp_mean: f64 = r_grid
+        .iter()
+        .zip(rho.iter())
+        .map(|(&ri, &pi)| ri.exp() * pi * dr)
+        .sum();
+    let mu0 = r_rate * t_horizon - exp_mean.ln();
+    let disc = (-r_rate * t_horizon).exp();
+
+    let mut call_prices = Vec::with_capacity(strikes.len());
+    let mut implied_vols = Vec::with_capacity(strikes.len());
+    for &k in strikes {
+        let price: f64 = r_grid
+            .iter()
+            .zip(rho.iter())
+            .map(|(&ri, &pi)| disc * (s0 * (ri + mu0).exp() - k).max(0.0) * pi * dr)
+            .sum();
+        call_prices.push(price);
+
+        // Bisection for BS implied volatility
+        let mut lo = 0.01_f64;
+        let mut hi = 3.0_f64;
+        for _ in 0..60 {
+            let mid = 0.5 * (lo + hi);
+            let c_mid = bs_call_exact(s0, k, r_rate, mid, t_horizon);
+            if c_mid < price {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        implied_vols.push(0.5 * (lo + hi));
+    }
+
+    QhoSmileResult {
+        strikes: strikes.to_vec(),
+        call_prices,
+        implied_vols,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -3529,5 +3788,21 @@ mod tests {
         assert!(cn_481.bid_price <= cn_481.constant_vol_price);
         assert!(cn_481.constant_vol_price <= cn_481.ask_price);
         assert!((cn_481.bid_price - 2.29769).abs() < 0.015, "cn_481.bid={}", cn_481.bid_price);
+    }
+
+    #[test]
+    fn test_american_put_2d_spread_and_qho_smile() {
+        let am = solve_american_put_uvm_cn(100.0, 100.0, 0.05, 0.5, 0.15, 0.30, 201, 100, 200.0);
+        assert!(am.intrinsic_value <= am.bid_price);
+        assert!(am.bid_price <= am.constant_vol_price);
+        assert!(am.constant_vol_price <= am.ask_price);
+
+        let sp2d = solve_uvm_2d_spread_option(100.0, 100.0, 0.0, 0.04, 0.25, 0.20, 0.25, -0.5, 0.5, 31, 200.0);
+        assert!(sp2d.bid_price <= sp2d.mid_corr_price);
+        assert!(sp2d.mid_corr_price <= sp2d.ask_price);
+
+        let smile = qho_implied_vol_smile(100.0, 0.04, 0.25, 0.85, 4.0, &[85.0, 100.0, 115.0]);
+        assert!(smile.implied_vols[0] > smile.implied_vols[1], "left wing smile missing");
+        assert!(smile.implied_vols[2] > smile.implied_vols[1], "right wing smile missing");
     }
 }

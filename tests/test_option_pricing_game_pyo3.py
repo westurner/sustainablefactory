@@ -330,3 +330,20 @@ def test_cached_fred_and_deribit_loaders(tmp_path):
     chain = fetch_deribit_option_chain("BTC", cache_dir=tmp_path, allow_network=False)
     assert len(chain) == 1
     assert chain[0]["mark_iv"] == 62.5
+
+
+def test_american_put_2d_spread_and_qho_smile():
+    am = sna.py_option_american_put_uvm(100.0, 100.0, 0.05, 0.5, 0.15, 0.30, 201, 100, 200.0)
+    assert am["intrinsic_value"] <= am["bid_price"] <= am["constant_vol_price"] <= am["ask_price"]
+    # American put must strictly exceed European put value at S0=K=100, r=0.05
+    euro_put_mid = bs_call(100.0, 100.0, 0.05, 0.225, 0.5) - 100.0 + 100.0 * np.exp(-0.05 * 0.5)
+    assert am["constant_vol_price"] > euro_put_mid
+
+    sp2d = sna.py_option_uvm_2d_spread(100.0, 100.0, 0.0, 0.04, 0.25, 0.20, 0.25, -0.5, 0.5, 31, 200.0)
+    assert sp2d["bid_price"] <= sp2d["mid_corr_price"] <= sp2d["ask_price"]
+    assert sp2d["bid_price"] > 0.0
+
+    smile = sna.py_option_qho_implied_smile(100.0, 0.04, 0.25, 0.85, 4.0, [85.0, 100.0, 115.0])
+    assert len(smile["implied_vols"]) == 3
+    assert smile["implied_vols"][0] > smile["implied_vols"][1]
+    assert smile["implied_vols"][2] > smile["implied_vols"][1]
