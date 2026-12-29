@@ -5708,6 +5708,32 @@ fn py_option_ahn2018_qho_mixture<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_option_benchmark_vs_bs<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let r = nash_equilibrium::benchmark_against_black_scholes();
+    let d = PyDict::new(py);
+    d.set_item("bs_butterfly_sig_min", r.bs_butterfly_sig_min)?;
+    d.set_item("bs_butterfly_sig_mid", r.bs_butterfly_sig_mid)?;
+    d.set_item("bs_butterfly_sig_max", r.bs_butterfly_sig_max)?;
+    d.set_item("uvm_butterfly_bid", r.uvm_butterfly_bid)?;
+    d.set_item("uvm_butterfly_ask", r.uvm_butterfly_ask)?;
+    d.set_item("uvm_butterfly_ms", r.uvm_butterfly_ms)?;
+    d.set_item("bs_parabolic_wing_l2", r.bs_parabolic_wing_l2)?;
+    d.set_item("ls_hyperbolic_wing_l2", r.ls_hyperbolic_wing_l2)?;
+    d.set_item("ls_bateman_spectral_wing_l2", r.ls_bateman_spectral_wing_l2)?;
+    d.set_item("ls_parabolic_ms", r.ls_parabolic_ms)?;
+    d.set_item("ls_bateman_spectral_ms", r.ls_bateman_spectral_ms)?;
+    d.set_item("bs_call_sigma20", r.bs_call_sigma20)?;
+    d.set_item("bs_call_frey_stremme_sigma25", r.bs_call_frey_stremme_sigma25)?;
+    d.set_item("burgers_linear_max_grad", r.burgers_linear_max_grad)?;
+    d.set_item("burgers_nonlinear_max_grad", r.burgers_nonlinear_max_grad)?;
+    d.set_item("bs_gaussian_kurtosis", r.bs_gaussian_kurtosis)?;
+    d.set_item("ahn_qho_mixed_kurtosis", r.ahn_qho_mixed_kurtosis)?;
+    d.set_item("yoshida4_qho_gpe_ms", r.yoshida4_qho_gpe_ms)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -6522,6 +6548,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_option_frey_stremme_check, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_lu_raz_mpemba, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_ahn2018_qho_mixture, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_benchmark_vs_bs, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

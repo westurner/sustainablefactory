@@ -226,3 +226,23 @@ def test_literature_criteria_sympy_and_pyo3():
     ahn_mix = sna.py_option_ahn2018_qho_mixture(1.0, 1.0, 1.0, 0.4, 2001, 10.0)
     assert abs(ahn_mix["second_moment"] - (1.5 - 0.4)) < 1e-5
     assert abs(ahn_mix["l2_norm"] - 1.0) < 1e-5
+
+
+def test_benchmark_against_normal_black_scholes():
+    bm = sna.py_option_benchmark_vs_bs()
+
+    # Cross-check SymPy exact BS butterfly & call against Rust bs_call_exact
+    bs_min_sym = bs_call(100.0, 90.0, 0.10, 0.15, 0.25) - 2.0 * bs_call(100.0, 100.0, 0.10, 0.15, 0.25) + bs_call(100.0, 110.0, 0.10, 0.15, 0.25)
+    bs_max_sym = bs_call(100.0, 90.0, 0.10, 0.25, 0.25) - 2.0 * bs_call(100.0, 100.0, 0.10, 0.25, 0.25) + bs_call(100.0, 110.0, 0.10, 0.25, 0.25)
+    assert abs(bm["bs_butterfly_sig_min"] - bs_min_sym) < 1e-4
+    assert abs(bm["bs_butterfly_sig_max"] - bs_max_sym) < 1e-4
+    assert abs(bm["bs_call_sigma20"] - bs_call(100.0, 100.0, 0.0, 0.20, 1.0)) < 1e-4
+    assert abs(bm["bs_call_frey_stremme_sigma25"] - bs_call(100.0, 100.0, 0.0, 0.25, 1.0)) < 1e-4
+
+    # Quantitative superiority / separation checks
+    assert bm["uvm_butterfly_bid"] < bm["bs_butterfly_sig_max"] < bm["bs_butterfly_sig_mid"] < bm["bs_butterfly_sig_min"] < bm["uvm_butterfly_ask"]
+    assert bm["bs_parabolic_wing_l2"] / bm["ls_hyperbolic_wing_l2"] > 10.0
+    assert bm["bs_parabolic_wing_l2"] / bm["ls_bateman_spectral_wing_l2"] > 8.0
+    assert bm["burgers_nonlinear_max_grad"] / bm["burgers_linear_max_grad"] > 4.0
+    assert abs(bm["bs_gaussian_kurtosis"]) < 1e-10
+    assert abs(bm["ahn_qho_mixed_kurtosis"]) > 0.5

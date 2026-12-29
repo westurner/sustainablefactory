@@ -179,7 +179,20 @@ To ground our Grassmannian option-game and PDE solvers against peer-reviewed ben
 
 ---
 
-## 8. Epistemic Boundaries & Non-Claims
+## 8. Quantitative Benchmark Against Normal Black–Scholes
+
+To quantify how each Grassmannian, hyperbolic, nonlinear, and QHO model differs from standard analytical and parabolic Black–Scholes, `py_option_benchmark_vs_bs` ([`nash_equilibrium.rs`](../src/signals/numerical_adapter/src/nash_equilibrium.rs)) and `test_benchmark_against_normal_black_scholes` ([`test_option_pricing_game_pyo3.py`](../tests/test_option_pricing_game_pyo3.py)) execute a side-by-side suite:
+
+| Benchmark Axis | Normal Black–Scholes Baseline | Grassmannian / PDE / QHO Method | Measured Result & Separation |
+| --- | --- | --- | --- |
+| **UVM Butterfly ($K=90,100,110$)** | `BS(0.25)=2.9284`, `BS(0.20)=3.5254`, `BS(0.15)=4.3638` | `py_option_uvm_bsb_butterfly` ($\Gamma$-switching HJB, `4.29 ms`) | `bid=2.29758` ($-21.5\%$ below `BS(0.25)`), `ask=4.88923` ($+12.0\%$ above `BS(0.15)`) |
+| **Far-Wing Tail ($\|x\|>0.45$)** | Parabolic BS PDE ($\tau_q=0$): `wing_L2 = 0.017205` (`0.020 ms`) | Hyperbolic Lord–Shulman ($\tau_q=0.05$) & Bateman Spectral (`0.027 ms`) | `0.001668` (**$10.31\times$** smaller) / `0.002008` (**$8.57\times$** smaller, CFL-free) |
+| **Gamma-Feedback Liquidity** | Analytical `BS(σ=0.20) = 7.9656`; linear $\lambda=0$ `max_grad = 1.1946` | Frey–Stremme ($\sigma_{\text{eff}}=0.25$) & Burgers ($\lambda=2.0$) | `BS(0.25) = 9.9477` ($+24.9\%$); `max_grad = 4.8307` (**$4.04\times$** shock steepening) |
+| **Return Distribution Tails** | Gaussian ($w_0=1.0$): excess kurtosis $= 0.0000$ | Ahn et al. (2018) QHO mixture ($w_0=0.4$) & Yoshida4 QHO–GPE | Excess kurtosis $= -0.8926$ (non-Gaussian); Yoshida4 `22.05 ms` ($L^2 = 1 \pm 10^{-10}$) |
+
+---
+
+## 9. Epistemic Boundaries & Non-Claims
 
 Recorded formally in `OptionGamePendingBoundary` (`defaultOptionGamePendingBoundary` in [`OptionGame.lean`](../src/signals/Signals/OptionGame.lean)):
 

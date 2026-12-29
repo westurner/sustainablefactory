@@ -2723,6 +2723,112 @@ pub fn ahn2018_qho_return_mixture(
     }
 }
 
+/// Standard normal CDF approximation (Abramowitz & Stegun 7.1.26, max error < 1.5e-7).
+fn norm_cdf(x: f64) -> f64 {
+    let sign = if x < 0.0 { -1.0 } else { 1.0 };
+    let z = x.abs() / std::f64::consts::SQRT_2;
+    let t = 1.0 / (1.0 + 0.3275911 * z);
+    let y = 1.0
+        - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t
+            + 0.254829592)
+            * t
+            * (-z * z).exp();
+    0.5 * (1.0 + sign * y)
+}
+
+/// Exact analytical Black–Scholes European call price.
+pub fn bs_call_exact(s0: f64, k: f64, r: f64, sigma: f64, t: f64) -> f64 {
+    let sqrt_t = t.sqrt();
+    let d1 = ((s0 / k).ln() + (r + 0.5 * sigma * sigma) * t) / (sigma * sqrt_t);
+    let d2 = d1 - sigma * sqrt_t;
+    s0 * norm_cdf(d1) - k * (-r * t).exp() * norm_cdf(d2)
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct BlackScholesBenchmarkResult {
+    pub bs_butterfly_sig_min: f64,
+    pub bs_butterfly_sig_mid: f64,
+    pub bs_butterfly_sig_max: f64,
+    pub uvm_butterfly_bid: f64,
+    pub uvm_butterfly_ask: f64,
+    pub uvm_butterfly_ms: f64,
+    pub bs_parabolic_wing_l2: f64,
+    pub ls_hyperbolic_wing_l2: f64,
+    pub ls_bateman_spectral_wing_l2: f64,
+    pub ls_parabolic_ms: f64,
+    pub ls_bateman_spectral_ms: f64,
+    pub bs_call_sigma20: f64,
+    pub bs_call_frey_stremme_sigma25: f64,
+    pub burgers_linear_max_grad: f64,
+    pub burgers_nonlinear_max_grad: f64,
+    pub bs_gaussian_kurtosis: f64,
+    pub ahn_qho_mixed_kurtosis: f64,
+    pub yoshida4_qho_gpe_ms: f64,
+}
+
+/// Comprehensive benchmark comparing all Grassmannian / PDE / QHO methods against normal Black–Scholes.
+pub fn benchmark_against_black_scholes() -> BlackScholesBenchmarkResult {
+    use std::time::Instant;
+
+    // 1. Analytical BS butterfly vs UVM BSB HJB butterfly (S0=100, K=90,100,110, r=0.10, T=0.25)
+    let bs_b = |sig: f64| -> f64 {
+        bs_call_exact(100.0, 90.0, 0.10, sig, 0.25)
+            - 2.0 * bs_call_exact(100.0, 100.0, 0.10, sig, 0.25)
+            + bs_call_exact(100.0, 110.0, 0.10, sig, 0.25)
+    };
+    let bs_butterfly_sig_min = bs_b(0.15);
+    let bs_butterfly_sig_mid = bs_b(0.20);
+    let bs_butterfly_sig_max = bs_b(0.25);
+
+    let t0 = Instant::now();
+    let uvm = solve_uvm_bsb_butterfly(100.0, 90.0, 100.0, 110.0, 0.10, 0.25, 0.15, 0.25, 241, 200.0);
+    let uvm_butterfly_ms = t0.elapsed().as_secs_f64() * 1e3;
+
+    // 2. Parabolic BS PDE (tau_q=0) vs Hyperbolic Lord-Shulman vs Conformal-Bateman Spectral
+    let t1 = Instant::now();
+    let par = solve_lord_shulman_bs(0.0, 0.04, 0.25, 201, 2.0, 0.45);
+    let ls_parabolic_ms = t1.elapsed().as_secs_f64() * 1e3;
+    let ls = solve_lord_shulman_bs(0.05, 0.04, 0.25, 201, 2.0, 0.45);
+    let t2 = Instant::now();
+    let ls_spec = solve_lord_shulman_bateman_spectral(0.05, 0.04, 0.25, 256, 2.0, 0.45);
+    let ls_bateman_spectral_ms = t2.elapsed().as_secs_f64() * 1e3;
+
+    // 3. Linear BS call (sigma=0.20) vs Frey-Stremme (sigma_eff=0.25) & Burgers gamma feedback
+    let bs_call_sigma20 = bs_call_exact(100.0, 100.0, 0.0, 0.20, 1.0);
+    let fs = frey_stremme_ellipticity_check(0.20, 100.0, 0.10, 0.02);
+    let bs_call_frey_stremme_sigma25 = bs_call_exact(100.0, 100.0, 0.0, fs.sigma_eff, 1.0);
+    let b_lin = solve_burgers_gamma_feedback(0.0, 0.015, 0.4, 201, 2.0);
+    let b_nl = solve_burgers_gamma_feedback(2.0, 0.015, 0.4, 201, 2.0);
+
+    // 4. Gaussian BS return (w0=1.0) vs Ahn et al. (2018) QHO mixture (w0=0.4) & Yoshida4 QHO-GPE
+    let ahn_gauss = ahn2018_qho_return_mixture(1.0, 1.0, 1.0, 1.0, 2001, 10.0);
+    let ahn_mix = ahn2018_qho_return_mixture(1.0, 1.0, 1.0, 0.4, 2001, 10.0);
+    let t3 = Instant::now();
+    let _y4 = simulate_qho_gpe_yoshida4(2.0, 0.1, 1.0, 1.0, 4.0, 512, 2.0, 0.01);
+    let yoshida4_qho_gpe_ms = t3.elapsed().as_secs_f64() * 1e3;
+
+    BlackScholesBenchmarkResult {
+        bs_butterfly_sig_min,
+        bs_butterfly_sig_mid,
+        bs_butterfly_sig_max,
+        uvm_butterfly_bid: uvm.bid_price,
+        uvm_butterfly_ask: uvm.ask_price,
+        uvm_butterfly_ms,
+        bs_parabolic_wing_l2: par.wing_l2,
+        ls_hyperbolic_wing_l2: ls.wing_l2,
+        ls_bateman_spectral_wing_l2: ls_spec.wing_l2,
+        ls_parabolic_ms,
+        ls_bateman_spectral_ms,
+        bs_call_sigma20,
+        bs_call_frey_stremme_sigma25,
+        burgers_linear_max_grad: b_lin.max_grad,
+        burgers_nonlinear_max_grad: b_nl.max_grad,
+        bs_gaussian_kurtosis: ahn_gauss.excess_kurtosis,
+        ahn_qho_mixed_kurtosis: ahn_mix.excess_kurtosis,
+        yoshida4_qho_gpe_ms,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2933,5 +3039,15 @@ mod tests {
         assert!((ahn.l2_norm - 1.0).abs() < 1e-6);
         assert!((ahn.second_moment - 0.5).abs() < 1e-6);
         assert!(ahn.excess_kurtosis.abs() < 1e-6);
+    }
+
+    #[test]
+    fn test_benchmark_against_black_scholes() {
+        let bm = benchmark_against_black_scholes();
+        assert!(bm.uvm_butterfly_bid < bm.bs_butterfly_sig_max);
+        assert!(bm.bs_butterfly_sig_min < bm.uvm_butterfly_ask);
+        assert!(bm.ls_hyperbolic_wing_l2 < bm.bs_parabolic_wing_l2);
+        assert!(bm.bs_call_frey_stremme_sigma25 > bm.bs_call_sigma20);
+        assert!(bm.burgers_nonlinear_max_grad > bm.burgers_linear_max_grad);
     }
 }
