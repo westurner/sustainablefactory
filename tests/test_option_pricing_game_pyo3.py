@@ -148,6 +148,10 @@ def test_audit_helper():
     assert abs(a["rust_spread_value"] - 46.0 / 11.0) < 1e-12
     assert a["full_enum_count"] == 1
     assert a["ico_interior_gr_pos"] is False
+    assert abs(a["yoshida4_l2_norm"] - 1.0) < 1e-10
+    assert a["gddf_respects_ceiling"] is True
+    assert a["osid_tau_q_rel_err"] < 0.05
+    assert abs(a["uvm_butterfly_bid"] - 2.29769) < 0.05
 
 
 def test_cole_hopf_burgers_python_vs_rust():

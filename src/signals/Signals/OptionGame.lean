@@ -368,6 +368,9 @@ theorem plucker_regularized_qho_core_pos (w_norm_sq det_w_norm_sq : ℝ)
     naive 1-channel scalar Bohmian QHO states (`naiveScalarBohmNodalCushion`) blow up as `ρ₀ → 0⁺`
     at excited-state nodes, whereas Kähler-regularized Dual-Schubert QHO (`kahlerRegularizedBohmCushion`)
     remains bounded in `[0, im_sq]` everywhere. -/
+@[blueprint "thm:optgame-qgc-c04-bohmian-nodal-isolation"
+  (title := "QGC-C04 Bohmian nodal-singularity isolation for market QHO")
+  (statement := /-- Unregularized scalar Bohmian QHO states blow up as $\rho_0 \to 0^+$, whereas `kahlerRegularizedBohmCushion` remains bounded in $[0, \mathcal{N}_{\mathrm{im}}]$. -/)]
 theorem option_qho_bohmian_nodal_blowup_vs_kahler_cushion
     (im_sq m_ceil w_hs_sq det_w : ℝ)
     (him : 0 < im_sq) (hm : 0 < m_ceil) (hw : 0 ≤ w_hs_sq) :
@@ -751,6 +754,9 @@ theorem qho_ground_energy_and_ocb_separation (hbar omega : ℝ) (hħ : 0 < hbar)
 noncomputable def ahnQhoEigenEnergy (hbar omega : ℝ) (n : ℕ) : ℝ :=
   hbar * omega * ((n : ℝ) + 1 / 2)
 
+@[blueprint "thm:optgame-ahn2018-qho-eigenenergy-mixture"
+  (title := "Ahn et al. (2018) QHO eigenenergy ladder and n=0,1 mixture second moment")
+  (statement := /-- The QHO eigenenergies satisfy $0 < E_n < E_{n+1}$, and the $n \in \{0,1\}$ mixture second moment equals $(3/2 - w_0)/\alpha^2$. -/)]
 theorem ahn2018_qho_eigenenergy_and_mixture (hbar omega alpha w0 : ℝ)
     (hħ : 0 < hbar) (hω : 0 < omega) (hα : alpha ≠ 0) (n : ℕ) :
     0 < ahnQhoEigenEnergy hbar omega n ∧
@@ -763,6 +769,24 @@ theorem ahn2018_qho_eigenenergy_and_mixture (hbar omega alpha w0 : ℝ)
     nlinarith
   · field_simp
     ring
+
+/-- **One-Shot `G-SHP-OSID` Weak-Form Identifiability Theorem**:
+    For any non-singular `2 × 2` weak-form Petrov–Galerkin system
+    `m₀₀ τ_q + m₀₁ D = r₀`, `m₁₀ τ_q + m₁₁ D = r₁` with `det = m₀₀ m₁₁ - m₀₁ m₁₀ ≠ 0`,
+    Cramer's rule recovers `(τ_q, D)` identically in a single linear solve. -/
+@[blueprint "thm:optgame-g-shp-osid-exact-recovery"
+  (title := "G-SHP-OSID weak-form 2x2 exact parameter recovery")
+  (statement := /-- Whenever $\det M = m_{00} m_{11} - m_{01} m_{10} \neq 0$, Cramer's rule on the weak-form system $M (\tau_q, D)^T = (r_0, r_1)^T$ recovers $(\tau_q, D)$ identically in one shot. -/)]
+theorem g_shp_osid_exact_weak_form_recovery
+    (m00 m01 m10 m11 tau_q d : ℝ)
+    (hdet : m00 * m11 - m01 * m10 ≠ 0) :
+    let r0 := m00 * tau_q + m01 * d
+    let r1 := m10 * tau_q + m11 * d
+    let det := m00 * m11 - m01 * m10
+    (m11 * r0 - m01 * r1) / det = tau_q ∧
+    (-m10 * r0 + m00 * r1) / det = d := by
+  intro r0 r1 det
+  refine ⟨?_, ?_⟩ <;> { dsimp only [r0, r1, det]; rw [div_eq_iff hdet]; ring }
 
 /-! ## 6. Epistemic Boundary (`OptionGamePendingBoundary`) -/
 

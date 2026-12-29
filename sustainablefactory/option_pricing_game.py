@@ -476,7 +476,11 @@ def run_pyo3_and_python_option_game_audit() -> dict[str, Any]:
     rust_ls = sna.py_option_lord_shulman_bs(0.05, 0.04, 0.25, 201, 2.0, 0.45)
     rust_par = sna.py_option_lord_shulman_bs(0.0, 0.04, 0.25, 201, 2.0, 0.45)
     rust_qho = sna.py_option_qho_gpe_market(2.0, 0.1, 1.0, 1.0, 4.0, 512, 2.0, 0.005)
+    rust_y4 = sna.py_option_qho_gpe_yoshida4(2.0, 0.1, 1.0, 1.0, 4.0, 512, 2.0, 0.01)
     rust_ico = sna.py_option_ico_lord_shulman_nash(0.5, 0.6)
+    rust_gddf = sna.py_option_gddf_tem_pde(0.05, 0.04, 0.4, 2.0, 0.15, 201, 2.0)
+    rust_osid = sna.py_option_g_shp_osid_recovery(0.05, 0.04, 0.30, 161, 2.0)
+    rust_bm = sna.py_option_benchmark_vs_bs()
 
     return {
         "sym_spread_value": sym_spread["value"],
@@ -487,6 +491,10 @@ def run_pyo3_and_python_option_game_audit() -> dict[str, Any]:
         "qho_e_hydro": rust_qho["e_hydro"],
         "qho_e_fisher": rust_qho["e_fisher"],
         "qho_e_impact": rust_qho["e_impact"],
+        "yoshida4_l2_norm": rust_y4["l2_norm"],
         "ico_p1_minor": rust_ico["p1_minor"],
         "ico_interior_gr_pos": rust_ico["interior_gr_pos"],
+        "gddf_respects_ceiling": rust_gddf["gddf_max_flux_ratio"] < 1.0,
+        "osid_tau_q_rel_err": rust_osid["tau_q_rel_err"],
+        "uvm_butterfly_bid": rust_bm["uvm_butterfly_bid"],
     }

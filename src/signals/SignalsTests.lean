@@ -11337,6 +11337,12 @@ example (im_sq m_ceil w_hs_sq det_w : ℝ)
   let h := option_qho_bohmian_nodal_blowup_vs_kahler_cushion im_sq m_ceil w_hs_sq det_w him hm hw
   ⟨h.1, h.2.1⟩
 
+example (m00 m01 m10 m11 tau_q d : ℝ) (hdet : m00 * m11 - m01 * m10 ≠ 0) :
+    let r0 := m00 * tau_q + m01 * d
+    let r1 := m10 * tau_q + m11 * d
+    (m11 * r0 - m01 * r1) / (m00 * m11 - m01 * m10) = tau_q :=
+  (g_shp_osid_exact_weak_form_recovery m00 m01 m10 m11 tau_q d hdet).1
+
 end OptionGameTests
 
 end SignalsTests
