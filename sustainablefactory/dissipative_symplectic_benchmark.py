@@ -4,7 +4,7 @@ for Unconditionally Stable Symplectic, Least-Squares MacKay, Conformal-Bateman Y
 `G-DDF-TEM`, Turner `17a`/`17b`, and `G-SHP-OSID` Dissipative Systems.
 
 Run from the repository root to execute live Rust/PyO3 (`-O3` release), SymPy, and
-45-digit `mpmath` benchmarks and print or update Tables 1–6 in the companion paper:
+45-digit `mpmath` benchmarks and print or update Tables 1–6 in the companion paper::
 
     python3 -m sustainablefactory.dissipative_symplectic_benchmark --markdown
     python3 -m sustainablefactory.dissipative_symplectic_benchmark --update-paper
@@ -15,8 +15,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 import mpmath as mp
 import signals_numerical_adapter as sna

@@ -5,8 +5,9 @@ Semi-Dirac Quantum Tautochrone Focal-Waist Taper & C8 Star-Via Coupler.
 
 Integrates Stage 3 (3_SEMI_DIRAC_RING_CORE_CO2_CNOT, 170 um) and Stage 4
 (4_C8_STAR_VIA_LUT_CORDIC_QRAM, 140 um) from:
-  - grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper.md
-  - grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md
+
+- grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper.md
+- grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md
 """
 
 import math
@@ -52,9 +53,10 @@ def tautochrone_half_width_um(y_um: float, spec: TautochroneWaistSpec) -> float:
 def build_waveguide_polygons(spec: TautochroneWaistSpec) -> list[tuple[int, str, list[tuple[float, float]]]]:
     """
     Returns (gds_layer, tag, closed_polygon_points_um) across:
-      Layer 1: Etch-free 532 nm LCS Semi-Dirac Ring-Core Tautochrone Taper (upper & lower rails)
-      Layer 2: Ballistic Semi-Dirac Klein Gate & Z6/OAM Phase-Trim Electrodes
-      Layer 3: C8 Star-Shaped Quantum Ancilla Via & N-LIG Disulfide Bus Pads
+
+    - Layer 1: Etch-free 532 nm LCS Semi-Dirac Ring-Core Tautochrone Taper (upper & lower rails)
+    - Layer 2: Ballistic Semi-Dirac Klein Gate & Z6/OAM Phase-Trim Electrodes
+    - Layer 3: C8 Star-Shaped Quantum Ancilla Via & N-LIG Disulfide Bus Pads
     """
     polys: list[tuple[int, str, list[tuple[float, float]]]] = []
 

@@ -1,5 +1,6 @@
 r"""
 Symbolic (SymPy) verification suite for `Signals.WakefieldReactor`:
+
 - Tajima–Dawson (1979) wave-breaking field, Lu (2007) blowout radius, Esarey (2009) dephasing,
 - Exact relativistic Boris pure-magnetic-field kinetic energy conservation (`v . (v x B) = 0`),
 - Fast 3D Plücker coordinate Klein quadric (`d . m = 0`), side-operator symmetry & self-null,

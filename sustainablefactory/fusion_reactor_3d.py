@@ -1,12 +1,15 @@
-"""SymPy symbolic verification for the 3D Fusion Reactor Simulator (`FusionReactorSim3D`).
+"""SymPy symbolic verification for the 3D Fusion Reactor Simulator (``FusionReactorSim3D``).
 
 Verifies:
-1. 3D Hill's Vortex FRC equilibrium exact divergence-free condition (div B = 0),
-   midplane field reversal B_z(R_s, 0) = -B_z(0, 0), and O-point null at r = R_s / sqrt(2) (`FCR-11`).
-2. 3D axisymmetric Magnetic Mirror exact divergence-free condition (div B = 0) and
-   adiabatic-invariant loss-cone critical pitch angle sin^2(theta_c) = 1 / R_m.
-3. Cylindrical first-wall neutron wall loading Gamma_n = f_n P_fus / (2 pi R_w L_w)
-   and engineering break-even Q_eng = eta_grid (Q_plasma + 1) - 1 (`FCR-12`).
+
+1. 3D Hill's Vortex FRC equilibrium exact divergence-free condition ``(div B = 0)``,
+   midplane field reversal ``B_z(R_s, 0) = -B_z(0, 0)``, and O-point null at ``r = R_s / sqrt(2)``
+   (``FCR-11``).
+2. 3D axisymmetric Magnetic Mirror exact divergence-free condition ``(div B = 0)`` and
+   adiabatic-invariant loss-cone critical pitch angle ``sin^2(theta_c) = 1 / R_m``.
+3. Cylindrical first-wall neutron wall loading ``Gamma_n = f_n P_fus / (2 pi R_w L_w)``
+   and engineering break-even ``Q_eng = eta_grid (Q_plasma + 1) - 1``
+   (``FCR-12``).
 """
 
 from __future__ import annotations

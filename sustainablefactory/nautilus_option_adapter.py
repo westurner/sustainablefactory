@@ -211,7 +211,7 @@ class GrassmannianOptionHedgingStrategy(Strategy):
         gddf = sna.py_option_gddf_tem_pde(0.05, d_bar, 0.4, shock_amp, 0.10, 121, 2.0)
 
         # 4. Submit delta-rebalance order via NautilusTrader
-        desired_pos = int(round(-delta_uvm * self.config.trade_size))
+        desired_pos = round(-delta_uvm * self.config.trade_size)
         diff = desired_pos - self.target_pos
         if diff != 0:
             side = OrderSide.BUY if diff > 0 else OrderSide.SELL

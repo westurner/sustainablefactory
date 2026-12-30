@@ -1,5 +1,6 @@
 r"""
 Symbolic (SymPy) verification suite for `Signals.MagneticsAndMetals`:
+
 - Carbothermic reduction Ellingham crossover (`Delta G = Delta H - T Delta S`) and HPR stoichiometry,
 - Induction heating skin-depth frequency scaling (`delta = sqrt(rho / (pi f mu_0 mu_r))`),
 - Safe Vitrimer-Softening Alignment Window for metastable $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$
@@ -8,15 +9,16 @@ Symbolic (SymPy) verification suite for `Signals.MagneticsAndMetals`:
 - Sendust Steinmetz core-loss reduction and Radial I-1 / LIG-Boron power-electronics chain bounds.
 
 Data Sources & Citations:
-    - Halbach, K. (1980), *Nucl. Instrum. Methods* 169:1–10; Steinmetz, C. P. (1892), *Trans. AIEE* 9:3;
-      Coey, J. M. D. (2010), *Magnetism and Magnetic Materials*.
-    - `data/chats/_Ball Milling Metal Under Protective Gas .md` (lines 522–1114),
-      `data/chats/Rare Earth-Free Permanent Magnet Alternatives .md` (lines 15–173),
-      `data/chats/_MetalPlantB Bauxite Reduction Temperatures  .md` (lines 7–26),
-      `data/chats/_Hydrogen Plasma for Bauxite Deoxidation .md` (lines 32–64),
-      `data/chats/_Ammonia-plasma,-membranes,-fertilizer,-nitrogenated-lignin.md` (lines 505–536),
-      `data/chats/_Lignin-Vitrimer Material Design .md` (lines 1805–1920, 5009),
-      `data/chats/_Space-Helix-Power-and-Propulsion.md` (lines 684–743, 1043–1169).
+
+- Halbach, K. (1980), *Nucl. Instrum. Methods* 169:1–10; Steinmetz, C. P. (1892), *Trans. AIEE* 9:3;
+  Coey, J. M. D. (2010), *Magnetism and Magnetic Materials*.
+- `data/chats/_Ball Milling Metal Under Protective Gas .md` (lines 522–1114)
+- `data/chats/Rare Earth-Free Permanent Magnet Alternatives .md` (lines 15–173)
+- `data/chats/_MetalPlantB Bauxite Reduction Temperatures  .md` (lines 7–26)
+- `data/chats/_Hydrogen Plasma for Bauxite Deoxidation .md` (lines 32–64)
+- `data/chats/_Ammonia-plasma,-membranes,-fertilizer,-nitrogenated-lignin.md` (lines 505–536)
+- `data/chats/_Lignin-Vitrimer Material Design .md` (lines 1805–1920, 5009)
+- `data/chats/_Space-Helix-Power-and-Propulsion.md` (lines 684–743, 1043–1169)
 """
 
 import sympy as sp

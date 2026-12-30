@@ -3,7 +3,9 @@ SymPy, Arbitrary-Precision `mpmath`, and Rust/PyO3 Verification Toolkit for
 `Signals.SatoGrassmannian` and `Signals.SatoGrassmannian.RiemannSpectralBridge`.
 
 Cross-verifies all 21 Lean 4 modules in `Signals.SatoGrassmannian.*` against:
+
 1. **Exact Symbolic SymPy Proofs** (`verify_symbolic_sato_pde_identities`):
+
    - Klein quadric big-cell frame reconstruction (including proof of the chat Block-005 sign fix).
    - Hirota bilinear KP-II identity on `Gr_C(2,4)` `schurTau` modulo the Klein quadric.
    - Baker–Akhiezer `B₂`/`B₃` Lax equations on the KdV 1-soliton (including proof of the chat
@@ -11,7 +13,9 @@ Cross-verifies all 21 Lean 4 modules in `Signals.SatoGrassmannian.*` against:
    - AKNS focusing NLS bright soliton & defocusing GPE dark soliton PDEs.
    - Segal–Wilson `Gr(2,4)` Fredholm determinant `det(I_2 + g(t)_{+-} T_U g(t)_{++}^{-1}) = tau_U / p23`.
    - `RiemannSpectralBridge` identities (Li/Cayley, dBN quadratic backward heat, Jensen–Pólya Turán).
+
 2. **High-Precision `mpmath` vs. Rust/PyO3 Cross-Verification**:
+
    - `PlabicGr24Solver` overflow-proof log-sum-exp KP-II jets & KdV 2-soliton `y`-invariance.
    - Order-1/2/3 Carleman–Weierstrass Euler products (`det₁`, `det₂`, `det₃`) & `det₂` anomaly,
      including critical-line `det₃(1/2 + i γ₁)` at the first Riemann zero.
