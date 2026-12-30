@@ -1349,3 +1349,44 @@ terms:
       - Pareto Optimality
       - Price of Anarchy
     wikipedia: https://en.wikipedia.org/wiki/Quantum_game_theory
+
+  Yao's Principle:
+    definition: |
+      The game-theoretic minimax principle (Yao 1977) stating that the expected
+      cost of a randomized algorithm on its worst-case input is at least the
+      minimum expected cost of any deterministic algorithm against any chosen
+      input distribution, with equality at the LP minimax saddle point.
+    related:
+      - Linear Programming Duality
+      - Quantum Minimax
+    wikipedia: https://en.wikipedia.org/wiki/Yao%27s_principle
+
+  Linear Programming Duality:
+    definition: |
+      The correspondence between a primal linear program and its dual linear
+      program: every feasible primal-dual pair satisfies weak duality
+      ($u \le v$), and bounded feasible LPs satisfy strong duality ($u = v$)
+      with zero duality gap.
+    related:
+      - Yao's Principle
+      - Quantum Minimax
+    wikipedia: https://en.wikipedia.org/wiki/Dual_linear_program
+
+  Quantum Minimax:
+    definition: |
+      Sion/von Neumann minimax duality over convex sets of density matrices
+      $\rho$ and POVM/Hermitian observables $M$ ($\max_\rho \min_M \operatorname{Tr}(\rho M) = \min_M \max_\rho \operatorname{Tr}(\rho M)$),
+      specialized to Plücker coordinates on Grassmannian state manifolds.
+    related:
+      - Helstrom Bound
+      - Yao's Principle
+    wikipedia: https://en.wikipedia.org/wiki/Minimax_theorem
+
+  Helstrom Bound:
+    definition: |
+      The fundamental quantum-minimax lower bound on the error probability of
+      discriminating two pure states with overlap $\cos\theta$ under equal
+      priors: $P_{\mathrm{err}}^* = \frac{1}{2}(1 - |\sin\theta|) \le \frac{1}{2}$.
+    related:
+      - Quantum Minimax
+    wikipedia: https://en.wikipedia.org/wiki/Helstrom_bound

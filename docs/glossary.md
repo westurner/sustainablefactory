@@ -604,6 +604,15 @@ GrC(2,4)
 
    See Section 2 (Master Taxonomy Table of Lower Grassmannians) in `docs/grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper.md`.
 
+Helstrom Bound
+   The fundamental quantum-minimax lower bound on the error probability of
+   discriminating two pure states with overlap $\cos\theta$ under equal
+   priors: $P_{\mathrm{err}}^* = \frac{1}{2}(1 - |\sin\theta|) \le \frac{1}{2}$.
+
+   - **See also:**
+     - {term}`Quantum Minimax`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Helstrom_bound>
+
 iGPE
    Four distinct formulations unified in `Signals`: (1) Interactive GPE (`InteractiveGPEPoint`), (2) Inhomogeneous GPE (`InhomogeneousGPEPoint`), (3) Inverse GPE (`InverseGPEPoint`, `pluckerInversePotentialReconstruction`), and (4) Coupled Dual-Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$ iGPE (`CoupledDualGrassmannianState`).
 
@@ -649,6 +658,17 @@ LIG
    - **Also known as:**
      - *Laser\-Induced Graphene*
    - **wikipedia:** <https://en.wikipedia.org/wiki/Graphene_production_techniques#Laser-Induced_Graphene_(LIG)>
+
+Linear Programming Duality
+   The correspondence between a primal linear program and its dual linear
+   program: every feasible primal-dual pair satisfies weak duality
+   ($u \le v$), and bounded feasible LPs satisfy strong duality ($u = v$)
+   with zero duality gap.
+
+   - **See also:**
+     - {term}`Yao's Principle`
+     - {term}`Quantum Minimax`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Dual_linear_program>
 
 Linked Data
    - https://5stardata.info/
@@ -880,6 +900,16 @@ Quantum mechanics
      - <https://en.wikipedia.org/wiki/Quantum_mechanics>
      - <https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics>
 
+Quantum Minimax
+   Sion/von Neumann minimax duality over convex sets of density matrices
+   $\rho$ and POVM/Hermitian observables $M$ ($\max_\rho \min_M \operatorname{Tr}(\rho M) = \min_M \max_\rho \operatorname{Tr}(\rho M)$),
+   specialized to Plücker coordinates on Grassmannian state manifolds.
+
+   - **See also:**
+     - {term}`Helstrom Bound`
+     - {term}`Yao's Principle`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Minimax_theorem>
+
 Qudit
    - {cite:p}`deutsch1985churchturing`
 
@@ -1036,5 +1066,16 @@ Turner Models
    They are further compared in, for example:
    - `docs/grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.md` (Section 3, `#sec-em-master-table`)
    - `docs/grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md` (Section 2, `#sec-qt-master-comparison-table`)
+
+Yao's Principle
+   The game-theoretic minimax principle (Yao 1977) stating that the expected
+   cost of a randomized algorithm on its worst-case input is at least the
+   minimum expected cost of any deterministic algorithm against any chosen
+   input distribution, with equality at the LP minimax saddle point.
+
+   - **See also:**
+     - {term}`Linear Programming Duality`
+     - {term}`Quantum Minimax`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Yao%27s_principle>
 
 ````

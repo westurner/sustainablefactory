@@ -11375,4 +11375,29 @@ example :
 
 end ParetoOptimalityTests
 
+namespace QuantumMinimaxTests
+
+open Signals.QuantumMinimax
+
+example (g : ZeroSumMatrix2x2) (p1 p2 q1 q2 u v : ℝ)
+    (hp1 : 0 ≤ p1) (hp2 : 0 ≤ p2) (hp_sum : p1 + p2 = 1)
+    (hq1 : 0 ≤ q1) (hq2 : 0 ≤ q2) (hq_sum : q1 + q2 = 1)
+    (hp0 : p1 * g.a + p2 * g.c ≤ v) (hp1b : p1 * g.b + p2 * g.d ≤ v)
+    (hd0 : u ≤ g.a * q1 + g.b * q2) (hd1 : u ≤ g.c * q1 + g.d * q2) :
+    u ≤ v :=
+  let h := lp_weak_duality g p1 p2 q1 q2 u v hp1 hp2 hp_sum hq1 hq2 hq_sum hp0 hp1b hd0 hd1
+  le_trans h.1 h.2
+
+example (theta : ℝ) :
+    (let g : ZeroSumMatrix2x2 := ⟨1, 3, 2, 1⟩; g.nashValue = 5 / 3) ∧
+    0 ≤ helstromMinimaxError theta ∧
+    helstromMinimaxError theta ≤ 1 / 2 ∧
+    defaultQuantumMinimaxPendingBoundary.claimsGeneralSdpPolyTimeSeparation = false :=
+  ⟨yao_asymmetric_witness_check.2.2.2.2.2,
+   (helstromMinimaxError_bounds theta).1,
+   (helstromMinimaxError_bounds theta).2,
+   defaultQuantumMinimaxPendingBoundary_conservative.1⟩
+
+end QuantumMinimaxTests
+
 end SignalsTests

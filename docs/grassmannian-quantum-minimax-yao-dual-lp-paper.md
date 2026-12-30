@@ -1,0 +1,76 @@
+---
+title: "Grassmannian Quantum Minimax, Yao's Principle, and Primal–Dual Linear Programs in Lean 4, Rust/PyO3, and Python/SymPy"
+description: "Formal verification in Lean 4, Tableau Simplex LP & Yao auditing in Rust/PyO3, and SymPy symbolic proofs for primal-dual LP weak/strong duality via Plücker minors, Yao's 1977 minimax principle, Grassmannian density-matrix trace duality, and the Helstrom discrimination bound."
+---
+
+(grassmannian-quantum-minimax-yao-dual-lp-paper)=
+# Grassmannian Quantum Minimax, Yao's Principle, and Primal–Dual Linear Programs in Lean 4, Rust/`PyO3`, and Python/`SymPy`
+
+**Authors:** Wesley Turner, with AI-assisted formalization and numerical auditing  
+**Date:** December 30, 2026  
+**Formal & Executable Artifacts:**
+- **Lean 4:** [`src/signals/Signals/QuantumMinimax.lean`](../src/signals/Signals/QuantumMinimax.lean), [`src/signals/Signals/OptionGame.lean`](../src/signals/Signals/OptionGame.lean), [`src/signals/SignalsTests.lean`](../src/signals/SignalsTests.lean)
+- **Rust/`PyO3`:** [`src/signals/numerical_adapter/src/quantum_minimax.rs`](../src/signals/numerical_adapter/src/quantum_minimax.rs), [`src/signals/numerical_adapter/src/lib.rs`](../src/signals/numerical_adapter/src/lib.rs)
+- **Python/`SymPy`:** [`sustainablefactory/quantum_minimax.py`](../sustainablefactory/quantum_minimax.py), [`tests/test_quantum_minimax_pyo3.py`](../tests/test_quantum_minimax_pyo3.py)
+- **Glossary:** [`docs/glossary.yaml`](glossary.yaml)
+- **Companion Papers:**
+  - [Grassmannian Nash Equilibria, Zampetakis (`2612.06298v1`) Algebraic Verification, and Certified Hybrid Solvers](grassmannian-nash-equilibrium-plucker-qfim-paper.md)
+  - [Pareto Optimality Frontiers, Nash–Pareto Gaps, Nash Bargaining, Quantum Pareto Escape, and Cross-Language Module Architecture](grassmannian-pareto-frontier-nash-bargaining-paper.md)
+
+---
+
+## Abstract
+
+We formalize and cross-verify **primal–dual Linear Programming (LP) duality**, **{term}`Yao's Principle` (1977)**, and **Grassmannian {term}`Quantum Minimax`** across **Lean 4** (zero `sorry`), **Rust/`PyO3`** (Tableau Simplex with Bland's rule), and **Python/`SymPy`**. First, we prove {term}`Linear Programming Duality` in Lean 4 for any $2 \times 2$ zero-sum matrix: weak duality (`lp_weak_duality`: $u \le p^T C q \le v$) holds for all simplex-feasible pairs, while inside an interior Plücker positroid cell ($D = a - b - c + d \neq 0$), the primal and dual Plücker kernel minors close the duality gap identically (`lp_strong_duality_from_plucker`: $u^* = v^* = \det(C)/D$). Second, we formalize Yao's Principle (`yao_weak_inequality`: $\min_i (Cq)_i \le p^T C q \le \max_j (p^T C)_j$) and certify the asymmetric $2 \times 2$ witness $C = \begin{pmatrix} 1 & 3 \\ 2 & 1 \end{pmatrix}$ at $p^* = (1/3, 2/3)$, $q^* = (2/3, 1/3)$, $v^* = 5/3$ (`yao_asymmetric_witness_check`). Third, we prove trace-form Grassmannian quantum minimax duality (`quantum_minimax_trace_saddle`) on 2-level density matrices $\rho(w) = \operatorname{diag}(w, 1-w)$ and the {term}`Helstrom Bound` $P_{\mathrm{err}}^*(\theta) = \frac{1}{2}(1 - |\sin\theta|) \le \frac{1}{2}$ (`helstromMinimaxError_bounds`). Throughout, `QuantumMinimaxPendingBoundary` isolates finite LP/Yao/Helstrom algebra from general SDP polynomial-time or unconditional quantum query-complexity claims.
+
+---
+
+## Check Figures & Evidence Boundary Summary
+
+| Component | Verified Check Figure | Lean 4 Status | Rust/`PyO3` Status | Python/`SymPy` Status |
+| --- | --- | --- | --- | --- |
+| LP Weak Duality ($2\times 2$) | $u \le p^T C q \le v$ | `lp_weak_duality` | `solve_zero_sum_primal_dual_lp` | `verify_quantum_minimax_sympy_identities` |
+| LP Strong Duality (Plücker) | `duality_gap < 1e-11` (`0` exact) | `lp_strong_duality_from_plucker` | `py_zero_sum_primal_dual_lp` (2×2, 3×3) | Exact `primal_indifference`, `dual_indifference` |
+| Yao's Principle Witness | $p^*=(1/3,2/3), q^*=(2/3,1/3), v^*=5/3$ | `yao_weak_inequality`, `yao_asymmetric_witness_check` | `py_yao_principle_audit` | Exact `Rational(5, 3)` |
+| Quantum Trace Saddle | $\operatorname{Tr}(\rho(w^*) M(q)) = v^* = \operatorname{Tr}(\rho(w) M(q^*))$ | `quantum_minimax_trace_saddle` | `py_grassmannian_quantum_minimax_2x2` | Exact symbolic zero residual |
+| Helstrom Minimax Error | $\theta = \pi/6 \implies P_{\mathrm{err}}^* = 1/4 \le 1/2$ | `helstromMinimaxError_bounds` | `helstrom_error = 0.25` | Exact `Rational(1, 4)` |
+
+---
+
+## 1. Primal–Dual Linear Programming & Plücker Strong Duality
+
+For a zero-sum cost matrix $C \in \mathbb{R}^{m \times n}$, the row minimizer solves the primal LP $\min_{p \in \Delta, v} v$ s.t. $p^T C \le v\mathbf{1}$, while the column maximizer solves the dual LP $\max_{q \in \Delta, u} u$ s.t. $C q \ge u\mathbf{1}$.
+
+- **Lean 4 (`lp_weak_duality`, `lp_strong_duality_from_plucker`):** Proves $u \le p^T C q \le v$ universally, and shows that inside a $2\times 2$ Plücker cell ($D \neq 0$) the signed minors $p^* = ((d-c)/D, (a-b)/D)$ and $q^* = ((d-b)/D, (a-c)/D)$ achieve exact equality $u^* = v^* = (ad - bc)/D$.
+- **Rust/`PyO3` (`solve_zero_sum_primal_dual_lp`):** Shifts $C \mapsto \hat{C} > 0$, solves the canonical LP $\max \sum \hat{y}_j$ s.t. $\hat{C}\hat{y} \le \mathbf{1}_m, \hat{y} \ge 0$ via Tableau Simplex with Bland's anti-cycling rule, and extracts both primal $(p, v_{\mathrm{primal}})$ and dual shadow-price $(q, u_{\mathrm{dual}})$ strategies with `duality_gap < 1e-11` across `yao_2x2`, `matching_pennies`, `rps_3x3`, and `call_spread_2x2`.
+
+---
+
+## 2. Yao's Principle (1977) for Randomized Complexity Lower Bounds
+
+Interpreting rows $i$ as deterministic algorithms and columns $j$ as problem inputs, `yao_weak_inequality` proves:
+
+$$
+\min_{i} (C q)_i \le p^T C q \le \max_{j} (p^T C)_j.
+$$
+
+Thus, exhibiting *any* hard input distribution $q$ immediately yields a lower bound on the worst-case expected cost of *every* randomized algorithm $p$. For the asymmetric $2 \times 2$ witness $C = \begin{pmatrix} 1 & 3 \\ 2 & 1 \end{pmatrix}$, `yao_asymmetric_witness_check` and `py_yao_principle_audit` certify $v^* = 5/3$.
+
+---
+
+## 3. Grassmannian Quantum Minimax & the Helstrom Bound
+
+In [`QuantumMinimax.lean`](../src/signals/Signals/QuantumMinimax.lean), `quantum_minimax_trace_saddle` proves that for a 2-level density matrix $\rho(w) = \operatorname{diag}(w, 1-w)$ and observable $M(q)$, the Plücker saddle $(w^*, q^*)$ satisfies $\operatorname{Tr}(\rho(w^*) M(q)) = v^* = \operatorname{Tr}(\rho(w) M(q^*))$ identically for all $w, q$. For discriminating two pure states with overlap $\cos\theta$ under equal priors, `helstromMinimaxError_bounds` proves $0 \le \frac{1}{2}(1 - |\sin\theta|) \le \frac{1}{2}$ (reaching $1/4$ at $\theta = \pi/6$ and $0$ at $\theta = \pi/2$).
+
+---
+
+### Scholarly References
+
+(ref-vonneumann1928)=
+- von Neumann, J. (1928). *Zur Theorie der Gesellschaftsspiele*. *Math. Ann.* **100**, 295–320.
+
+(ref-yao1977)=
+- Yao, A. C.-C. (1977). *Probabilistic computations: Toward a unified measure of complexity*. *Proc. 18th IEEE FOCS*, 222–227.
+
+(ref-helstrom1969)=
+- Helstrom, C. W. (1969). *Quantum detection and estimation theory*. *J. Stat. Phys.* **1**, 231–252.

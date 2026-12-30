@@ -52,6 +52,7 @@ public import Signals.QISM
 public import Signals.Quadrature
 public import Signals.QuantumCausalInference
 public import Signals.QuantumCooling
+public import Signals.QuantumMinimax
 public import Signals.QuantumGravity.ContinuumDiracClosure
 public import Signals.QuantumGravity.ContinuumOSReflection
 public import Signals.QuantumGravity.EuclideanMeasureConstruction

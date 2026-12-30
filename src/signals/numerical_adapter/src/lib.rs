@@ -40,6 +40,7 @@ pub mod photoelectric;
 pub mod polariton_spp;
 pub mod quantum_causal_inference;
 pub mod quantum_gravity;
+pub mod quantum_minimax;
 pub mod quantum_trajectories;
 pub mod riemann_spectral;
 pub mod soliton_bus_arch;
@@ -6070,6 +6071,69 @@ fn py_ewl_quantum_pd_pareto<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_zero_sum_primal_dual_lp<'py>(
+    py: Python<'py>,
+    c_mat: Vec<f64>,
+    m: usize,
+    n: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::solve_zero_sum_primal_dual_lp(&c_mat, m, n)
+        .ok_or_else(|| PyValueError::new_err("Zero-sum LP failed to converge"))?;
+    let d = PyDict::new(py);
+    d.set_item("p", res.p)?;
+    d.set_item("q", res.q)?;
+    d.set_item("primal_val", res.primal_val)?;
+    d.set_item("dual_val", res.dual_val)?;
+    d.set_item("duality_gap", res.duality_gap)?;
+    d.set_item("pivots", res.pivots)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_yao_principle_audit<'py>(
+    py: Python<'py>,
+    c_mat: Vec<f64>,
+    m: usize,
+    n: usize,
+    p_rand: Vec<f64>,
+    q_dist: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::yao_principle_audit(&c_mat, m, n, &p_rand, &q_dist)
+        .ok_or_else(|| PyValueError::new_err("Yao principle audit failed"))?;
+    let d = PyDict::new(py);
+    d.set_item("best_det_against_q", res.best_det_against_q)?;
+    d.set_item("bilinear_expected", res.bilinear_expected)?;
+    d.set_item("worst_input_for_p", res.worst_input_for_p)?;
+    d.set_item("minimax_v_star", res.minimax_v_star)?;
+    d.set_item("yao_inequality_holds", res.yao_inequality_holds)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, c, d, theta_helstrom=1.5707963267948966))]
+fn py_grassmannian_quantum_minimax_2x2<'py>(
+    py: Python<'py>,
+    a: f64,
+    b: f64,
+    c: f64,
+    d: f64,
+    theta_helstrom: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::grassmannian_quantum_minimax_2x2(a, b, c, d, theta_helstrom)
+        .ok_or_else(|| PyValueError::new_err("Quantum minimax LP failed"))?;
+    let dict = PyDict::new(py);
+    dict.set_item("w_star", res.w_star)?;
+    dict.set_item("q_star", res.q_star)?;
+    dict.set_item("trace_v_star", res.trace_v_star)?;
+    dict.set_item("lp_duality_gap", res.lp_duality_gap)?;
+    dict.set_item("helstrom_error", res.helstrom_error)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -6899,6 +6963,9 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_pareto_frontier_2d, m)?)?;
     m.add_function(wrap_pyfunction!(py_bimatrix_nash_pareto_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_ewl_quantum_pd_pareto, m)?)?;
+    m.add_function(wrap_pyfunction!(py_zero_sum_primal_dual_lp, m)?)?;
+    m.add_function(wrap_pyfunction!(py_yao_principle_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_grassmannian_quantum_minimax_2x2, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;
