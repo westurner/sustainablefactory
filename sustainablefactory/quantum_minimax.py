@@ -63,3 +63,58 @@ def run_quantum_minimax_audit() -> dict[str, Any]:
         "qm_trace_v_star": qm["trace_v_star"],
         "qm_helstrom_pi6": qm["helstrom_error"],
     }
+
+
+class MinimaxOptimizer:
+    """Reusable interface for general m x n / N x N minimax, Yao, LP, and robust portfolio optimization.
+
+    Supports ``backend="simplex_lp"`` (arbitrary m x n Tableau Simplex) or
+    ``backend="grassmannian_plucker"`` (G-EBR + Slavnov-Gram DPP + Plücker minors).
+    """
+
+    def __init__(self, backend: str = "simplex_lp") -> None:
+        if backend not in ("simplex_lp", "grassmannian_plucker"):
+            raise ValueError(f"Unsupported backend: {backend}")
+        self.backend = backend
+
+    def solve_zero_sum(self, c_mat: list[list[float]] | list[float], m: int | None = None, n: int | None = None) -> dict[str, Any]:
+        if isinstance(c_mat[0], (list, tuple)):
+            m_val = len(c_mat)
+            n_val = len(c_mat[0])  # type: ignore[arg-type]
+            flat = [float(x) for row in c_mat for x in row]  # type: ignore[union-attr]
+        else:
+            if m is None or n is None:
+                raise ValueError("m and n must be provided for flat matrix input")
+            m_val, n_val = m, n
+            flat = [float(x) for x in c_mat]  # type: ignore[arg-type]
+
+        if self.backend == "simplex_lp":
+            return sna.py_zero_sum_primal_dual_lp(flat, m_val, n_val)
+        # Grassmannian Plücker backend on (-C, C)
+        a = [-v for v in flat]
+        res = sna.py_nash_gebr_dpp_multi(a, flat, m_val, n_val, 8, 450, 0.12, 0.04, 1e-3, 1e-8)
+        eq = res["equilibria"][0]
+        return {
+            "p": eq["x"],
+            "q": eq["y"],
+            "primal_val": -eq["u"],
+            "dual_val": eq["v"],
+            "duality_gap": abs(-eq["u"] - eq["v"]),
+            "pivots": res["iters_run"],
+        }
+
+    def solve_linear_program(
+        self, c_obj: list[float], a_ub: list[list[float]], b_ub: list[float]
+    ) -> dict[str, Any]:
+        m_con = len(a_ub)
+        n_var = len(c_obj)
+        flat_a = [float(x) for row in a_ub for x in row]
+        return sna.py_general_lp_solve(
+            [float(c) for c in c_obj], flat_a, [float(b) for b in b_ub], m_con, n_var
+        )
+
+    def solve_robust_portfolio(self, returns_mat: list[list[float]]) -> dict[str, Any]:
+        n_assets = len(returns_mat)
+        n_scenarios = len(returns_mat[0])
+        flat_r = [float(x) for row in returns_mat for x in row]
+        return sna.py_robust_portfolio_minimax(flat_r, n_assets, n_scenarios, self.backend)

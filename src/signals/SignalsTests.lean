@@ -11398,6 +11398,15 @@ example (theta : ℝ) :
    (helstromMinimaxError_bounds theta).2,
    defaultQuantumMinimaxPendingBoundary_conservative.1⟩
 
+example {m n : ℕ} (prob : MinimaxProblem m n) (sol : MinimaxSolution m n)
+    (hp_nn : ∀ i, 0 ≤ sol.p i) (hp_sum : ∑ i, sol.p i = 1)
+    (hq_nn : ∀ j, 0 ≤ sol.q j) (hq_sum : ∑ j, sol.q j = 1)
+    (h_primal : ∀ j, ∑ i, sol.p i * prob.costMatrix i j ≤ sol.primalVal)
+    (h_dual : ∀ i, sol.dualVal ≤ ∑ j, prob.costMatrix i j * sol.q j)
+    (h_gap : sol.dualityGap = 0) :
+    bilinearValMN prob.costMatrix sol.p sol.q = sol.primalVal :=
+  (minimaxSolution_saddle_of_zero_gap prob sol hp_nn hp_sum hq_nn hq_sum h_primal h_dual h_gap).1
+
 end QuantumMinimaxTests
 
 end SignalsTests

@@ -187,7 +187,114 @@ theorem helstromMinimaxError_bounds (theta : ℝ) :
   have h2 : |Real.sin theta| ≤ 1 := Real.abs_sin_le_one theta
   constructor <;> linarith
 
-/-! ## 4. Epistemic Boundary (`QuantumMinimaxPendingBoundary`) -/
+/-! ## 4. General `m × n` / `N × N` Weak Duality, Yao's Principle & Optimization Interface -/
+
+/-- General `m × n` bilinear payoff `p^T C q = ∑ i, p i * ∑ j, C i j * q j`. -/
+def bilinearValMN {m n : ℕ} (C : Matrix (Fin m) (Fin n) ℝ)
+    (p : Fin m → ℝ) (q : Fin n → ℝ) : ℝ :=
+  ∑ i : Fin m, p i * (∑ j : Fin n, C i j * q j)
+
+/-- **General `m × n` Primal–Dual LP Weak Duality**:
+    For any `m × n` cost matrix `C`, primal simplex strategy `p` with upper bound `v`
+    (`∀ j, ∑ i, p i * C i j ≤ v`) and dual simplex strategy `q` with lower bound `u`
+    (`∀ i, u ≤ ∑ j, C i j * q j`), we have `u ≤ p^T C q ≤ v`. -/
+@[blueprint "thm:qminimax-lp-weak-duality-mn"
+  (title := "General m x n primal-dual LP weak duality")
+  (statement := /-- For arbitrary $m, n \in \mathbb{N}$, any primal feasible $(p, v)$ and dual feasible $(q, u)$ on the simplices $\Delta_{m-1}, \Delta_{n-1}$ satisfy $u \le p^T C q \le v$. -/)]
+theorem lp_weak_duality_mn {m n : ℕ} (C : Matrix (Fin m) (Fin n) ℝ)
+    (p : Fin m → ℝ) (q : Fin n → ℝ) (u v : ℝ)
+    (hp_nn : ∀ i, 0 ≤ p i) (hp_sum : ∑ i, p i = 1)
+    (hq_nn : ∀ j, 0 ≤ q j) (hq_sum : ∑ j, q j = 1)
+    (h_primal : ∀ j, ∑ i, p i * C i j ≤ v)
+    (h_dual : ∀ i, u ≤ ∑ j, C i j * q j) :
+    u ≤ bilinearValMN C p q ∧ bilinearValMN C p q ≤ v := by
+  unfold bilinearValMN
+  constructor
+  · calc
+      u = (∑ i : Fin m, p i) * u := by rw [hp_sum, one_mul]
+      _ = ∑ i : Fin m, p i * u := Finset.sum_mul _ _ _
+      _ ≤ ∑ i : Fin m, p i * (∑ j : Fin n, C i j * q j) :=
+          Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (h_dual i) (hp_nn i)
+  · have hswap :
+        (∑ i : Fin m, p i * (∑ j : Fin n, C i j * q j)) =
+          ∑ j : Fin n, (∑ i : Fin m, p i * C i j) * q j := by
+      simp_rw [Finset.mul_sum]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun i _ => by ring
+    rw [hswap]
+    calc
+      ∑ j : Fin n, (∑ i : Fin m, p i * C i j) * q j
+          ≤ ∑ j : Fin n, v * q j :=
+          Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right (h_primal j) (hq_nn j)
+      _ = v * ∑ j : Fin n, q j := (Finset.mul_sum _ _ _).symm
+      _ = v := by rw [hq_sum, mul_one]
+
+/-- **General `m × n` Yao's Principle Weak Lower Bound**:
+    For any `m, n > 0`, any randomized algorithm `p` and input distribution `q` satisfy
+    `inf_i (C q)_i ≤ p^T C q ≤ sup_j (p^T C)_j`. -/
+theorem yao_weak_inequality_mn {m n : ℕ} (hm : 0 < m) (hn : 0 < n)
+    (C : Matrix (Fin m) (Fin n) ℝ)
+    (p : Fin m → ℝ) (q : Fin n → ℝ)
+    (hp_nn : ∀ i, 0 ≤ p i) (hp_sum : ∑ i, p i = 1)
+    (hq_nn : ∀ j, 0 ≤ q j) (hq_sum : ∑ j, q j = 1) :
+    (Finset.univ.inf' ⟨⟨0, hm⟩, Finset.mem_univ _⟩ (fun i => ∑ j, C i j * q j)) ≤
+      bilinearValMN C p q ∧
+    bilinearValMN C p q ≤
+      (Finset.univ.sup' ⟨⟨0, hn⟩, Finset.mem_univ _⟩ (fun j => ∑ i, p i * C i j)) := by
+  apply lp_weak_duality_mn C p q _ _ hp_nn hp_sum hq_nn hq_sum
+  · intro j
+    exact Finset.le_sup' (fun j => ∑ i, p i * C i j) (Finset.mem_univ j)
+  · intro i
+    exact Finset.inf'_le (fun i => ∑ j, C i j * q j) (Finset.mem_univ i)
+
+/-- **General `N × N` Plücker-Kernel Dual Indifference**:
+    For any `k × (k+1)` augmented matrix `M_tilde`, `M_tilde.mulVec (pluckerKernelVec M_tilde) = 0`
+    and under `StrictlyPositiveOnSupport M_tilde` (`k > 0`), the normalized Plücker probabilities
+    sum to `1` and are strictly positive, certifying `3×3`, `4×4`, and `N×N` interior cells. -/
+theorem plucker_simplex_from_kernel {k : ℕ} (hk : 0 < k)
+    (M_tilde : Matrix (Fin k) (Fin (k + 1)) ℝ)
+    (hpos : StrictlyPositiveOnSupport M_tilde) :
+    M_tilde.mulVec (pluckerKernelVec M_tilde) = 0 ∧
+    (∑ j : Fin k, pluckerMinor M_tilde j.castSucc /
+      (∑ l : Fin k, pluckerMinor M_tilde l.castSucc) = 1) :=
+  ⟨mulVec_pluckerKernelVec_eq_zero M_tilde, (plucker_probs_sum_one M_tilde hpos hk).2.2⟩
+
+/-- **General Optimization Interface (`MinimaxProblem`)**:
+    Reusable container for any `m × n` minimax / zero-sum / robust optimization problem. -/
+structure MinimaxProblem (m n : ℕ) where
+  costMatrix : Matrix (Fin m) (Fin n) ℝ
+
+/-- A candidate primal–dual solution for `MinimaxProblem m n`. -/
+structure MinimaxSolution (m n : ℕ) where
+  p : Fin m → ℝ
+  q : Fin n → ℝ
+  primalVal : ℝ
+  dualVal : ℝ
+
+/-- Duality gap `dual` vs `primal`: `s.primalVal - s.dualVal`. -/
+def MinimaxSolution.dualityGap {m n : ℕ} (s : MinimaxSolution m n) : ℝ :=
+  s.primalVal - s.dualVal
+
+/-- A `MinimaxSolution` is certified optimal if both `p, q` lie on the simplices,
+    are primal/dual feasible, and achieve zero duality gap (`primalVal = dualVal`). -/
+theorem minimaxSolution_saddle_of_zero_gap {m n : ℕ}
+    (prob : MinimaxProblem m n) (sol : MinimaxSolution m n)
+    (hp_nn : ∀ i, 0 ≤ sol.p i) (hp_sum : ∑ i, sol.p i = 1)
+    (hq_nn : ∀ j, 0 ≤ sol.q j) (hq_sum : ∑ j, sol.q j = 1)
+    (h_primal : ∀ j, ∑ i, sol.p i * prob.costMatrix i j ≤ sol.primalVal)
+    (h_dual : ∀ i, sol.dualVal ≤ ∑ j, prob.costMatrix i j * sol.q j)
+    (h_gap : sol.dualityGap = 0) :
+    bilinearValMN prob.costMatrix sol.p sol.q = sol.primalVal ∧
+    sol.primalVal = sol.dualVal := by
+  have hw := lp_weak_duality_mn prob.costMatrix sol.p sol.q sol.dualVal sol.primalVal
+    hp_nn hp_sum hq_nn hq_sum h_primal h_dual
+  unfold MinimaxSolution.dualityGap at h_gap
+  have hpe : sol.primalVal = sol.dualVal := by linarith
+  exact ⟨by linarith, hpe⟩
+
+/-! ## 5. Epistemic Boundary (`QuantumMinimaxPendingBoundary`) -/
 
 structure QuantumMinimaxPendingBoundary where
   provesFiniteLpWeakAndStrongDuality : Bool

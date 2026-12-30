@@ -6134,6 +6134,81 @@ fn py_grassmannian_quantum_minimax_2x2<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+fn py_general_lp_solve<'py>(
+    py: Python<'py>,
+    c_obj: Vec<f64>,
+    a_ub: Vec<f64>,
+    b_ub: Vec<f64>,
+    m_con: usize,
+    n_var: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::solve_general_standard_lp(&c_obj, &a_ub, &b_ub, m_con, n_var)
+        .ok_or_else(|| PyValueError::new_err("General LP failed to converge"))?;
+    let d = PyDict::new(py);
+    d.set_item("x", res.x)?;
+    d.set_item("dual_shadow", res.dual_shadow)?;
+    d.set_item("primal_obj", res.primal_obj)?;
+    d.set_item("dual_obj", res.dual_obj)?;
+    d.set_item("duality_gap", res.duality_gap)?;
+    d.set_item("pivots", res.pivots)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (returns_mat, n_assets, n_scenarios, backend="simplex_lp"))]
+fn py_robust_portfolio_minimax<'py>(
+    py: Python<'py>,
+    returns_mat: Vec<f64>,
+    n_assets: usize,
+    n_scenarios: usize,
+    backend: &str,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = match backend {
+        "grassmannian_plucker" => quantum_minimax::solve_robust_portfolio_minimax(
+            &returns_mat,
+            n_assets,
+            n_scenarios,
+            &quantum_minimax::GrassmannianPluckerSolver,
+        ),
+        _ => quantum_minimax::solve_robust_portfolio_minimax(
+            &returns_mat,
+            n_assets,
+            n_scenarios,
+            &quantum_minimax::SimplexLpSolver,
+        ),
+    }
+    .ok_or_else(|| PyValueError::new_err("Robust portfolio minimax failed"))?;
+    let d = PyDict::new(py);
+    d.set_item("weights", res.weights)?;
+    d.set_item("scenario_mix", res.scenario_mix)?;
+    d.set_item("worst_case_return", res.worst_case_return)?;
+    d.set_item("duality_gap", res.duality_gap)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (c_mat, n, theta_helstrom=1.5707963267948966))]
+fn py_grassmannian_quantum_minimax_nxn<'py>(
+    py: Python<'py>,
+    c_mat: Vec<f64>,
+    n: usize,
+    theta_helstrom: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::grassmannian_quantum_minimax_nxn(&c_mat, n, theta_helstrom)
+        .ok_or_else(|| PyValueError::new_err("N x N quantum minimax LP failed"))?;
+    let d = PyDict::new(py);
+    d.set_item("w_star", res.w_star)?;
+    d.set_item("q_star", res.q_star)?;
+    d.set_item("trace_v_star", res.trace_v_star)?;
+    d.set_item("lp_duality_gap", res.lp_duality_gap)?;
+    d.set_item("helstrom_error", res.helstrom_error)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -6966,6 +7041,9 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_zero_sum_primal_dual_lp, m)?)?;
     m.add_function(wrap_pyfunction!(py_yao_principle_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_grassmannian_quantum_minimax_2x2, m)?)?;
+    m.add_function(wrap_pyfunction!(py_general_lp_solve, m)?)?;
+    m.add_function(wrap_pyfunction!(py_robust_portfolio_minimax, m)?)?;
+    m.add_function(wrap_pyfunction!(py_grassmannian_quantum_minimax_nxn, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

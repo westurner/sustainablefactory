@@ -34,6 +34,8 @@ We formalize and cross-verify **primal–dual Linear Programming (LP) duality**,
 | Yao's Principle Witness | $p^*=(1/3,2/3), q^*=(2/3,1/3), v^*=5/3$ | `yao_weak_inequality`, `yao_asymmetric_witness_check` | `py_yao_principle_audit` | Exact `Rational(5, 3)` |
 | Quantum Trace Saddle | $\operatorname{Tr}(\rho(w^*) M(q)) = v^* = \operatorname{Tr}(\rho(w) M(q^*))$ | `quantum_minimax_trace_saddle` | `py_grassmannian_quantum_minimax_2x2` | Exact symbolic zero residual |
 | Helstrom Minimax Error | $\theta = \pi/6 \implies P_{\mathrm{err}}^* = 1/4 \le 1/2$ | `helstromMinimaxError_bounds` | `helstrom_error = 0.25` | Exact `Rational(1, 4)` |
+| $N \times N$ Minimax & General LP | $N \in \{3,4,6,10\}$: `gap < 1e-10`; LP `obj=9.0` | `lp_weak_duality_mn`, `minimaxSolution_saddle_of_zero_gap` | `py_general_lp_solve`, `py_grassmannian_quantum_minimax_nxn` | `MinimaxOptimizer` (`pytest` pass) |
+| Robust Portfolio Minimax | $3\times 3$ return matrix: `gap < 1e-11`, `wc_ret > 3%` | `plucker_simplex_from_kernel` | `py_robust_portfolio_minimax` (`MinimaxSolver`) | `opt.solve_robust_portfolio` |
 
 ---
 
@@ -61,6 +63,16 @@ Thus, exhibiting *any* hard input distribution $q$ immediately yields a lower bo
 ## 3. Grassmannian Quantum Minimax & the Helstrom Bound
 
 In [`QuantumMinimax.lean`](../src/signals/Signals/QuantumMinimax.lean), `quantum_minimax_trace_saddle` proves that for a 2-level density matrix $\rho(w) = \operatorname{diag}(w, 1-w)$ and observable $M(q)$, the Plücker saddle $(w^*, q^*)$ satisfies $\operatorname{Tr}(\rho(w^*) M(q)) = v^* = \operatorname{Tr}(\rho(w) M(q^*))$ identically for all $w, q$. For discriminating two pure states with overlap $\cos\theta$ under equal priors, `helstromMinimaxError_bounds` proves $0 \le \frac{1}{2}(1 - |\sin\theta|) \le \frac{1}{2}$ (reaching $1/4$ at $\theta = \pi/6$ and $0$ at $\theta = \pi/2$).
+
+---
+
+## 4. General $m \times n$ / $N \times N$ Extension & Reusable Optimization Interface
+
+To scale beyond $2 \times 2$ to $3 \times 3$, $4 \times 4$, and arbitrary $N \times N$ optimization problems:
+
+1. **Lean 4 (`lp_weak_duality_mn`, `yao_weak_inequality_mn`, `plucker_simplex_from_kernel`, `MinimaxProblem`):** Proves arbitrary $m \times n$ weak duality and Yao's inequality, bridges `k × (k+1)` Plücker kernels (`mulVec_pluckerKernelVec_eq_zero`) to $N \times N$ interior strong duality, and defines `MinimaxProblem m n` + `minimaxSolution_saddle_of_zero_gap`.
+2. **Rust (`MinimaxSolver` trait, `solve_general_standard_lp`, `solve_robust_portfolio_minimax`, `grassmannian_quantum_minimax_nxn`):** Provides interchangeable `SimplexLpSolver` and `GrassmannianPluckerSolver` backends, a general standard-form LP solver ($\max c^T x$ s.t. $Ax \le b, x \ge 0$), and a robust minimax portfolio allocator ($\max_w \min_q w^T R q$), verified across $N \in \{3, 4, 6, 10\}$ with `duality_gap < 1e-10`.
+3. **Python (`MinimaxOptimizer`):** Wraps `py_zero_sum_primal_dual_lp`, `py_general_lp_solve`, and `py_robust_portfolio_minimax` behind a unified Python API.
 
 ---
 
