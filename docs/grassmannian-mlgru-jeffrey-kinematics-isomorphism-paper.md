@@ -21,7 +21,7 @@ description: "Formal proof and cross-language verification that Zhu et al.'s (20
 
 ## Abstract
 
-We isolate and formally verify an exact mathematical isomorphism between the **MatMul-free Linear Gated Recurrent Unit (`MLGRU`)** diagonal recurrence ({cite}`zhu2026mlgru`, *Nature Computational Science* 2026) and **Jeffrey's convex probability kinematics** ({cite}`jeffrey1965logic`):
+We isolate and formally verify an exact mathematical isomorphism between the **MatMul-free Linear Gated Recurrent Unit (`MLGRU`)** diagonal recurrence ({cite}`zhu2026mlgru`, *Nature Computational Science* 2026) and **Jeffrey's convex probability kinematics** ([Jeffrey 1965](#ref-jeffrey1965)):
 
 $$
 h_t = f_t \odot h_{t-1} + (1 - f_t) \odot c_t, \qquad f_t = \sigma(x_t \circledast W_f + b_f) \in (0, 1),
@@ -46,7 +46,7 @@ identifying the forget gate $f_t$ as Jeffrey's prior-retention weight and $\lamb
 
 ## 1. Exact Algebraic Isomorphism: `MLGRU` $\leftrightarrow$ Jeffrey's Kinematics
 
-In Jeffrey's probability kinematics ({cite}`jeffrey1965logic`, {cite}`diaconis1982updating`), when new uncertain evidence induces target belief $c_t$ with learning weight $\lambda_t \in [0, 1]$, the posterior state $h_t$ is the convex mixture:
+In Jeffrey's probability kinematics ([Jeffrey 1965](#ref-jeffrey1965); [Diaconis & Zabell 1982](#ref-diaconis1982)), when new uncertain evidence induces target belief $c_t$ with learning weight $\lambda_t \in [0, 1]$, the posterior state $h_t$ is the convex mixture:
 
 $$
 h_t = (1 - \lambda_t) h_{t-1} + \lambda_t c_t.
