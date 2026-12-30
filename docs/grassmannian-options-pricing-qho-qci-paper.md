@@ -206,6 +206,14 @@ Driving a $2 \times 2$ bimatrix hedging game with effective ICO coupling $\kappa
 - **ICO boundary crossing (`ico_coherence_crosses_boundary`, `det_neg_under_strong_ico`):** At balanced superposition $w = 1/2$, constructive ICO coherence $\eta > 0$ drives $p_1(1/2, \eta) < 0$ (exiting $\mathrm{Gr}_{>0}$ while $q_1$ stays positive, `ico_crossing_preserves_q1Minor`) and strong $\eta$ drives $\det(\mathbf{T}_q(1/2, \eta)) < 0$ (breaking PDE hyperbolicity).
 - **Pearl $\operatorname{do}(\cdot)$ surgical restoration (`do_intervention_restores_hyperbolicity_and_Gr_pos`):** Bridging to `Signals.QuantumCausalInference.causalInterventionalDoTransfer` and `causalConfoundingBias`, applying $\operatorname{do}(S \to \sigma)$ ($w := 1, \eta := 0$) severs both observational backdoor confounding and ICO feedback, simultaneously restoring $\det(\mathbf{T}_q) > 0$ and $p_1 > 0$.
 
+### 5.3 Observational (`JEV`) vs. Pearl $\operatorname{do}(\cdot)$-Deconfounded Robust Portfolio Allocation
+
+Standard minimax portfolio optimization over historical/observational return matrices $R_{\mathrm{obs}} \in \mathbb{R}^{n_{\mathrm{assets}} \times n_{\mathrm{scenarios}}}$ computes **Jeffrey Evidential Value (`JEV`)** (`Signals.QuantumCausalInference.jevEvidentialExpectedUtility`), which absorbs spurious backdoor correlations (e.g., an asset appearing simultaneously high-return and low-risk in observational data due to an unmeasured liquidity or central-bank confounder $U$). When an active allocation or macro shock intervenes on the system, those backdoor treks are severed, yielding the causal interventional return matrix $R_{\mathrm{do}}$ (`cevCausalDoExpectedUtility`, `macro_shock_jev_vs_do_hedging` in [`OptionGame.lean`](../src/signals/Signals/OptionGame.lean)).
+
+In [`quantum_minimax.rs`](../src/signals/numerical_adapter/src/quantum_minimax.rs), `solve_causal_do_robust_portfolio` (`py_causal_do_robust_portfolio`) solves the dual-LP minimax problem $\max_{w \in \Delta} \min_{q \in \Delta} w^T R q$ on *both* $R_{\mathrm{obs}}$ and $R_{\mathrm{do}}$ via `SimplexLpSolver`, returning `(jev_worst_case_return, do_worst_case_return, jev_weights, do_weights, causal_gap)`:
+- **Confounding-bias detection:** A nonzero `causal_gap` (`> 0` in [`test_quantum_minimax_pyo3.py`](../tests/test_quantum_minimax_pyo3.py) on the $3 \times 3$ `ret_obs` vs. `ret_do` benchmark) quantifies the exact worst-case return over-optimism induced by observational confounding.
+- **Deconfounded capital protection:** Re-weighting onto `do_weights` ($\sum_i w_i^{\mathrm{do}} = 1$) prevents over-concentration in backdoor-inflated assets prior to regime interventions.
+
 ---
 
 ## 6. Nonlinear Integrable & Conformal-Symplectic PDE Solvers from `Signals`
