@@ -11367,6 +11367,12 @@ example (gamma12 : ℝ) :
     0 < 1 - (uvmCorrAsk (-1 / 2) (1 / 2) gamma12) ^ 2 :=
   uvmCorr_bounds_and_plucker_psd (-1 / 2) (1 / 2) gamma12 (by norm_num) (by norm_num) (by norm_num)
 
+example (f_t sp so smin smax : ℝ) (hf0 : 0 ≤ f_t) (hf1 : f_t ≤ 1)
+    (hplo : smin ≤ sp) (hphi : sp ≤ smax) (holo : smin ≤ so) (hohi : so ≤ smax) :
+    smin ≤ Signals.QuantumCausalInference.mlgruStateStep f_t sp so ∧
+    Signals.QuantumCausalInference.mlgruStateStep f_t sp so ≤ smax :=
+  mlgru_jeffrey_vol_regime_invariant f_t sp so smin smax hf0 hf1 hplo hphi holo hohi
+
 end OptionGameTests
 
 namespace ParetoOptimalityTests

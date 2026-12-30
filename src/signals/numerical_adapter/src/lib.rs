@@ -6007,6 +6007,74 @@ fn py_option_qho_implied_smile<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (vol_obs, f_gate=0.7, v0=0.20, sigma_min=0.08, sigma_max=0.60))]
+fn py_option_mlgru_jeffrey_filter<'py>(
+    py: Python<'py>,
+    vol_obs: Vec<f64>,
+    f_gate: f64,
+    v0: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::mlgru_jeffrey_regime_filter(
+        &vol_obs, f_gate, v0, sigma_min, sigma_max,
+    );
+    let d = PyDict::new(py);
+    d.set_item("filtered_vols", r.filtered_vols)?;
+    d.set_item("final_vol", r.final_vol)?;
+    d.set_item("bounds_preserved", r.bounds_preserved)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (s0=100.0, r_rate=0.04, t_horizon=0.25, w0=0.85, alpha=4.0, coarse_strikes=vec![80.0, 90.0, 100.0, 110.0, 120.0], fine_strikes=vec![80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0]))]
+fn py_option_ncm_multiscale_surface<'py>(
+    py: Python<'py>,
+    s0: f64,
+    r_rate: f64,
+    t_horizon: f64,
+    w0: f64,
+    alpha: f64,
+    coarse_strikes: Vec<f64>,
+    fine_strikes: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::ncm_coarse_to_fine_option_surface(
+        s0, r_rate, t_horizon, w0, alpha, &coarse_strikes, &fine_strikes,
+    );
+    let d = PyDict::new(py);
+    d.set_item("coarse_prices", r.coarse_prices)?;
+    d.set_item("fine_strikes", r.fine_strikes)?;
+    d.set_item("fine_prices", r.fine_prices)?;
+    d.set_item("vrc_convexity_ok", r.vrc_convexity_ok)?;
+    d.set_item("min_butterfly_spread", r.min_butterfly_spread)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_causal_do_robust_portfolio<'py>(
+    py: Python<'py>,
+    returns_obs: Vec<f64>,
+    returns_do: Vec<f64>,
+    n_assets: usize,
+    n_scenarios: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = quantum_minimax::solve_causal_do_robust_portfolio(
+        &returns_obs, &returns_do, n_assets, n_scenarios,
+    )
+    .ok_or_else(|| PyValueError::new_err("Causal do() robust portfolio failed"))?;
+    let d = PyDict::new(py);
+    d.set_item("jev_worst_case_return", r.jev_worst_case_return)?;
+    d.set_item("do_worst_case_return", r.do_worst_case_return)?;
+    d.set_item("do_weights", r.do_weights)?;
+    d.set_item("jev_weights", r.jev_weights)?;
+    d.set_item("causal_gap", r.causal_gap)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (a, b, m, n, tol=1e-9))]
 fn py_std_nash_support_enum<'py>(
     py: Python<'py>,
@@ -7173,6 +7241,9 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_grassmannian_quantum_minimax_nxn, m)?)?;
     m.add_function(wrap_pyfunction!(py_slavnov_dpp_evaluate, m)?)?;
     m.add_function(wrap_pyfunction!(py_slavnov_dpp_greedy_select, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_mlgru_jeffrey_filter, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_ncm_multiscale_surface, m)?)?;
+    m.add_function(wrap_pyfunction!(py_causal_do_robust_portfolio, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

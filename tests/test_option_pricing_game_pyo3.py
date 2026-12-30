@@ -347,3 +347,18 @@ def test_american_put_2d_spread_and_qho_smile():
     assert len(smile["implied_vols"]) == 3
     assert smile["implied_vols"][0] > smile["implied_vols"][1]
     assert smile["implied_vols"][2] > smile["implied_vols"][1]
+
+
+def test_mlgru_jeffrey_filter_and_ncm_multiscale_surface():
+    filt = sna.py_option_mlgru_jeffrey_filter([0.12, 0.28, 0.19, 0.24], 0.7, 0.18, 0.10, 0.35)
+    assert filt["bounds_preserved"] is True
+    assert all(0.10 <= v <= 0.35 for v in filt["filtered_vols"])
+
+    surf = sna.py_option_ncm_multiscale_surface(
+        100.0, 0.04, 0.25, 0.85, 4.0,
+        [80.0, 90.0, 100.0, 110.0, 120.0],
+        [80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0],
+    )
+    assert surf["vrc_convexity_ok"] is True
+    assert surf["min_butterfly_spread"] >= -1e-10
+    assert len(surf["fine_prices"]) == 9

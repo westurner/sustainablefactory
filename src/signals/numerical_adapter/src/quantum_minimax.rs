@@ -476,6 +476,34 @@ pub fn grassmannian_quantum_minimax_nxn(
     })
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct CausalDoPortfolioResult {
+    pub jev_worst_case_return: f64,
+    pub do_worst_case_return: f64,
+    pub do_weights: Vec<f64>,
+    pub jev_weights: Vec<f64>,
+    pub causal_gap: f64,
+}
+
+/// Compare observational (`JEV`) vs. Pearl `do(·)`-deconfounded robust minimax portfolio
+/// allocation across `n_assets × n_scenarios` return matrices.
+pub fn solve_causal_do_robust_portfolio(
+    returns_obs: &[f64],
+    returns_do: &[f64],
+    n_assets: usize,
+    n_scenarios: usize,
+) -> Option<CausalDoPortfolioResult> {
+    let jev = solve_robust_portfolio_minimax(returns_obs, n_assets, n_scenarios, &SimplexLpSolver)?;
+    let cdo = solve_robust_portfolio_minimax(returns_do, n_assets, n_scenarios, &SimplexLpSolver)?;
+    Some(CausalDoPortfolioResult {
+        jev_worst_case_return: jev.worst_case_return,
+        do_worst_case_return: cdo.worst_case_return,
+        do_weights: cdo.weights,
+        jev_weights: jev.weights,
+        causal_gap: (cdo.worst_case_return - jev.worst_case_return).abs(),
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

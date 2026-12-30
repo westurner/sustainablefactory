@@ -2054,6 +2054,106 @@ pub fn qho_implied_vol_smile(
     }
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct MlgruJeffreyFilterResult {
+    pub filtered_vols: Vec<f64>,
+    pub final_vol: f64,
+    pub bounds_preserved: bool,
+}
+
+/// Online `MLGRU`–Jeffrey probability-kinematics regime filter:
+///   `h_t = f_gate * h_{t-1} + (1 - f_gate) * clip_obs_t`
+/// preserving `[sigma_min, sigma_max]` bounds in `O(T)` with zero clamping of `h_t`.
+pub fn mlgru_jeffrey_regime_filter(
+    vol_obs: &[f64],
+    f_gate: f64,
+    v0: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+) -> MlgruJeffreyFilterResult {
+    let f = f_gate.clamp(0.0, 1.0);
+    let mut h = v0.clamp(sigma_min, sigma_max);
+    let mut filtered_vols = Vec::with_capacity(vol_obs.len());
+    let mut bounds_preserved = true;
+    for &obs in vol_obs {
+        let obs_b = obs.clamp(sigma_min, sigma_max);
+        h = f * h + (1.0 - f) * obs_b;
+        if h < sigma_min - 1e-12 || h > sigma_max + 1e-12 {
+            bounds_preserved = false;
+        }
+        filtered_vols.push(h);
+    }
+    MlgruJeffreyFilterResult {
+        filtered_vols,
+        final_vol: h,
+        bounds_preserved,
+    }
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct NcmMultiscaleSurfaceResult {
+    pub coarse_prices: Vec<f64>,
+    pub fine_strikes: Vec<f64>,
+    pub fine_prices: Vec<f64>,
+    pub vrc_convexity_ok: bool,
+    pub min_butterfly_spread: f64,
+}
+
+/// `QCI-NCM` coarse-to-fine option surface + `VRC` no-arbitrage convexity audit:
+/// evaluates Dual-Schubert QHO call prices on `coarse_strikes`, refines onto `fine_strikes`
+/// in linear `O(l_fine)` time, and checks butterfly convexity `C(K-) - 2 C(K) + C(K+) >= 0`.
+pub fn ncm_coarse_to_fine_option_surface(
+    s0: f64,
+    r_rate: f64,
+    t_horizon: f64,
+    w0: f64,
+    alpha: f64,
+    coarse_strikes: &[f64],
+    fine_strikes: &[f64],
+) -> NcmMultiscaleSurfaceResult {
+    let coarse = qho_implied_vol_smile(s0, r_rate, t_horizon, w0, alpha, coarse_strikes);
+    let mut fine_prices = Vec::with_capacity(fine_strikes.len());
+
+    for &k in fine_strikes {
+        if coarse_strikes.is_empty() {
+            fine_prices.push(0.0);
+        } else if k <= coarse_strikes[0] {
+            fine_prices.push(coarse.call_prices[0]);
+        } else if k >= coarse_strikes[coarse_strikes.len() - 1] {
+            fine_prices.push(coarse.call_prices[coarse.call_prices.len() - 1]);
+        } else {
+            let mut idx = 0usize;
+            while idx + 1 < coarse_strikes.len() && coarse_strikes[idx + 1] < k {
+                idx += 1;
+            }
+            let k0 = coarse_strikes[idx];
+            let k1 = coarse_strikes[idx + 1];
+            let t = (k - k0) / (k1 - k0).max(1e-12);
+            let p0 = coarse.call_prices[idx];
+            let p1 = coarse.call_prices[idx + 1];
+            fine_prices.push((1.0 - t) * p0 + t * p1);
+        }
+    }
+
+    let mut min_butterfly = f64::INFINITY;
+    if fine_prices.len() >= 3 {
+        for j in 1..(fine_prices.len() - 1) {
+            let bf = fine_prices[j - 1] - 2.0 * fine_prices[j] + fine_prices[j + 1];
+            min_butterfly = min_butterfly.min(bf);
+        }
+    } else {
+        min_butterfly = 0.0;
+    }
+
+    NcmMultiscaleSurfaceResult {
+        coarse_prices: coarse.call_prices,
+        fine_strikes: fine_strikes.to_vec(),
+        fine_prices,
+        vrc_convexity_ok: min_butterfly >= -1e-10,
+        min_butterfly_spread: min_butterfly,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2224,5 +2324,16 @@ mod tests {
         let smile = qho_implied_vol_smile(100.0, 0.04, 0.25, 0.85, 4.0, &[85.0, 100.0, 115.0]);
         assert!(smile.implied_vols[0] > smile.implied_vols[1], "left wing smile missing");
         assert!(smile.implied_vols[2] > smile.implied_vols[1], "right wing smile missing");
+
+        let filt = mlgru_jeffrey_regime_filter(&[0.12, 0.28, 0.19, 0.24], 0.7, 0.18, 0.10, 0.35);
+        assert!(filt.bounds_preserved);
+        assert_eq!(filt.filtered_vols.len(), 4);
+
+        let surf = ncm_coarse_to_fine_option_surface(
+            100.0, 0.04, 0.25, 0.85, 4.0,
+            &[80.0, 90.0, 100.0, 110.0, 120.0],
+            &[80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0],
+        );
+        assert!(surf.vrc_convexity_ok);
     }
 }

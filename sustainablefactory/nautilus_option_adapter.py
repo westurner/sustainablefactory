@@ -139,6 +139,7 @@ class GrassmannianOptionHedgingStrategy(Strategy):
         self.closes: list[float] = []
         self.records: list[dict[str, Any]] = []
         self.target_pos: int = 0
+        self.jeffrey_vol: float = 0.18
 
     def on_start(self) -> None:
         self.subscribe_bars(self.config.bar_type)
@@ -158,6 +159,10 @@ class GrassmannianOptionHedgingStrategy(Strategy):
         ann_vol = float(np.std(log_rets) * np.sqrt(252.0))
         sig_min = max(0.08, 0.75 * ann_vol)
         sig_max = max(sig_min + 0.04, 1.35 * ann_vol)
+
+        # 0. Online MLGRU-Jeffrey regime belief update (zero clamping)
+        j_filt = sna.py_option_mlgru_jeffrey_filter([ann_vol], 0.65, self.jeffrey_vol, sig_min, sig_max)
+        self.jeffrey_vol = float(j_filt["final_vol"])
 
         # 1. Dual-Schubert QHO fit on standardized trailing return histogram
         z_rets = log_rets / max(float(np.std(log_rets)), 1e-6)
@@ -223,6 +228,7 @@ class GrassmannianOptionHedgingStrategy(Strategy):
             {
                 "spot": s_now,
                 "ann_vol": ann_vol,
+                "jeffrey_vol": self.jeffrey_vol,
                 "uvm_bid": bsb["bid_price"],
                 "bs_mid": bs_mid,
                 "uvm_ask": bsb["ask_price"],

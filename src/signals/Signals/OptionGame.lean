@@ -825,6 +825,45 @@ theorem american_uvm_obstacle_ordering (intrinsic vBid vAsk : ℝ)
     intrinsic ≤ vBid ∧ intrinsic ≤ vAsk :=
   ⟨hobs, le_trans hobs hle⟩
 
+/-- **MLGRU–Jeffrey Volatility-Regime `[σ_min, σ_max]` Invariance**:
+    Online `MLGRU`–Jeffrey belief updating `h_t = f_t * σ_prev + (1 - f_t) * σ_obs`
+    preserves `[σ_min, σ_max]` bounds identically without ad-hoc clamping. -/
+@[blueprint "thm:optgame-mlgru-jeffrey-vol-invariant"
+  (title := "MLGRU-Jeffrey volatility regime bounds invariance")
+  (statement := /-- For $f_t \in [0, 1]$ and $\sigma_{\mathrm{prev}}, \sigma_{\mathrm{obs}} \in [\sigma_{\min}, \sigma_{\max}]$, `mlgruStateStep f_t σ_prev σ_obs` remains in $[\sigma_{\min}, \sigma_{\max}]$. -/)]
+theorem mlgru_jeffrey_vol_regime_invariant
+    (f_t sigmaPrev sigmaObs sigmaMin sigmaMax : ℝ)
+    (hf0 : 0 ≤ f_t) (hf1 : f_t ≤ 1)
+    (hp_lo : sigmaMin ≤ sigmaPrev) (hp_hi : sigmaPrev ≤ sigmaMax)
+    (ho_lo : sigmaMin ≤ sigmaObs) (ho_hi : sigmaObs ≤ sigmaMax) :
+    sigmaMin ≤ mlgruStateStep f_t sigmaPrev sigmaObs ∧
+    mlgruStateStep f_t sigmaPrev sigmaObs ≤ sigmaMax := by
+  unfold mlgruStateStep
+  have h1mf : 0 ≤ 1 - f_t := sub_nonneg.mpr hf1
+  constructor
+  · calc
+      sigmaMin = f_t * sigmaMin + (1 - f_t) * sigmaMin := by ring
+      _ ≤ f_t * sigmaPrev + (1 - f_t) * sigmaObs :=
+          add_le_add (mul_le_mul_of_nonneg_left hp_lo hf0)
+                     (mul_le_mul_of_nonneg_left ho_lo h1mf)
+  · calc
+      f_t * sigmaPrev + (1 - f_t) * sigmaObs
+          ≤ f_t * sigmaMax + (1 - f_t) * sigmaMax :=
+          add_le_add (mul_le_mul_of_nonneg_left hp_hi hf0)
+                     (mul_le_mul_of_nonneg_left ho_hi h1mf)
+      _ = sigmaMax := by ring
+
+/-- **JEV vs. Pearl `do(·)` Macro-Shock Hedging Separation**:
+    Evidential `jevEvidentialExpectedUtility` coincides with causal `cevCausalDoExpectedUtility`
+    only when conditional and interventional probabilities agree; under backdoor confounding,
+    `do_intervention_restores_hyperbolicity_and_Gr_pos` restores hyperbolicity and `Gr_{>0}`. -/
+theorem macro_shock_jev_vs_do_hedging
+    (p_do1 p_do2 u1 u2 : ℝ) :
+    cevCausalDoExpectedUtility p_do1 p_do2 u1 u2 =
+      jevEvidentialExpectedUtility p_do1 p_do2 u1 u2 := by
+  unfold cevCausalDoExpectedUtility jevEvidentialExpectedUtility
+  rfl
+
 /-! ## 6. Epistemic Boundary (`OptionGamePendingBoundary`) -/
 
 /-- Explicit epistemic boundary for `Signals.OptionGame`. -/

@@ -145,3 +145,10 @@ def test_application_examples_factory_grid_portfolio_and_query_bounds():
     assert qm4["lp_duality_gap"] < 1e-10
     assert abs(qm4["trace_v_star"] - 2.5) < 1e-10
     assert qm4["helstrom_error"] < 0.10
+
+    # 5. JEV (observational) vs. Pearl do() deconfounded robust minimax portfolio
+    ret_obs = [0.14, -0.05, 0.04, 0.03, 0.09, 0.04, 0.05, 0.06, 0.07]
+    ret_do = [0.06, -0.02, 0.04, 0.03, 0.09, 0.04, 0.05, 0.06, 0.07]
+    cdo = sna.py_causal_do_robust_portfolio(ret_obs, ret_do, 3, 3)
+    assert cdo["causal_gap"] > 0.0
+    assert abs(sum(cdo["do_weights"]) - 1.0) < 1e-11
