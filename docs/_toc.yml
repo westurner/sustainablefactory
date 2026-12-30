@@ -200,11 +200,11 @@ chapters:
   - file: grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.md
   - file: grassmannian-phase-retrieval-from-intensity-over-time-paper.md
   - file: grassmannian-nash-equilibrium-plucker-qfim-paper.md
-  - file: grassmannian-phase-diagram-slavnov-dpp-paper.md
-  - file: grassmannian-pareto-frontier-nash-bargaining-paper.md
-  - file: grassmannian-quantum-minimax-yao-dual-lp-paper.md
   - file: grassmannian-options-pricing-qho-qci-plan.md
   - file: grassmannian-options-pricing-qho-qci-paper.md
+  - file: grassmannian-pareto-frontier-nash-bargaining-paper.md
+  - file: grassmannian-quantum-minimax-yao-dual-lp-paper.md
+  - file: grassmannian-phase-diagram-slavnov-dpp-paper.md
 
 - file: references.md
 
