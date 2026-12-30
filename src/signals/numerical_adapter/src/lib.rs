@@ -5148,6 +5148,36 @@ fn py_nash_sweep_1024_dpp_audit<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (a, b, tol=1e-9))]
+fn py_nash_degenerate_continua_2x2<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    tol: f64,
+) -> PyResult<Bound<'py, PyList>> {
+    if a.len() != 4 || b.len() != 4 {
+        return Err(PyValueError::new_err("a and b must have 4 elements"));
+    }
+    let comps = grassmannian_nash::enumerate_2x2_nash_components(
+        [a[0], a[1], a[2], a[3]],
+        [b[0], b[1], b[2], b[3]],
+        tol,
+    );
+    let out = PyList::empty(py);
+    for c in comps {
+        let d = PyDict::new(py);
+        d.set_item("x0_lo", c.x0_lo)?;
+        d.set_item("x0_hi", c.x0_hi)?;
+        d.set_item("y0_lo", c.y0_lo)?;
+        d.set_item("y0_hi", c.y0_hi)?;
+        d.set_item("is_continuum", c.is_continuum)?;
+        out.append(d)?;
+    }
+    Ok(out)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (n, shift=2.0, steps=200, lr=0.08, beta=0.15, tol=1e-9))]
 fn py_nash_generalized_rps_warm_start<'py>(
     py: Python<'py>,
@@ -6236,6 +6266,47 @@ fn py_grassmannian_quantum_minimax_nxn<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (features, eps=1e-3, lambda_dpp=1.0))]
+fn py_slavnov_dpp_evaluate<'py>(
+    py: Python<'py>,
+    features: Vec<Vec<f64>>,
+    eps: f64,
+    lambda_dpp: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let eval = slavnov_dpp::evaluate_gram_dpp(&features, eps)
+        .map_err(|e| PyValueError::new_err(format!("{e:?}")))?;
+    let repulsion_grad: Vec<Vec<f64>> = eval
+        .grad_features
+        .iter()
+        .map(|row| row.iter().map(|&g| -lambda_dpp * g).collect())
+        .collect();
+    let d = PyDict::new(py);
+    d.set_item("log_det", eval.log_det)?;
+    d.set_item("neg_lambda_log_det", -lambda_dpp * eval.log_det)?;
+    d.set_item("grad_log_det", eval.grad_features)?;
+    d.set_item("repulsion_grad", repulsion_grad)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (features, select_k, eps=1e-3))]
+fn py_slavnov_dpp_greedy_select<'py>(
+    py: Python<'py>,
+    features: Vec<Vec<f64>>,
+    select_k: usize,
+    eps: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (selected_indices, final_log_det) = slavnov_dpp::greedy_dpp_select(&features, select_k, eps)
+        .map_err(|e| PyValueError::new_err(format!("{e:?}")))?;
+    let d = PyDict::new(py);
+    d.set_item("selected_indices", selected_indices)?;
+    d.set_item("final_log_det", final_log_det)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (params_json=""))]
 fn py_soliton_bus_simulate(params_json: &str) -> PyResult<String> {
     let params = soliton_bus_arch::SolitonBusParams::from_json_loose(params_json);
@@ -7028,6 +7099,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_nash_division_free_2x2, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_sweep_2x2_phase_diagram, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_sweep_1024_dpp_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_degenerate_continua_2x2, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_generalized_rps_warm_start, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_gebr_dpp_multi, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_ihara_bass_and_cocycles, m)?)?;
@@ -7072,6 +7144,8 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_general_lp_solve, m)?)?;
     m.add_function(wrap_pyfunction!(py_robust_portfolio_minimax, m)?)?;
     m.add_function(wrap_pyfunction!(py_grassmannian_quantum_minimax_nxn, m)?)?;
+    m.add_function(wrap_pyfunction!(py_slavnov_dpp_evaluate, m)?)?;
+    m.add_function(wrap_pyfunction!(py_slavnov_dpp_greedy_select, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

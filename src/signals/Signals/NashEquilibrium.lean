@@ -574,6 +574,30 @@ theorem slavnovGramDpp2_det_pos_and_ortho_max (n1 n2 c eps : ℝ)
   · have hc2 : 0 ≤ c ^ 2 := sq_nonneg c
     linarith
 
+/-- **Degenerate Axis Continuum Theorem (`a₀₀ = 0, b₁₁ > 0`)**:
+    On the boundary axis `a₀₀ = 0, b₁₁ > 0` of `A = diag(0, 1), B = diag(1, b₁₁)`,
+    for EVERY `x₀ ∈ [b₁₁ / (1 + b₁₁), 1]`, the strategy pair `((x₀, 1 - x₀), (1, 0))`
+    is an exact Nash equilibrium (a 1D continuum of boundary mixed equilibria). -/
+@[blueprint "thm:nash-degenerate-axis-continuum"
+  (title := "Continuum of boundary mixed Nash equilibria on a00 = 0")
+  (statement := /-- When $a_{00} = 0$ and $b_{11} > 0$, every $x_0 \in [b_{11}/(1+b_{11}), 1]$ paired with $y = (1, 0)$ satisfies exact Nash indifference and best-response inequalities. -/)]
+theorem degenerate_axis_continuum_nash (b11 x0 : ℝ) (hb : 0 < b11)
+    (hx_lo : b11 / (1 + b11) ≤ x0) (hx_hi : x0 ≤ 1) :
+    let x1 := 1 - x0
+    0 ≤ x0 ∧ 0 ≤ x1 ∧ x0 + x1 = 1 ∧
+    -- Player 1 payoffs against y = (1, 0) are both 0 (exact indifference)
+    (0 * (1 : ℝ) + 0 * 0 = 0 ∧ 0 * (1 : ℝ) + 1 * 0 = 0) ∧
+    -- Player 2 prefers j=0 (payoff x0) over j=1 (payoff b11 * x1)
+    b11 * x1 ≤ x0 := by
+  refine ⟨?_, ?_, ?_, ⟨by ring, by ring⟩, ?_⟩
+  · have : 0 ≤ b11 / (1 + b11) := by positivity
+    linarith
+  · linarith
+  · ring
+  · have hpos : 0 < 1 + b11 := by linarith
+    have hmul : b11 ≤ x0 * (1 + b11) := (div_le_iff₀ hpos).mp hx_lo
+    linarith
+
 end PhaseDiagramAndDPP
 
 end Signals.NashEquilibrium

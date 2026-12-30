@@ -1537,6 +1537,140 @@ pub fn sweep_2x2_phase_diagram_with_dpp(
     }
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct NashComponent2x2 {
+    pub x0_lo: f64,
+    pub x0_hi: f64,
+    pub y0_lo: f64,
+    pub y0_hi: f64,
+    pub is_continuum: bool,
+}
+
+/// Solve linear inequality `slope * t + intercept >= -tol` on `t ∈ [0, 1]`.
+fn interval_ge_zero(slope: f64, intercept: f64, tol: f64) -> Option<(f64, f64)> {
+    if slope.abs() <= tol {
+        if intercept >= -tol {
+            Some((0.0, 1.0))
+        } else {
+            None
+        }
+    } else if slope > 0.0 {
+        let lo = (-intercept / slope).clamp(0.0, 1.0);
+        if lo <= 1.0 + tol && slope * 1.0 + intercept >= -tol {
+            Some((lo, 1.0))
+        } else {
+            None
+        }
+    } else {
+        let hi = (-intercept / slope).clamp(0.0, 1.0);
+        if hi >= -tol && intercept >= -tol {
+            Some((0.0, hi))
+        } else {
+            None
+        }
+    }
+}
+
+fn intersect_intervals(a: Option<(f64, f64)>, b: Option<(f64, f64)>, tol: f64) -> Option<(f64, f64)> {
+    let (alo, ahi) = a?;
+    let (blo, bhi) = b?;
+    let lo = alo.max(blo);
+    let hi = ahi.min(bhi);
+    if lo <= hi + tol {
+        Some((lo, hi.max(lo)))
+    } else {
+        None
+    }
+}
+
+fn contains_pt(iv: Option<(f64, f64)>, pt: f64, tol: f64) -> bool {
+    iv.is_some_and(|(lo, hi)| pt >= lo - tol && pt <= hi + tol)
+}
+
+/// Exact polyhedral best-response component decomposition for ANY `2 × 2` bimatrix game
+/// (including degenerate games with 1D or 2D boundary mixed-equilibrium continua).
+pub fn enumerate_2x2_nash_components(a: [f64; 4], b: [f64; 4], tol: f64) -> Vec<NashComponent2x2> {
+    // Player 1 payoff diff g1(y0) = (a00 - a10 - a01 + a11) y0 + (a01 - a11)
+    let s1 = a[0] - a[2] - a[1] + a[3];
+    let c1 = a[1] - a[3];
+    let i1_0 = interval_ge_zero(s1, c1, tol);
+    let i1_1 = interval_ge_zero(-s1, -c1, tol);
+    let i1_both = intersect_intervals(i1_0, i1_1, tol);
+
+    // Player 2 payoff diff g2(x0) = (b00 - b01 - b10 + b11) x0 + (b10 - b11)
+    let s2 = b[0] - b[1] - b[2] + b[3];
+    let c2 = b[2] - b[3];
+    let j2_0 = interval_ge_zero(s2, c2, tol);
+    let j2_1 = interval_ge_zero(-s2, -c2, tol);
+    let j2_both = intersect_intervals(j2_0, j2_1, tol);
+
+    let mut comps = Vec::new();
+    let mut push_comp = |xlo: f64, xhi: f64, ylo: f64, yhi: f64| {
+        let is_cont = (xhi - xlo) > 1e-7 || (yhi - ylo) > 1e-7;
+        // Deduplicate identical boxes
+        let dup = comps.iter().any(|c: &NashComponent2x2| {
+            (c.x0_lo - xlo).abs() < 1e-7
+                && (c.x0_hi - xhi).abs() < 1e-7
+                && (c.y0_lo - ylo).abs() < 1e-7
+                && (c.y0_hi - yhi).abs() < 1e-7
+        });
+        if !dup {
+            comps.push(NashComponent2x2 {
+                x0_lo: xlo,
+                x0_hi: xhi,
+                y0_lo: ylo,
+                y0_hi: yhi,
+                is_continuum: is_cont,
+            });
+        }
+    };
+
+    // 1. x0 = 1 (pure row 0)
+    if let Some((ylo, yhi)) = i1_0 {
+        if contains_pt(j2_both, 1.0, tol) {
+            push_comp(1.0, 1.0, ylo, yhi);
+        } else {
+            if contains_pt(j2_0, 1.0, tol) && contains_pt(i1_0, 1.0, tol) {
+                push_comp(1.0, 1.0, 1.0, 1.0);
+            }
+            if contains_pt(j2_1, 1.0, tol) && contains_pt(i1_0, 0.0, tol) {
+                push_comp(1.0, 1.0, 0.0, 0.0);
+            }
+        }
+    }
+    // 2. x0 = 0 (pure row 1)
+    if let Some((ylo, yhi)) = i1_1 {
+        if contains_pt(j2_both, 0.0, tol) {
+            push_comp(0.0, 0.0, ylo, yhi);
+        } else {
+            if contains_pt(j2_0, 0.0, tol) && contains_pt(i1_1, 1.0, tol) {
+                push_comp(0.0, 0.0, 1.0, 1.0);
+            }
+            if contains_pt(j2_1, 0.0, tol) && contains_pt(i1_1, 0.0, tol) {
+                push_comp(0.0, 0.0, 0.0, 0.0);
+            }
+        }
+    }
+    // 3. y0 = 1 (pure col 0) with Player 1 indifferent
+    if contains_pt(i1_both, 1.0, tol) {
+        if let Some((xlo, xhi)) = j2_0 {
+            push_comp(xlo, xhi, 1.0, 1.0);
+        }
+    }
+    // 4. y0 = 0 (pure col 1) with Player 1 indifferent
+    if contains_pt(i1_both, 0.0, tol) {
+        if let Some((xlo, xhi)) = j2_1 {
+            push_comp(xlo, xhi, 0.0, 0.0);
+        }
+    }
+    // 5. Both indifferent
+    if let (Some((xlo, xhi)), Some((ylo, yhi))) = (j2_both, i1_both) {
+        push_comp(xlo, xhi, ylo, yhi);
+    }
+
+    comps
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1652,5 +1786,16 @@ mod tests {
         assert_eq!(rep.q3_dpp_equilibria, 1);
         assert_eq!(rep.q4_dpp_equilibria, 1);
         assert!(rep.q1_dpp_logdet.is_finite());
+
+        // Cross-check against standard support enumeration to confirm these are ALL non-degenerate NEs
+        assert_eq!(crate::nash_equilibrium::std_nash_support_enumeration(&[2.0, 0.0, 0.0, 1.0], &[1.0, 0.0, 0.0, 2.0], 2, 2, 1e-9).len(), 3);
+        assert_eq!(crate::nash_equilibrium::std_nash_support_enumeration(&[-1.0, 0.0, 0.0, 1.0], &[1.0, 0.0, 0.0, 2.0], 2, 2, 1e-9).len(), 1);
+        assert_eq!(crate::nash_equilibrium::std_nash_support_enumeration(&[-1.0, 0.0, 0.0, 1.0], &[1.0, 0.0, 0.0, -1.0], 2, 2, 1e-9).len(), 1);
+        assert_eq!(crate::nash_equilibrium::std_nash_support_enumeration(&[2.0, 0.0, 0.0, 1.0], &[1.0, 0.0, 0.0, -1.0], 2, 2, 1e-9).len(), 1);
+
+        // Degenerate axis a00 = 0, b11 = 2: continuum x0 in [2/3, 1] x {y0=1} plus pure (0, 0)
+        let comps = enumerate_2x2_nash_components([0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 2.0], 1e-9);
+        assert!(comps.iter().any(|c| c.is_continuum && (c.x0_lo - 2.0 / 3.0).abs() < 1e-9 && (c.x0_hi - 1.0).abs() < 1e-9 && (c.y0_lo - 1.0).abs() < 1e-9));
+        assert!(comps.iter().any(|c| !c.is_continuum && c.x0_lo == 0.0 && c.y0_lo == 0.0));
     }
 }

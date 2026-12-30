@@ -9,7 +9,7 @@
 - Python/`SymPy`: [`sustainablefactory/nash_equilibrium.py`](../sustainablefactory/nash_equilibrium.py)
 - Parameterized Tests: [`tests/test_nash_equilibrium_sympy_pyo3.py`](../tests/test_nash_equilibrium_sympy_pyo3.py)
 - Sequel / Applied Extension: [Grassmannian Plücker-Minor Options Pricing, `G-DDF-TEM`, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference](grassmannian-options-pricing-qho-qci-paper.md)
-- Phase Diagram + DPP Integration: [$1024 \times 1024$ Branchless Grassmannian Nash Phase Diagrams Integrated with Slavnov–Gram DPP](grassmannian-1024x1024-phase-diagram-dpp-paper.md)
+- Phase Diagram + DPP Integration: [Branchless Grassmannian Nash Phase Diagrams Integrated with Slavnov–Gram DPP](grassmannian-phase-diagram-slavnov-dpp-paper.md)
 
 ---
 

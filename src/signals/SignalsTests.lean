@@ -11263,6 +11263,10 @@ example (a00 b11 n1 n2 c eps : ℝ) (ha : 0 < a00) (hb : 0 < b11)
   ⟨(phaseDiagram2x2_mixed_iff a00 b11).mpr ⟨ha, hb⟩,
    (slavnovGramDpp2_det_pos_and_ortho_max n1 n2 c eps hn1 hn2 hcs heps).1⟩
 
+example (b11 x0 : ℝ) (hb : 0 < b11) (hx_lo : b11 / (1 + b11) ≤ x0) (hx_hi : x0 ≤ 1) :
+    b11 * (1 - x0) ≤ x0 :=
+  (degenerate_axis_continuum_nash b11 x0 hb hx_lo hx_hi).2.2.2.2
+
 end NashEquilibriumTests
 
 namespace OptionGameTests
