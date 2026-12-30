@@ -92,3 +92,56 @@ def test_nxn_quantum_minimax_and_general_optimizer_interface(n: int):
     assert port["duality_gap"] < 1e-11
     assert port["worst_case_return"] > 0.03
     assert abs(sum(port["weights"]) - 1.0) < 1e-11
+
+
+def test_application_examples_factory_grid_portfolio_and_query_bounds():
+    opt = MinimaxOptimizer(backend="simplex_lp")
+
+    # 1. Sustainable Factory Production & Energy/Carbon Cap LP
+    # Maximize 40*x1 + 55*x2 + 70*x3 s.t. power (2x1+3x2+4x3<=120), cooling (x1+2x2+2x3<=70), carbon (3x1+2x2+5x3<=150)
+    factory_lp = opt.solve_linear_program(
+        [40.0, 55.0, 70.0],
+        [[2.0, 3.0, 4.0], [1.0, 2.0, 2.0], [3.0, 2.0, 5.0]],
+        [120.0, 70.0, 150.0],
+    )
+    assert factory_lp["duality_gap"] < 1e-9
+    assert factory_lp["primal_obj"] > 2000.0
+    assert all(s >= -1e-12 for s in factory_lp["dual_shadow"])
+
+    # 2. Microgrid Dispatch under 4 Weather/Demand Regimes (3 dispatch mixes x 4 regimes)
+    dispatch_costs = [
+        [12.0, 18.0, 30.0, 24.0],  # Solar-heavy
+        [20.0, 15.0, 19.0, 22.0],  # Balanced battery + gas
+        [28.0, 25.0, 14.0, 16.0],  # Firm baseload
+    ]
+    grid_res = opt.solve_zero_sum(dispatch_costs)
+    assert grid_res["duality_gap"] < 1e-10
+    assert abs(sum(grid_res["p"]) - 1.0) < 1e-11
+    flat_grid = [x for row in dispatch_costs for x in row]
+    yao_grid = sna.py_yao_principle_audit(flat_grid, 3, 4, [1.0 / 3.0] * 3, [0.25] * 4)
+    assert yao_grid["yao_inequality_holds"] is True
+    assert yao_grid["minimax_v_star"] <= yao_grid["worst_input_for_p"] + 1e-9
+
+    # 3. 4-Asset x 4-Regime Robust Macro Portfolio Allocation
+    returns_4x4 = [
+        [0.14, -0.06, -0.10, 0.08],  # Equities
+        [-0.02, 0.12, 0.18, -0.01],  # Long-vol / options hedge
+        [0.03, 0.04, 0.05, 0.04],    # T-bills
+        [0.06, 0.11, -0.04, 0.02],   # Energy futures
+    ]
+    port4 = opt.solve_robust_portfolio(returns_4x4)
+    assert port4["duality_gap"] < 1e-10
+    assert port4["worst_case_return"] > 0.035
+    assert abs(sum(port4["weights"]) - 1.0) < 1e-11
+
+    # 4. 4x4 Quantum Receiver / Randomized Query Lower Bound
+    query_mat = [
+        1.0, 4.0, 3.0, 2.0,
+        3.0, 1.0, 4.0, 2.0,
+        2.0, 3.0, 1.0, 4.0,
+        4.0, 2.0, 3.0, 1.0,
+    ]
+    qm4 = sna.py_grassmannian_quantum_minimax_nxn(query_mat, 4, float(np.pi / 3.0))
+    assert qm4["lp_duality_gap"] < 1e-10
+    assert abs(qm4["trace_v_star"] - 2.5) < 1e-10
+    assert qm4["helstrom_error"] < 0.10

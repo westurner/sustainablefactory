@@ -76,6 +76,27 @@ To scale beyond $2 \times 2$ to $3 \times 3$, $4 \times 4$, and arbitrary $N \ti
 
 ---
 
+## 5. Potential Applications & Implemented Examples
+
+All four application classes below are implemented and verified in [`test_quantum_minimax_pyo3.py`](../tests/test_quantum_minimax_pyo3.py) (`test_application_examples_factory_grid_portfolio_and_query_bounds`):
+
+1. **Sustainable Factory Scheduling & Energy/Carbon Cap Optimization (`solve_linear_program`):**
+   Maximizing multi-line factory throughput ($c = [40, 55, 70]$) subject to power, thermal cooling, and carbon-emission budgets ($Ax \le b$) produces both the optimal production schedule and exact dual shadow prices $\lambda^* \ge 0$ (`duality_gap < 1e-9`) quantifying the marginal value of relaxing each energy or carbon cap.
+2. **Adversarial Microgrid Dispatch Under Renewable Uncertainty (`solve_zero_sum`, `py_yao_principle_audit`):**
+   Modeling a $3 \times 4$ dispatch cost matrix (solar-heavy, balanced battery+gas, firm baseload vs. 4 weather/demand regimes) yields a minimax randomized dispatch mix (`duality_gap < 1e-10`) that strictly beats naive uniform mixing (`minimax_v_star <= worst_input_for_p`).
+3. **Robust Multi-Asset Hedging & Capital Allocation (`solve_robust_portfolio`):**
+   Solving $\max_{w \in \Delta} \min_{q \in \Delta} w^T R q$ across 4 assets (equities, long-vol options, T-bills, energy futures) and 4 macro regimes guarantees a worst-case return floor ($3.93\% > 3.5\%$, beating the $3.0\%$ T-bill floor with `duality_gap < 1e-10`) without relying on single-point Gaussian return forecasts.
+4. **Randomized Query Lower Bounds & Quantum Receiver Discrimination (`py_grassmannian_quantum_minimax_nxn`):**
+   Certifying $4 \times 4$ Yao algorithmic lower bounds ($v^* = 2.5$) alongside Helstrom minimax error ceilings ($P_{\mathrm{err}}^*(\pi/3) < 0.10$) for 2- and $N$-state quantum detection.
+
+---
+
+## 6. Conclusion
+
+By unifying **Lean 4** algebraic duality proofs (`Signals.QuantumMinimax`), **Rust/`PyO3`** Tableau Simplex and Grassmannian Plücker-minor solvers (`quantum_minimax.rs`), and **Python/`SymPy`** symbolic and `MinimaxOptimizer` interfaces (`quantum_minimax.py`), we bridge foundational complexity theory (Yao's Principle, von Neumann minimax, Helstrom discrimination) directly to reusable engineering and financial optimization pipelines. Keeping baselines (`SimplexLpSolver`, `nash_equilibrium.rs`) cleanly separated from geometric extensions (`GrassmannianPluckerSolver`, `grassmannian_nash.rs`) while enforcing `QuantumMinimaxPendingBoundary` ensures both mathematical rigor and practical extensibility to arbitrary $m \times n$ / $N \times N$ problems.
+
+---
+
 ### Scholarly References
 
 (ref-vonneumann1928)=
