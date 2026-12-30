@@ -91,9 +91,17 @@ Under the standard log-spot and time-to-maturity change of variables $\tau = \fr
 
 ---
 
-## 2. From Fourier's Heat Equation & Black–Scholes to Cattaneo, Lord–Shulman, and `G-DDF-TEM`
+## 2. Heat Equations: From Fourier's Iron Bar & Black–Scholes to Cattaneo, Lord–Shulman, and `G-DDF-TEM`
 
-### 2.1 The Five-Stage PDE Hierarchy
+### 2.1 Why Is It Fourier's Heat Equation in Black–Scholes When Even an Iron Bar Isn't Fundamentally Fourier?
+
+A foundational paradox connects continuum thermodynamics and quantitative finance:
+
+1. **Why an iron bar is *not* fundamentally Fourier:** Fourier's law $\mathbf{q} = -k\nabla T$ ($\partial_t T = \alpha \nabla^2 T$) assumes instantaneous local equilibration ($\tau_q \to 0$) and predicts infinite signal-front speed ($c_{\mathrm{th}} = \infty$). In a real **iron bar**, thermal energy is transported by **electron and phonon wavepackets** with finite mean free path $\ell_{\mathrm{mfp}}$, finite Fermi/acoustic velocities ($v_F, c_s \ll c$), and nonzero relaxation time $\tau_q \sim 10^{-13}\text{–}10^{-11}\text{ s}$ (see our [Inelastic Scattering & Heat Problem Paper](grassmannian-thermal-compton-raman-paper.md) and [G-DDF-TEM Paper](grassmannian-thermo-electro-magnetics-lord-shulman-paper.md)). Fourier's parabolic equation is therefore only the **macroscopic, long-time ($t \gg \tau_q$), low-flux ($|q| \ll q_{\max}$) asymptotic limit** of hyperbolic Cattaneo–Vernotte / `G-DDF-TEM` transport—it breaks down under ultrafast laser pulses, nanoscale interfaces (`G-TBC`), or ballistic saturation.
+2. **Why Black–Scholes *still* reduces to Fourier's heat equation:** Black–Scholes assumes continuous geometric Brownian motion $dS_t = r S_t\,dt + \sigma S_t\,dW_t$—an idealized Markov diffusion with infinite-variation Gaussian increments at arbitrarily small $\Delta t \to 0$ (effectively $\tau_q \to 0, c_{\mathrm{mkt}} \to \infty$). Applying Itô's lemma and changing to log-spot/time-to-maturity coordinates $\tau = \frac{1}{2}\sigma^2(T-t)$, $x = \ln(S/K) + (r/\sigma^2 - \frac{1}{2})\sigma^2(T-t)$ transforms the Kolmogorov backward pricing PDE *literally* into $\partial_\tau u = \partial_{xx} u$—the exact 1D Fourier heat equation (and a linear KP flow on the Sato Grassmannian $\mathrm{Gr}(\mathcal{H})$).
+3. **Where the financial Fourier limit breaks (the market analogue of the iron bar):** Real financial order books, like an iron bar, have discrete order-arrival latency $\tau_q > 0$, finite information/execution speed $c_{\mathrm{mkt}} = \sqrt{D/\tau_q}$, and finite liquidity depth ($|j_q| < 1$). Consequently, parabolic Black–Scholes instantaneously overpopulates far out-of-the-money wings (`wing_L2 = 0.017205` vs. `0.001668` under hyperbolic $\tau_q = 0.05$), whereas `G-DDF-TEM` restores both finite causal propagation and the ballistic flux ceiling $1 - j_q^2 > 0$.
+
+### 2.2 The Five-Stage Heat-Equation Hierarchy
 
 | Model | Constitutive / Evolution Law | Propagation Speed & Causal Stratum | Key Physical / Financial Limitation or Resolution |
 | --- | --- | --- | --- |
@@ -103,7 +111,7 @@ Under the standard log-spot and time-to-maturity change of variables $\tau = \fr
 | **4. Lord–Shulman (1967)** | Cattaneo heat flux coupled to elastic strain (or 2-field price–volatility tensors $\mathbf{T}_q, \mathbf{D}$) | Twin coupled wave speeds $(c_-, c_+)$ | Unbounded linear flux allows $\|j_q\| \ge 1$ overshoot under extreme shocks; lacks Onsager & $\mathrm{Gr}_{\mathbb{C}}(2,4)$ stratification. |
 | **5. `G-DDF-TEM`** ([Paper](grassmannian-thermo-electro-magnetics-lord-shulman-paper.md)) | Plücker-flux-limited hyperbolic transport + Onsager reciprocity + 4-stratum $\mathrm{Gr}_{\mathbb{C}}(2,4)$ | Causal fronts in $\mathrm{Gr}_{>0}(2,4)$; sweeps/evanescent in $\mathrm{Gr}_{\mathbb{C}}\setminus\mathrm{Gr}_{\ge 0}$ | Enforces $\|w_A\|^2\|w_B\|^2 = 1 - j_q^2 > 0$ ($\|q\| < q_{\max}$), preventing unphysical overshoot (`gddf_plucker_flux_channel_pos`). |
 
-### 2.2 Hyperbolic Lord–Shulman vs. `G-DDF-TEM` Flux-Ceiling Audit
+### 2.3 Hyperbolic Lord–Shulman vs. `G-DDF-TEM` Flux-Ceiling Audit
 
 Classical parabolic Black–Scholes ($\tau_q = 0$) exhibits infinite signal-front propagation speed, instantaneously populating far out-of-the-money wings. Introducing a finite order-book relaxation time $\tau_q > 0$ yields the hyperbolic telegrapher's Black–Scholes PDE (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:643-684`):
 
@@ -117,7 +125,7 @@ Moreover, as formalized in [`DissipativeSymplectic.lean`](../src/signals/Signals
 
 Furthermore, using **`G-SHP` (Grassmannian–Symplectic Hybrid Pipeline)** ([`G-SHP` / `G-SHP-OSID` Paper](grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md)) and **`G-SHP-OSID`**, the solver splits the market dynamics into: (1) an **integrable/diffusive bulk** evaluated without CFL time-stepping via exact Sato $\tau$-functions (`py_option_cole_hopf_burgers`) or Conformal-Bateman spectral modes (`py_option_lord_shulman_bateman_spectral`), and (2) a **non-integrable residual** integrated by symplectic splitting (`py_option_qho_gpe_yoshida4`, 3 stages/step = 25% fewer RHS evaluations than `RK4` with zero secular drift). Augmenting this with weak-form Petrov–Galerkin test functions $\phi_{m,n}(x,t) = \sin(m\pi(x+L)/(2L))\sin^3(n\pi t/T)$ ($m \in \{7, 13, 19\}$) in **`G-SHP-OSID`** (`py_option_g_shp_osid_recovery`) recovers $(\hat{\tau}_q, \hat{D})$ in one shot from a single PDE trajectory (`tau_q_rel_err < 0.05`, `d_rel_err < 0.02`).
 
-### 2.3 Nonlinear Viscous Burgers Gamma-Feedback PDE
+### 2.4 Nonlinear Viscous Burgers Gamma-Feedback PDE
 
 When dealer gamma-hedging induces endogenous order-flow impact $\lambda v \partial_x v$, the hedging residual obeys the 1D viscous Burgers equation (`data/chats/Grassmannian-Nash-Equilibrium-applied.md:697-722`):
 
