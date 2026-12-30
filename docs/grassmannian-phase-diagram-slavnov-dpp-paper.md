@@ -62,3 +62,25 @@ To capture **every** isolated equilibrium and **every** 1D/2D continuum without 
 ## 3. Epistemic Boundary
 
 Per `NashEquilibriumPendingBoundary`, the illustrative $1024 \times 1024$ (`6.92 ms`) sweep, open-quadrant exhaustion, continuum decomposition, and general Slavnov–Gram DPP primitives certify finite algebraic/numerical consistency; they do not claim worst-case polynomial-time $\mathsf{PPAD}$ complexity.
+
+---
+
+### Scholarly References
+
+(ref-audet2001)=
+- Audet, C., Hansen, P., Jaumard, B., & Savard, G. (2001). *Enumeration of all extreme equilibria of bimatrix games*. *SIAM J. Sci. Comput.* **23**(1), 323–338.
+
+(ref-kulesza2012)=
+- Kulesza, A., & Taskar, B. (2012). *Determinantal Point Processes for Machine Learning*. *Foundations and Trends in Machine Learning* **5**(2–3), 123–286.
+
+### BibTeX
+
+```bibtex
+@misc{chat_grassmannian_phase_diagram_dpp,
+  author       = {Turner, Wesley and Google Gemini},
+  title        = {Grassmannian Nash Equilibrium: Phase Diagrams and Slavnov-Gram DPP},
+  year         = {2026},
+  howpublished = {AI chat log},
+  note         = {Source: data/chats/Grassmannian-Nash-Equilibrium.md, lines 2730-2890, 4056-4080}
+}
+```

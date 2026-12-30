@@ -15,7 +15,9 @@ description: "Formal verification in Lean 4, O(N log N) sweep-line and standard 
 - **Glossary:** [`docs/glossary.yaml`](glossary.yaml)
 - **Companion Papers:**
   - [Grassmannian Nash Equilibria, Zampetakis (`2612.06298v1`) Algebraic Verification, and Certified Hybrid Solvers](grassmannian-nash-equilibrium-plucker-qfim-paper.md)
+  - [Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion](grassmannian-phase-diagram-slavnov-dpp-paper.md)
   - [Grassmannian Plücker-Minor Options Pricing, `G-DDF-TEM` vs. Lord–Shulman & Nonlinear Burgers Propagation, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference](grassmannian-options-pricing-qho-qci-paper.md)
+  - [Grassmannian Quantum Minimax, Yao's Principle, and Primal–Dual Linear Programs](grassmannian-quantum-minimax-yao-dual-lp-paper.md)
 
 ---
 

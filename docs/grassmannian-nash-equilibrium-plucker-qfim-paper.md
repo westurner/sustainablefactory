@@ -9,7 +9,9 @@
 - Python/`SymPy`: [`sustainablefactory/nash_equilibrium.py`](../sustainablefactory/nash_equilibrium.py)
 - Parameterized Tests: [`tests/test_nash_equilibrium_sympy_pyo3.py`](../tests/test_nash_equilibrium_sympy_pyo3.py)
 - Sequel / Applied Extension: [Grassmannian Plücker-Minor Options Pricing, `G-DDF-TEM`, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference](grassmannian-options-pricing-qho-qci-paper.md)
-- Phase Diagram + DPP Integration: [Branchless Grassmannian Nash Phase Diagrams Integrated with Slavnov–Gram DPP](grassmannian-phase-diagram-slavnov-dpp-paper.md)
+- Phase Diagram & Continua: [Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion](grassmannian-phase-diagram-slavnov-dpp-paper.md)
+- Pareto & Bargaining: [Pareto Optimality Frontiers, Nash–Pareto Gaps, Nash Bargaining, Quantum Pareto Escape, and Cross-Language Module Architecture](grassmannian-pareto-frontier-nash-bargaining-paper.md)
+- Minimax & Yao's Principle: [Grassmannian Quantum Minimax, Yao's Principle, and Primal–Dual Linear Programs](grassmannian-quantum-minimax-yao-dual-lp-paper.md)
 
 ---
 
