@@ -39,6 +39,7 @@ public import Signals.NonDestructive
 public import Signals.NuclearFusion
 public import Signals.OAM
 public import Signals.OptionGame
+public import Signals.ParetoOptimality
 public import Signals.PenroseZeldovichQ
 public import Signals.PhaseRetrieval
 public import Signals.Photoelectric

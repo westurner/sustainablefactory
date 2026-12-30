@@ -1245,3 +1245,107 @@ terms:
     definition: |
       Mean Absolute Percentage Error
     wikipedia: https://en.wikipedia.org/wiki/Mean_absolute_percentage_error
+
+  Pareto Optimality:
+    definition: |
+      A state or payoff profile $x$ is Pareto-optimal (or Pareto-efficient) on a
+      feasible set $S$ if no other feasible profile $y \in S$ makes at least one
+      agent strictly better off without making any agent worse off.
+    synonyms:
+      - Pareto efficiency
+      - Pareto-optimal
+    related:
+      - Pareto Frontier
+      - Kaldor-Hicks Improvement
+      - Price of Anarchy
+    wikipedia: https://en.wikipedia.org/wiki/Pareto_efficiency
+
+  Pareto Frontier:
+    definition: |
+      The set of all Pareto-optimal payoff profiles on a feasible set $S$,
+      computable in 2D via $O(N \log N)$ sort-and-sweep rather than $O(N^2)$
+      pairwise dominance checks.
+    synonyms:
+      - Pareto front
+      - Pareto set
+    related:
+      - Pareto Optimality
+      - Nash Bargaining Solution
+    wikipedia: https://en.wikipedia.org/wiki/Pareto_front
+
+  Kaldor-Hicks Improvement:
+    definition: |
+      A reallocation that increases total utilitarian welfare $\sum_i u_i(x) > \sum_i u_i(y)$
+      so that winners could hypothetically compensate losers. Strictly higher
+      total welfare guarantees that $x$ cannot be Pareto-dominated by $y$.
+    synonyms:
+      - Kaldor-Hicks efficiency
+    related:
+      - Pareto Optimality
+    wikipedia: https://en.wikipedia.org/wiki/Kaldor%E2%80%93Hicks_efficiency
+
+  Price of Anarchy:
+    definition: |
+      The ratio between the maximum feasible total welfare and the worst-case
+      Nash equilibrium total welfare ($\mathrm{PoA} = W_{\max} / W_{\mathrm{NE,min}}$),
+      quantifying the efficiency loss from decentralized selfish play (e.g., $\mathrm{PoA} = 3$
+      in the classical Prisoner's Dilemma).
+    abbreviation: PoA
+    related:
+      - Price of Stability
+      - Pareto Optimality
+    wikipedia: https://en.wikipedia.org/wiki/Price_of_anarchy
+
+  Price of Stability:
+    definition: |
+      The ratio between the maximum feasible total welfare and the best-case
+      Nash equilibrium total welfare ($\mathrm{PoS} = W_{\max} / W_{\mathrm{NE,max}}$).
+    abbreviation: PoS
+    related:
+      - Price of Anarchy
+      - Pareto Optimality
+    wikipedia: https://en.wikipedia.org/wiki/Price_of_stability
+
+  Nash Bargaining Solution:
+    definition: |
+      The unique Pareto-optimal, scale-invariant, symmetric, and IIA-consistent
+      bargaining outcome maximizing the Nash product $\prod_i (u_i - d_i)$ over
+      the feasible payoff set above disagreement point $d$.
+    abbreviation: NBS
+    related:
+      - Kalai-Smorodinsky Bargaining Solution
+      - Pareto Frontier
+    wikipedia: https://en.wikipedia.org/wiki/Cooperative_bargaining
+
+  Kalai-Smorodinsky Bargaining Solution:
+    definition: |
+      An alternative cooperative bargaining solution to the Nash Bargaining
+      Solution that replaces Independence of Irrelevant Alternatives (IIA) with
+      individual monotonicity, equalizing payoff-gain ratios relative to utopia.
+    related:
+      - Nash Bargaining Solution
+      - Pareto Frontier
+    wikipedia: https://en.wikipedia.org/wiki/Kalai%E2%80%93Smorodinsky_bargaining_solution
+
+  Lemke-Howson Algorithm:
+    definition: |
+      The classical complementary-pivoting algorithm for finding a Nash
+      equilibrium of a non-degenerate two-player bimatrix game by tracing a
+      path between two shifted polyhedral tableaux.
+    related:
+      - Pareto Optimality
+      - Price of Anarchy
+    wikipedia: https://en.wikipedia.org/wiki/Lemke%E2%80%93Howson_algorithm
+
+  Eisert-Wilkens-Lewenstein Quantum Game:
+    definition: |
+      A quantum-entangled extension of two-player bimatrix games (Eisert,
+      Wilkens, & Lewenstein 1999) in which maximal entanglement ($\gamma = \pi/2$)
+      enables a quantum strategy $(Q, Q)$ to escape the classical Prisoner's
+      Dilemma Nash trap $(1, 1)$ onto the Pareto-optimal outcome $(3, 3)$,
+      reducing Price of Anarchy from $3$ to $1$.
+    abbreviation: EWL
+    related:
+      - Pareto Optimality
+      - Price of Anarchy
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_game_theory

@@ -18,6 +18,7 @@ pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
 pub mod grassmannian_circuit_sim;
 pub mod grassmannian_circuit_sim_ext;
+pub mod grassmannian_nash;
 pub mod layer_groups;
 pub mod lhat;
 pub mod madelung_lagrangian;
@@ -32,6 +33,7 @@ pub mod navier_stokes;
 pub mod nuclear_fusion;
 pub mod option_pricing_game;
 pub mod orbital_splat;
+pub mod pareto_optimality;
 pub mod penrose_zeldovich_q;
 pub mod phase_retrieval;
 pub mod photoelectric;
@@ -5080,7 +5082,7 @@ fn py_nash_division_free_2x2<'py>(
     if a.len() != 4 || b.len() != 4 {
         return Err(PyValueError::new_err("a and b must each have length 4"));
     }
-    let ev = nash_equilibrium::division_free_2x2_eval(
+    let ev = grassmannian_nash::division_free_2x2_eval(
         [a[0], a[1], a[2], a[3]],
         [b[0], b[1], b[2], b[3]],
     );
@@ -5107,7 +5109,7 @@ fn py_nash_sweep_2x2_phase_diagram<'py>(
     if grid == 0 || !lo.is_finite() || !hi.is_finite() {
         return Err(PyValueError::new_err("grid must be >= 1 and lo/hi must be finite"));
     }
-    let rep = nash_equilibrium::sweep_2x2_phase_diagram(grid, lo, hi);
+    let rep = grassmannian_nash::sweep_2x2_phase_diagram(grid, lo, hi);
     let d = PyDict::new(py);
     d.set_item("grid", rep.grid)?;
     d.set_item("total_games", rep.total_games)?;
@@ -5131,8 +5133,8 @@ fn py_nash_generalized_rps_warm_start<'py>(
     if n < 3 || n % 2 == 0 {
         return Err(PyValueError::new_err("n must be an odd integer >= 3"));
     }
-    let (a, b) = nash_equilibrium::generalized_rps_matrices(n, shift);
-    let ws = nash_equilibrium::qfim_mpemba_warm_start(&a, &b, n, n, steps, lr, beta, tol)
+    let (a, b) = grassmannian_nash::generalized_rps_matrices(n, shift);
+    let ws = grassmannian_nash::qfim_mpemba_warm_start(&a, &b, n, n, steps, lr, beta, tol)
         .ok_or_else(|| PyValueError::new_err("warm start did not certify equilibrium"))?;
     let d = PyDict::new(py);
     d.set_item("x", ws.x)?;
@@ -5165,7 +5167,7 @@ fn py_nash_gebr_dpp_multi<'py>(
     if m == 0 || n == 0 || k_ens == 0 || a.len() != m * n || b.len() != m * n {
         return Err(PyValueError::new_err("m, n, k_ens must be >= 1 and a/b must have length m * n"));
     }
-    let res = nash_equilibrium::gebr_dpp_multi_nash(&a, &b, m, n, k_ens, steps, lr, dpp_weight, eps_reg, tol);
+    let res = grassmannian_nash::gebr_dpp_multi_nash(&a, &b, m, n, k_ens, steps, lr, dpp_weight, eps_reg, tol);
     let list = PyList::empty(py);
     for eq in res.equilibria {
         let ed = PyDict::new(py);
@@ -5209,7 +5211,7 @@ fn py_nash_ihara_bass_and_cocycles<'py>(
     if edges.len() < num_vertices && (u.abs() - 1.0).abs() < 1e-15 {
         return Err(PyValueError::new_err("u = +-1 is singular when |E| < |V|"));
     }
-    let r = nash_equilibrium::ihara_bass_and_cocycles(num_vertices, &edges, u, &cycle_signs);
+    let r = grassmannian_nash::ihara_bass_and_cocycles(num_vertices, &edges, u, &cycle_signs);
     let d = PyDict::new(py);
     d.set_item("bass_lhs", r.bass_lhs)?;
     d.set_item("bass_rhs", r.bass_rhs)?;
@@ -5253,7 +5255,7 @@ fn py_nash_gxc_homotopy_track<'py>(
     if init_s1.iter().any(|&i| i >= m) || init_s2.iter().any(|&j| j >= n) {
         return Err(PyValueError::new_err("initial support index out of bounds"));
     }
-    let r = nash_equilibrium::gxc_homotopy_track(
+    let r = grassmannian_nash::gxc_homotopy_track(
         &a0, &b0, &a1, &b1, m, n, &init_s1, &init_s2, steps, margin_tol, tol,
     )
     .ok_or_else(|| PyValueError::new_err("homotopy tracker failed to certify path"))?;
@@ -5283,7 +5285,7 @@ fn py_nash_plabic_vrc_probe<'py>(
     if k == 0 || a_sub.len() != k * k || !eps.is_finite() || eps <= 0.0 {
         return Err(PyValueError::new_err("k must be >= 1, a_sub length k*k, and eps > 0"));
     }
-    let r = nash_equilibrium::plabic_vrc_regularized_probe(&a_sub, k, eps);
+    let r = grassmannian_nash::plabic_vrc_regularized_probe(&a_sub, k, eps);
     let d = PyDict::new(py);
     d.set_item("real_shadow", r.real_shadow)?;
     d.set_item("max_imag_leakage", r.max_imag_leakage)?;
@@ -5296,7 +5298,7 @@ fn py_nash_zampetakis_n_sources<'py>(py: Python<'py>, n: i128) -> PyResult<Bound
     if n.abs() > 1_000_000 {
         return Err(PyValueError::new_err("|n| must be <= 1_000_000 to avoid i128 overflow"));
     }
-    let r = nash_equilibrium::zampetakis_n_sources_check(n);
+    let r = grassmannian_nash::zampetakis_n_sources_check(n);
     let d = PyDict::new(py);
     d.set_item("n", r.n)?;
     d.set_item("l_count", r.l_count)?;
@@ -5317,7 +5319,7 @@ fn py_nash_grover_qubit_estimate<'py>(
     if m == 0 || n == 0 {
         return Err(PyValueError::new_err("m and n must be >= 1"));
     }
-    let r = nash_equilibrium::grover_oracle_qubit_estimate(m, n, max_abs_entry);
+    let r = grassmannian_nash::grover_oracle_qubit_estimate(m, n, max_abs_entry);
     let d = PyDict::new(py);
     d.set_item("support_qubits", r.support_qubits)?;
     d.set_item("bit_width_b", r.bit_width_b)?;
@@ -5331,7 +5333,7 @@ fn py_nash_grover_qubit_estimate<'py>(
 #[cfg(feature = "python")]
 #[pyfunction]
 fn py_audit_nash_equilibrium<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::audit_nash_equilibrium_check_figures();
+    let r = grassmannian_nash::audit_nash_equilibrium_check_figures();
     let d = PyDict::new(py);
     d.set_item("bos_mixed_u", r.bos_mixed_u)?;
     d.set_item("bos_mixed_v", r.bos_mixed_v)?;
@@ -5917,6 +5919,153 @@ fn py_option_qho_implied_smile<'py>(
     dict.set_item("call_prices", res.call_prices)?;
     dict.set_item("implied_vols", res.implied_vols)?;
     Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, tol=1e-9))]
+fn py_std_nash_support_enum<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    tol: f64,
+) -> PyResult<Bound<'py, PyList>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let eqs = nash_equilibrium::std_nash_support_enumeration(&a, &b, m, n, tol);
+    let out = PyList::empty(py);
+    for eq in eqs {
+        let d = PyDict::new(py);
+        d.set_item("s1", eq.s1)?;
+        d.set_item("s2", eq.s2)?;
+        d.set_item("x", eq.x)?;
+        d.set_item("y", eq.y)?;
+        d.set_item("u", eq.u)?;
+        d.set_item("v", eq.v)?;
+        d.set_item("max_dev_regret", eq.max_dev_regret)?;
+        out.append(d)?;
+    }
+    Ok(out)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, init_drop=0, tol=1e-12))]
+fn py_std_nash_lemke_howson<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    init_drop: usize,
+    tol: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let eq = nash_equilibrium::std_nash_lemke_howson(&a, &b, m, n, init_drop, tol)
+        .ok_or_else(|| PyValueError::new_err("Lemke-Howson failed to converge"))?;
+    let d = PyDict::new(py);
+    d.set_item("s1", eq.s1)?;
+    d.set_item("s2", eq.s2)?;
+    d.set_item("x", eq.x)?;
+    d.set_item("y", eq.y)?;
+    d.set_item("u", eq.u)?;
+    d.set_item("v", eq.v)?;
+    d.set_item("max_dev_regret", eq.max_dev_regret)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, iters=5000))]
+fn py_std_nash_fictitious_play<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    iters: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let eq = nash_equilibrium::std_nash_fictitious_play(&a, &b, m, n, iters);
+    let d = PyDict::new(py);
+    d.set_item("x", eq.x)?;
+    d.set_item("y", eq.y)?;
+    d.set_item("u", eq.u)?;
+    d.set_item("v", eq.v)?;
+    d.set_item("max_dev_regret", eq.max_dev_regret)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_pareto_frontier_2d<'py>(
+    py: Python<'py>,
+    points: Vec<[f64; 2]>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = pareto_optimality::pareto_frontier_2d_sweep(&points);
+    let d = PyDict::new(py);
+    d.set_item("frontier_indices", res.frontier_indices)?;
+    d.set_item("frontier_points", res.frontier_points)?;
+    d.set_item("sweep_comparisons", res.sweep_comparisons)?;
+    d.set_item("naive_comparisons", res.naive_comparisons)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, d1=0.0, d2=0.0))]
+fn py_bimatrix_nash_pareto_audit<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    d1: f64,
+    d2: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let res = pareto_optimality::bimatrix_nash_pareto_audit(&a, &b, m, n, d1, d2);
+    let d = PyDict::new(py);
+    d.set_item("num_equilibria", res.num_equilibria)?;
+    d.set_item("ne_payoffs", res.ne_payoffs)?;
+    d.set_item("ne_is_pareto_optimal", res.ne_is_pareto_optimal)?;
+    d.set_item("pareto_frontier", res.pareto_frontier)?;
+    d.set_item("max_total_welfare", res.max_total_welfare)?;
+    d.set_item("worst_ne_welfare", res.worst_ne_welfare)?;
+    d.set_item("best_ne_welfare", res.best_ne_welfare)?;
+    d.set_item("price_of_anarchy", res.price_of_anarchy)?;
+    d.set_item("price_of_stability", res.price_of_stability)?;
+    d.set_item("nbs_payoff", res.nbs_payoff.to_vec())?;
+    d.set_item("nbs_product", res.nbs_product)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (gamma_ent=1.5707963267948966))]
+fn py_ewl_quantum_pd_pareto<'py>(
+    py: Python<'py>,
+    gamma_ent: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = pareto_optimality::ewl_quantum_pd_pareto_game(gamma_ent);
+    let d = PyDict::new(py);
+    d.set_item("gamma_ent", res.gamma_ent)?;
+    d.set_item("sin_sq_gamma", res.sin_sq_gamma)?;
+    d.set_item("payoff_qq", res.payoff_qq.to_vec())?;
+    d.set_item("payoff_dq_defector", res.payoff_dq_defector)?;
+    d.set_item("q_is_nash", res.q_is_nash)?;
+    d.set_item("escapes_classical_trap", res.escapes_classical_trap)?;
+    d.set_item("poa", res.poa)?;
+    Ok(d)
 }
 
 #[cfg(feature = "python")]
@@ -6744,6 +6893,12 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_option_american_put_uvm, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_uvm_2d_spread, m)?)?;
     m.add_function(wrap_pyfunction!(py_option_qho_implied_smile, m)?)?;
+    m.add_function(wrap_pyfunction!(py_std_nash_support_enum, m)?)?;
+    m.add_function(wrap_pyfunction!(py_std_nash_lemke_howson, m)?)?;
+    m.add_function(wrap_pyfunction!(py_std_nash_fictitious_play, m)?)?;
+    m.add_function(wrap_pyfunction!(py_pareto_frontier_2d, m)?)?;
+    m.add_function(wrap_pyfunction!(py_bimatrix_nash_pareto_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_ewl_quantum_pd_pareto, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

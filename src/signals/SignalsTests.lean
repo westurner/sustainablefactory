@@ -11350,4 +11350,29 @@ example (gamma12 : ℝ) :
 
 end OptionGameTests
 
+namespace ParetoOptimalityTests
+
+open Signals.ParetoOptimality
+
+example (x y : Payoff2) (hw : y.totalWelfare < x.totalWelfare) :
+    ¬ paretoDominates y x :=
+  strict_higher_welfare_not_pareto_dominated hw
+
+example (u1 u2 d : ℝ) :
+    nashBargainingProduct u1 u2 d d ≤
+      nashBargainingProduct ((u1 + u2) / 2) ((u1 + u2) / 2) d d :=
+  nash_bargaining_symmetric_optimum u1 u2 d
+
+example :
+    (let pdNash : Payoff2 := ⟨1, 1⟩
+     let pdCoop : Payoff2 := ⟨3, 3⟩
+     paretoDominates pdCoop pdNash ∧ pdCoop.totalWelfare / pdNash.totalWelfare = 3) ∧
+    (3 * (1 : ℝ) + 1 * (1 - 1) = 3) ∧
+    defaultParetoPendingBoundary.claimsPhysicalQuantumDeviceRealization = false :=
+  ⟨prisoners_dilemma_nash_pareto_gap,
+   (ewl_quantum_pd_pareto_escape 1 rfl).1,
+   defaultParetoPendingBoundary_conservative.1⟩
+
+end ParetoOptimalityTests
+
 end SignalsTests
