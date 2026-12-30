@@ -30,6 +30,7 @@ pub mod multipartite_entanglement;
 pub mod nash_equilibrium;
 pub mod navier_stokes;
 pub mod nuclear_fusion;
+pub mod option_pricing_game;
 pub mod orbital_splat;
 pub mod penrose_zeldovich_q;
 pub mod phase_retrieval;
@@ -5357,7 +5358,7 @@ fn py_option_plucker_2x2<'py>(py: Python<'py>, a: Vec<f64>) -> PyResult<Bound<'p
     if a.len() != 4 {
         return Err(PyValueError::new_err("a must have 4 elements"));
     }
-    let r = nash_equilibrium::option_plucker_zero_sum_2x2([a[0], a[1], a[2], a[3]]);
+    let r = option_pricing_game::option_plucker_zero_sum_2x2([a[0], a[1], a[2], a[3]]);
     let d = PyDict::new(py);
     d.set_item("is_interior", r.is_interior)?;
     d.set_item("p", r.p.to_vec())?;
@@ -5387,7 +5388,7 @@ fn py_option_lord_shulman_bs<'py>(
     if nx < 3 {
         return Err(PyValueError::new_err("nx must be >= 3"));
     }
-    let r = nash_equilibrium::solve_lord_shulman_bs(tau_q, d, t_horizon, nx, l_half, wing_cutoff);
+    let r = option_pricing_game::solve_lord_shulman_bs(tau_q, d, t_horizon, nx, l_half, wing_cutoff);
     let dict = PyDict::new(py);
     dict.set_item("x", r.x)?;
     dict.set_item("u", r.u)?;
@@ -5410,7 +5411,7 @@ fn py_option_burgers_gamma_feedback<'py>(
     if nx < 3 {
         return Err(PyValueError::new_err("nx must be >= 3"));
     }
-    let r = nash_equilibrium::solve_burgers_gamma_feedback(lam, nu, t_horizon, nx, l_half);
+    let r = option_pricing_game::solve_burgers_gamma_feedback(lam, nu, t_horizon, nx, l_half);
     let dict = PyDict::new(py);
     dict.set_item("x", r.x)?;
     dict.set_item("v", r.v)?;
@@ -5433,7 +5434,7 @@ fn py_option_landau_mpemba_relax<'py>(
     tol: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
     let (t_eq, final_phi) =
-        nash_equilibrium::landau_mpemba_relax(phi0, a, h, gamma, dt, steps, target_phi, tol);
+        option_pricing_game::landau_mpemba_relax(phi0, a, h, gamma, dt, steps, target_phi, tol);
     let dict = PyDict::new(py);
     dict.set_item("t_eq", t_eq)?;
     dict.set_item("final_phi", final_phi)?;
@@ -5454,7 +5455,7 @@ fn py_option_qho_gpe_market<'py>(
     t_horizon: f64,
     dt: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::simulate_qho_gpe_market(
+    let r = option_pricing_game::simulate_qho_gpe_market(
         g, hbar, m, omega, l_half, n_grid, t_horizon, dt,
     );
     let dict = PyDict::new(py);
@@ -5481,7 +5482,7 @@ fn py_option_coupled_lord_shulman<'py>(
     nx: usize,
     l_half: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::solve_coupled_lord_shulman(
+    let r = option_pricing_game::solve_coupled_lord_shulman(
         tau_s, tau_sig, tau_coup, d_s, d_sig, d_coup, t_horizon, nx, l_half,
     )
     .ok_or_else(|| PyValueError::new_err("Non-hyperbolic coupled system"))?;
@@ -5509,7 +5510,7 @@ fn py_option_ico_lord_shulman_nash<'py>(
     kappa0: f64,
     gamma: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::ico_lord_shulman_and_nash(
+    let r = option_pricing_game::ico_lord_shulman_and_nash(
         w, eta, tau_s, tau_sig, tau_c, tau_int, d_s, d_sig, d_c, kappa0, gamma,
     );
     let dict = PyDict::new(py);
@@ -5542,7 +5543,7 @@ fn py_option_cole_hopf_burgers<'py>(
     if c_weights.len() != alphas.len() || c_weights.is_empty() {
         return Err(PyValueError::new_err("c_weights and alphas must have matching non-zero length"));
     }
-    let r = nash_equilibrium::cole_hopf_burgers_multi_shock(&c_weights, &alphas, lam, nu, t, nx, l_half);
+    let r = option_pricing_game::cole_hopf_burgers_multi_shock(&c_weights, &alphas, lam, nu, t, nx, l_half);
     let dict = PyDict::new(py);
     dict.set_item("x", r.x)?;
     dict.set_item("v", r.v)?;
@@ -5565,7 +5566,7 @@ fn py_option_qho_gpe_yoshida4<'py>(
     t_horizon: f64,
     dt: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::simulate_qho_gpe_yoshida4(
+    let r = option_pricing_game::simulate_qho_gpe_yoshida4(
         g, hbar, m, omega, l_half, n_grid, t_horizon, dt,
     );
     let dict = PyDict::new(py);
@@ -5590,7 +5591,7 @@ fn py_option_lord_shulman_bateman_spectral<'py>(
     l_half: f64,
     wing_cutoff: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::solve_lord_shulman_bateman_spectral(
+    let r = option_pricing_game::solve_lord_shulman_bateman_spectral(
         tau_q, d, t_horizon, n_grid, l_half, wing_cutoff,
     );
     let dict = PyDict::new(py);
@@ -5611,7 +5612,7 @@ fn py_option_akns_nls_soliton<'py>(
     n_grid: usize,
     l_half: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::akns_nls_bright_soliton(amp, vel, t, n_grid, l_half);
+    let r = option_pricing_game::akns_nls_bright_soliton(amp, vel, t, n_grid, l_half);
     let dict = PyDict::new(py);
     dict.set_item("peak_rho", r.peak_rho)?;
     dict.set_item("l2_norm", r.l2_norm)?;
@@ -5635,7 +5636,7 @@ fn py_option_uvm_bsb_butterfly<'py>(
     ns: usize,
     s_max: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let res = nash_equilibrium::solve_uvm_bsb_butterfly(
+    let res = option_pricing_game::solve_uvm_bsb_butterfly(
         s0, k1, k2, k3, r, t_horizon, sigma_min, sigma_max, ns, s_max,
     );
     let dict = PyDict::new(py);
@@ -5655,7 +5656,7 @@ fn py_option_frey_stremme_check<'py>(
     rho: f64,
     gamma: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let res = nash_equilibrium::frey_stremme_ellipticity_check(sigma, s, rho, gamma);
+    let res = option_pricing_game::frey_stremme_ellipticity_check(sigma, s, rho, gamma);
     let dict = PyDict::new(py);
     dict.set_item("rho_s_gamma", res.rho_s_gamma)?;
     dict.set_item("sigma_eff", res.sigma_eff)?;
@@ -5673,7 +5674,7 @@ fn py_option_lu_raz_mpemba<'py>(
     t_c: f64,
     t_h: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let res = nash_equilibrium::lu_raz_2017_mpemba_check(t_b, t_c, t_h);
+    let res = option_pricing_game::lu_raz_2017_mpemba_check(t_b, t_c, t_h);
     let dict = PyDict::new(py);
     dict.set_item("lambda2", res.lambda2)?;
     dict.set_item("lambda3", res.lambda3)?;
@@ -5695,7 +5696,7 @@ fn py_option_ahn2018_qho_mixture<'py>(
     n_grid: usize,
     r_half: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let res = nash_equilibrium::ahn2018_qho_return_mixture(hbar, omega, alpha, w0, n_grid, r_half);
+    let res = option_pricing_game::ahn2018_qho_return_mixture(hbar, omega, alpha, w0, n_grid, r_half);
     let dict = PyDict::new(py);
     dict.set_item("psi0_zero", res.psi0_zero)?;
     dict.set_item("e0", res.e0)?;
@@ -5709,7 +5710,7 @@ fn py_option_ahn2018_qho_mixture<'py>(
 #[cfg(feature = "python")]
 #[pyfunction]
 fn py_option_benchmark_vs_bs<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::benchmark_against_black_scholes();
+    let r = option_pricing_game::benchmark_against_black_scholes();
     let d = PyDict::new(py);
     d.set_item("bs_butterfly_sig_min", r.bs_butterfly_sig_min)?;
     d.set_item("bs_butterfly_sig_mid", r.bs_butterfly_sig_mid)?;
@@ -5742,7 +5743,7 @@ fn py_option_fit_dual_schubert_qho<'py>(
     if r_grid.len() != rho_ref.len() || r_grid.len() < 3 {
         return Err(PyValueError::new_err("r_grid and rho_ref must have matching length >= 3"));
     }
-    let res = nash_equilibrium::fit_dual_schubert_qho_return_distribution(&r_grid, &rho_ref);
+    let res = option_pricing_game::fit_dual_schubert_qho_return_distribution(&r_grid, &rho_ref);
     let d = PyDict::new(py);
     d.set_item("w0_fit", res.w0_fit)?;
     d.set_item("w2_fit", res.w2_fit)?;
@@ -5762,7 +5763,7 @@ fn py_option_gddf_vs_lord_shulman<'py>(
     py: Python<'py>,
     shock_amplitude: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let res = nash_equilibrium::gddf_tem_vs_lord_shulman_flux_audit(shock_amplitude);
+    let res = option_pricing_game::gddf_tem_vs_lord_shulman_flux_audit(shock_amplitude);
     let d = PyDict::new(py);
     d.set_item("ls_max_flux_ratio", res.ls_max_flux_ratio)?;
     d.set_item("gddf_max_flux_ratio", res.gddf_max_flux_ratio)?;
@@ -5785,7 +5786,7 @@ fn py_option_gddf_tem_pde<'py>(
     nx: usize,
     l_half: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::solve_gddf_tem_plucker_market_pde(
+    let r = option_pricing_game::solve_gddf_tem_plucker_market_pde(
         tau_q, d, q_max, shock_amp, t_horizon, nx, l_half,
     );
     let dict = PyDict::new(py);
@@ -5807,7 +5808,7 @@ fn py_option_g_shp_osid_recovery<'py>(
     nx: usize,
     l_half: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::g_shp_osid_market_pde_recovery(
+    let r = option_pricing_game::g_shp_osid_market_pde_recovery(
         tau_q_true, d_true, t_horizon, nx, l_half,
     );
     let dict = PyDict::new(py);
@@ -5835,7 +5836,7 @@ fn py_option_uvm_bsb_butterfly_cn<'py>(
     nt: usize,
     s_max: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let res = nash_equilibrium::solve_uvm_bsb_butterfly_cn(
+    let res = option_pricing_game::solve_uvm_bsb_butterfly_cn(
         s0, k1, k2, k3, r, t_horizon, sigma_min, sigma_max, ns, nt, s_max,
     );
     let dict = PyDict::new(py);
@@ -5860,7 +5861,7 @@ fn py_option_american_put_uvm<'py>(
     nt: usize,
     s_max: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let res = nash_equilibrium::solve_american_put_uvm_cn(
+    let res = option_pricing_game::solve_american_put_uvm_cn(
         s0, k_strike, r, t_horizon, sigma_min, sigma_max, ns, nt, s_max,
     );
     let dict = PyDict::new(py);
@@ -5888,7 +5889,7 @@ fn py_option_uvm_2d_spread<'py>(
     n_grid: usize,
     s_max: f64,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let res = nash_equilibrium::solve_uvm_2d_spread_option(
+    let res = option_pricing_game::solve_uvm_2d_spread_option(
         s1_0, s2_0, k_strike, r, t_horizon, sigma1, sigma2, rho_min, rho_max, n_grid, s_max,
     );
     let dict = PyDict::new(py);
@@ -5910,7 +5911,7 @@ fn py_option_qho_implied_smile<'py>(
     alpha: f64,
     strikes: Vec<f64>,
 ) -> PyResult<Bound<'py, PyDict>> {
-    let res = nash_equilibrium::qho_implied_vol_smile(s0, r_rate, t_horizon, w0, alpha, &strikes);
+    let res = option_pricing_game::qho_implied_vol_smile(s0, r_rate, t_horizon, w0, alpha, &strikes);
     let dict = PyDict::new(py);
     dict.set_item("strikes", res.strikes)?;
     dict.set_item("call_prices", res.call_prices)?;

@@ -11,7 +11,7 @@ description: "Formal verification and cross-language numerical synthesis of proj
 **Source Provenance:** `data/chats/Grassmannian-Nash-Equilibrium-applied.md`  
 **Formal & Executable Artifacts:**
 - **Lean 4:** [`src/signals/Signals/OptionGame.lean`](../src/signals/Signals/OptionGame.lean) (bridging [`NashEquilibrium.lean`](../src/signals/Signals/NashEquilibrium.lean), [`DFT.lean`](../src/signals/Signals/DFT.lean), [`DissipativeSymplectic.lean`](../src/signals/Signals/DissipativeSymplectic.lean), [`SatoNavierStokesYoshida.lean`](../src/signals/Signals/SatoNavierStokesYoshida.lean), [`QuantumCausalInference.lean`](../src/signals/Signals/QuantumCausalInference.lean), and [`SchubertQFIM.lean`](../src/signals/Signals/SatoGrassmannian/SchubertQFIM.lean)) & [`src/signals/SignalsTests.lean`](../src/signals/SignalsTests.lean)
-- **Rust/`PyO3`:** [`src/signals/numerical_adapter/src/nash_equilibrium.rs`](../src/signals/numerical_adapter/src/nash_equilibrium.rs) & [`src/signals/numerical_adapter/src/lib.rs`](../src/signals/numerical_adapter/src/lib.rs)
+- **Rust/`PyO3`:** [`src/signals/numerical_adapter/src/option_pricing_game.rs`](../src/signals/numerical_adapter/src/option_pricing_game.rs) & [`src/signals/numerical_adapter/src/lib.rs`](../src/signals/numerical_adapter/src/lib.rs)
 - **Python/`SymPy`:** [`sustainablefactory/option_pricing_game.py`](../sustainablefactory/option_pricing_game.py) (reusing [`sustainablefactory/nash_equilibrium.py`](../sustainablefactory/nash_equilibrium.py))
 - **Parameterized Tests:** [`tests/test_option_pricing_game_pyo3.py`](../tests/test_option_pricing_game_pyo3.py)
 - **Companion Papers:**
@@ -63,8 +63,8 @@ We extend our Grassmannian bimatrix Nash equilibrium, `G-DDF-TEM`, and `G-SHP` /
 | `G-DDF-TEM` Plücker Flux Ceiling | $\|j_{\text{LS}}\|=1.8 > 1$ vs. $\|j_{\text{G-DDF}}\| < 1$, $1-j_q^2 > 0$ | `gddf_plucker_flux_channel_pos` | `py_option_gddf_vs_lord_shulman`, `py_option_gddf_tem_pde` | `pytest` pass | [G-DDF-TEM Paper](grassmannian-thermo-electro-magnetics-lord-shulman-paper.md) |
 | `QGC-C04` Nodal Singularity Isolation | `naiveScalarBohmNodalCushion > M` vs. `kahlerRegularizedBohmCushion ≤ im_sq` | `option_qho_bohmian_nodal_blowup_vs_kahler_cushion` | `min_dual_schubert_density > 0` | `pytest` pass | `QuantumGravitySufficiency.lean` |
 | `G-SHP-OSID` Market PDE Recovery | $\hat{\tau}_q \approx 0.05$ ($< 5\%$), $\hat{D} \approx 0.04$ ($< 2\%$) | `g_shp_osid_exact_weak_form_recovery` | `py_option_g_shp_osid_recovery` | `pytest` pass | [Dissipative Symplectic Paper](grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md) |
-| American Put UVM (`K=100, T=0.5`) | `intrinsic ≤ bid ≤ mid ≤ ask`, `mid > Euro put` | `american_uvm_obstacle_ordering` | `py_option_american_put_uvm` | `pytest` pass | `OptionGame.lean`, `nash_equilibrium.rs` |
-| 2D Spread Uncertain Correlation | `bid ≤ mid_corr ≤ ask`, $1 - \rho^2 > 0$ | `uvmCorr_bounds_and_plucker_psd` | `py_option_uvm_2d_spread` | `pytest` pass | `OptionGame.lean`, `nash_equilibrium.rs` |
+| American Put UVM (`K=100, T=0.5`) | `intrinsic ≤ bid ≤ mid ≤ ask`, `mid > Euro put` | `american_uvm_obstacle_ordering` | `py_option_american_put_uvm` | `pytest` pass | `OptionGame.lean`, `option_pricing_game.rs` |
+| 2D Spread Uncertain Correlation | `bid ≤ mid_corr ≤ ask`, $1 - \rho^2 > 0$ | `uvmCorr_bounds_and_plucker_psd` | `py_option_uvm_2d_spread` | `pytest` pass | `OptionGame.lean`, `option_pricing_game.rs` |
 | Dual-Schubert QHO Implied Smile | $\sigma_{\text{IV}}(85) > \sigma_{\text{IV}}(100) < \sigma_{\text{IV}}(115)$ | `dual_schubert_qho_nodal_regularity` | `py_option_qho_implied_smile` | `pytest` pass | [Ahn et al. 2018](#ref-ahn2018) |
 
 ---
@@ -224,7 +224,7 @@ To ground our Grassmannian option-game and PDE solvers against peer-reviewed ben
 
 ## 8. Quantitative Benchmark Against Normal Black–Scholes
 
-To quantify how each Grassmannian, hyperbolic, nonlinear, and QHO model differs from standard analytical and parabolic Black–Scholes, `py_option_benchmark_vs_bs` ([`nash_equilibrium.rs`](../src/signals/numerical_adapter/src/nash_equilibrium.rs)) and `test_benchmark_against_normal_black_scholes` ([`test_option_pricing_game_pyo3.py`](../tests/test_option_pricing_game_pyo3.py)) execute a side-by-side suite:
+To quantify how each Grassmannian, hyperbolic, nonlinear, and QHO model differs from standard analytical and parabolic Black–Scholes, `py_option_benchmark_vs_bs` ([`option_pricing_game.rs`](../src/signals/numerical_adapter/src/option_pricing_game.rs)) and `test_benchmark_against_normal_black_scholes` ([`test_option_pricing_game_pyo3.py`](../tests/test_option_pricing_game_pyo3.py)) execute a side-by-side suite:
 
 | Benchmark Axis | Normal Black–Scholes Baseline | Grassmannian / PDE / QHO Method | Measured Result & Separation |
 | --- | --- | --- | --- |

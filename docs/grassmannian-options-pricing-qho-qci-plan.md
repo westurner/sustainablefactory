@@ -7,7 +7,7 @@ description: "Execution plan for validating, walk-forward backtesting, benchmark
 # Research Plan: Validation, Backtesting, Open-Data Benchmarking, and Algorithmic Complexity for Grassmannian Options Pricing, `G-DDF-TEM`, QHO–QFIM, and QCI
 
 **Companion Paper:** [Grassmannian Plücker-Minor Options Pricing, `G-DDF-TEM` vs. Lord–Shulman & Nonlinear Burgers Propagation, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference](grassmannian-options-pricing-qho-qci-paper.md)  
-**Primary Artifacts:** [`OptionGame.lean`](../src/signals/Signals/OptionGame.lean), [`nash_equilibrium.rs`](../src/signals/numerical_adapter/src/nash_equilibrium.rs), [`option_pricing_game.py`](../sustainablefactory/option_pricing_game.py), [`test_option_pricing_game_pyo3.py`](../tests/test_option_pricing_game_pyo3.py)
+**Primary Artifacts:** [`OptionGame.lean`](../src/signals/Signals/OptionGame.lean), [`option_pricing_game.rs`](../src/signals/numerical_adapter/src/option_pricing_game.rs), [`option_pricing_game.py`](../sustainablefactory/option_pricing_game.py), [`test_option_pricing_game_pyo3.py`](../tests/test_option_pricing_game_pyo3.py)
 
 ---
 
