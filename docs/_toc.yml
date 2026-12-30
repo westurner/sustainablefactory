@@ -19,192 +19,192 @@ sustainablefactory:
     exclude: []
     files: []
 chapters:
-- file: readme
-- file: schema
-- file: visualization
-- file: cli_reference
-- file: simultr/index
+- file: readme.md
+- file: schema.md
+- file: visualization.md
+- file: cli_reference.md
+- file: simultr/index.md
   sections:
-  - file: simultr/api-lean
-  - file: simultr/api-rust
-  - file: simultr/api-python
-- file: glossary
-- file: tools
-- file: plan-index
+  - file: simultr/api-lean.md
+  - file: simultr/api-rust.md
+  - file: simultr/api-python.md
+- file: glossary.md
+- file: tools.md
+- file: plan-index.md
 
-- file: software-plans
+- file: software-plans.md
   sections:
-  #- file: plan-index
-  - file: workflow-performance-plan
-  - file: chat-markdown-warning-remediation-plan
-  - file: sphinx-meilisearch-architecture
-  - file: lean-blueprint-rust-port-plan
+  #- file: plan-index.md
+  - file: workflow-performance-plan.md
+  - file: chat-markdown-warning-remediation-plan.md
+  - file: sphinx-meilisearch-architecture.md
+  - file: lean-blueprint-rust-port-plan.md
 
-  #- file: chats/index
-  #- file: tables_and_figures
+  #- file: chats/index.md
+  #- file: tables_and_figures.md
 
 
-- file: wiki
+- file: wiki.md
   sections:
 
-  - file: syntax-lean-blueprint
-  - file: howto-blueprint-annotations
+  - file: syntax-lean-blueprint.md
+  - file: howto-blueprint-annotations.md
 
-  - file: chat-physics-catalog
+  - file: chat-physics-catalog.md
 
-  - file: paper
-  - file: paper-model-review
+  - file: paper.md
+  - file: paper-model-review.md
 
-  - file: soliton-bus
-  - file: dispersive-homodyne-plan
+  - file: soliton-bus.md
+  - file: dispersive-homodyne-plan.md
 
-  - file: ddf-fracture-communication-plan
+  - file: ddf-fracture-communication-plan.md
 
-  - file: research_brief_carbothermic_ultrasonic
+  - file: research_brief_carbothermic_ultrasonic.md
 
-  - file: anti-fire-cannon-review
-  - file: water
+  - file: anti-fire-cannon-review.md
+  - file: water.md
 
-  - file: flat-light-proca-nlig-validation-plan
-  - file: flat-light-nanolithography-scholarly
+  - file: flat-light-proca-nlig-validation-plan.md
+  - file: flat-light-nanolithography-scholarly.md
 
-  - file: longitudinal-wave-polycbd-upt-dff-evidence
+  - file: longitudinal-wave-polycbd-upt-dff-evidence.md
 
-  - file: huygens-grassmannian-amplituhedron-plan
+  - file: huygens-grassmannian-amplituhedron-plan.md
 
 
-- file: papers
+- file: papers.md
   sections:
-  - file: signals-blueprint
-  - file: grassmannian-huygens-double-slit-oam-paper
-  - file: grassmannian-qism-bethe-ansatz-paper
-  - file: grassmannian-ddf-moving-sheath-paper
-  - file: grassmannian-gravity-from-qed-scattering-paper
-  - file: grassmannian-splat-mechanics-paper
-  - file: grassmannian-thermal-compton-raman-paper
-  - file: grassmannian-polariton-spp-mechanics-paper
-  - file: grassmannian-holographic-principle-paper
-  - file: grassmannian-ads-cft-ddf-paper
-  - file: grassmannian-unification-applications-roadmap-paper
-  - file: gaussian-splat-tensors-normed-paper
-  - file: grassmannian-holographic-imaging-depth-recovery-paper
-  - file: grassmannian-vectorial-longitudinal-polarization-paper
-  - file: grassmannian-enz-hyperbolic-metamaterials-paper
-  - file: grassmannian-riscv-holographic-nanolithography-kicad-paper
-  - file: grassmannian-madelung-lagrangian-ddf-jamming-paper
-  - file: grassmannian-complex-gpe-igpe-plucker-madelung-paper
-  - file: grassmannian-hawking-radiation-decoding-paper
-  - file: grassmannian-multispectral-hubble-medical-nanoimaging-paper
-  - file: grassmannian-quantum-causal-inference-mpemba-paper
-  - file: grassmannian-quantum-causal-jev-bundle-transformer-videogen-paper
-  - file: grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper
-  - file: grassmannian-kohn-sham-dft-complex-plabic-vrc-paper
-  - file: grassmannian-speed-accuracy-barrier-quantum-chemistry-paper
-  - file: tuning-materials-with-light-plan
-  - file: grassmannian-tuning-materials-with-light-paper
-  - file: interfacial-heat-transport-plan
-  - file: grassmannian-interfacial-heat-transport-paper
-  - file: cuprate-superconductivity-plan
-  - file: grassmannian-cuprate-superconductivity-paper
-  - file: interfacial-electrical-properties-plan
-  - file: grassmannian-interfacial-electrical-properties-paper
-  - file: rhombohedral-graphene-superconductivity-plan
-  - file: grassmannian-rhombohedral-graphene-superconductivity-qc-paper
-  - file: grassmannian-semi-dirac-fermions-ddf-paper
-  - file: grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper
-  - file: grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper
-  - file: grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper
-  - file: grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper
-  - file: grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper
-  - file: grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper
-  - file: grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper
-  - file: grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper
-  - file: grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper
-  - file: grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper
-  - file: grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper
-  - file: grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper
-  - file: grassmannian-plasma-fluffed-gauze-diapers-fleece-geotextiles-quartzite-kicad-paper
-  - file: grassmannian-madness-tequila-quantum-chemistry-plabic-vrc-paper
-  - file: grassmannian-tequila-rust-pyo3-quantum-simulator-paper
-  - file: grassmannian-er-epr-witten-su4-plucker-tachyons-semi-dirac-paper
-  - file: grassmannian-thermo-electro-magnetics-lord-shulman-paper
-  - file: grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper
-  - file: maxwell-electromagnetism-twistors-unification-plan
-  - file: grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper
-  - file: grassmannian-qfim-fubini-study-kahler-madelung-unification-paper
-  - file: grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper
-  - file: grassmannian-gebr-chat-porting-plan
-  - file: grassmannian-gebr-layer-groups-dpp-noci-arc-paper
-  - file: riemann-spectral-bridges-plan
-  - file: grassmannian-riemann-spectral-ihara-jensen-polya-paper
-  - file: grassmannian-celestial-holography-graviton-turner-riemann-paper
-  - file: grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper
-  - file: sato-riemann-spectral-pending-closure-plan
-  - file: grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper
-  - file: dual-schubert-qfim-navier-stokes-plan
-  - file: grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper
-  - file: grassmannian-photoelectric-effect-qci-gxc-twistors-solitons-qfim-paper
-  - file: antimatter-annihilation-alpha-g-plan
-  - file: grassmannian-antimatter-annihilation-alpha-g-models-paper
-  - file: grassmannian-celestial-ir-regularization-turner-models-16ab-paper
-  - file: yang-mills-higgs-cpt-pending-closure-plan
-  - file: grassmannian-yang-mills-mass-gap-higgs-cp-cpt-paper
-  - file: unified-pending-closure-roadmap-plan
-  - file: quantum-causal-one-shot-system-identification-plan
-  - file: grassmannian-quantum-causal-one-shot-system-identification-paper
-  - file: quantum-gravity-sufficiency-turner-engineering-plan
-  - file: grassmannian-quantum-gravity-sufficiency-turner-models-paper
-  - file: superradiance-zeldovich-cosmology-cw-lasers-plan
-  - file: grassmannian-superradiance-zeldovich-cw-lasers-paper
-  - file: superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan
-  - file: grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper
-  - file: grassmannian-cudaq-qec-algorithms-porting-plan-paper
-  - file: quantum-tautochrone-soliton-bus-and-biological-simulation-plan
-  - file: bio-qci-superradiance-superabsorption-maxwell-bloch-plan
-  - file: dream3-4-5-and-geneci-grassmannian-grn-plan
-  - file: dream3-4-5-loop-scattering-auroc-plan
-  - file: trajectories-graphrag-kgc-metrics-plan
-  - file: grassmannian-quantum-tautochrone-soliton-bus-section
-  - file: grassmannian-quantum-tautochrone-soliton-bus-paper
-  - file: grassmannian-tautochrone-and-bio-qci-complexity-performance-paper
-  - file: grassmannian-time-crystals-optical-time-reflection-paper
-  - file: grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper
-  - file: standard-model-applied-frc-fusion-breeder-research-plan
-  - file: grassmannian-standard-model-nuclear-fusion-mechanics-paper
-  - file: grassmannian-frc-plasma-fusion-scattering-qci-paper
-  - file: grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper
-  - file: grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper
-  - file: metals-magnets-laser-domains-halbach-fusion-electronics-plan
-  - file: grassmannian-red-mud-carbothermic-hpr-induction-magnet-processes-paper
-  - file: grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper
-  - file: grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper
-  - file: holographic-vectorial-laser-processing-magnetics-metals-plan
-  - file: wakefield-plasma-reactor-simulator-plan
-  - file: quantum-trajectories-fusion-wakefield-integration-plan
-  - file: grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper
-  - file: grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper
-  - file: grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper
-  - file: grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper
-  - file: grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper
-  - file: grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper
-  - file: grassmannian-turner-models-17a-17b-formal-blueprint-paper
-  - file: grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper
-  - file: grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper
-  - file: grassmannian-soliton-bus-integrated-architecture-paper
-  - file: grassmannian-hybrid-circuit-simulator-build-buy-spec-paper
-  - file: signals-simultr-plan
-  - file: grassmannian-signals-simultr-unified-platform-paper
-  - file: grassmannian-tangential-swirl-physical-correlates-paper
-  - file: grassmannian-turner-models-18a-18b-tangential-swirl-paper
-  - file: grassmannian-turner-models-19a-19b-optics-paper
-  - file: grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper
-  - file: grassmannian-phase-retrieval-from-intensity-over-time-paper
-  - file: grassmannian-nash-equilibrium-plucker-qfim-paper
-  - file: grassmannian-phase-diagram-slavnov-dpp-paper
-  - file: grassmannian-pareto-frontier-nash-bargaining-paper
-  - file: grassmannian-quantum-minimax-yao-dual-lp-paper
-  - file: grassmannian-options-pricing-qho-qci-plan
-  - file: grassmannian-options-pricing-qho-qci-paper
+  - file: signals-blueprint.md
+  - file: grassmannian-huygens-double-slit-oam-paper.md
+  - file: grassmannian-qism-bethe-ansatz-paper.md
+  - file: grassmannian-ddf-moving-sheath-paper.md
+  - file: grassmannian-gravity-from-qed-scattering-paper.md
+  - file: grassmannian-splat-mechanics-paper.md
+  - file: grassmannian-thermal-compton-raman-paper.md
+  - file: grassmannian-polariton-spp-mechanics-paper.md
+  - file: grassmannian-holographic-principle-paper.md
+  - file: grassmannian-ads-cft-ddf-paper.md
+  - file: grassmannian-unification-applications-roadmap-paper.md
+  - file: gaussian-splat-tensors-normed-paper.md
+  - file: grassmannian-holographic-imaging-depth-recovery-paper.md
+  - file: grassmannian-vectorial-longitudinal-polarization-paper.md
+  - file: grassmannian-enz-hyperbolic-metamaterials-paper.md
+  - file: grassmannian-riscv-holographic-nanolithography-kicad-paper.md
+  - file: grassmannian-madelung-lagrangian-ddf-jamming-paper.md
+  - file: grassmannian-complex-gpe-igpe-plucker-madelung-paper.md
+  - file: grassmannian-hawking-radiation-decoding-paper.md
+  - file: grassmannian-multispectral-hubble-medical-nanoimaging-paper.md
+  - file: grassmannian-quantum-causal-inference-mpemba-paper.md
+  - file: grassmannian-quantum-causal-jev-bundle-transformer-videogen-paper.md
+  - file: grassmannian-quantum-causal-splat-nanoimaging-surgical-graphrag-paper.md
+  - file: grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.md
+  - file: grassmannian-speed-accuracy-barrier-quantum-chemistry-paper.md
+  - file: tuning-materials-with-light-plan.md
+  - file: grassmannian-tuning-materials-with-light-paper.md
+  - file: interfacial-heat-transport-plan.md
+  - file: grassmannian-interfacial-heat-transport-paper.md
+  - file: cuprate-superconductivity-plan.md
+  - file: grassmannian-cuprate-superconductivity-paper.md
+  - file: interfacial-electrical-properties-plan.md
+  - file: grassmannian-interfacial-electrical-properties-paper.md
+  - file: rhombohedral-graphene-superconductivity-plan.md
+  - file: grassmannian-rhombohedral-graphene-superconductivity-qc-paper.md
+  - file: grassmannian-semi-dirac-fermions-ddf-paper.md
+  - file: grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper.md
+  - file: grassmannian-semi-dirac-klein-transistor-hyperbolic-thz-thermoelectric-kicad-paper.md
+  - file: grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md
+  - file: grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper.md
+  - file: grassmannian-multiband-1550nm-photonics-cnc-repeaters-cbas-homodyne-kicad-paper.md
+  - file: grassmannian-nanodiamond-2dhg-biodegradable-carbon-photonics-kicad-paper.md
+  - file: grassmannian-vortex-vias-shg-opa-aqm-nanolithography-kicad-paper.md
+  - file: grassmannian-lhat-holographic-archival-tape-classical-quantum-kicad-paper.md
+  - file: grassmannian-pressed-llm-holographic-tape-soliton-qram-steering-kicad-paper.md
+  - file: grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper.md
+  - file: grassmannian-rgo-vitrimer-active-metamaterial-epaper-nanodiamond-displays-kicad-paper.md
+  - file: grassmannian-omni-carbon-kinetic-batteries-supercapacitors-dft-biodegradable-components-kicad-paper.md
+  - file: grassmannian-plasma-fluffed-gauze-diapers-fleece-geotextiles-quartzite-kicad-paper.md
+  - file: grassmannian-madness-tequila-quantum-chemistry-plabic-vrc-paper.md
+  - file: grassmannian-tequila-rust-pyo3-quantum-simulator-paper.md
+  - file: grassmannian-er-epr-witten-su4-plucker-tachyons-semi-dirac-paper.md
+  - file: grassmannian-thermo-electro-magnetics-lord-shulman-paper.md
+  - file: grassmannian-ddf-fracture-communication-vs-er-epr-wormholes-paper.md
+  - file: maxwell-electromagnetism-twistors-unification-plan.md
+  - file: grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.md
+  - file: grassmannian-qfim-fubini-study-kahler-madelung-unification-paper.md
+  - file: grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md
+  - file: grassmannian-gebr-chat-porting-plan.md
+  - file: grassmannian-gebr-layer-groups-dpp-noci-arc-paper.md
+  - file: riemann-spectral-bridges-plan.md
+  - file: grassmannian-riemann-spectral-ihara-jensen-polya-paper.md
+  - file: grassmannian-celestial-holography-graviton-turner-riemann-paper.md
+  - file: grassmannian-sato-hilbert-space-kp-pde-solver-akns-qfim-paper.md
+  - file: sato-riemann-spectral-pending-closure-plan.md
+  - file: grassmannian-sato-adelic-carleman-weierstrass-weil-rh-gaps-paper.md
+  - file: dual-schubert-qfim-navier-stokes-plan.md
+  - file: grassmannian-dual-schubert-qfim-navier-stokes-compressible-incompressible-paper.md
+  - file: grassmannian-photoelectric-effect-qci-gxc-twistors-solitons-qfim-paper.md
+  - file: antimatter-annihilation-alpha-g-plan.md
+  - file: grassmannian-antimatter-annihilation-alpha-g-models-paper.md
+  - file: grassmannian-celestial-ir-regularization-turner-models-16ab-paper.md
+  - file: yang-mills-higgs-cpt-pending-closure-plan.md
+  - file: grassmannian-yang-mills-mass-gap-higgs-cp-cpt-paper.md
+  - file: unified-pending-closure-roadmap-plan.md
+  - file: quantum-causal-one-shot-system-identification-plan.md
+  - file: grassmannian-quantum-causal-one-shot-system-identification-paper.md
+  - file: quantum-gravity-sufficiency-turner-engineering-plan.md
+  - file: grassmannian-quantum-gravity-sufficiency-turner-models-paper.md
+  - file: superradiance-zeldovich-cosmology-cw-lasers-plan.md
+  - file: grassmannian-superradiance-zeldovich-cw-lasers-paper.md
+  - file: superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-plan.md
+  - file: grassmannian-superradiant-superabsorptive-shg-opa-iodine-lhat-heatpump-paper.md
+  - file: grassmannian-cudaq-qec-algorithms-porting-plan-paper.md
+  - file: quantum-tautochrone-soliton-bus-and-biological-simulation-plan.md
+  - file: bio-qci-superradiance-superabsorption-maxwell-bloch-plan.md
+  - file: dream3-4-5-and-geneci-grassmannian-grn-plan.md
+  - file: dream3-4-5-loop-scattering-auroc-plan.md
+  - file: trajectories-graphrag-kgc-metrics-plan.md
+  - file: grassmannian-quantum-tautochrone-soliton-bus-section.md
+  - file: grassmannian-quantum-tautochrone-soliton-bus-paper.md
+  - file: grassmannian-tautochrone-and-bio-qci-complexity-performance-paper.md
+  - file: grassmannian-time-crystals-optical-time-reflection-paper.md
+  - file: grassmannian-rgo-polycbd-rtg-rpg-lcs-qc-time-crystals-paper.md
+  - file: standard-model-applied-frc-fusion-breeder-research-plan.md
+  - file: grassmannian-standard-model-nuclear-fusion-mechanics-paper.md
+  - file: grassmannian-frc-plasma-fusion-scattering-qci-paper.md
+  - file: grassmannian-li6-b10-b11-vacnt-tritium-breeder-battery-loop-paper.md
+  - file: grassmannian-lignolux-carbon-cables-recovery-loop-tri-mode-fusion-plant-paper.md
+  - file: metals-magnets-laser-domains-halbach-fusion-electronics-plan.md
+  - file: grassmannian-red-mud-carbothermic-hpr-induction-magnet-processes-paper.md
+  - file: grassmannian-laser-programmed-magnets-halbach-fusion-electronics-paper.md
+  - file: grassmannian-metalplantb-aluminum-steel-titanium-carbothermic-induction-paper.md
+  - file: holographic-vectorial-laser-processing-magnetics-metals-plan.md
+  - file: wakefield-plasma-reactor-simulator-plan.md
+  - file: quantum-trajectories-fusion-wakefield-integration-plan.md
+  - file: grassmannian-multi-channel-schubert-qfim-rank-lift-g-shp-osid-simulators-paper.md
+  - file: grassmannian-penrose-zeldovich-multipartite-entanglement-energy-plan-paper.md
+  - file: grassmannian-multiphoton-entanglement-wormholes-nondestructive-entropy-siphoning-paper.md
+  - file: grassmannian-g-shp-osid-3p1d-gr-collapse-yoshida-acceleration-paper.md
+  - file: grassmannian-sato-kp2-akns-navier-stokes-yoshida-splat-osid-paper.md
+  - file: grassmannian-dissipative-symplectic-navier-stokes-gddftem-paper.md
+  - file: grassmannian-turner-models-17a-17b-formal-blueprint-paper.md
+  - file: grassmannian-qci-ncm-mlgru-jeffrey-graphrag-kgc-paper.md
+  - file: grassmannian-lhat-v3-v4-v5-spiking-photonic-soliton-bus-paper.md
+  - file: grassmannian-soliton-bus-integrated-architecture-paper.md
+  - file: grassmannian-hybrid-circuit-simulator-build-buy-spec-paper.md
+  - file: signals-simultr-plan.md
+  - file: grassmannian-signals-simultr-unified-platform-paper.md
+  - file: grassmannian-tangential-swirl-physical-correlates-paper.md
+  - file: grassmannian-turner-models-18a-18b-tangential-swirl-paper.md
+  - file: grassmannian-turner-models-19a-19b-optics-paper.md
+  - file: grassmannian-vector-stratton-chu-symplectic-bateman-fdtd-paper.md
+  - file: grassmannian-phase-retrieval-from-intensity-over-time-paper.md
+  - file: grassmannian-nash-equilibrium-plucker-qfim-paper.md
+  - file: grassmannian-phase-diagram-slavnov-dpp-paper.md
+  - file: grassmannian-pareto-frontier-nash-bargaining-paper.md
+  - file: grassmannian-quantum-minimax-yao-dual-lp-paper.md
+  - file: grassmannian-options-pricing-qho-qci-plan.md
+  - file: grassmannian-options-pricing-qho-qci-paper.md
 
-- file: references
+- file: references.md
 
