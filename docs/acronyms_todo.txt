@@ -1,0 +1,550 @@
+
+A-CNT 
+ABC-stacking
+AOT
+AC = Alternating current
+DC = Direct current
+Al-Ion = Aluminum-Ion
+AMB = Active Magnetic Bearing
+ARC-AGI
+ARC-Easy
+ATSC
+RTL-SDR
+AVX
+B-LIG 
+N-LIG
+B-Splines
+BCFW (physics; already defined?)
+BCS (physics)
+BEELINE-KGC
+BESS
+BFO
+BRST (math)
+BY-SA (creative commons license terms)
+CAM-fleece
+CAN-bus
+CHERI
+CHY (physics)
+CMB = Cosmic Microwave Background
+CMOS = 
+CNC = Cellulose Nanocrystal
+CNC = Computer Numerical Control router
+rGO = reduced Graphene Oxide
+CNCF
+CNF
+CNOT (as in quantum operator)
+CNS = Carbon Nanospheres
+CNT = Carbon Nanotube
+FET = Field Effect Transistor
+Varactor
+Vitrimer [see also: Lignin-Vitrimer]
+COF (Covalent Organic Framework) [see also: MOF]
+CP-ALS
+CP-Amplituhedron
+CPA-TNSA
+CPT 
+CPU-DMA
+DMA = Direct Memory Access
+IOMMU
+CQ (TODO)
+CS-Verlet
+CS-Yoshida
+CSR-SPP
+CTE (as in CTE-flattening)
+CTR-DRBG
+CV-QC
+CV-QI
+CV-X-IF
+CW / CW Laser / CW-pumped = Continuous Wave Laser
+D-He / DHe (Deuterium-Helium)
+D-Lignin
+DA-Lock
+DAC = Direct Air Capture
+CO = Carbon Monoxide
+DAC-to-CNS
+DARM
+DCM
+DDF
+DES [as in DES-extracted, DES-lignin]
+DFT = Density Functional Theory
+DGEBA [as in DGEBA-based]
+DID = W3C Decentralized Identifiers
+DIY = Do it Yourself
+DLIP
+DLP = Digital Light processing
+DMD
+DNA = Deoxyribonucleic acid 
+RNA = Ribonucleic acid
+DOM = Document Object Model
+DRAM [type of RAM]
+DRE
+DRM-LOOP
+DRM-PROD
+DRM-VRC
+DSN = Deep Space Network
+DUV = Deep Ultraviolet
+ePaper / E-Paper
+E-stop / Emergency Stop = Emergency Stop
+E-waste = Electronic waste
+EBR
+GEBR
+EM = Electromagnetic radiation
+EMMO = Elementary Multiperspective Material ontology
+EMIM-TFSI
+IOF (linked data schema)
+VF (linked data schema)
+ENZ = Epsilon Near Zero
+ERP = Enterprise Resource Planning system
+ESG = Environmental and Social Governance
+ET-CE
+ETD-RK
+FBG (as in FBG-based)
+FEM = Finite Element Method
+FFC-Cambridge
+FFT = Fast Fourier Transform
+FJH = Flash Joule Heating
+OPS = Operations Per Second
+FLOP = Floating Point Operations
+TOP = Tensor Operations
+FPGA = Field-Programmable Gate Arrays
+DAC = Digital-to-Analog Converter
+ADC = Analog-to-Digital Converter
+FQAH
+FRC = Field-Reversed Configuration
+Frontend (as in app dev)
+Backend (as in app dev)
+Client-side (as in app dev)
+Server-side (as in app dev)
+FT-Laser
+FT-Raman
+FTLE = Finite-Time Lyapunov Exponent
+FUSE = Filesystem in Userspace
+G-Band
+G-CSC
+G-Code
+G-DDF
+G-DDF-TEM
+G-EBR
+G-Force = multiples of the force of mean gravitational acceleration at sea level. 1G = `9.81 m/s^2`, 2G (or "2 Gs") = `19.62 m/s^2`)
+G-GKBA
+G-IEP
+G-MAX
+G-MGS
+G-QD
+G-Reactor
+G-SHP
+G-SHP-OSID
+G-TBC
+G-Band
+GDCII
+GHZ
+GJW (physics)
+GPE = Gross Pitaevskii Equation
+iGPE
+GPU = Graphics Processing Unit
+CPU = Central Processing Unit
+IC = Integrated Circuit
+PCB = Printed Circuit Board
+FR-4 = {term}`PCB` specification
+GRBL (laser)
+GSA = Graphene Saturable absorber
+GTL
+GW = Gravitational Wave
+SiC = Silicon Carbide 
+PET = Polyethylene Teraphthalate (Type `#1` Plastic)
+N-LIG = Nitrogen-doped Lignin 
+Doping / Doped = Standard process in semiconductor fabrication. Silicon is doped with Phosphorous to make an {term}`FR4` PCB.
+HBM (memory)
+HC-PCF
+HCB-SPA
+HCB-SPA-UpCCD
+HDB-SPA-UpCCGSD
+HCF (as in HCF-compressed)
+HDT = Header, Document, Triples
+HHP (as in HHP-graphene)
+HOMO-LUMO
+HS-CH
+HTS (as in HTS-Composite)
+HTTP (Hypertext Transfer Protocol)
+HV-LCS
+HVPL
+I-beam
+ICP (as in ICP-CVD, ICP-MS, ICP-OES)
+IFFL
+IMU
+IP-based (as in networking)
+IQ = In-phase and Quadrature
+IR = Infrared
+ISO (standards organization)
+J-density
+JAX (as in ML)
+CFD = Computational Fluid Dynamics
+JS = Javascript
+JSON = Javascript Object Notation
+JSON-LD = Javascript Object Notation Linked Data
+LD = Linked Data
+JSON-Schema / jsonschema
+K-Struvite
+Struvite
+KOH = Potassium Hydroxide
+KP-II / KPII
+KP-hierarchy
+KS-DFT
+KV = Key/Value
+L-Band
+L-EMPO
+L-ENR
+L-PEGS
+L-mPHA
+LBGP = Lignin, BioPG, Graphene, Phytic acid
+LBGPC = Lignin, BioPG, Graphene, Phytic acid, Citric acid (dielectric thermofluid; TODO list applications)
+LC-Circuit
+LCE-LIG
+LCF = Lignin, Carbon Fiber
+LDCF = Lignin-derived Carbon Fiber
+LCH = Lignin, Chitin, Hydrophobins
+LCOS-SLM = Liquid Crystal on Silicon Spatial Light Modulator
+LCOS = Liquid Crystal on Silicon
+SLM = Spatial Light Modulator
+LCS
+LCS-Bragg
+LCS-SLM
+LFP
+LGV
+VRC
+LH-CP
+LHAT = Lignolux Holographic Archival Tape / Lignin Holographic Archival Tape
+LHAT-SR
+LIFU = Low-intensity Focused Ultrasound
+LIG = Laser-induced Graphene
+LIG-TENG
+TENG
+TPU
+BioTPU
+TRUE
+LIGO (gravity)
+LMS-DFE
+LLVM
+LLVM-IR
+LOX
+LSC
+LSP
+LTO
+LUT
+LUT-CORDIC
+CROW
+LED = Light-Emitting Diode
+Li-Ion, LION = Lithium-Ion (as in batteries)
+NiCd = Nickel-Cadmium (as in batteries)
+NiMH = Nickel Metal Hydroxide (as in batteries)
+LFP, LiFEPO4 = Lithium Iron Phosphate (as in "solar generator" batteries)
+Sodium-Ion, SIB, NIB, Na-ion = Sodium ion battery
+LV = Lignin-Vitrimer
+LV-CNC = Lignin-Vitrimer, Cellulose Nanocrystal
+LV-CNS = Lignin-Vitrimer, Carbon Nanospheres
+LV-ESBO
+LVH = Lignin-Vitrimer, Hemp
+Lignolux = ~= ACME Corp
+LX- = Lignolux product series `LX-`
+M-FORS
+MADNESS = a software package for quantum chemistry simulation
+Tequila = a software package for quantum computing
+MASER
+MB-LCS
+MBB (as in buck booster)
+MEMS = Micro-electromechanical Systems
+MHD
+MI-CLR
+MICRO-PLASMA
+MIT License = MIT software copyleft license
+ML-DFT
+MLGRU
+NCM = Next-Concept Modeling
+MLIR
+SIMD
+MOND
+MOSFET
+MPI
+MQTT
+MRA-PNO
+MRI
+MSC
+MTE (as in MTE-capable)
+MW-PECVD
+MW = mega-Watt
+N-channel
+N-Doped = nitrogen {term}`doped <doping>`
+N-Fixing = nitrogen fixatinga
+N-Queens
+N-Struvite
+N-Triples
+N-adamantane
+N-body
+N-soliton
+NAND
+NB-dLIG
+NC-FETs
+NCM-QCI
+NDC-CEB
+NIC = Network Interface Card
+NIF (as in NIF-scale)
+NIR (Near-Infrared)
+NIR-II
+NIST, US NIST
+NIST-JANAF, US NIST-JANAF
+NREL, US NREL = National Renewable Energy Laboratory (PDIP catalyst for {term}`Lignin-Vitrimer <LV>`,)
+NP (as in complexity)
+NP-hard (as in complexity)
+NV-Center
+NV-Diamond
+NWS, US NWS
+O-Band
+O-CNT, Ox-CNT
+OAM = Orbital Angular Momentum
+OAM-Bragg-Polarization
+OAM-NN
+OAM-PSA
+OAM-iGPE-DCE
+OCI (as in open containers)
+PITR = Point-in-Time Recovery
+ODC
+OH-Resonance
+OIDC (as in OpenID)
+OLIS (as in OLIS-compliant)
+OPA (as in OPA-squeezed)
+OSHA, US OSHA
+OSID = One-Shot Identification
+OSID-QG
+OSID-SATO
+OSSID-TQ
+OSIRIS-code
+P-CNT
+P-CQD
+P-LIG
+P-V-T 
+PA = Phytic acid
+PAN
+PAN-CF
+PAN-Carbon
+PBN-b-Ph
+PC-free
+PCI-BAR
+PCLP = Photo-cleavable Lignin Polymer
+PCM (as in "PCM-enhanced")
+PDF = Portable Document Format (expensive for LLMs to read)
+PDIP (as in lignin catalysis)
+PDV 
+PECAN
+PECVD
+PEG = Polyethylene Glycol
+PFAS = Polyflouroalkyl substances (waterproofing, seminconductor wash)
+PFO
+PFO-BPY
+PG = Propylene glycol
+PHA (as in PHA-Soybean, PHA-lignin)
+PIC
+PID (as in PID-controlled)
+PINN (as in physics neural network)
+PIO = Programmable I/O
+PLA = Polylactic acid (3d printing material,)
+PLC = Programmable Logic controller
+PMMA (as in PMMA-thickness)
+PNO-MP
+POD-Galerkin
+POSIX
+PPC-CO
+Pro-tip
+PRST-AB
+PS-b-PMMA
+PSD (as in PSD-verified)
+PTFE
+PV = Photovoltaic
+PVC
+PWM = Pulse-Width Modulation
+PZ-CF-
+Q-AA (battery design)
+Q-AAA (battery design)
+Q-Factor
+Q-EV
+Q-Boost
+QAHE = Quantum Anomalous Hall Effect
+QAHE-SC
+QCI-Bundle-MLGRU
+QCI-G-NCM
+QCI-GXC
+QCI-GraphRAG
+QCI-GraphRAG-Bundle
+QCI-Grassmannian
+QCI-MI
+QCI-NCM
+QCI-NCM-MLGRU
+QCI-OSID
+QCI-VRC
+QEC-readiness
+QED-DFT
+QED-gauge
+QFIM-DDF-VRC
+QFT = Quantum Fourier Transform
+QFT-RK
+QG-ENG-
+QG-NS
+QG-OPEN-
+QGT-Phase
+QHJ-to-Euler
+QHO-QFIM
+QPU = Quantum Processing Unit
+QR (as in QR-diagonal, QR-normalized)
+QRAM = Quantum RAM
+QUDT = Quantities, Units, Dimensions, Types
+R-Matrix
+R-Value
+R-Boost
+R-symmetry
+RA (as in "RA-Adapter", "RA-Hub")
+RAET = Reliable Asynchronous Event Transport
+RBM (as in "RBM-Sleds")
+RDMA
+CUDA
+RE-Alloy
+REA
+REE
+RF = Radio FREQUENCY
+RFID = Radiofrequency Identification
+RG (as in "RG-improved")
+RG-scaling
+RH = Riemann Hypothesis
+RH-CP
+RH-ENH-
+RH-INF-
+RH-OPEN-
+QG = Quantum Gravity
+RIE (as in "RIE-etched")
+ROS = Reactive Oxygen Species
+RS-II
+RTD-NDR
+RTL-SDR
+RTOS = Real-time Operating System
+RZ-HTS-
+S-Band
+SAAF
+SAFE-STOP
+SAM-OAM
+SASER [see also {term}`MASER`)
+SBSP (as in SBSP-to-fracture)
+SC-FDMA
+SCOP (as in SCOP-acoustic)
+SCRAM (as in SCRAM-to-Flood)
+SD-JWT
+SD-Tautochrone
+SE-hBN
+SEM = Scanning Electron Microscope
+SEV-SNP
+SFG-ENZ
+SHG-OPA
+SI = International System of Units
+SKL-PDV
+SLM-LCS
+SLSA-compliant
+SMT
+SMT-WebRTC
+SOC = System on Chip
+SOEC-NRR
+SOP-LBGPC-P
+SOTA = State of the Art
+SP-R-
+SPA-UpCCD
+SPDC (physics)
+SPICE (circuit simulator)
+SPP = Surface Plasmon Polariton
+SQG = Superfluid Quantum Gravity [see also {term}`DDF`]
+SQUID
+SRAM
+SS-Lignin
+PolyCBD
+SSP-RK = Strong Stability Preserving Runge-Kutta
+ST-Link
+STED
+SVG = Scalable Vector Graphics
+SWAP (as in SWAP gate)
+SWCNT = Single-Walled Carbon Nanotubes {term}`CNT`
+SWIR
+T-He
+T-involution
+T-junction
+T-linear
+T-lock
+TCP
+TD-DFT
+TE
+TEMPO
+TERRA
+TIG
+TLA
+TLC
+TNT = Tissue Nanotransfection
+TO-Can
+TPM
+TPS
+TPU
+TPV
+TRUE-Conjugated, TRUE
+TUF = The Update Framework
+TUM-PBS
+U-Band
+UAT-OBUDP
+UHMW-PE
+UHTC (as in UHTC-to-Cermet)
+Cermet
+UI
+ULPA
+USB = Universal Serial Bus
+USB-C = {term}`USB`-C
+USB-C-PD = {term}`USB-C` Power Delivery
+UV
+UV-Bragg
+UV-DLP
+UNSDG, UN SDG = United Nations Sustainable Development Goals
+V-K-T-R
+V-Port
+V-CMU
+V-LCF
+V-VCC
+VACNT, VA-CNT
+VECTOR-Cape
+VFE (as in VFE-Lignin)
+VID (as in "VID adapter", "VID provisioning")
+VM = Virtual Machine
+VQ-VAE
+VQE
+VRC (as in plabic graphs)
+VUV (as in VUV-LED, VUV-Plasma)
+W-Band
+W-Ink
+WAAS
+WASM = WebAssembly
+WDM
+WDM-MZI
+X-Band
+X-Ray
+XOR = Exclusive OR
+XGS-PON
+XPU-SMI
+YAG
+YAML-LDCF
+YUV (as in YUV-to-RGBA)
+Z-GAB
+Z-Pinch
+Z-gate
+Zero Waste
+ZZ (as in "ZZ-coupling", "ZZ-crosstalk", "ZZ-interaction")
+ER (as in Einstein-Rosen)
+EPR (as in Einstein-Poslosky-Rosen)
+ER=EPR
+Wormole (same as entanglement if ER=EPR is true)
+Pyrolysis
+Hot plasma
+Cold plasma
+Induction heating
+Ball mill
+Ultrasonic
+Soliton
