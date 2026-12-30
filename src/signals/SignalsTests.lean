@@ -11256,6 +11256,13 @@ example :
   ⟨holonomy_separation_3cycle.1, holonomy_separation_3cycle.2,
     defaultPendingBoundary_no_poly_ppad_claim⟩
 
+example (a00 b11 n1 n2 c eps : ℝ) (ha : 0 < a00) (hb : 0 < b11)
+    (hn1 : 0 ≤ n1) (hn2 : 0 ≤ n2) (hcs : c ^ 2 ≤ n1 * n2) (heps : 0 < eps) :
+    (0 < (1 : ℝ) * a00 ∧ 0 < b11 * (1 : ℝ)) ∧
+    0 < (n1 + eps) * (n2 + eps) - c ^ 2 :=
+  ⟨(phaseDiagram2x2_mixed_iff a00 b11).mpr ⟨ha, hb⟩,
+   (slavnovGramDpp2_det_pos_and_ortho_max n1 n2 c eps hn1 hn2 hcs heps).1⟩
+
 end NashEquilibriumTests
 
 namespace OptionGameTests

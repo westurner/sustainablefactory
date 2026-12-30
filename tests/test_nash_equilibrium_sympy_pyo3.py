@@ -278,6 +278,27 @@ def test_input_validation_guards():
         ReversiblePluckerOracle([[1, 2]], [[1], [2]])
     with pytest.raises(ValueError):
         ReversiblePluckerOracle([[2, 0], [0, 1]], [[1, 0], [0, 2]]).run_grover(-1)
+
+
+def test_1024x1024_phase_diagram_and_dpp_sympy_pyo3():
+    from sustainablefactory.nash_equilibrium import verify_phase_diagram_and_dpp_sympy
+
+    sym = verify_phase_diagram_and_dpp_sympy()
+    assert all(sym.values())
+
+    rep = sna.py_nash_sweep_1024_dpp_audit(1024, -2.0, 4.0)
+    assert rep["grid"] == 1024
+    assert rep["total_games"] == 1_048_576
+    assert rep["max_segre_residual"] == 0.0
+    assert rep["q1_dpp_equilibria"] == 3
+    assert rep["q2_dpp_equilibria"] == 1
+    assert rep["q3_dpp_equilibria"] == 1
+    assert rep["q4_dpp_equilibria"] == 1
+    regimes_dict = {(mask, hm): count for mask, hm, count in rep["regimes"]}
+    assert regimes_dict[(0b1001, True)] == 465_124
+    assert regimes_dict[(0b0001, False)] == 232_562
+    assert regimes_dict[(0b1000, False)] == 232_562
+    assert regimes_dict[(0b0010, False)] == 116_281
     with pytest.raises(ValueError):
         sna.py_nash_ihara_bass_and_cocycles(4, [(0, 9)], 0.25, [1])
     with pytest.raises(ValueError):

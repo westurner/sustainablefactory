@@ -5121,6 +5121,33 @@ fn py_nash_sweep_2x2_phase_diagram<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (grid=1024, lo=-2.0, hi=4.0))]
+fn py_nash_sweep_1024_dpp_audit<'py>(
+    py: Python<'py>,
+    grid: usize,
+    lo: f64,
+    hi: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if grid == 0 || !lo.is_finite() || !hi.is_finite() {
+        return Err(PyValueError::new_err("grid must be >= 1 and lo/hi must be finite"));
+    }
+    let rep = grassmannian_nash::sweep_2x2_phase_diagram_with_dpp(grid, lo, hi);
+    let d = PyDict::new(py);
+    d.set_item("grid", rep.grid)?;
+    d.set_item("total_games", rep.total_games)?;
+    d.set_item("sweep_ms", rep.sweep_ms)?;
+    d.set_item("max_segre_residual", rep.max_segre_residual)?;
+    d.set_item("regimes", rep.regimes)?;
+    d.set_item("q1_dpp_equilibria", rep.q1_dpp_equilibria)?;
+    d.set_item("q2_dpp_equilibria", rep.q2_dpp_equilibria)?;
+    d.set_item("q3_dpp_equilibria", rep.q3_dpp_equilibria)?;
+    d.set_item("q4_dpp_equilibria", rep.q4_dpp_equilibria)?;
+    d.set_item("q1_dpp_logdet", rep.q1_dpp_logdet)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (n, shift=2.0, steps=200, lr=0.08, beta=0.15, tol=1e-9))]
 fn py_nash_generalized_rps_warm_start<'py>(
     py: Python<'py>,
@@ -7000,6 +7027,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_soliton_telemetry_diagnostics, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_division_free_2x2, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_sweep_2x2_phase_diagram, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_sweep_1024_dpp_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_generalized_rps_warm_start, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_gebr_dpp_multi, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_ihara_bass_and_cocycles, m)?)?;

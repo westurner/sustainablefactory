@@ -1478,6 +1478,65 @@ pub fn audit_nash_equilibrium_check_figures() -> NashCheckFiguresAudit {
     }
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct PhaseDiagram1024DppReport {
+    pub grid: usize,
+    pub total_games: usize,
+    pub sweep_ms: f64,
+    pub max_segre_residual: f64,
+    pub regimes: Vec<(u8, bool, usize)>,
+    pub q1_dpp_equilibria: usize,
+    pub q2_dpp_equilibria: usize,
+    pub q3_dpp_equilibria: usize,
+    pub q4_dpp_equilibria: usize,
+    pub q1_dpp_logdet: f64,
+}
+
+/// Integrated `grid × grid` (e.g. `1024 × 1024 = 1,048,576` games) branchless spinor
+/// phase-diagram sweep paired with Slavnov–Gram DPP (`gebr_dpp_multi_nash`) probes across
+/// all four quadrants `(a00, b11) ∈ {(2,2), (-1,2), (-1,-1), (2,-1)}`.
+pub fn sweep_2x2_phase_diagram_with_dpp(
+    grid: usize,
+    lo: f64,
+    hi: f64,
+) -> PhaseDiagram1024DppReport {
+    let t0 = std::time::Instant::now();
+    let summary = sweep_2x2_phase_diagram(grid, lo, hi);
+    let sweep_ms = t0.elapsed().as_secs_f64() * 1e3;
+
+    let probe_dpp = |a00: f64, b11: f64| -> MultiNashResult {
+        gebr_dpp_multi_nash(
+            &[a00, 0.0, 0.0, 1.0],
+            &[1.0, 0.0, 0.0, b11],
+            2,
+            2,
+            6,
+            350,
+            0.12,
+            0.06,
+            1e-3,
+            1e-8,
+        )
+    };
+    let q1 = probe_dpp(2.0, 2.0);
+    let q2 = probe_dpp(-1.0, 2.0);
+    let q3 = probe_dpp(-1.0, -1.0);
+    let q4 = probe_dpp(2.0, -1.0);
+
+    PhaseDiagram1024DppReport {
+        grid: summary.grid,
+        total_games: summary.total_games,
+        sweep_ms,
+        max_segre_residual: summary.max_segre_residual,
+        regimes: summary.regimes,
+        q1_dpp_equilibria: q1.equilibria.len(),
+        q2_dpp_equilibria: q2.equilibria.len(),
+        q3_dpp_equilibria: q3.equilibria.len(),
+        q4_dpp_equilibria: q4.equilibria.len(),
+        q1_dpp_logdet: q1.final_logdet_g,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1580,5 +1639,18 @@ mod tests {
             }
             assert!(dot.abs() < 1e-11, "row {r} residual = {dot}");
         }
+    }
+
+    #[test]
+    fn test_sweep_1024x1024_phase_diagram_with_dpp() {
+        let rep = sweep_2x2_phase_diagram_with_dpp(1024, -2.0, 4.0);
+        assert_eq!(rep.total_games, 1_048_576);
+        assert_eq!(rep.max_segre_residual, 0.0);
+        // Quadrant I (a00=2, b11=2) has 3 equilibria (2 pure + 1 mixed); QII, QIII, QIV each have 1 pure NE
+        assert_eq!(rep.q1_dpp_equilibria, 3);
+        assert_eq!(rep.q2_dpp_equilibria, 1);
+        assert_eq!(rep.q3_dpp_equilibria, 1);
+        assert_eq!(rep.q4_dpp_equilibria, 1);
+        assert!(rep.q1_dpp_logdet.is_finite());
     }
 }

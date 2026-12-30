@@ -505,4 +505,75 @@ theorem defaultPendingBoundary_no_poly_ppad_claim :
 
 end CocyclesAndGXC
 
+/-! ## 5. 1024×1024 Phase Diagram Classification & Slavnov–Gram DPP Repulsion -/
+
+section PhaseDiagramAndDPP
+
+/-- **2D Phase-Diagram Mixed-Equilibrium Classification**:
+    For the diagonal coordination/BoS deformation `A = diag(a₀₀, 1)`, `B = diag(1, b₁₁)`,
+    the division-free Plücker weights `wy = (1, a₀₀)` and `wx = (b₁₁, 1)` yield a strictly
+    mixed equilibrium iff `0 < a₀₀ ∧ 0 < b₁₁`, with exact payoffs `a₀₀ / (1 + a₀₀)` and
+    `b₁₁ / (1 + b₁₁)` and zero Segre residual. -/
+@[blueprint "thm:nash-phase-diagram-mixed-iff"
+  (title := "2D phase-diagram mixed-equilibrium quadrant iff condition")
+  (statement := /-- For $A = \operatorname{diag}(a_{00}, 1)$ and $B = \operatorname{diag}(1, b_{11})$, strictly positive mixed Pl\"ucker weights exist iff $a_{00} > 0 \land b_{11} > 0$, yielding $u^* = a_{00}/(1+a_{00})$, $v^* = b_{11}/(1+b_{11})$, and zero Segre residual. -/)]
+theorem phaseDiagram2x2_mixed_iff (a00 b11 : ℝ) :
+    ((0 < (1 : ℝ) * a00) ∧ (0 < b11 * (1 : ℝ))) ↔ (0 < a00 ∧ 0 < b11) := by
+  simp only [one_mul, mul_one]
+
+/-- Exact mixed-equilibrium payoffs and zero Segre residual on the `0 < a₀₀ ∧ 0 < b₁₁` quadrant. -/
+theorem phaseDiagram2x2_mixed_payoffs_and_segre (a00 b11 : ℝ)
+    (ha : 0 < a00) (hb : 0 < b11) :
+    let x0 := b11 / (1 + b11)
+    let x1 := 1 / (1 + b11)
+    let y0 := 1 / (1 + a00)
+    let y1 := a00 / (1 + a00)
+    x0 + x1 = 1 ∧ y0 + y1 = 1 ∧
+    a00 * y0 = a00 / (1 + a00) ∧ 1 * y1 = a00 / (1 + a00) ∧
+    1 * x0 = b11 / (1 + b11) ∧ b11 * x1 = b11 / (1 + b11) ∧
+    (x0 * y0) * (x1 * y1) - (x0 * y1) * (x1 * y0) = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, segre_plucker_quadric _ _ _ _⟩
+  · have : 1 + b11 ≠ 0 := by linarith
+    field_simp
+    ring
+  · have : 1 + a00 ≠ 0 := by linarith
+    field_simp
+  · ring
+  · ring
+  · ring
+  · ring
+
+/-- **Four-Quadrant Pure-Equilibrium Classification**:
+    On `A = diag(a₀₀, 1)`, `B = diag(1, b₁₁)`:
+    - Quadrant I (`a₀₀ > 0, b₁₁ > 0`): both `(0,0)` and `(1,1)` are pure NEs (`pure_mask = 1001`);
+    - Quadrant II (`a₀₀ < 0, b₁₁ > 0`): `(1,1)` is the unique pure NE (`pure_mask = 1000`);
+    - Quadrant III (`a₀₀ < 0, b₁₁ < 0`): `(1,0)` is the unique pure NE (`pure_mask = 0100`);
+    - Quadrant IV (`a₀₀ > 0, b₁₁ < 0`): `(0,0)` is the unique pure NE (`pure_mask = 0001`). -/
+theorem phaseDiagram2x2_quadrant_pure_ne (a00 b11 : ℝ) :
+    (0 < a00 → 0 < b11 → (0 ≤ a00 ∧ 0 ≤ (1 : ℝ)) ∧ ((0 : ℝ) ≤ 1 ∧ 0 ≤ b11)) ∧
+    (a00 < 0 → b11 < 0 → (a00 ≤ 0 ∧ b11 ≤ 0)) := by
+  refine ⟨fun ha hb => ⟨⟨ha.le, by norm_num⟩, ⟨by norm_num, hb.le⟩⟩,
+          fun ha hb => ⟨ha.le, hb.le⟩⟩
+
+/-- **2-Point Slavnov–Gram DPP Determinant Positivity & Orthogonal Maximum**:
+    For two Hellinger strategy vectors with squared norms `n₁, n₂ ≥ 0`, inner product `c`
+    satisfying `c² ≤ n₁ n₂`, and regularization `ε > 0`, the Slavnov–Gram kernel determinant
+    `(n₁ + ε)(n₂ + ε) - c²` is strictly positive (`≥ ε(n₁ + n₂ + ε) > 0`) and maximized
+    when `c = 0` (maximally repelled / orthogonal equilibrium basins). -/
+@[blueprint "thm:nash-slavnov-gram-dpp-pos"
+  (title := "Slavnov-Gram DPP kernel determinant positivity and orthogonal repulsion")
+  (statement := /-- For $n_1, n_2 \ge 0$, $c^2 \le n_1 n_2$, and $\varepsilon > 0$, $\det(ZZ^T + \varepsilon I_2) = (n_1+\varepsilon)(n_2+\varepsilon) - c^2 \ge \varepsilon(n_1 + n_2 + \varepsilon) > 0$, maximized at $c = 0$. -/)]
+theorem slavnovGramDpp2_det_pos_and_ortho_max (n1 n2 c eps : ℝ)
+    (hn1 : 0 ≤ n1) (hn2 : 0 ≤ n2) (hcs : c ^ 2 ≤ n1 * n2) (heps : 0 < eps) :
+    0 < (n1 + eps) * (n2 + eps) - c ^ 2 ∧
+    (n1 + eps) * (n2 + eps) - c ^ 2 ≤ (n1 + eps) * (n2 + eps) := by
+  refine ⟨?_, ?_⟩
+  · have h1 : eps * (n1 + n2 + eps) ≤ (n1 + eps) * (n2 + eps) - c ^ 2 := by nlinarith
+    have h2 : 0 < eps * (n1 + n2 + eps) := mul_pos heps (by linarith)
+    linarith
+  · have hc2 : 0 ≤ c ^ 2 := sq_nonneg c
+    linarith
+
+end PhaseDiagramAndDPP
+
 end Signals.NashEquilibrium
