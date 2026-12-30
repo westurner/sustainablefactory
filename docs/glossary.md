@@ -489,6 +489,19 @@ e
      - *Napier\'s constant*
    - **wikipedia:** <https://en.wikipedia.org/wiki/E_(mathematical_constant)>
 
+Eisert-Wilkens-Lewenstein Quantum Game
+   A quantum-entangled extension of two-player bimatrix games (Eisert,
+   Wilkens, & Lewenstein 1999) in which maximal entanglement ($\gamma = \pi/2$)
+   enables a quantum strategy $(Q, Q)$ to escape the classical Prisoner's
+   Dilemma Nash trap $(1, 1)$ onto the Pareto-optimal outcome $(3, 3)$,
+   reducing Price of Anarchy from $3$ to $1$.
+
+   - **abbreviation:** EWL
+   - **See also:**
+     - {term}`Pareto Optimality`
+     - {term}`Price of Anarchy`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Quantum_game_theory>
+
 Energy-momentum relation
    More complete form of the {term}`Mass-energy equivalence`
 
@@ -599,6 +612,37 @@ iGPE
      - *interactive GPE*
      - *inhomogeneous GPE*
 
+Kalai-Smorodinsky Bargaining Solution
+   An alternative cooperative bargaining solution to the Nash Bargaining
+   Solution that replaces Independence of Irrelevant Alternatives (IIA) with
+   individual monotonicity, equalizing payoff-gain ratios relative to utopia.
+
+   - **See also:**
+     - {term}`Nash Bargaining Solution`
+     - {term}`Pareto Frontier`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Kalai%E2%80%93Smorodinsky_bargaining_solution>
+
+Kaldor-Hicks Improvement
+   A reallocation that increases total utilitarian welfare $\sum_i u_i(x) > \sum_i u_i(y)$
+   so that winners could hypothetically compensate losers. Strictly higher
+   total welfare guarantees that $x$ cannot be Pareto-dominated by $y$.
+
+   - **Also known as:**
+     - *Kaldor\-Hicks efficiency*
+   - **See also:**
+     - {term}`Pareto Optimality`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Kaldor%E2%80%93Hicks_efficiency>
+
+Lemke-Howson Algorithm
+   The classical complementary-pivoting algorithm for finding a Nash
+   equilibrium of a non-degenerate two-player bimatrix game by tracing a
+   path between two shifted polyhedral tableaux.
+
+   - **See also:**
+     - {term}`Pareto Optimality`
+     - {term}`Price of Anarchy`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Lemke%E2%80%93Howson_algorithm>
+
 LIG
    Laser-Induced Graphene is {term}`Graphene` which is manufactured by laser processing.
 
@@ -655,6 +699,17 @@ MZM
    - **wikipedia:**
      - <https://en.wikipedia.org/wiki/Majorana_fermion>
 
+Nash Bargaining Solution
+   The unique Pareto-optimal, scale-invariant, symmetric, and IIA-consistent
+   bargaining outcome maximizing the Nash product $\prod_i (u_i - d_i)$ over
+   the feasible payoff set above disagreement point $d$.
+
+   - **abbreviation:** NBS
+   - **See also:**
+     - {term}`Kalai-Smorodinsky Bargaining Solution`
+     - {term}`Pareto Frontier`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Cooperative_bargaining>
+
 Newton's laws of motion
    Newton's laws:
 
@@ -676,6 +731,33 @@ Orbit
    - Einstein ({term}`GR` {term}`1PN`, {term}`2.5PN`)
 
    - **wikipedia:** <https://en.wikipedia.org/wiki/Orbit>
+
+Pareto Frontier
+   The set of all Pareto-optimal payoff profiles on a feasible set $S$,
+   computable in 2D via $O(N \log N)$ sort-and-sweep rather than $O(N^2)$
+   pairwise dominance checks.
+
+   - **Also known as:**
+     - *Pareto front*
+     - *Pareto set*
+   - **See also:**
+     - {term}`Pareto Optimality`
+     - {term}`Nash Bargaining Solution`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Pareto_front>
+
+Pareto Optimality
+   A state or payoff profile $x$ is Pareto-optimal (or Pareto-efficient) on a
+   feasible set $S$ if no other feasible profile $y \in S$ makes at least one
+   agent strictly better off without making any agent worse off.
+
+   - **Also known as:**
+     - *Pareto efficiency*
+     - *Pareto\-optimal*
+   - **See also:**
+     - {term}`Pareto Frontier`
+     - {term}`Kaldor-Hicks Improvement`
+     - {term}`Price of Anarchy`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Pareto_efficiency>
 
 pi
    - pi (`π`) is approximately equal to 3.14159265359... in radix-10 (decimal notation).
@@ -723,6 +805,28 @@ Post-Newtonian expansion
      - *3PN*
      - *3\.5PN*
    - **wikipedia:** <https://en.wikipedia.org/wiki/Post-Newtonian_expansion>
+
+Price of Anarchy
+   The ratio between the maximum feasible total welfare and the worst-case
+   Nash equilibrium total welfare ($\mathrm{PoA} = W_{\max} / W_{\mathrm{NE,min}}$),
+   quantifying the efficiency loss from decentralized selfish play (e.g., $\mathrm{PoA} = 3$
+   in the classical Prisoner's Dilemma).
+
+   - **abbreviation:** PoA
+   - **See also:**
+     - {term}`Price of Stability`
+     - {term}`Pareto Optimality`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Price_of_anarchy>
+
+Price of Stability
+   The ratio between the maximum feasible total welfare and the best-case
+   Nash equilibrium total welfare ($\mathrm{PoS} = W_{\max} / W_{\mathrm{NE,max}}$).
+
+   - **abbreviation:** PoS
+   - **See also:**
+     - {term}`Price of Anarchy`
+     - {term}`Pareto Optimality`
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Price_of_stability>
 
 QCI-GXC
    Quantum Causal Inference Grassmannian Exchange-Correlation (`QCI-GXC`) unrestricted spin-polarized Kohn–Sham Density Functional Theory on $\mathrm{Gr}_{\mathbb{C}}(N_\alpha, M) \times \mathrm{Gr}_{\mathbb{C}}(N_\beta, M)$ with unitary Cayley retractions and McWeeny idempotency purification.
