@@ -5178,6 +5178,32 @@ fn py_nash_degenerate_continua_2x2<'py>(
 
 #[cfg(feature = "python")]
 #[pyfunction]
+#[pyo3(signature = (a, b, m, n, tol=1e-9))]
+fn py_nash_degenerate_continua_mxn<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    tol: f64,
+) -> PyResult<Bound<'py, PyList>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let comps = grassmannian_nash::enumerate_mxn_nash_components(&a, &b, m, n, tol);
+    let out = PyList::empty(py);
+    for c in comps {
+        let d = PyDict::new(py);
+        d.set_item("x_vertices", c.x_vertices)?;
+        d.set_item("y_vertices", c.y_vertices)?;
+        d.set_item("is_continuum", c.is_continuum)?;
+        out.append(d)?;
+    }
+    Ok(out)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
 #[pyo3(signature = (n, shift=2.0, steps=200, lr=0.08, beta=0.15, tol=1e-9))]
 fn py_nash_generalized_rps_warm_start<'py>(
     py: Python<'py>,
@@ -7100,6 +7126,7 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_nash_sweep_2x2_phase_diagram, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_sweep_1024_dpp_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_degenerate_continua_2x2, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_degenerate_continua_mxn, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_generalized_rps_warm_start, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_gebr_dpp_multi, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_ihara_bass_and_cocycles, m)?)?;

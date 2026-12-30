@@ -1671,6 +1671,266 @@ pub fn enumerate_2x2_nash_components(a: [f64; 4], b: [f64; 4], tol: f64) -> Vec<
     comps
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct NashComponentMxN {
+    pub x_vertices: Vec<Vec<f64>>,
+    pub y_vertices: Vec<Vec<f64>>,
+    pub is_continuum: bool,
+}
+
+fn solve_linear_mxn(n: usize, mat: &[f64], rhs: &[f64], tol: f64) -> Option<Vec<f64>> {
+    let mut a = vec![0.0_f64; n * (n + 1)];
+    for r in 0..n {
+        for c in 0..n {
+            a[r * (n + 1) + c] = mat[r * n + c];
+        }
+        a[r * (n + 1) + n] = rhs[r];
+    }
+    for col in 0..n {
+        let mut piv = col;
+        let mut max_v = a[col * (n + 1) + col].abs();
+        for r in (col + 1)..n {
+            let v = a[r * (n + 1) + col].abs();
+            if v > max_v {
+                max_v = v;
+                piv = r;
+            }
+        }
+        if max_v < tol {
+            return None;
+        }
+        if piv != col {
+            for j in col..=n {
+                a.swap(col * (n + 1) + j, piv * (n + 1) + j);
+            }
+        }
+        let diag = a[col * (n + 1) + col];
+        for r in (col + 1)..n {
+            let f = a[r * (n + 1) + col] / diag;
+            for j in col..=n {
+                a[r * (n + 1) + j] -= f * a[col * (n + 1) + j];
+            }
+        }
+    }
+    let mut x = vec![0.0_f64; n];
+    for r in (0..n).rev() {
+        let mut s = a[r * (n + 1) + n];
+        for c in (r + 1)..n {
+            s -= a[r * (n + 1) + c] * x[c];
+        }
+        x[r] = s / a[r * (n + 1) + r];
+    }
+    Some(x)
+}
+
+fn combos_of(n: usize, k: usize) -> Vec<Vec<usize>> {
+    let mut out = Vec::new();
+    let mut cur = Vec::with_capacity(k);
+    fn dfs(start: usize, n: usize, k: usize, cur: &mut Vec<usize>, out: &mut Vec<Vec<usize>>) {
+        if cur.len() == k {
+            out.push(cur.clone());
+            return;
+        }
+        for i in start..=(n - (k - cur.len())) {
+            cur.push(i);
+            dfs(i + 1, n, k, cur, out);
+            cur.pop();
+        }
+    }
+    if k == 0 {
+        out.push(Vec::new());
+    } else if k <= n {
+        dfs(0, n, k, &mut cur, &mut out);
+    }
+    out
+}
+
+/// Enumerate all extreme vertices `x ∈ Δ_{m-1}` where `(B^T x)_j = v` for `j ∈ J_active`
+/// and `x_i = 0` for `i ∉ S_active` (with `|S_active| == |J_active|`), keeping all feasible
+/// vertices where `∀ j, (B^T x)_j <= v`.
+fn enumerate_extreme_br_vertices(
+    payoff_t: &[f64], // dim_strat x dim_opp (row-major: opp j, strat i -> payoff_t[j * dim_strat + i])
+    dim_strat: usize,
+    dim_opp: usize,
+    tol: f64,
+) -> Vec<Vec<f64>> {
+    let mut verts: Vec<Vec<f64>> = Vec::new();
+    let max_k = dim_strat.min(dim_opp);
+    for k in 1..=max_k {
+        for s_act in combos_of(dim_strat, k) {
+            for j_act in combos_of(dim_opp, k) {
+                // Solve (k+1)x(k+1) system:
+                //   sum_{i in s_act} M[j, i] x_i - v = 0  for j in j_act
+                //   sum_{i in s_act} x_i             = 1
+                let dim = k + 1;
+                let mut mat = vec![0.0_f64; dim * dim];
+                let mut rhs = vec![0.0_f64; dim];
+                for (r, &j) in j_act.iter().enumerate() {
+                    for (c, &i) in s_act.iter().enumerate() {
+                        mat[r * dim + c] = payoff_t[j * dim_strat + i];
+                    }
+                    mat[r * dim + k] = -1.0;
+                }
+                for c in 0..k {
+                    mat[k * dim + c] = 1.0;
+                }
+                rhs[k] = 1.0;
+
+                let Some(sol) = solve_linear_mxn(dim, &mat, &rhs, 1e-12) else {
+                    continue;
+                };
+                if sol[..k].iter().any(|&xi| xi < -tol) {
+                    continue;
+                }
+                let v_val = sol[k];
+                let mut x = vec![0.0_f64; dim_strat];
+                for (&i, &xi) in s_act.iter().zip(sol[..k].iter()) {
+                    x[i] = xi.max(0.0);
+                }
+                let sx: f64 = x.iter().sum();
+                if (sx - 1.0).abs() > 1e-6 {
+                    continue;
+                }
+                for xi in &mut x {
+                    *xi /= sx;
+                }
+                // Feasibility: opponent's best response cannot exceed v_val
+                let mut feasible = true;
+                for j in 0..dim_opp {
+                    let mut val = 0.0;
+                    for i in 0..dim_strat {
+                        val += payoff_t[j * dim_strat + i] * x[i];
+                    }
+                    if val > v_val + 1e-7 {
+                        feasible = false;
+                        break;
+                    }
+                }
+                if feasible {
+                    let dup = verts.iter().any(|existing| {
+                        existing
+                            .iter()
+                            .zip(x.iter())
+                            .all(|(&a, &b)| (a - b).abs() < 1e-7)
+                    });
+                    if !dup {
+                        verts.push(x);
+                    }
+                }
+            }
+        }
+    }
+    verts
+}
+
+/// Exact polyhedral extreme-vertex + maximal-biclique decomposition for arbitrary
+/// `m × n` / `N × N` bimatrix games `(A, B)`, capturing all isolated Nash equilibria
+/// AND all convex polytope continua `conv(X_k) × conv(Y_k)`.
+pub fn enumerate_mxn_nash_components(
+    a: &[f64],
+    b: &[f64],
+    m: usize,
+    n: usize,
+    tol: f64,
+) -> Vec<NashComponentMxN> {
+    if m == 0 || n == 0 || a.len() != m * n || b.len() != m * n {
+        return Vec::new();
+    }
+    // B^T is n x m: row j, col i -> b[i * n + j]
+    let mut bt = vec![0.0_f64; n * m];
+    for i in 0..m {
+        for j in 0..n {
+            bt[j * m + i] = b[i * n + j];
+        }
+    }
+    let x_verts = enumerate_extreme_br_vertices(&bt, m, n, tol);
+    let y_verts = enumerate_extreme_br_vertices(a, n, m, tol);
+    let rx = x_verts.len();
+    let cy = y_verts.len();
+    if rx == 0 || cy == 0 {
+        return Vec::new();
+    }
+
+    // Build bipartite Nash compatibility matrix adj[r][c]
+    let mut adj = vec![vec![false; cy]; rx];
+    for (r, x) in x_verts.iter().enumerate() {
+        for (c, y) in y_verts.iter().enumerate() {
+            let (_, _, reg) = crate::nash_equilibrium::std_nash_verify_regret(a, b, m, n, x, y);
+            if reg <= 1e-7 {
+                adj[r][c] = true;
+            }
+        }
+    }
+
+    // Enumerate maximal bicliques by recursive candidate intersection on X-subsets -> Y-common
+    // (for each non-empty Y-subset induced by a maximal X-neighborhood, find maximal X and Y).
+    let mut raw_bicliques: Vec<(Vec<usize>, Vec<usize>)> = Vec::new();
+    let mut y_sets: Vec<Vec<usize>> = Vec::new();
+    for r in 0..rx {
+        let ys: Vec<usize> = (0..cy).filter(|&c| adj[r][c]).collect();
+        if !ys.is_empty() {
+            y_sets.push(ys);
+        }
+    }
+    // Close y_sets under pairwise intersections (concept lattice / maximal bicliques)
+    let mut i_idx = 0;
+    while i_idx < y_sets.len() {
+        let cur = y_sets[i_idx].clone();
+        let snapshot_len = y_sets.len();
+        for j_idx in 0..snapshot_len {
+            let inter: Vec<usize> = cur
+                .iter()
+                .copied()
+                .filter(|c| y_sets[j_idx].contains(c))
+                .collect();
+            if !inter.is_empty() && !y_sets.contains(&inter) {
+                y_sets.push(inter);
+            }
+        }
+        i_idx += 1;
+    }
+
+    for ys in &y_sets {
+        let xs: Vec<usize> = (0..rx)
+            .filter(|&r| ys.iter().all(|&c| adj[r][c]))
+            .collect();
+        if xs.is_empty() {
+            continue;
+        }
+        // Maximal Y for this X
+        let ys_max: Vec<usize> = (0..cy)
+            .filter(|&c| xs.iter().all(|&r| adj[r][c]))
+            .collect();
+        if ys_max.is_empty() {
+            continue;
+        }
+        let dup = raw_bicliques
+            .iter()
+            .any(|(ox, oy)| ox == &xs && oy == &ys_max);
+        if !dup {
+            raw_bicliques.push((xs, ys_max));
+        }
+    }
+
+    // Keep only inclusion-maximal bicliques
+    let mut comps = Vec::new();
+    for (idx, (xs, ys)) in raw_bicliques.iter().enumerate() {
+        let subsumed = raw_bicliques.iter().enumerate().any(|(jdx, (ox, oy))| {
+            idx != jdx
+                && xs.iter().all(|r| ox.contains(r))
+                && ys.iter().all(|c| oy.contains(c))
+        });
+        if !subsumed {
+            comps.push(NashComponentMxN {
+                x_vertices: xs.iter().map(|&r| x_verts[r].clone()).collect(),
+                y_vertices: ys.iter().map(|&c| y_verts[c].clone()).collect(),
+                is_continuum: xs.len() > 1 || ys.len() > 1,
+            });
+        }
+    }
+    comps
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1797,5 +2057,19 @@ mod tests {
         let comps = enumerate_2x2_nash_components([0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 2.0], 1e-9);
         assert!(comps.iter().any(|c| c.is_continuum && (c.x0_lo - 2.0 / 3.0).abs() < 1e-9 && (c.x0_hi - 1.0).abs() < 1e-9 && (c.y0_lo - 1.0).abs() < 1e-9));
         assert!(comps.iter().any(|c| !c.is_continuum && c.x0_lo == 0.0 && c.y0_lo == 0.0));
+
+        // Arbitrary m x n / N x N maximal-biclique continuum solver on 3x3 & 4x4 degenerate games
+        let a3 = [0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 2.0];
+        let b3 = [1.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 3.0];
+        let comps3 = enumerate_mxn_nash_components(&a3, &b3, 3, 3, 1e-9);
+        assert!(comps3.iter().any(|c| c.is_continuum), "expected 3x3 continuum");
+        for comp in &comps3 {
+            for x in &comp.x_vertices {
+                for y in &comp.y_vertices {
+                    let (_, _, reg) = crate::nash_equilibrium::std_nash_verify_regret(&a3, &b3, 3, 3, x, y);
+                    assert!(reg < 1e-7);
+                }
+            }
+        }
     }
 }

@@ -340,6 +340,24 @@ def test_degenerate_boundary_continua_and_dpp_sampling():
     pts = [[x0, 1.0 - x0] for x0 in np.linspace(2.0 / 3.0, 1.0, 11)]
     sel = sna.py_slavnov_dpp_greedy_select(pts, 2, 1e-4)
     assert set(sel["selected_indices"]) == {0, 10}
+
+
+@pytest.mark.parametrize("n", [3, 4])
+def test_mxn_degenerate_continua_biclique_decomposition(n: int):
+    # N x N diagonal game with a_00 = 0 (degenerate continuum) and a_ii = i, b_ii = i + 1
+    A = np.diag([0.0] + [float(i) for i in range(1, n)])
+    B = np.diag([float(i + 1) for i in range(n)])
+    comps = sna.py_nash_degenerate_continua_mxn(A.flatten().tolist(), B.flatten().tolist(), n, n, 1e-9)
+    conts = [c for c in comps if c["is_continuum"]]
+    assert len(conts) >= 1
+    # Verify any convex combination inside the biclique continuum is an exact NE (regret < 1e-9)
+    c0 = conts[0]
+    x_bar = np.mean(np.asarray(c0["x_vertices"]), axis=0)
+    y_bar = np.mean(np.asarray(c0["y_vertices"]), axis=0)
+    u = float(x_bar @ A @ y_bar)
+    v = float(x_bar @ B @ y_bar)
+    assert float(np.max(A @ y_bar) - u) < 1e-9
+    assert float(np.max(B.T @ x_bar) - v) < 1e-9
     with pytest.raises(ValueError):
         sna.py_nash_ihara_bass_and_cocycles(4, [(0, 9)], 0.25, [1])
     with pytest.raises(ValueError):

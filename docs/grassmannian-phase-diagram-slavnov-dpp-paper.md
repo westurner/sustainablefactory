@@ -33,6 +33,7 @@ We unify our **arbitrary-grid branchless division-free Grassmannian spinor phase
 | Illustrative $1024\times 1024$ Sweep | `1,048,576` games in `6.92 ms`, `max_segre = 0.0` | `phaseDiagram2x2_mixed_payoffs_and_segre` | `py_nash_sweep_1024_dpp_audit` | `test_1024x1024_phase_diagram_and_dpp_sympy_pyo3` |
 | Open-Quadrant Exhaustion | QI: **all `3`** NEs; QII/QIII/QIV: **all `1`** NE each | `phaseDiagram2x2_mixed_iff`, `phaseDiagram2x2_quadrant_pure_ne` | Verified vs. `std_nash_support_enumeration` | Verified vs. `py_std_nash_support_enum` |
 | Degenerate Axis Continua | $a_{00}=0, b_{11}=2 \implies x_0 \in [2/3, 1] \times \{y_0=1\}$ | `degenerate_axis_continuum_nash` | `enumerate_2x2_nash_components` | `py_nash_degenerate_continua_2x2` |
+| $N \times N$ Biclique Continua | $3\times 3, 4\times 4$ convex continua $\operatorname{conv}(X_k) \times \operatorname{conv}(Y_k)$ | `biclique_convex_continuum_nash` | `enumerate_mxn_nash_components` | `py_nash_degenerate_continua_mxn` |
 | General Slavnov–Gram DPP | $\det(ZZ^T + \epsilon I_k) > 0$, exact analytical $\nabla_Z$ | `slavnovGramDpp2_det_pos_and_ortho_max` | `py_slavnov_dpp_evaluate`, `py_slavnov_dpp_greedy_select` | `test_slavnov_gram_dpp_general_applications_pyo3` |
 
 ---
@@ -48,8 +49,9 @@ We unify our **arbitrary-grid branchless division-free Grassmannian spinor phase
 
 To capture **every** isolated equilibrium and **every** 1D/2D continuum without grid brute-force:
 
-1. **Polyhedral Best-Response Interval / Clique Decomposition (`enumerate_2x2_nash_components`):**
-   - For $2\times 2$ games, intersecting Player 1's half-space payoff inequalities $g_1(y_0) \ge 0, \le 0$ with Player 2's $g_2(x_0) \ge 0, \le 0$ yields all isolated points and all exact 1D/2D continua `[x0_lo, x0_hi] × [y0_lo, y0_hi]` in $O(1)$ time (and generalizes to $O(n \log n)$ 1D upper-envelope sweeps for $2 \times n$ / $m \times 2$ games, and maximal bipartite cliques of extreme equilibria for general $m \times n$ games).
+1. **Polyhedral Best-Response Interval / Maximal-Biclique Decomposition (`enumerate_2x2_nash_components`, `enumerate_mxn_nash_components`):**
+   - For $2\times 2$ games, intersecting Player 1's half-space payoff inequalities $g_1(y_0) \ge 0, \le 0$ with Player 2's $g_2(x_0) \ge 0, \le 0$ yields all isolated points and all exact 1D/2D continua `[x0_lo, x0_hi] × [y0_lo, y0_hi]` in $O(1)$ time.
+   - For arbitrary $m \times n$ / $N \times N$ games, `enumerate_mxn_nash_components` (`py_nash_degenerate_continua_mxn`) enumerates extreme best-response vertices of $\mathcal{P}_1, \mathcal{P}_2$, builds the bipartite Nash compatibility graph, and extracts all **inclusion-maximal bicliques** $(X_k, Y_k)$ — which Lean 4 theorem `biclique_convex_continuum_nash` proves are **exact convex Nash equilibrium continua** $\operatorname{conv}(X_k) \times \operatorname{conv}(Y_k)$ (`test_mxn_degenerate_continua_biclique_decomposition` for $N \in \{3, 4\}$).
 2. **Slavnov–Gram DPP Continuum Sampling (`py_slavnov_dpp_greedy_select`):**
    - Given a continuum such as $x_0 \in [2/3, 1] \times \{(1, 0)\}$, greedy DPP selection picks the maximally separated endpoints (`{0, 10}`, i.e. $x_0 = 2/3$ and $x_0 = 1$) instead of collapsing to a single vertex.
 3. **General-Purpose Slavnov–Gram DPP Repulsion (`py_slavnov_dpp_evaluate`):**

@@ -11267,6 +11267,14 @@ example (b11 x0 : ℝ) (hb : 0 < b11) (hx_lo : b11 / (1 + b11) ≤ x0) (hx_hi : 
     b11 * (1 - x0) ≤ x0 :=
   (degenerate_axis_continuum_nash b11 x0 hb hx_lo hx_hi).2.2.2.2
 
+example {m n R C : ℕ} (A B : Matrix (Fin m) (Fin n) ℝ)
+    (X : Fin R → Fin m → ℝ) (Y : Fin C → Fin n → ℝ)
+    (h_biclique : ∀ r c, IsBimatrixNash A B (X r) (Y c))
+    (alpha : Fin R → ℝ) (hα_nn : ∀ r, 0 ≤ alpha r) (hα_sum : ∑ r, alpha r = 1)
+    (beta : Fin C → ℝ) (hβ_nn : ∀ c, 0 ≤ beta c) (hβ_sum : ∑ c, beta c = 1) :
+    IsBimatrixNash A B (fun i => ∑ r, alpha r * X r i) (fun j => ∑ c, beta c * Y c j) :=
+  biclique_convex_continuum_nash A B X Y h_biclique alpha hα_nn hα_sum beta hβ_nn hβ_sum
+
 end NashEquilibriumTests
 
 namespace OptionGameTests

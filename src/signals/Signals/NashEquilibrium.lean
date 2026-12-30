@@ -598,6 +598,162 @@ theorem degenerate_axis_continuum_nash (b11 x0 : ℝ) (hb : 0 < b11)
     have hmul : b11 ≤ x0 * (1 + b11) := (div_le_iff₀ hpos).mp hx_lo
     linarith
 
+/-- **General `m × n` Bimatrix Nash Equilibrium Predicate**:
+    `(x, y)` is a Nash equilibrium of `(A, B)` iff both lie on the simplices and
+    neither player can gain by deviating to any pure strategy. -/
+def IsBimatrixNash {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℝ)
+    (x : Fin m → ℝ) (y : Fin n → ℝ) : Prop :=
+  (∀ i, 0 ≤ x i) ∧ (∑ i, x i = 1) ∧
+  (∀ j, 0 ≤ y j) ∧ (∑ j, y j = 1) ∧
+  (∀ i', ∑ j, A i' j * y j ≤ ∑ i, x i * (∑ j, A i j * y j)) ∧
+  (∀ j', ∑ i, x i * B i j' ≤ ∑ j, (∑ i, x i * B i j) * y j)
+
+/-- **Maximal-Biclique Convex Continuum Theorem (`m × n` / `N × N`)**:
+    If `X` (`Fin R → Fin m → ℝ`) and `Y` (`Fin C → Fin n → ℝ`) are sets of extreme strategies
+    such that every pair `(X r, Y c)` is a Nash equilibrium of `(A, B)`, then every convex
+    combination `(∑ α_r X_r, ∑ β_c Y_c)` on the simplices is ALSO an exact Nash equilibrium.
+    Thus every maximal biclique `X × Y` forms an exact convex continuum of Nash equilibria. -/
+@[blueprint "thm:nash-biclique-convex-continuum"
+  (title := "Maximal biclique convex continuum of m x n Nash equilibria")
+  (statement := /-- If every extreme pair $(X_r, Y_c)$ in $X \times Y$ is a Nash equilibrium of $(A, B)$, then every convex combination $(\sum_r \alpha_r X_r, \sum_c \beta_c Y_c)$ is also a Nash equilibrium. -/)]
+theorem biclique_convex_continuum_nash {m n R C : ℕ}
+    (A B : Matrix (Fin m) (Fin n) ℝ)
+    (X : Fin R → Fin m → ℝ) (Y : Fin C → Fin n → ℝ)
+    (h_biclique : ∀ r c, IsBimatrixNash A B (X r) (Y c))
+    (alpha : Fin R → ℝ) (hα_nn : ∀ r, 0 ≤ alpha r) (hα_sum : ∑ r, alpha r = 1)
+    (beta : Fin C → ℝ) (hβ_nn : ∀ c, 0 ≤ beta c) (hβ_sum : ∑ c, beta c = 1) :
+    IsBimatrixNash A B
+      (fun i => ∑ r, alpha r * X r i)
+      (fun j => ∑ c, beta c * Y c j) := by
+  let xBar : Fin m → ℝ := fun i => ∑ r, alpha r * X r i
+  let yBar : Fin n → ℝ := fun j => ∑ c, beta c * Y c j
+  have hx_nn : ∀ i, 0 ≤ xBar i := fun i =>
+    Finset.sum_nonneg fun r _ => mul_nonneg (hα_nn r) ((h_biclique r ⟨0, by
+      by_contra hC
+      have : C = 0 := Nat.eq_zero_of_not_pos (by omega)
+      subst this
+      simp at hβ_sum⟩).1 i)
+  have hx_sum : ∑ i, xBar i = 1 := by
+    simp only [xBar]
+    rw [Finset.sum_comm]
+    calc
+      ∑ r, ∑ i, alpha r * X r i = ∑ r, alpha r * ∑ i, X r i := by
+          refine Finset.sum_congr rfl fun r _ => (Finset.mul_sum _ _ _).symm
+      _ = ∑ r, alpha r * 1 := by
+          refine Finset.sum_congr rfl fun r _ => ?_
+          have hC : 0 < C := by
+            by_contra h0
+            have : C = 0 := Nat.eq_zero_of_not_pos h0
+            subst this
+            simp at hβ_sum
+          rw [(h_biclique r ⟨0, hC⟩).2.1]
+      _ = 1 := by simpa using hα_sum
+  have hy_nn : ∀ j, 0 ≤ yBar j := fun j =>
+    Finset.sum_nonneg fun c _ => mul_nonneg (hβ_nn c) ((h_biclique ⟨0, by
+      by_contra hR
+      have : R = 0 := Nat.eq_zero_of_not_pos hR
+      subst this
+      simp at hα_sum⟩ c).2.2.1 j)
+  have hy_sum : ∑ j, yBar j = 1 := by
+    simp only [yBar]
+    rw [Finset.sum_comm]
+    calc
+      ∑ c, ∑ j, beta c * Y c j = ∑ c, beta c * ∑ j, Y c j := by
+          refine Finset.sum_congr rfl fun c _ => (Finset.mul_sum _ _ _).symm
+      _ = ∑ c, beta c * 1 := by
+          refine Finset.sum_congr rfl fun c _ => ?_
+          have hR : 0 < R := by
+            by_contra h0
+            have : R = 0 := Nat.eq_zero_of_not_pos h0
+            subst this
+            simp at hα_sum
+          rw [(h_biclique ⟨0, hR⟩ c).2.2.2.1]
+      _ = 1 := by simpa using hβ_sum
+  refine ⟨hx_nn, hx_sum, hy_nn, hy_sum, ?_, ?_⟩
+  · intro i'
+    have h_step : ∀ r c, ∑ j, A i' j * Y c j ≤ ∑ i, X r i * (∑ j, A i j * Y c j) :=
+      fun r c => (h_biclique r c).2.2.2.2.1 i'
+    have h_lhs : (∑ j, A i' j * yBar j) = ∑ c, beta c * (∑ j, A i' j * Y c j) := by
+      simp only [yBar, Finset.mul_sum]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun j _ => by ring
+    have h_rhs :
+        (∑ i, xBar i * (∑ j, A i j * yBar j)) =
+          ∑ r, alpha r * (∑ c, beta c * (∑ i, X r i * (∑ j, A i j * Y c j))) := by
+      have h1 :
+          (∑ i, xBar i * (∑ j, A i j * yBar j)) =
+            ∑ i, ∑ j, ∑ c, ∑ r, alpha r * X r i * A i j * (beta c * Y c j) := by
+        simp only [xBar, yBar, Finset.sum_mul, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+          Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun r _ => by ring
+      have h2 :
+          (∑ r, alpha r * (∑ c, beta c * (∑ i, X r i * (∑ j, A i j * Y c j)))) =
+            ∑ r, ∑ c, ∑ i, ∑ j, alpha r * X r i * A i j * (beta c * Y c j) := by
+        simp only [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun c _ =>
+          Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+      rw [h1, h2]
+      calc
+        ∑ i, ∑ j, ∑ c, ∑ r, alpha r * X r i * A i j * (beta c * Y c j)
+            = ∑ i, ∑ j, ∑ r, ∑ c, alpha r * X r i * A i j * (beta c * Y c j) :=
+                Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => Finset.sum_comm
+        _ = ∑ i, ∑ r, ∑ j, ∑ c, alpha r * X r i * A i j * (beta c * Y c j) :=
+                Finset.sum_congr rfl fun i _ => Finset.sum_comm
+        _ = ∑ r, ∑ i, ∑ j, ∑ c, alpha r * X r i * A i j * (beta c * Y c j) := Finset.sum_comm
+        _ = ∑ r, ∑ i, ∑ c, ∑ j, alpha r * X r i * A i j * (beta c * Y c j) :=
+                Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun i _ => Finset.sum_comm
+        _ = ∑ r, ∑ c, ∑ i, ∑ j, alpha r * X r i * A i j * (beta c * Y c j) :=
+                Finset.sum_congr rfl fun r _ => Finset.sum_comm
+    rw [h_lhs, h_rhs]
+    calc
+      ∑ c, beta c * (∑ j, A i' j * Y c j)
+          = ∑ r, alpha r * (∑ c, beta c * (∑ j, A i' j * Y c j)) := by
+              rw [← Finset.sum_mul, hα_sum, one_mul]
+      _ ≤ ∑ r, alpha r * (∑ c, beta c * (∑ i, X r i * (∑ j, A i j * Y c j))) := by
+          refine Finset.sum_le_sum fun r _ => mul_le_mul_of_nonneg_left ?_ (hα_nn r)
+          exact Finset.sum_le_sum fun c _ => mul_le_mul_of_nonneg_left (h_step r c) (hβ_nn c)
+  · intro j'
+    have h_step : ∀ r c, ∑ i, X r i * B i j' ≤ ∑ j, (∑ i, X r i * B i j) * Y c j :=
+      fun r c => (h_biclique r c).2.2.2.2.2 j'
+    have h_lhs : (∑ i, xBar i * B i j') = ∑ r, alpha r * (∑ i, X r i * B i j') := by
+      simp only [xBar, Finset.sum_mul]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun r _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => by ring
+    have h_rhs :
+        (∑ j, (∑ i, xBar i * B i j) * yBar j) =
+          ∑ r, alpha r * (∑ c, beta c * (∑ j, (∑ i, X r i * B i j) * Y c j)) := by
+      have h1 :
+          (∑ j, (∑ i, xBar i * B i j) * yBar j) =
+            ∑ j, ∑ c, ∑ i, ∑ r, alpha r * X r i * B i j * (beta c * Y c j) := by
+        simp only [xBar, yBar, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+      have h2 :
+          (∑ r, alpha r * (∑ c, beta c * (∑ j, (∑ i, X r i * B i j) * Y c j))) =
+            ∑ r, ∑ c, ∑ j, ∑ i, alpha r * X r i * B i j * (beta c * Y c j) := by
+        simp only [Finset.mul_sum, Finset.sum_mul]
+        refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun c _ =>
+          Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
+      rw [h1, h2]
+      calc
+        ∑ j, ∑ c, ∑ i, ∑ r, alpha r * X r i * B i j * (beta c * Y c j)
+            = ∑ j, ∑ c, ∑ r, ∑ i, alpha r * X r i * B i j * (beta c * Y c j) :=
+                Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun c _ => Finset.sum_comm
+        _ = ∑ j, ∑ r, ∑ c, ∑ i, alpha r * X r i * B i j * (beta c * Y c j) :=
+                Finset.sum_congr rfl fun j _ => Finset.sum_comm
+        _ = ∑ r, ∑ j, ∑ c, ∑ i, alpha r * X r i * B i j * (beta c * Y c j) := Finset.sum_comm
+        _ = ∑ r, ∑ c, ∑ j, ∑ i, alpha r * X r i * B i j * (beta c * Y c j) :=
+                Finset.sum_congr rfl fun r _ => Finset.sum_comm
+    rw [h_lhs, h_rhs]
+    calc
+      ∑ r, alpha r * (∑ i, X r i * B i j')
+          = ∑ r, alpha r * (∑ c, beta c * (∑ i, X r i * B i j')) := by
+              refine Finset.sum_congr rfl fun r _ => ?_
+              rw [← Finset.sum_mul, hβ_sum, one_mul]
+      _ ≤ ∑ r, alpha r * (∑ c, beta c * (∑ j, (∑ i, X r i * B i j) * Y c j)) := by
+          refine Finset.sum_le_sum fun r _ => mul_le_mul_of_nonneg_left ?_ (hα_nn r)
+          exact Finset.sum_le_sum fun c _ => mul_le_mul_of_nonneg_left (h_step r c) (hβ_nn c)
+
 end PhaseDiagramAndDPP
 
 end Signals.NashEquilibrium
