@@ -8,58 +8,62 @@
 ## Knowledge Representation
 
 ```{glossary}
-A-CNT
-   Term/acronym used in project documentation: "- standalone classical or uncalibrated QRAM speedups from $O(\log^2 L)$ Quantum Fourier Transform (QFT) Holographic Associative Memory or uncalibrated $100\t..."
-
-   - **category:** Knowledge Representation
-
-AC
-   Alternating current. Referenced in project documentation: "1. CKW Monogamy & GHZ vs. W Multi-Photon Dichotomy (MPE-01): Coffman–Kundu–Wootters (2000) monogamy separates genuine 3-photon GHZ entan"
-
-   - **category:** Knowledge Representation
-
-ADC
-   Analog-to-Digital Converter. Referenced in project documentation: "In our $590\text{ nm}$ NV-diamond / P-CQD dowsing and OAM waveguide hardware, stray laser absorption generates local phonon heat near sensitive quantum emitt..."
-
-   - **category:** Knowledge Representation
-
-AOT
-   Term/acronym used in project documentation: "- [Multi-Spectral & Multi-Array Grassmannian Imaging: Hubble $2\times$ CCD Mosaics, Cosmic-Ray Telemetry, LVP Medical Arrays, LIFU/AOT/TRUE Focusing, and Sub..."
-
-   - **category:** Knowledge Representation
-
 ARC-AGI
-   Term/acronym used in project documentation: "normalizations and is approximate in general. It does not claim general ARC-AGI"
+   normalizations and is approximate in general. It does not claim general
+   ARC-AGI.
 
    - **category:** Knowledge Representation
 
 ARC-Easy
-   Term/acronym used in project documentation: "- Average across ARC-Easy, ARC-Challenge, HellaSwag, OpenBookQA, PIQA, and WinoGrande: $40.3$ at $370\text{M}$, $46.2$ at $1.3\text{B}$, and $49.9$ vs. $50.7..."
+   ARC-Easy — average across ARC-Easy, ARC-Challenge, HellaSwag, OpenBookQA,
+   PIQA, and WinoGrande: $40.3$ at $370\text{M}$, $46.2$ at $1.3\text{B}$,
+   and $49.9$ vs. $50.7.
 
    - **category:** Knowledge Representation
 
 ATSC
-   Term/acronym used in project documentation: "| 4. signals-tvtuner | src/signals-tvtuner/ | Remains focused on RF/SDR/ATSC/DAB/DVB-T/WX + oxideav media; donates server.rs, tauri_cmds.rs, wgpu_pipeline.rs..."
+   ATSC — 4. signals-tvtuner | src/signals-tvtuner/ | Remains focused on
+   RF/SDR/ATSC/DAB/DVB-T/WX + oxideav media; donates server.rs,
+   tauri_cmds.rs, wgpu_pipeline.rs.
 
    - **category:** Knowledge Representation
 
 AVX
-   Term/acronym used in project documentation: "- 128-Bit (u128) to 256/512-Bit Sparse Plücker Quantum Chemistry Scaling (Tequila / QCI-GXC, tequila_high_n_butterfly_plucker_128bit_and_memory_ceiling_ident..."
+   AVX — 128-Bit (u128) to 256/512-Bit Sparse Plücker Quantum Chemistry
+   Scaling (Tequila / QCI-GXC,
+   tequila_high_n_butterfly_plucker_128bit_and_memory_ceiling_ident.
 
    - **category:** Knowledge Representation
 
 B-Splines
-   Term/acronym used in project documentation: "B-Splines"
+   Basis Splines — piecewise polynomial functions with minimal support used
+   for smooth curve/surface fitting, CAD geometry, and numerical
+   interpolation.
 
+   - **Also known as:**
+     - *Basis splines*
+     - *B\-spline*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/B-spline>
    - **category:** Knowledge Representation
 
 Backend
-   Backend (as in app dev). Referenced in project documentation: "- [A Rust/PyO3 (maturin) Quantum Simulation Backend for Tequila: Complex Grassmannians $\mathrm{Gr}_{\mathbb{C}}(k, n)$, Layer-Coded Plabic Vector-Relation Con"
+   Backend (as in app dev).
 
    - **category:** Knowledge Representation
 
+BCS
+   Bardeen–Cooper–Schrieffer theory — microscopic theory of conventional
+   superconductivity based on electron pairing (Cooper pairs) mediated by
+   lattice phonons.
+
+   - **Also known as:**
+     - *Bardeen\-Cooper\-Schrieffer theory*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/BCS_theory>
+   - **category:** Knowledge Representation
+
 BEELINE-KGC
-   Term/acronym used in project documentation: "## 8. Training & Industry-Standard Benchmark Validation (Including Repository CausalBench & BEELINE-KGC)"
+   BEELINE-KGC — 8. Training & Industry-Standard Benchmark Validation
+   (Including Repository CausalBench & BEELINE-KGC).
 
    - **category:** Knowledge Representation
 
@@ -77,303 +81,303 @@ BFO
      - {term}`RDF`
 
 BRST
-   BRST (math). Referenced in project documentation: "BRST-closed"
+   Becchi–Rouet–Stora–Tyutin formalism — nilpotent cohomological symmetry
+   used to quantize gauge theories and identify physical states via BRST
+   cohomology.
 
+   - **Also known as:**
+     - *BRST quantization*
+     - *Becchi\-Rouet\-Stora\-Tyutin*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/BRST_quantization>
    - **category:** Knowledge Representation
 
 CHERI
-   Term/acronym used in project documentation: "- [Holographic $405\text{ nm} / 532\text{ nm}$ Longitudinal Carbon Nanolithography, 6-Stage Linux RISC-V (CVA6, CHERI-CVA6, & Ibex), Volumetric KiCAD/GDSII E..."
+   CHERI — [Holographic $405\text{ nm} / 532\text{ nm}$ Longitudinal Carbon
+   Nanolithography, 6-Stage Linux RISC-V (CVA6, CHERI-CVA6, & Ibex),
+   Volumetric KiCAD/GDSII E.
 
    - **category:** Knowledge Representation
 
 CHY
-   CHY (physics). Referenced in project documentation: "- [$\mathrm{SU}(4)$ Symmetry, Witten's Twistor String Theory, Lower Grassmannians in $\mathrm{Gr}_{\mathbb{R}}$ and $\mathrm{Gr}_{\mathbb{C}}$, Relative Meri..."
+   Cachazo–He–Yuan formalism — scattering-equation representation of tree-
+   level gauge, gravity, and scalar amplitudes on the punctured Riemann
+   sphere.
 
+   - **Also known as:**
+     - *Cachazo\-He\-Yuan formalism*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Scattering_amplitudes>
    - **category:** Knowledge Representation
 
 CMOS
-   Term/acronym used in project documentation: "| $\mathrm{Gr}_{\mathbb{R}}(d, \Lambda)$ & $\mathrm{Gr}_{\mathbb{R}}(d, L_{\mathrm{layers}})$<br>($\dim_{\mathbb{R}}\mathrm{Gr}_{\mathbb{R}}(3, 10) = 21$, $\..."
-
-   - **category:** Knowledge Representation
-
-CNC
-   Cellulose Nanocrystal. Referenced in project documentation: "1. LHAT-v3 (120 Bragg Layers, $2{,}880\text{ TB}$ Raw / $1{,}920\text{ TB}$ Usable): Doubles volumetric depth over LHAT-v2 via two-stage cascaded $0\text{ dB"
+   CMOS — $\mathrm{Gr}_{\mathbb{R}}(d, \Lambda)$ &
+   $\mathrm{Gr}_{\mathbb{R}}(d,
+   L_{\mathrm{layers}})$<br>($\dim_{\mathbb{R}}\mathrm{Gr}_{\mathbb{R}}(3,
+   10) = 21$, $\.
 
    - **category:** Knowledge Representation
 
 CNOT
-   CNOT (as in quantum operator). Referenced in project documentation: "| Circuit & Hamiltonian Compilation | BackendCircuitSignals compiles ExpPauli, controlled rotations, SWAP, and Toffoli natively into RustFastCircuit without..."
+   CNOT (as in quantum operator).
 
    - **category:** Knowledge Representation
 
 CP-ALS
-   Term/acronym used in project documentation: "- Hawking Radiation, Inverse Gross–Pitaevskii (iGPE) Unwinding, and Amplituhedron/CP-ALS Decoding in Complex Grassmannian $Gr_{\mathbb{C}}(2,4)$ and Dilatant..."
+   CP-ALS — hawking Radiation, Inverse Gross–Pitaevskii (iGPE) Unwinding, and
+   Amplituhedron/CP-ALS Decoding in Complex Grassmannian
+   $Gr_{\mathbb{C}}(2,4)$ and Dilatant.
 
    - **category:** Knowledge Representation
 
 CP-Amplituhedron
-   Term/acronym used in project documentation: "| 1. R&D & Algorithm Pipeline | Development of the CP-Amplituhedron compute engine, Plücker geometry shaders, and hydrodynamic simulation testbeds. | $\$15\t..."
+   CP-Amplituhedron — 1. R&D & Algorithm Pipeline | Development of the CP-
+   Amplituhedron compute engine, Plücker geometry shaders, and hydrodynamic
+   simulation testbeds. | $\$15\t.
 
    - **category:** Knowledge Representation
 
 CPA-TNSA
-   Term/acronym used in project documentation: "title: "Epsilon-Near-Zero (ENZ) and Hyperbolic Metamaterials in Unified Grassmannian–DDF Mechanics: rGO-polyCBD-SS-Lignin Nanolaminates, Argon/Ionospheric Tr..."
+   CPA-TNSA — title: "Epsilon-Near-Zero (ENZ) and Hyperbolic Metamaterials in
+   Unified Grassmannian–DDF Mechanics: rGO-polyCBD-SS-Lignin Nanolaminates,
+   Argon/Ionospheric Tr.
 
    - **category:** Knowledge Representation
 
 CPT
-   Term/acronym used in project documentation: "title: "Yang–Mills Mass Gap, Electroweak Higgs Symmetry Breaking, CP Violation, Sakharov Thermal Equilibrium Nullity, and Jost's Anti-Unitary CPT Involution..."
+   CPT — title: "Yang–Mills Mass Gap, Electroweak Higgs Symmetry Breaking, CP
+   Violation, Sakharov Thermal Equilibrium Nullity, and Jost's Anti-Unitary
+   CPT Involution.
 
    - **category:** Knowledge Representation
 
 CPU-DMA
-   Term/acronym used in project documentation: "A distributed, zero-trust Quantum-Optical Entropy Mining rig. Featuring In-Transit MACsec Encryption and CPU-DMA Simulation."
+   A distributed, zero-trust Quantum-Optical Entropy Mining rig. Featuring
+   In-Transit MACsec Encryption and CPU-DMA Simulation.
 
    - **category:** Knowledge Representation
 
 CQ
-   CQ (TODO). Referenced in project documentation: "- [Laser-Induced $sp^2/sp^3$ Carbon and Nanodiamonds, 2DHG FETs, and Biodegradable P-CQD / Ox-s-CNT Carbon Photonics](grassmannian-nanodiamond-2dhg-biodegrad..."
+   CQ (or C-Q) — classical-quantum channel or state formalism, or
+   Charge/Quantum-number notation depending on context in quantum information
+   models.
 
+   - **Also known as:**
+     - *Classical\-Quantum*
    - **category:** Knowledge Representation
 
 CROW
-   Term/acronym used in project documentation: "- Semi-Dirac Soliton Bus, CROW, & Pressed-LLM QRAM"
+   CROW — semi-Dirac Soliton Bus, CROW, & Pressed-LLM QRAM.
 
    - **category:** Knowledge Representation
 
 CS-Verlet
-   Term/acronym used in project documentation: "We prove the Hairer–Lubich–Wanner barrier $w_0 < -1 \implies e^{-\nu k^2 w_0 \Delta t} > 1$ (measured blow-up 1.57e29 on stiff 1D heat diffusion at $\Delta t..."
+   CS-Verlet — we prove the Hairer–Lubich–Wanner barrier $w_0 < -1 \implies
+   e^{-\nu k^2 w_0 \Delta t} > 1$ (measured blow-up 1.57e29 on stiff 1D heat
+   diffusion at $\Delta t.
 
    - **category:** Knowledge Representation
 
 CS-Yoshida
-   Term/acronym used in project documentation: "description: "Formal verification (Lean 4, zero sorry), Rust/PyO3 (-O3 release) benchmarks, SymPy/45-digit mpmath proofs, and reproducible Python benchmark r..."
+   CS-Yoshida — description: "Formal verification (Lean 4, zero sorry),
+   Rust/PyO3 (-O3 release) benchmarks, SymPy/45-digit mpmath proofs, and
+   reproducible Python benchmark r.
 
    - **category:** Knowledge Representation
 
 CSR-SPP
-   Term/acronym used in project documentation: "- polariton_spp.rs: Polariton Hopfield/LST dispersion, SPP continuum and hotspot splats, CSR-SPP bunching, 't Hooft-Susskind holography, $\chi^{(2)}$ SHG-OPA..."
-
-   - **category:** Knowledge Representation
-
-CTE
-   CTE (as in CTE-flattening). Referenced in project documentation: "A temperature excursion $\Delta T$ across a polyCBD-SS-Lignin Spiral Phase Plate of thermal-expansion/thermo-optic coefficient $\alpha_{\mathrm{C"
-
-   - **category:** Knowledge Representation
-
-CUDA
-   Term/acronym used in project documentation: "CUDA"
+   CSR-SPP — polariton_spp.rs: Polariton Hopfield/LST dispersion, SPP
+   continuum and hotspot splats, CSR-SPP bunching, 't Hooft-Susskind
+   holography, $\chi^{(2)}$ SHG-OPA.
 
    - **category:** Knowledge Representation
 
 CV-QC
-   Term/acronym used in project documentation: "I now understand squeezed states are key for server-rack quantum computing via CV-QC, needing minimal cryogenics."
+   I now understand squeezed states are key for server-rack quantum computing
+   via CV-QC, needing minimal cryogenics.
 
    - **category:** Knowledge Representation
 
 CV-X-IF
-   Term/acronym used in project documentation: "- src/cheri-cva6 (Capabilities-Limited/cheri-cva6) & [src/cva6-cheri](https://github.com/westurner/sustainablefactory/blob/main/src/cva6-cheri/READM"
-
-   - **category:** Knowledge Representation
-
-DC
-   Direct current. Referenced in project documentation: "7. homodyne_iq_exact_recovery: subtracting DC $e_s^2 + e_{\mathrm{LO}}^2$ from 0 and $\pi/2$ LO intensities yields $(I, Q) = 2 e_s e_{\mathrm{LO}}(\cos\phi,..."
+   CV-X-IF — src/cheri-cva6 (Capabilities-Limited/cheri-cva6) & [src/cva6-
+   cheri](https://github.com/westurner/sustainablefactory/blob/main/src/cva6-
+   cheri/READM.
 
    - **category:** Knowledge Representation
 
 DFT
-   Density Functional Theory. Referenced in project documentation: "description: "A general-audience yet formally verified computational quantum physics paper explaining the photoelectric effect and related ultrafast, nanoscale"
+   Density Functional Theory — quantum-mechanical electronic-structure method
+   using electron density functionals; also Discrete Fourier Transform in
+   signal processing.
 
-   - **category:** Knowledge Representation
-
-DLP
-   Digital Light processing. Referenced in project documentation: "dlp-directed,DLP-Directed,./docs/chats/_Quantum Processor and Soliton Discussions  .chatexport_abc1.md,755"
-
-   - **category:** Knowledge Representation
-
-DNA
-   Deoxyribonucleic acid. Referenced in project documentation: "- *Phase 3 & 4 (Consolidated Argon/$\mathrm{H}_2/\mathrm{O}_2$ Cold Plasma Quartz Tube — Plasma-Sanitized)*: Streamlining the separate TCF o"
-
+   - **Also known as:**
+     - *Density functional theory*
+     - *Discrete Fourier transform*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Density_functional_theory>
    - **category:** Knowledge Representation
 
 DRAM
-   Term/acronym used in project documentation: "| Weight Fetch Energy per Token | $\sim 1\text{–}5\text{ pJ/bit}$ ($\sim 2\text{–}10\text{ J/token}$ for 1T params) | Still requires external DRAM/HB"
+   DRAM — weight Fetch Energy per Token | $\sim 1\text{–}5\text{ pJ/bit}$
+   ($\sim 2\text{–}10\text{ J/token}$ for 1T params) | Still requires
+   external DRAM/HB.
 
    - **category:** Knowledge Representation
 
 DRE
-   Term/acronym used in project documentation: "27. dream3-4-5-and-geneci-grassmannian-grn-plan.md (*Implementation Plan: Solving DREAM3, DREAM4, and Genome-Scale DREAM5 GRN Benchmarks & Integrating Grassman"
+   27. dream3-4-5-and-geneci-grassmannian-grn-plan.md (*Implementation Plan:
+   Solving DREAM3, DREAM4, and Genome-Scale DREAM5 GRN Benchmarks &
+   Integrating Grassman.
 
    - **category:** Knowledge Representation
 
 DRM-PROD
-   Term/acronym used in project documentation: "- Status: Implemented & Verified (DRM-1–DRM-5 + Phase 2 DRM-VRC-1–DRM-VRC-4 + Phase 3 DRM-PROD-1–DRM-PROD-4: tie-invariant sklearn.metrics audit, DREAM4 AURO..."
+   DRM-PROD — status: Implemented & Verified (DRM-1–DRM-5 + Phase 2 DRM-
+   VRC-1–DRM- VRC-4 + Phase 3 DRM-PROD-1–DRM-PROD-4: tie-invariant
+   sklearn.metrics audit, DREAM4 AURO.
 
    - **category:** Knowledge Representation
 
 DRM-VRC
-   Term/acronym used in project documentation: "- Status: Implemented & Verified (DRM-1–DRM-5 + Phase 2 DRM-VRC-1–DRM-VRC-4 + Phase 3 DRM-PROD-1–DRM-PROD-4: tie-invariant sklearn.metrics audit, DREAM4 AURO..."
-
-   - **category:** Knowledge Representation
-
-DUV
-   Deep Ultraviolet. Referenced in project documentation: "duv-grade,DUV-Grade,./docs/chats/_Quantum Processor and Soliton Discussions  .chatexport_abc1.md,7671"
+   DRM-VRC — status: Implemented & Verified (DRM-1–DRM-5 + Phase 2 DRM-
+   VRC-1–DRM- VRC-4 + Phase 3 DRM-PROD-1–DRM-PROD-4: tie-invariant
+   sklearn.metrics audit, DREAM4 AURO.
 
    - **category:** Knowledge Representation
 
 EMMO
-   Elementary Multiperspective Material ontology. Referenced in project documentation: "- Generated KiCAD v8 (.kicad_mod, .kicad_sch, .kicad_pcb), Volumetric (.kicad_vol), Calma GDSII v6.0 (.gds), and IOF/EMMO/PROV-O (_CBOM.yaml-l"
+   Elementary Multiperspective Material ontology (EMMO) — concept or
+   formalism used in knowledge representation, physics, or mathematical
+   modeling.
 
    - **category:** Knowledge Representation
 
 EPR
-   EPR (as in Einstein-Poslosky-Rosen). Referenced in project documentation: "title: "Multi-Photon & Multipartite Entanglement on Gr_C(k,n), Multipartite ER=EPR Wormholes, Non-Destructive Dispersive Readout, and Closed-Lo"
+   Einstein–Podolsky–Rosen paradox (or Electron Paramagnetic Resonance /
+   Extended Producer Responsibility) — quantum entanglement thought
+   experiment or materials/sustainability concept.
 
+   - **Also known as:**
+     - *Einstein\-Podolsky\-Rosen paradox*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/EPR_paradox>
    - **category:** Knowledge Representation
 
 ER
-   ER (as in Einstein-Rosen). Referenced in project documentation: "title: "Multi-Photon & Multipartite Entanglement on Gr_C(k,n), Multipartite ER=EPR Wormholes, Non-Destructive Dispersive Readout, and Closed-Lo"
+   Einstein–Rosen bridge (or Endoplasmic Reticulum / Electrical Resistivity)
+   — wormhole geometry in general relativity, or cellular/materials
+   abbreviation.
 
+   - **Also known as:**
+     - *Einstein\-Rosen bridge*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Wormhole>
    - **category:** Knowledge Representation
 
 ETD-RK
-   Term/acronym used in project documentation: "| Hybrid IMEX & Exponential (ETD) | CNAB {cite:p}ascher1995imex, ETD-RK4 {cite:p}minchev2005review,hochbruck2010exponential, Bateman-IF4 | $2\text{–}4$ | Exa..."
-
-   - **category:** Knowledge Representation
-
-FEM
-   Finite Element Method. Referenced in project documentation: "fem-optimized,FEM-optimized,./docs/chats/_Quantum Processor and Soliton Discussions  .chatexport_abc1.md,9267"
-
-   - **category:** Knowledge Representation
-
-FET
-   Field Effect Transistor. Referenced in project documentation: "- Laser Compression Shock (LCS) Strain-Locking & $532\text{ nm}$ Bragg Mirrors: Because lignin/polyCBD absorbs green $532\text{ nm}$ photons strongly, pulsed..."
+   ETD-RK — hybrid IMEX & Exponential (ETD) | CNAB {cite:p}ascher1995imex,
+   ETD-RK4 {cite:p}minchev2005review,hochbruck2010exponential, Bateman-IF4 |
+   $2\text{–}4$ | Exa.
 
    - **category:** Knowledge Representation
 
 FFC-Cambridge
-   Term/acronym used in project documentation: "- Open Pilot & Kinetics Boundary (Signals.Pending.MagneticsAndMetalsPendingBoundary): Pilot residence times, $\mathrm{Al}_4\mathrm{C}_3$ suppression kinetics..."
-
-   - **category:** Knowledge Representation
-
-FFT
-   Fast Fourier Transform. Referenced in project documentation: "| 3. Cross-Language Numerical Parity | Rust/PyO3 vs. Python/NumPy (cargo test nash_equilibrium, pytest) | Absolute/relative discrepancy $< 10^{-8}$ (FFT/PDE)..."
-
-   - **category:** Knowledge Representation
-
-FLOP
-   Floating Point Operations. Referenced in project documentation: "- The proposed 490,000x and larger speedups combine assumed FLOPs, trajectory"
-
-   - **category:** Knowledge Representation
-
-FPGA
-   Field-Programmable Gate Arrays. Referenced in project documentation: "| 2. Open-Source RISC-V (NEORV32) + Yosys/nextpnr + KiCad Board Flow ([gemini_google-gemini_2026-01-25T19-40-26-0500.md, lines 273–315](https://github.com/we..."
+   FFC-Cambridge — open Pilot & Kinetics Boundary
+   (Signals.Pending.MagneticsAndMetalsPendingBoundary): Pilot residence
+   times, $\mathrm{Al}_4\mathrm{C}_3$ suppression kinetics.
 
    - **category:** Knowledge Representation
 
 FQAH
-   Term/acronym used in project documentation: "| Supersolid Vortices in Rhombohedral & Moiré Graphene ($\mathrm{Gr}_{\mathbb{C}}(2,6)$, $\mathrm{Gr}_{\mathbb{C}}(2,10)$) | [Rhombohedral"
-
-   - **category:** Knowledge Representation
-
-FR-4
-   {term}`PCB` specification. Referenced in project documentation: "### 4.2 SI Vacuum Plane-Wave & FR-4 Lossy Dielectric Check Figures"
+   FQAH — supersolid Vortices in Rhombohedral & Moiré Graphene
+   ($\mathrm{Gr}_{\mathbb{C}}(2,6)$, $\mathrm{Gr}_{\mathbb{C}}(2,10)$) |
+   [Rhombohedral.
 
    - **category:** Knowledge Representation
 
 Frontend
-   Frontend (as in app dev). Referenced in project documentation: "- Frontend (particlewavefluid): 5 new JS adapter wrappers in signalsSimultrWasmAdapter.js, C3 circuit presets (stratton_chu_kottler_franz, drude_enz_ade_bate..."
+   Frontend (as in app dev).
 
    - **category:** Knowledge Representation
 
 G-DDF
-   Term/acronym used in project documentation: "| G-DDF-TEM Plücker Flux Ceiling | $\|j_{\text{LS}}\|=1.8 > 1$ vs. $\|j_{\text{G-DDF}}\| < 1$, $1-j_q^2 > 0$ | gddf_plucker_flux_channel_pos | py_option_gddf..."
+   G-DDF-TEM Plücker Flux Ceiling | $\|j_{\text{LS}}\|=1.8 > 1$ vs.
+   $\|j_{\text{G-DDF}}\| < 1$, $1-j_q^2 > 0$ | gddf_plucker_flux_channel_pos
+   | py_option_gddf.
 
    - **category:** Knowledge Representation
 
 G-EBR
-   Term/acronym used in project documentation: "- The G-EBR and DPP code does not establish that all trajectories reach distinct"
+   G-EBR — the G-EBR and DPP code does not establish that all trajectories
+   reach distinct.
 
    - **category:** Knowledge Representation
 
 G-QD
-   Term/acronym used in project documentation: "*   Sustainable Alternative: Graphene-Quantum Dot (G-QD) Hybrid Sensors."
+   G-QD — sustainable Alternative: Graphene-Quantum Dot (G-QD) Hybrid
+   Sensors.
 
    - **category:** Knowledge Representation
 
 G-SHP
-   Term/acronym used in project documentation: "### Appendix M: Fast 4-Stage 3D Plücker/Splat Collision Engine & G-SHP / G-SHP-OSID Wakefield Plasma Reactor (WakefieldReactorSim3D)"
+   G-SHP — appendix M: Fast 4-Stage 3D Plücker/Splat Collision Engine & G-SHP
+   / G-SHP-OSID Wakefield Plasma Reactor (WakefieldReactorSim3D).
 
    - **category:** Knowledge Representation
 
 G-SHP-OSID
-   Term/acronym used in project documentation: "### NS-7: Integrated Sato KP-II/KdV/AKNS + Bateman-IF4 + 4th-Order Yoshida + NormedTensorGaussianSplat3D + Weak-Form G-SHP-OSID (Signals.SatoNavierStokesYosh..."
+   G-SHP-OSID — nS-7: Integrated Sato KP-II/KdV/AKNS + Bateman-IF4 + 4th-
+   Order Yoshida + NormedTensorGaussianSplat3D + Weak-Form G-SHP-OSID
+   (Signals.SatoNavierStokesYosh.
 
    - **category:** Knowledge Representation
 
 GEBR
-   Term/acronym used in project documentation: "3. Tryptophan Mega-Network UV Superradiance in Microtubules & Amyloid Fibrils (BIO-QCI-18): Complements BIO-QCI-14 (AmyloidOrbifoldGEBR) and BIO-QCI-06 by model"
+   3. Tryptophan Mega-Network UV Superradiance in Microtubules & Amyloid
+   Fibrils (BIO-QCI-18): Complements BIO-QCI-14 (AmyloidOrbifoldGEBR) and
+   BIO-QCI-06 by model.
 
    - **category:** Knowledge Representation
 
 GHZ
-   Term/acronym used in project documentation: "ZEL --> MPE["3. Multipartite Entanglement & Non-Destructive Control\n• Correlated (+l, -l) OAM pairs & GHZ/W monitoring (MPE-01, MPE-08)\n• Signals.No"
+   ZEL --> MPE["3. Multipartite Entanglement & Non-Destructive Control\n•
+   Correlated (+l, -l) OAM pairs & GHZ/W monitoring (MPE-01, MPE-08)\n•
+   Signals.No.
 
    - **category:** Knowledge Representation
 
 GJW
-   GJW (physics). Referenced in project documentation: "ZEL --> MPE["3. Multipartite Entanglement & Non-Destructive Control\n• Correlated (+l, -l) OAM pairs & GHZ/W monitoring (MPE-01, MPE-08)\n• Signals.No"
+   Gao–Jafferis–Wall — traversable wormhole protocol using double-trace
+   deformations between coupled boundary CFTs.
 
-   - **category:** Knowledge Representation
-
-GPU
-   Graphics Processing Unit. Referenced in project documentation: "- wgpu for WGSL GPU compute (Plücker $Q_4$ Newton–Cayley projection + McWeeny $3P^2 - 2P^3$ rank-2 projector update) and WebGPU/WGSL bistatic ellipsoid & 8-V..."
-
-   - **category:** Knowledge Representation
-
-GSA
-   Graphene Saturable absorber. Referenced in project documentation: "- Optical-Amplification Device Suite (8 Papers): [rGO-polyCBD / RTG / RPG / LCS Time Crystals](grassmannian-rgo"
-
-   - **category:** Knowledge Representation
-
-HBM
-   HBM (memory). Referenced in project documentation: "HBM (memory)"
-
+   - **Also known as:**
+     - *Gao\-Jafferis\-Wall*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Wormhole>
    - **category:** Knowledge Representation
 
 HCB-SPA
-   Term/acronym used in project documentation: "4. Stage 4 — tequila_simulator.rs (signals / grassmann backend): Native Rust/PyO3 (maturin) hybrid 128-bit sparse-Plücker (u128 up to $n = 126$ qubits) and m..."
+   HCB-SPA — 4. Stage 4 — tequila_simulator.rs (signals / grassmann backend):
+   Native Rust/PyO3 (maturin) hybrid 128-bit sparse-Plücker (u128 up to $n =
+   126$ qubits) and m.
 
    - **category:** Knowledge Representation
 
 HCB-SPA-UpCCD
-   Term/acronym used in project documentation: "- However, make_hardcore_boson_pno_upccd_ansatz (HCB-SPA-UpCCD) only entangles each reference orbital $i$ with its own disjoint PNO set $\{a \in \mathrm{PNO}..."
-
-   - **category:** Knowledge Representation
-
-HCF
-   HCF (as in HCF-compressed). Referenced in project documentation: "HCF-compressed"
+   HCB-SPA-UpCCD — however, make_hardcore_boson_pno_upccd_ansatz (HCB-SPA-
+   UpCCD) only entangles each reference orbital $i$ with its own disjoint PNO
+   set $\{a \in \mathrm{PNO}.
 
    - **category:** Knowledge Representation
 
 HOMO-LUMO
-   Term/acronym used in project documentation: "D1["Why Rational Complex Plabic Charts Fail in Quantum Chemistry:\n• C_rat(x1,x2,xX) = [[1, 0, -x1, -xX], [0, 1, 1/xX, -x2]]\n• Square move x1' = (x1 xX + x2..."
-
-   - **category:** Knowledge Representation
-
-IC
-   Integrated Circuit. Referenced in project documentation: "3. RF / ICRH / ECRH Heating Envelopes & Ponderomotive Cavities (AKNS NLS / GPE):"
+   HOMO-LUMO — d1["Why Rational Complex Plabic Charts Fail in Quantum
+   Chemistry:\n• C_rat(x1,x2,xX) = [[1, 0, -x1, -xX], [0, 1, 1/xX, -x2]]\n•
+   Square move x1' = (x1 xX + x2.
 
    - **category:** Knowledge Representation
 
 IFFL
-   Term/acronym used in project documentation: "IFFL"
+   Incoherent Feed-Forward Loop — network motif in systems biology and
+   control where an input both activates and indirectly represses an output.
 
-   - **category:** Knowledge Representation
-
-IMU
-   Term/acronym used in project documentation: "IMU"
-
+   - **Also known as:**
+     - *Incoherent feed\-forward loop*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Feed_forward_(control)>
    - **category:** Knowledge Representation
 
 IOF
@@ -391,22 +395,18 @@ IOF
      - {term}`RDF`
 
 IQ
-   In-phase and Quadrature. Referenced in project documentation: "| Full mode spectrum $\{c_{p,\ell}\}$ | No (multi-mode non-unique) | Multi-plane TIE, off-axis holography (I/Q), MPLC/mode sorter, or 4ℓ² QFIM metrolog"
+   In-phase and Quadrature — orthogonal signal components (I and Q) used in
+   RF modulation, homodyne detection, and software-defined radio (SDR).
 
+   - **Also known as:**
+     - *In\-phase and quadrature*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/In-phase_and_quadrature_components>
    - **category:** Knowledge Representation
 
 IR
-   Infrared. Referenced in project documentation: "cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release --features extension..."
-
-   - **category:** Knowledge Representation
-
-JAX
-   JAX (as in ML). Referenced in project documentation: "# Set MATHJAX_CDN=1 to load MathJax from jsDelivr instead of the local bundle."
-
-   - **category:** Knowledge Representation
-
-JSON
-   Javascript Object Notation. Referenced in project documentation: "### Schema.org Metadata (JSON-LD)"
+   IR — cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv
+   TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release
+   --features extension-module.
 
    - **category:** Knowledge Representation
 
@@ -423,217 +423,230 @@ Knowledge Graph
      - {term}`SPARQL`
 
 KP-hierarchy
-   Term/acronym used in project documentation: "Under the standard log-spot and time-to-maturity change of variables $\tau = \frac{1}{2}\sigma^2(T - t)$, $x = \ln(S/K) + (r/\sigma^2 - 1/2)\sigma^2(T - t)$,..."
+   KP-hierarchy — under the standard log-spot and time-to-maturity change of
+   variables $\tau = \frac{1}{2}\sigma^2(T - t)$, $x = \ln(S/K) + (r/\sigma^2
+   - 1/2)\sigma^2(T - t)$,.
 
    - **category:** Knowledge Representation
 
 KS-DFT
-   Term/acronym used in project documentation: "> However, $\text{Gr}_\mathbb{C}(2,4)$specifically is usually too small for realistic molecular calculations. Instead, the generic complex Grassmannian $\tex..."
-
-   - **category:** Knowledge Representation
-
-KV
-   Key/Value. Referenced in project documentation: "Autoregressive (AR) Large Language Models generate text sequentially in $L$ steps ($O(L)$ sequential weight-fetch memory bottlenecks), whereas discrete a"
+   KS-DFT — however, $\text{Gr}_\mathbb{C}(2,4)$specifically is usually too
+   small for realistic molecular calculations. Instead, the generic complex
+   Grassmannian $\tex.
 
    - **category:** Knowledge Representation
 
 LBGPC
-   Lignin, BioPG, Graphene, Phytic acid, Citric acid (dielectric thermofluid; TODO list applications). Referenced in project documentation: "| 4. Lignolux CAM Geo-Diaper on Tilled LBGPC/Citrus/Bran Red Mud (Paper 42) | $500\text{ g/m}^2$ ($5{,}000\text{ kg/ha}$): $60\%$"
+   Lignin, BioPG, Graphene, Phytic acid, Citric acid (dielectric thermofluid;
+   TODO list applications).
 
    - **category:** Knowledge Representation
 
 LCS
-   Term/acronym used in project documentation: "- Laser Compression Shock (LCS) Strain-Locking & $532\text{ nm}$ Bragg Mirrors: Because lignin/polyCBD absorbs green $532\text{ nm}$ photons strongly, pulsed..."
-
-   - **category:** Knowledge Representation
-
-LD
-   Linked Data. Referenced in project documentation: "### schema.org JSON-LD Metadata"
-
-   - **category:** Knowledge Representation
-
-LDCF
-   Lignin-derived Carbon Fiber. Referenced in project documentation: "2. High-Power $1\text{ Hz}$ OmniKinetic $\mathrm{Al}^{3+}$ Pulse Buffer ({cite:p}chat_lignolux_fusion_2026, lines 3529–3780): Hierarchical bast-fiber / carb"
+   LCS — laser Compression Shock (LCS) Strain-Locking & $532\text{ nm}$ Bragg
+   Mirrors: Because lignin/polyCBD absorbs green $532\text{ nm}$ photons
+   strongly, pulsed.
 
    - **category:** Knowledge Representation
 
 LGV
-   Term/acronym used in project documentation: "description: "An arXiv-ready MyST Markdown formal verification and systems engineering paper proving >6,400x (13,107.2x, 104,857.6x, and 1,310,720x) spatiotempo"
+   description: "An arXiv-ready MyST Markdown formal verification and systems
+   engineering paper proving >6,400x (13,107.2x, 104,857.6x, and 1,310,720x)
+   spatiotempo.
 
    - **category:** Knowledge Representation
 
 LHAT
-   Lignolux Holographic Archival Tape / Lignin Holographic Archival Tape. Referenced in project documentation: "- [Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, & Superabsorption for Iodine Omni-Carbon Batteries, LHAT-v2, and Lignolux Super-HPBH"
+   Lignolux Holographic Archival Tape / Lignin Holographic Archival Tape.
 
    - **category:** Knowledge Representation
 
 LHAT-SR
-   Term/acronym used in project documentation: "3. Bidirectional Non-Volatile Quantum OAM Memory (LHAT-SR/SA): Faint incoming OAM modes $|-\alpha, \ell\rangle$ are superabsorbed at $t_0$, shelved in Bragg/..."
-
-   - **category:** Knowledge Representation
-
-LIFU
-   Low-intensity Focused Ultrasound. Referenced in project documentation: "| Multi-Spectral & Multi-Array Grassmannian Imaging (Signals.MultiArrayImaging): Hubble $2\times$ CCDs ($\mathrm{Gr}_{\mathbb{R}}(4, N_{\mathrm{pixels}}) \ti..."
+   LHAT-SR — 3. Bidirectional Non-Volatile Quantum OAM Memory (LHAT-SR/SA):
+   Faint incoming OAM modes $|-\alpha, \ell\rangle$ are superabsorbed at
+   $t_0$, shelved in Bragg/.
 
    - **category:** Knowledge Representation
 
 LLVM
-   Term/acronym used in project documentation: "- cubecl (0.11.4) kernel status: Both --features cubecl and --features cubecl-wgpu (wgpu + vulkan + wgpu-spirv, zero LLVM dependency) compile cleanly. A real..."
+   LLVM — cubecl (0.11.4) kernel status: Both --features cubecl and
+   --features cubecl-wgpu (wgpu + vulkan + wgpu-spirv, zero LLVM dependency)
+   compile cleanly. A real.
 
    - **category:** Knowledge Representation
 
 LMS-DFE
-   Term/acronym used in project documentation: "Instead of updating $L = 256$ LMS-DFE taps every symbol, run_gshp_osid_qci tracks a rank-$2$ projector $P \in \mathbb{C}^{4\times 4}$ on the Hardy-lifted spi..."
+   LMS-DFE — instead of updating $L = 256$ LMS-DFE taps every symbol,
+   run_gshp_osid_qci tracks a rank-$2$ projector $P \in \mathbb{C}^{4\times
+   4}$ on the Hardy- lifted spi.
 
    - **category:** Knowledge Representation
 
 LSP
-   Term/acronym used in project documentation: "- Scope: Integrates LeanArchitect's :blueprint / :blueprintJson facets with dsport's Rust sphinxdocrs engine, optional Lean LSP semantic enrichment, and rate..."
+   LSP — scope: Integrates LeanArchitect's :blueprint / :blueprintJson facets
+   with dsport's Rust sphinxdocrs engine, optional Lean LSP semantic
+   enrichment, and rate.
 
    - **category:** Knowledge Representation
 
 LTO
-   Term/acronym used in project documentation: "title: "Lignolux Holographic Archival Tape (LHAT, 12 um x 10 km, 720 TB Raw / 480 TB Usable vs. 18 TB LTO-9): 3,000x OAM-Bragg-Polarization Volumetric Multi"
+   title: "Lignolux Holographic Archival Tape (LHAT, 12 um x 10 km, 720 TB
+   Raw / 480 TB Usable vs. 18 TB LTO-9): 3,000x OAM-Bragg-Polarization
+   Volumetric Multi.
 
    - **category:** Knowledge Representation
 
 LUT-CORDIC
-   Term/acronym used in project documentation: "I have refined the hybrid LUT-CORDIC architecture, breaking down DSP configurations and data flow."
-
-   - **category:** Knowledge Representation
-
-LV
-   Lignin-Vitrimer. Referenced in project documentation: "- [Multi-Spectral & Multi-Array Grassmannian Imaging: Hubble $2\times$ CCD Mosaics, Cosmic-Ray Telemetry, LVP Medical Arrays, LIFU/AOT/TRUE Focusing, and Sub..."
+   I have refined the hybrid LUT-CORDIC architecture, breaking down DSP
+   configurations and data flow.
 
    - **category:** Knowledge Representation
 
 MADNESS
-   a software package for quantum chemistry simulation. Referenced in project documentation: "| WS-5 | QCI-GXC multi-reference NOCI & VRC-3 | Only conditional 2-state secular inequality formalized; no complex NOCI or VRC-3 proof. | [Kohn–Sham DFT & VR..."
+   a software package for quantum chemistry simulation.
 
    - **category:** Knowledge Representation
 
 MHD
-   Term/acronym used in project documentation: "MHD-pumped"
+   Magnetohydrodynamics — study of the magnetic properties and behavior of
+   electrically conducting fluids such as plasmas and liquid metals.
 
+   - **Also known as:**
+     - *Magnetohydrodynamics*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Magnetohydrodynamics>
    - **category:** Knowledge Representation
 
 MI-CLR
-   Term/acronym used in project documentation: "title: "Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear MI-CLR / GENIE..."
+   MI-CLR — title: "Implementation Plan: Loop-Scattering Resummation, 1-Loop
+   Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and
+   Nonlinear MI- CLR / GENIE.
 
    - **category:** Knowledge Representation
 
 ML-DFT
-   Term/acronym used in project documentation: "| Lines 1–509 | Classical KS-DFT, Jacob's Ladder, 2024–2026 ML-DFT (Skala, Orb-v3, UMA, Egret-1), & Grand Challenges | Accurate survey of Kohn–Sham equations..."
+   ML-DFT — lines 1–509 | Classical KS-DFT, Jacob's Ladder, 2024–2026 ML-DFT
+   (Skala, Orb-v3, UMA, Egret-1), & Grand Challenges | Accurate survey of
+   Kohn–Sham equations.
 
    - **category:** Knowledge Representation
 
 MLGRU
-   Term/acronym used in project documentation: "| QCI-Bundle-MLGRU (Zero-FP-MAC Ternary MLGRU-Jeffrey + cummax + Bundle, Graph-Only, Ours) | 0.1671 | 0.0939 | 0.1719 | 0.3026 | 0.1360 | 0.2"
+   MLGRU — qCI-Bundle-MLGRU (Zero-FP-MAC Ternary MLGRU-Jeffrey + cummax +
+   Bundle, Graph-Only, Ours) | 0.1671 | 0.0939 | 0.1719 | 0.3026 | 0.1360 |
+   0.2.
 
    - **category:** Knowledge Representation
 
 MOND
-   Term/acronym used in project documentation: "| App 3 (SemiDirac_App3) — Carnot-Normalized Conversion Efficiency $\eta_{\mathrm{red}}(u)$:<br>$ZT_{yy}$ must map to a strictly bounded th"
+   MOND — app 3 (SemiDirac_App3) — Carnot-Normalized Conversion Efficiency
+   $\eta_{\mathrm{red}}(u)$:<br>$ZT_{yy}$ must map to a strictly bounded th.
 
    - **category:** Knowledge Representation
 
 MOSFET
-   Term/acronym used in project documentation: "Standard electrical SPICE engines (ngspice, LTspice, Xyce) excel at lumped-element RLC/MOSFET Modified Nodal Analysis (MNA) for KiCad design reviews, yet the..."
+   MOSFET — standard electrical SPICE engines (ngspice, LTspice, Xyce) excel
+   at lumped-element RLC/MOSFET Modified Nodal Analysis (MNA) for KiCad
+   design reviews, yet the.
 
    - **category:** Knowledge Representation
 
 MRA-PNO
-   Term/acronym used in project documentation: "Layer-Coded Plabic & Complex VRC Quantum Chemistry in MADNESS MRA-PNO and"
-
-   - **category:** Knowledge Representation
-
-MRI
-   Term/acronym used in project documentation: "MRI"
-
-   - **category:** Knowledge Representation
-
-MW
-   mega-Watt. Referenced in project documentation: "Conversely, $2.5$ kW/cm$^2=25$ MW/m$^2$ corresponds to approximately $1.37\times10^5$ V/m peak field, or $9.7\times10^4$ V/m RMS field for a sinusoidal plane..."
+   Layer-Coded Plabic & Complex VRC Quantum Chemistry in MADNESS MRA-PNO and.
 
    - **category:** Knowledge Representation
 
 N-body
-   Term/acronym used in project documentation: "> N-body gravity from QED with scattering amplitudes"
+   > N-body gravity from QED with scattering amplitudes.
 
    - **category:** Knowledge Representation
 
 N-soliton
-   Term/acronym used in project documentation: "P2["KP2Nonlinear.lean & PDESolver.lean\n(Blocks 012, 018, Sec. 5)\nu = 2 ∂_x² log τ, Gr_≥0(k,n) > 0,\nKdV 1-, 2-, 3-, & N-solitons"]"
+   P2["KP2Nonlinear.lean & PDESolver.lean\n(Blocks 012, 018, Sec. 5)\nu = 2
+   ∂_x² log τ, Gr_≥0(k,n) > 0,\nKdV 1-, 2-, 3-, & N-solitons"].
 
    - **category:** Knowledge Representation
 
 N-Triples
-   Term/acronym used in project documentation: "- Remaining: Implement the standalone Rust helper crate under src/docindex and benchmark against N-Triples export."
-
-   - **category:** Knowledge Representation
-
-NCM
-   Next-Concept Modeling. Referenced in project documentation: "- [Quantum Causal Next-Concept Modeling (QCI-NCM) & Pressed-LHAT Scale-Selective Steering Hardware](grassmannian-quantum-causal-next-concept-modeling-pressed..."
+   N-Triples — remaining: Implement the standalone Rust helper crate under
+   src/docindex and benchmark against N-Triples export.
 
    - **category:** Knowledge Representation
 
 NCM-QCI
-   Term/acronym used in project documentation: "In this paper, we synthesize NCM with our Grassmannian Quantum Causal Inference (QCI) (Paper 18; [Paper 20](grassmannian-quantum-causal-jev-bundle-transforme..."
-
-   - **category:** Knowledge Representation
-
-NIC
-   Network Interface Card. Referenced in project documentation: ""content": "I will now generate the theoretical derivations for the critical Deborah number $\\text{De}_c$, the emergent Proca photon mass te"
+   NCM-QCI — in this paper, we synthesize NCM with our Grassmannian Quantum
+   Causal Inference (QCI) (Paper 18; [Paper 20](grassmannian-quantum-causal-
+   jev- bundle-transforme.
 
    - **category:** Knowledge Representation
 
 NP
-   NP (as in complexity). Referenced in project documentation: "| 3. WebNN (W3C Web Neural Network API) | Experimental / Hardware-Gated; varies across OS NPU drivers (DirectML, CoreML, XNNPACK) | Fixed operator graph (con..."
+   Nondeterministic Polynomial time — complexity class of decision problems
+   whose solutions can be verified in polynomial time; also Nanoparticle in
+   materials.
 
+   - **Also known as:**
+     - *Nondeterministic polynomial time*
+     - *Nanoparticle*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/NP_(complexity)>
    - **category:** Knowledge Representation
 
 NP-hard
-   NP-hard (as in complexity). Referenced in project documentation: "*   Constraining a 4th-order tensor to be strictly positive-definite across all spatial directions is an NP-hard problem in algebraic geometry (related to Hi..."
+   NP-hard — class of computational problems at least as hard as the hardest
+   problems in NP, with no known polynomial-time exact algorithm.
 
+   - **Also known as:**
+     - *NP\-hardness*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/NP-hardness>
    - **category:** Knowledge Representation
 
 NV-Center
-   Term/acronym used in project documentation: "### NV-center diagnostics and widefield measurements"
+   NV-center diagnostics and widefield measurements.
 
    - **category:** Knowledge Representation
 
 NV-Diamond
-   Term/acronym used in project documentation: "* 2. NV-Diamonds for "Dowsing": The Quantum Sensor"
+   NV-Diamond — 2. NV-Diamonds for "Dowsing": The Quantum Sensor.
 
    - **category:** Knowledge Representation
 
 O-Band
-   Term/acronym used in project documentation: "*   Dense Wavelength Division Multiplexing (DWDM): The quantum signal is placed in a very specific "channel" (wavelength) far away from the noisy classical c..."
+   O-Band — dense Wavelength Division Multiplexing (DWDM): The quantum signal
+   is placed in a very specific "channel" (wavelength) far away from the
+   noisy classical c.
 
    - **category:** Knowledge Representation
 
 OAM
-   Orbital Angular Momentum. Referenced in project documentation: "1. [Huygens–Steiner Barycentric Coherence, Complex $Gr_{\mathbb{C}}(2,4)$ Plücker Channels, and Multi-Model Double-Slit & OAM Relative Predictive Error in Le..."
+   Orbital Angular Momentum — angular momentum of a light beam associated
+   with its helical phase front (optical vortices), used in multiplexing and
+   trapping.
 
+   - **Also known as:**
+     - *Orbital angular momentum of light*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Orbital_angular_momentum_of_light>
    - **category:** Knowledge Representation
 
 OAM-Bragg-Polarization
-   Term/acronym used in project documentation: "title: "Lignolux Holographic Archival Tape (LHAT, 12 um x 10 km, 720 TB Raw / 480 TB Usable vs. 18 TB LTO-9): 3,000x OAM-Bragg-Polarization Volumetric Multip..."
+   OAM-Bragg-Polarization — title: "Lignolux Holographic Archival Tape (LHAT,
+   12 um x 10 km, 720 TB Raw / 480 TB Usable vs. 18 TB LTO-9): 3,000x OAM-
+   Bragg-Polarization Volumetric Multip.
 
    - **category:** Knowledge Representation
 
 OAM-PSA
-   Term/acronym used in project documentation: "* Conceptual RFSoC PLL for OAM-PSA"
+   OAM-PSA — conceptual RFSoC PLL for OAM-PSA.
 
    - **category:** Knowledge Representation
 
 OCI
-   OCI (as in open containers). Referenced in project documentation: "Signals.MultiReferenceNOCI) and place unvalidated physical/benchmark premises in"
+   OCI (as in open containers).
 
    - **category:** Knowledge Representation
 
-OLIS
-   OLIS (as in OLIS-compliant). Referenced in project documentation: "OLIS (as in OLIS-compliant)"
+ON
+   ON — combining the three elementary spatial/topological channels—(M1)
+   photons around the wormhole (exteriorPhotonInverseSquareEfficiency), (M2)
+   photons.
 
    - **category:** Knowledge Representation
 
@@ -651,214 +664,239 @@ Ontology
      - {term}`IOF`
      - {term}`RDF`
 
-OSID
-   One-Shot Identification. Referenced in project documentation: "- [3-, 6-, 9-, 12-, and $3m$-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for $N > 3$ Modes, & G-SHP / G-SHP-OSID Pip"
-
-   - **category:** Knowledge Representation
-
 OSID-QG
-   Term/acronym used in project documentation: "- Written Plan: QCI-OSID, Tequila, Sato, & 3+1D GR Collapse (OSID-QG-3P1D)"
+   OSID-QG — written Plan: QCI-OSID, Tequila, Sato, & 3+1D GR Collapse (OSID-
+   QG-3P1D).
 
    - **category:** Knowledge Representation
 
 OSID-SATO
-   Term/acronym used in project documentation: "- Implementation Plan: QCI-OSID, Tequila, and Sato workstreams (OSID-1–OSID-6, OSID-TQ-1–OSID-TQ-5, and OSID-SATO-1–OSID-SATO-4)."
+   OSID-SATO — implementation Plan: QCI-OSID, Tequila, and Sato workstreams
+   (OSID-1–OSID-6, OSID-TQ-1–OSID-TQ-5, and OSID-SATO-1–OSID-SATO-4).
 
    - **category:** Knowledge Representation
 
 P-CQD
-   Term/acronym used in project documentation: "* 1. Phosphorus-Doped Carbon Quantum Dots (P-CQDs)"
+   P-CQD — 1. Phosphorus-Doped Carbon Quantum Dots (P-CQDs).
 
    - **category:** Knowledge Representation
 
 P-LIG
-   Term/acronym used in project documentation: "- Eliminating the Quantum Capacitance ($C_Q$) Bottleneck: In standard 2D Dirac graphene, vanishing density of states $D(\varepsilon) \propto |\varepsilon|$ n..."
+   P-LIG — eliminating the Quantum Capacitance ($C_Q$) Bottleneck: In
+   standard 2D Dirac graphene, vanishing density of states $D(\varepsilon)
+   \propto |\varepsilon|$ n.
 
    - **category:** Knowledge Representation
 
 P-V-T
-   Term/acronym used in project documentation: "* 1. How to Draw a Standard 3D P-V-T Diagram for Water"
-
-   - **category:** Knowledge Representation
-
-PEG
-   Polyethylene Glycol. Referenced in project documentation: "- oxideav (0.0.7) for media facade registration, HEVC/MPEG-2 video + AC-4/AC-3 audio sink dispatch, and PCM volume/mute scaling."
+   P-V-T — 1. How to Draw a Standard 3D P-V-T Diagram for Water.
 
    - **category:** Knowledge Representation
 
 PET
-   Polyethylene Teraphthalate (Type `#1` Plastic). Referenced in project documentation: "<a id="davis-chem-2026"></a> Davis, B., Sotzing, G., and Cakmak, M. "High-molecular-weight hemp-derived polycannabidiol carbonate thermoplastic with PET-like..."
-
-   - **category:** Knowledge Representation
-
-PG
-   Propylene glycol. Referenced in project documentation: "| 2. Open-Source RISC-V (NEORV32) + Yosys/nextpnr + KiCad Board Flow ([gemini_google-gemini_2026-01-25T19-40-26-0500.md, lines 273–315](https://github.com/we..."
+   Polyethylene Teraphthalate (Type `#1` Plastic).
 
    - **category:** Knowledge Representation
 
 PHA
-   PHA (as in PHA-Soybean, PHA-lignin). Referenced in project documentation: "- Epistemic Quarantine (Signals.Pending): Machine-checked theorems prove exact logical consequences of their stated hypotheses; they do not claim physical real"
+   PHA (as in PHA-Soybean, PHA-lignin).
 
    - **category:** Knowledge Representation
 
 PIC
-   Term/acronym used in project documentation: "| External Solvers (Open Gates) | 3D Monte Carlo neutronics (OpenMC/MCNP), activation (FISPACT-II), free-boundary MHD (NIMROD) | Kinetic Vlasov–Fokker–Planck..."
-
-   - **category:** Knowledge Representation
-
-PID
-   PID (as in PID-controlled). Referenced in project documentation: "description: "Unified architecture specification integrating all six soliton-bus papers, Signals.SolitonBus, MetaplecticTautochrone, LHAT-v3–v5, inline measu..."
-
-   - **category:** Knowledge Representation
-
-PMMA
-   PMMA (as in PMMA-thickness). Referenced in project documentation: "| Discovered Materials Problem 05 (*Predicting Heat Transport across Solid Interfaces*): Grassmannian Thermal Boundary Conductance (G-TBC), $\mathrm{Al/Si}$..."
+   PIC — external Solvers (Open Gates) | 3D Monte Carlo neutronics
+   (OpenMC/MCNP), activation (FISPACT-II), free-boundary MHD (NIMROD) |
+   Kinetic Vlasov–Fokker–Planck.
 
    - **category:** Knowledge Representation
 
 PNO-MP
-   Term/acronym used in project documentation: "description: "An arXiv-ready MyST Markdown formal verification and computational chemistry paper presenting our 4-stage layer-coding derivation from finite r..."
+   PNO-MP — description: "An arXiv-ready MyST Markdown formal verification
+   and computational chemistry paper presenting our 4-stage layer-coding
+   derivation from finite r.
 
    - **category:** Knowledge Representation
 
 POD-Galerkin
-   Term/acronym used in project documentation: "5. 3D Divergence-Free NormedTensorGaussianSplat3D Viscous Vortex (\sigma^2(t) = \sigma_0^2 + 2\nu t) & Mahalanobis-Pruned OSID: Evolving a 3D Lamb–Oseen–Gaus..."
+   POD-Galerkin — 5. 3D Divergence-Free NormedTensorGaussianSplat3D Viscous
+   Vortex (\sigma^2(t) = \sigma_0^2 + 2\nu t) & Mahalanobis-Pruned OSID:
+   Evolving a 3D Lamb–Oseen–Gaus.
 
    - **category:** Knowledge Representation
 
 PTFE
-   Term/acronym used in project documentation: "| 1. Pressurized Solvolysis | PTFE-lined Stainless Steel Autoclave<br>150°C – 180°C<br>2 – 5 atm | LVCF composite is submerged in acetic acid. Pressure force..."
-
-   - **category:** Knowledge Representation
-
-PWM
-   Pulse-Width Modulation. Referenced in project documentation: "- Lean 4: src/signals/Signals/SolitonBus.lean (classical/quantum routing, Fredkin/CSWAP, Yang–Baxter, CROW, QNIC, LUT+CORDIC, PWM, LHAT-v3–v5) and src/"
+   PTFE — 1. Pressurized Solvolysis | PTFE-lined Stainless Steel
+   Autoclave<br>150°C – 180°C<br>2 – 5 atm | LVCF composite is submerged in
+   acetic acid. Pressure force.
 
    - **category:** Knowledge Representation
 
 PZ-CF-
-   Term/acronym used in project documentation: "- Exact load-matched superradiant extraction regime ($R_{\mathrm{ind}}/R_{\mathrm{loss}} < -1$, e.g. PZ-2, PZ-3a, PZ-3b, PZ-4): steady-state s"
+   PZ-CF- — exact load-matched superradiant extraction regime
+   ($R_{\mathrm{ind}}/R_{\mathrm{loss}} < -1$, e.g. PZ-2, PZ-3a, PZ-3b,
+   PZ-4): steady-state s.
 
    - **category:** Knowledge Representation
 
 Q-AA
-   Q-AA (battery design). Referenced in project documentation: "| {download}_Lignin-Vitrimer Material Design .md, lines 1850-2640 <../data/chats/_Lignin-Vitrimer Material Design .md> | Lignolux E-Caps, Q-Node Quinone Pseu..."
+   Quantum Amplitude Amplification — quantum algorithm generalizing Grover
+   search to quadratically amplify the probability of a marked subspace.
 
+   - **Also known as:**
+     - *Quantum amplitude amplification*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Amplitude_amplification>
    - **category:** Knowledge Representation
 
 Q-Boost
-   Term/acronym used in project documentation: "* Static Meta-Correction: Adjusts for lens aberrations (intrinsic Q-boost)."
+   Q-Boost — static Meta-Correction: Adjusts for lens aberrations (intrinsic
+   Q-boost).
 
    - **category:** Knowledge Representation
 
 QAHE
-   Quantum Anomalous Hall Effect. Referenced in project documentation: "title: "Superconductivity, Quantum Anomalous Hall Effects, and Topological Quantum Computing in Trilayer and Pentalayer Rhombohedral & Moiré Graphene: Grassm..."
+   Quantum Anomalous Hall Effect — quantized Hall conductance at zero
+   external magnetic field arising from spin-orbit coupling and time-reversal
+   symmetry breaking.
 
+   - **Also known as:**
+     - *Quantum anomalous Hall effect*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Quantum_anomalous_Hall_effect>
    - **category:** Knowledge Representation
 
 QAHE-SC
-   Term/acronym used in project documentation: "--      suppression, flat-band kinetic inductance enhancement, and QAHE-SC BdG topological gap reopening."
+   QAHE-SC — suppression, flat-band kinetic inductance enhancement, and QAHE-
+   SC BdG topological gap reopening.
 
    - **category:** Knowledge Representation
 
 QCI-Bundle-MLGRU
-   Term/acronym used in project documentation: "| BEELINE-KGC | DREAM4 80/20 split (Graph-Only) | QCI-Bundle-MLGRU (SIMD + cummax) | MRR $= 0.1671$ (+47.9% vs. Cosine-RAG), Hits@10 $= 0.3026$ | Measured Li..."
+   QCI-Bundle-MLGRU — bEELINE-KGC | DREAM4 80/20 split (Graph-Only) | QCI-
+   Bundle-MLGRU (SIMD + cummax) | MRR $= 0.1671$ (+47.9% vs. Cosine-RAG),
+   Hits@10 $= 0.3026$ | Measured Li.
 
    - **category:** Knowledge Representation
 
 QCI-GraphRAG
-   Term/acronym used in project documentation: "| QCI-GraphRAG (Graph-Only, Ours) | 0.1815 | 0.1099 | 0.1793 | 0.3001 | 0.1340 | 0.2821 | 0.6137 |"
+   QCI-GraphRAG (Graph-Only, Ours) | 0.1815 | 0.1099 | 0.1793 | 0.3001 |
+   0.1340 | 0.2821 | 0.6137 |.
 
    - **category:** Knowledge Representation
 
 QCI-GraphRAG-Bundle
-   Term/acronym used in project documentation: "| BEELINE-KGC | DREAM4 80/20 split (Graph-Only) | QCI-GraphRAG-Bundle | MRR $= 0.1914$ (+69.4% vs. Cosine-RAG), Hits@10 $= 0.3498$ | Measured Live (pytest 3/..."
+   QCI-GraphRAG-Bundle — bEELINE-KGC | DREAM4 80/20 split (Graph-Only) | QCI-
+   GraphRAG-Bundle | MRR $= 0.1914$ (+69.4% vs. Cosine-RAG), Hits@10 $=
+   0.3498$ | Measured Live (pytest 3/.
 
    - **category:** Knowledge Representation
 
 QCI-Grassmannian
-   Term/acronym used in project documentation: "> Here is your file: qci grassmannian xc py Below is a complete, publication-grade submission blueprint targeting the Discovered Materials Speed-Accuracy Bar..."
+   QCI-Grassmannian — here is your file: qci grassmannian xc py Below is a
+   complete, publication-grade submission blueprint targeting the Discovered
+   Materials Speed-Accuracy Bar.
 
    - **category:** Knowledge Representation
 
 QCI-MI
-   Term/acronym used in project documentation: "| QCI-GXC (55-Subset Two-Electron ERI + RI-J / COSX Verified) | Unrestricted Complex Grassmannian VRC + McWeeny + QCI-MI + RI-J ERI | $1.64$ *(55-subset GMTK..."
+   QCI-MI — qCI-GXC (55-Subset Two-Electron ERI + RI-J / COSX Verified) |
+   Unrestricted Complex Grassmannian VRC + McWeeny + QCI-MI + RI-J ERI |
+   $1.64$ *(55-subset GMTK.
 
    - **category:** Knowledge Representation
 
 QCI-NCM-MLGRU
-   Term/acronym used in project documentation: "- QCI-NCM-MLGRU & Ternary Neuromorphic Hosting"
+   QCI-NCM-MLGRU & Ternary Neuromorphic Hosting.
 
    - **category:** Knowledge Representation
 
 QCI-OSID
-   Term/acronym used in project documentation: "description: "Phased plan (DRM-1 through DRM-5) to download DREAM3, DREAM4, and DREAM5 via GENECI / open-access Zenodo mirrors, solve all three challenges wi..."
+   QCI-OSID — description: "Phased plan (DRM-1 through DRM-5) to download
+   DREAM3, DREAM4, and DREAM5 via GENECI / open-access Zenodo mirrors, solve
+   all three challenges wi.
 
    - **category:** Knowledge Representation
 
 QCI-VRC
-   Term/acronym used in project documentation: "subgraph ParallelGen["Stage 2 (155 μm): QCI-VRC Parallel Level Generator"]"
+   subgraph ParallelGen["Stage 2 (155 μm): QCI-VRC Parallel Level
+   Generator"].
 
    - **category:** Knowledge Representation
 
 QED-DFT
-   Term/acronym used in project documentation: "> Yes, polaritons and plasmons are exactly the physical manifestations of these superpositions. When moving from the Positive Grassmannian (where states are..."
+   QED-DFT — yes, polaritons and plasmons are exactly the physical
+   manifestations of these superpositions. When moving from the Positive
+   Grassmannian (where states are.
 
    - **category:** Knowledge Representation
 
 QED-gauge
-   Term/acronym used in project documentation: "In the research corpus (Superfluid Quantum Gravity and Hawking Radiation, lines 46–2890; Review Pop III GW Remnants, lines 400–855; [Gravity Models: Dilatant..."
+   QED-gauge — in the research corpus (Superfluid Quantum Gravity and Hawking
+   Radiation, lines 46–2890; Review Pop III GW Remnants, lines 400–855;
+   [Gravity Models: Dilatant.
 
    - **category:** Knowledge Representation
 
 QFIM-DDF-VRC
-   Term/acronym used in project documentation: ""headline": "Time Crystals and Optical Time-Reflection (arXiv:2605.15632) in Unified Grassmannian-Twistor-QFIM-DDF-VRC Mechanics","
+   "headline": "Time Crystals and Optical Time-Reflection (arXiv:2605.15632)
+   in Unified Grassmannian-Twistor-QFIM-DDF-VRC Mechanics",.
 
    - **category:** Knowledge Representation
 
 QFT-RK
-   Term/acronym used in project documentation: "| 7 | LHAT-v1 720 TB Holographic Archival Tape | 3,000× mux (2×5×10×30), 720 TB raw / 480 TB usable, 100 ps (10 GHz) canonical VACNT Kapit"
+   QFT-RK — 7 | LHAT-v1 720 TB Holographic Archival Tape | 3,000× mux
+   (2×5×10×30), 720 TB raw / 480 TB usable, 100 ps (10 GHz) canonical VACNT
+   Kapit.
 
    - **category:** Knowledge Representation
 
 QG-ENG-
-   Term/acronym used in project documentation: "| 2. SatoRiemannSpectralPendingBoundary | Embeds rhBoundary (RB-6); shares SchubertQFIM.sharoglazova_klaers_evanescent_speed_law with PhotoelectricEmissionPe..."
+   QG-ENG- — 2. SatoRiemannSpectralPendingBoundary | Embeds rhBoundary
+   (RB-6); shares SchubertQFIM.sharoglazova_klaers_evanescent_speed_law with
+   PhotoelectricEmissionPe.
 
    - **category:** Knowledge Representation
 
 QG-NS
-   Term/acronym used in project documentation: "*Legacy ID Crosswalk (LEGACY_QG_CRITERIA_MAP):* QG-1..QG-6 $\mapsto$ QGC-A01..QGC-A06, QG-10 $\mapsto$ QGC-A07, QG-7..QG-9 $\mapsto$ QGC-B01..QGC-B03, QG-NS1..."
+   QG-NS — legacy ID Crosswalk (LEGACY_QG_CRITERIA_MAP):* QG-1..QG-6
+   $\mapsto$ QGC-A01..QGC-A06, QG-10 $\mapsto$ QGC-A07, QG-7..QG-9 $\mapsto$
+   QGC-B01..QGC-B03, QG-NS1.
 
    - **category:** Knowledge Representation
 
 QG-OPEN-
-   Term/acronym used in project documentation: "QG-OPEN-"
+   Quantum Gravity Open-System — project-specific model prefix for open-
+   system quantum gravity and decoherence studies.
 
+   - **Also known as:**
+     - *QG\-OPEN*
    - **category:** Knowledge Representation
 
 QGT-Phase
-   Term/acronym used in project documentation: "* Gamma (Gen 2): $99.9999\%$ ($< 10^{-6}$ error). Achieved via QGT-Phase Lock."
+   QGT-Phase — gamma (Gen 2): $99.9999\%$ ($< 10^{-6}$ error). Achieved via
+   QGT-Phase Lock.
 
    - **category:** Knowledge Representation
 
 QHJ-to-Euler
-   Term/acronym used in project documentation: "/-- Madelung Field Legendre Hamiltonian, QHJ-to-Euler Momentum Bridge, $\text{AdS}_5$/DDF Plücker Lapse, and $405\text{ nm}/532\text{ nm}$ STED Nanolithograp..."
+   QHJ-to-Euler — /-- Madelung Field Legendre Hamiltonian, QHJ-to-Euler
+   Momentum Bridge, $\text{AdS}_5$/DDF Plücker Lapse, and $405\text{
+   nm}/532\text{ nm}$ STED Nanolithograp.
 
    - **category:** Knowledge Representation
 
 QHO-QFIM
-   Term/acronym used in project documentation: "title: "Research, Validation, Backtesting, Open-Data Benchmarking, and Complexity Plan for Grassmannian Options Pricing, G-DDF-TEM, QHO-QFIM, and QCI""
-
-   - **category:** Knowledge Representation
-
-QPU
-   Quantum Processing Unit. Referenced in project documentation: "While $1550\text{ nm}$ (Telecom C-band SWIR) is the fundamental low-loss transmission and through-wafer inspection window of the Lignolux stack, a co"
+   title: "Research, Validation, Backtesting, Open-Data Benchmarking, and
+   Complexity Plan for Grassmannian Options Pricing, G-DDF-TEM, QHO-QFIM, and
+   QCI".
 
    - **category:** Knowledge Representation
 
 QRAM
-   Quantum RAM. Referenced in project documentation: "- [Hosting Pressed / Mask-Locked 1-Trillion-Parameter LLMs on Lignolux Holographic Archival Tape (LHAT) with Passive Optical Matrix-Vector Multiplicati"
+   Quantum Random Access Memory — quantum memory architecture enabling
+   coherent superposition queries over classical or quantum data.
 
+   - **Also known as:**
+     - *Quantum RAM*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Quantum_computing>
    - **category:** Knowledge Representation
 
 QUDT
@@ -876,17 +914,18 @@ QUDT
      - {term}`RDF`
 
 R-Matrix
-   Term/acronym used in project documentation: "-- (3) Secret Symmetries in AdS/CFT (arXiv:1204.2366): braided central charges, supertrace, Cartan DA, & 16x16 R-matrix:"
+   R-Matrix — (3) Secret Symmetries in AdS/CFT (arXiv:1204.2366): braided
+   central charges, supertrace, Cartan DA, & 16x16 R-matrix:.
 
    - **category:** Knowledge Representation
 
 R-symmetry
-   Term/acronym used in project documentation: "SU(4) is the R-symmetry group in 4D N=4 supersymmetric Yang-Mills theory."
+   SU(4) is the R-symmetry group in 4D N=4 supersymmetric Yang-Mills theory.
 
    - **category:** Knowledge Representation
 
 RA
-   RA (as in "RA-Adapter", "RA-Hub"). Referenced in project documentation: "| 012 | Markdown GraphRAG proposal | 1654 | Not implemented; the proposed causal and verifier-free guarantees are unsupported. |"
+   RA (as in "RA-Adapter", "RA-Hub").
 
    - **category:** Knowledge Representation
 
@@ -919,92 +958,71 @@ RDF-star
      - {term}`Turtle-star`
 
 RDMA
-   Term/acronym used in project documentation: "33. [Revised Semi-Dirac and Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4)$ / $\mathrm{Gr}_{\mathbb{C}}(2,6)$ Soliton Bus Architecture: Dispersionless $..."
-
-   - **category:** Knowledge Representation
-
-RFID
-   Radiofrequency Identification. Referenced in project documentation: "RFID-like"
+   RDMA — 33. [Revised Semi-Dirac and Complex Grassmannian
+   $\mathrm{Gr}_{\mathbb{C}}(2,4)$ / $\mathrm{Gr}_{\mathbb{C}}(2,6)$ Soliton
+   Bus Architecture: Dispersionless $.
 
    - **category:** Knowledge Representation
 
 RG-scaling
-   Term/acronym used in project documentation: "In Signals.Pending, four verified witness certificates (ContinuumYangMillsOSCertificate, CelestialConfiningSpectralCertificate, BsmHiggsCpDiscoveryCertificat..."
-
-   - **category:** Knowledge Representation
-
-rGO
-   reduced Graphene Oxide. Referenced in project documentation: "4. CW Laser, Solar-Pumped GSA, & $405/532\text{ nm}$ ENZ-Diamond Applications: We map these verified laws onto our workspace photonics stack—resolving why ra..."
-
-   - **category:** Knowledge Representation
-
-RH
-   Riemann Hypothesis. Referenced in project documentation: "We prove the Hairer–Lubich–Wanner barrier $w_0 < -1 \implies e^{-\nu k^2 w_0 \Delta t} > 1$ (measured blow-up 1.57e29 on stiff 1D heat diffusion at $\Delta"
-
-   - **category:** Knowledge Representation
-
-RNA
-   Ribonucleic acid. Referenced in project documentation: "RNA = Ribonucleic acid"
-
-   - **category:** Knowledge Representation
-
-ROS
-   Reactive Oxygen Species. Referenced in project documentation: "- Machine-Checked Core (Lean 4, Rust/PyO3, SymPy, 45-digit mpmath): All four Quantum Gravity criteria groups (QGC-A01–QGC-A07, QGC-B01–QGC-B03, Q"
+   RG-scaling — in Signals.Pending, four verified witness certificates
+   (ContinuumYangMillsOSCertificate, CelestialConfiningSpectralCertificate,
+   BsmHiggsCpDiscoveryCertificat.
 
    - **category:** Knowledge Representation
 
 RS-II
-   Term/acronym used in project documentation: "| C4 | C. Wave / Optics / Time-Crystal | turner_model_19.rs | run_turner_model_19_audit | Integrated (Sec. 4.9) | Turner Models -19a-19b- Scalar Optics: Frau..."
+   RS-II — c4 | C. Wave / Optics / Time-Crystal | turner_model_19.rs |
+   run_turner_model_19_audit | Integrated (Sec. 4.9) | Turner Models
+   -19a-19b- Scalar Optics: Frau.
 
    - **category:** Knowledge Representation
 
 RTD-NDR
-   Term/acronym used in project documentation: "LHAT["lhat.rs & Signals.SolitonBus\nLHAT-v1..v5, SA, RTD-NDR, PCM, Dicke N²,\nFredkin, 8-Row Adder, All-Optical LIF"]"
+   LHAT["lhat.rs & Signals.SolitonBus\nLHAT-v1..v5, SA, RTD-NDR, PCM, Dicke
+   N²,\nFredkin, 8-Row Adder, All-Optical LIF"].
 
    - **category:** Knowledge Representation
 
 RTL-SDR
-   Term/acronym used in project documentation: "title: "Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, wgpu, oxideav, and signals-tvtuner: Mechanics and Computational Complexity""
+   title: "Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, wgpu, oxideav,
+   and signals-tvtuner: Mechanics and Computational Complexity".
 
    - **category:** Knowledge Representation
 
 SD-Tautochrone
-   Term/acronym used in project documentation: "S3["Stage 3: SD-Tautochrone\nT_arr=0.425 ps, R_Klein=101\nTap M3: 3-plane astig. TIE"]"
+   S3["Stage 3: SD-Tautochrone\nT_arr=0.425 ps, R_Klein=101\nTap M3: 3-plane
+   astig. TIE"].
 
    - **category:** Knowledge Representation
 
 SHG-OPA
-   Term/acronym used in project documentation: "- Surface Plasmon Polariton (SPP) dispersion ($n_{\mathrm{SPP}}^2 > \varepsilon_d$), $Gr_{\mathbb{C}}(2,4)$ Plücker skin-depth ratio ($|\varepsilon_m|/\varep..."
+   SHG-OPA — surface Plasmon Polariton (SPP) dispersion ($n_{\mathrm{SPP}}^2
+   > \varepsilon_d$), $Gr_{\mathbb{C}}(2,4)$ Plücker skin-depth ratio
+   ($|\varepsilon_m|/\varep.
 
    - **category:** Knowledge Representation
 
 SI
-   International System of Units. Referenced in project documentation: "- [3-, 6-, 9-, 12-, and $3m$-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for $N > 3$ Modes, & G-SHP / G-SHP-OSID Pip"
+   International System of Units — modern metric system of physical units
+   (meter, kilogram, second, ampere, kelvin, mole, candela).
 
-   - **category:** Knowledge Representation
-
-SiC
-   Silicon Carbide. Referenced in project documentation: "Modern complementary field-effect transistors (CFETs), gate-all-around nanosheet/nanowire transistors (GAAFETs), wide-bandgap $\mathrm{SiC}$ power MOSFETs, h..."
-
-   - **category:** Knowledge Representation
-
-SLM
-   Spatial Light Modulator. Referenced in project documentation: "*   Spatial Light Modulator (SLM): Essential for generating the "momentum entanglement" initial state and applying the Rarity–Tapster matter-wave phase control."
-
-   - **category:** Knowledge Representation
-
-SOC
-   System on Chip. Referenced in project documentation: "R5["R5: Spin–Orbit Proximitized R5G–WS₂ Large QAHE (C = ±5)\n• LAF gap Δ_LAF + displacement Δ_D + Ising Δ_SOC inverts only K'↑\n• C_{K↑} + C_{K'↑} = −5/2 − 5/2"
-
+   - **Also known as:**
+     - *International System of Units*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/International_System_of_Units>
    - **category:** Knowledge Representation
 
 Soliton
-   Term/acronym used in project documentation: "- [Formalizing the Infinite-Dimensional Sato Grassmannian $\mathrm{Gr}_p(H)$, Plabic $\mathrm{Gr}_{\ge 0}(2,4)$ KP-II / KdV / AKNS Soliton P"
+   Soliton — [Formalizing the Infinite-Dimensional Sato Grassmannian
+   $\mathrm{Gr}_p(H)$, Plabic $\mathrm{Gr}_{\ge 0}(2,4)$ KP-II / KdV / AKNS
+   Soliton P.
 
    - **category:** Knowledge Representation
 
 SPA-UpCCD
-   Term/acronym used in project documentation: "Tequila ({cite:p}tequila2021; {cite:p}kottmann2021direct) pairs MADNESS pno_integrals with Hard-Core Boson (HCB) Separable Pair Ansatz (SPA-UpCCD) and genera..."
+   SPA-UpCCD — tequila ({cite:p}tequila2021; {cite:p}kottmann2021direct)
+   pairs MADNESS pno_integrals with Hard-Core Boson (HCB) Separable Pair
+   Ansatz (SPA-UpCCD) and genera.
 
    - **category:** Knowledge Representation
 
@@ -1017,123 +1035,117 @@ SPARQL
    - **See also:**
      - {term}`RDF`
 
-SPICE
-   SPICE (circuit simulator). Referenced in project documentation: "SPICE (circuit simulator)"
-
-   - **category:** Knowledge Representation
-
 SPP
-   Surface Plasmon Polariton. Referenced in project documentation: "7. [Polaritons and Surface Plasmon Polaritons (SPPs) in Unified Grassmannian–DDF Mechanics: Hopfield–Rabi Anticrossing, Lyddane–Sachs–Teller Reststrahlen Ban..."
+   Surface Plasmon Polariton — electromagnetic surface wave coupled to
+   collective electron oscillations at a metal-dielectric interface.
 
+   - **Also known as:**
+     - *Surface plasmon polariton*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Surface_plasmon_polariton>
    - **category:** Knowledge Representation
 
 SRAM
-   Term/acronym used in project documentation: "When scaling NCM from $100\text{M}\text{--}725\text{M}$ parameters (Section 4.5) to a 1-Trillion-Parameter ($10^{12}$) foundation model, each o"
+   When scaling NCM from $100\text{M}\text{--}725\text{M}$ parameters
+   (Section 4.5) to a 1-Trillion-Parameter ($10^{12}$) foundation model, each
+   o.
 
    - **category:** Knowledge Representation
 
 SSP-RK
-   Strong Stability Preserving Runge-Kutta. Referenced in project documentation: "| Explicit Single-Step | Forward Euler, SSP-RK3, Classical RK4 | $1\text{–}4$ | Conditional ($\nu k_{\max}^2 \Delta t \le 2.785$ for RK4) | None (secular ene..."
+   Strong Stability Preserving Runge-Kutta (SSP-RK) — concept or formalism
+   used in knowledge representation, physics, or mathematical modeling.
 
    - **category:** Knowledge Representation
 
 STED
-   Term/acronym used in project documentation: "title = "Laser Engraving Circuits on Lignin and Other Materials (KiCad Negative Plot \\& $405\text{ nm} / 532\text{ nm}$ STED-Style Helical Doughnut Nanolith..."
+   STED — title = "Laser Engraving Circuits on Lignin and Other Materials
+   (KiCad Negative Plot \\& $405\text{ nm} / 532\text{ nm}$ STED-Style
+   Helical Doughnut Nanolith.
 
    - **category:** Knowledge Representation
 
 SWAP
-   SWAP (as in SWAP gate). Referenced in project documentation: "| Circuit & Hamiltonian Compilation | BackendCircuitSignals compiles ExpPauli, controlled rotations, SWAP, and Toffoli natively into RustFastCircuit without..."
+   SWAP (as in SWAP gate).
 
    - **category:** Knowledge Representation
 
 SWIR
-   Term/acronym used in project documentation: "We formalize the 13-band wavelength hierarchy $405 < 475 < \frac{1550}{3} \approx 516.67 < 532 < 540 < 590 < 650 < 775 < 785 < 800 < 1030 < 1310 <"
+   We formalize the 13-band wavelength hierarchy $405 < 475 < \frac{1550}{3}
+   \approx 516.67 < 532 < 540 < 590 < 650 < 775 < 785 < 800 < 1030 < 1310 <.
 
    - **category:** Knowledge Representation
 
 T-involution
-   Term/acronym used in project documentation: "description: "An arXiv-ready MyST Markdown formal verification and physics synthesis paper auditing Daniel Toupin's Celestial Holography monograph (TOUQGA-2...."
+   T-involution — description: "An arXiv-ready MyST Markdown formal
+   verification and physics synthesis paper auditing Daniel Toupin's
+   Celestial Holography monograph (TOUQGA-2.
 
    - **category:** Knowledge Representation
 
 T-linear
-   Term/acronym used in project documentation: "G3["Dual-Grassmannian Pseudogap & Fubini–Study Planckian Metric\n• Pseudogap T*(p) = T*_0(1 − p/0.19)_+ & Fermi arcs (Target 4)\n• Loram entropy suppression..."
+   T-linear — g3["Dual-Grassmannian Pseudogap & Fubini–Study Planckian
+   Metric\n• Pseudogap T*(p) = T*_0(1 − p/0.19)_+ & Fermi arcs (Target 4)\n•
+   Loram entropy suppression.
 
    - **category:** Knowledge Representation
 
 T-lock
-   Term/acronym used in project documentation: "V3["Signals.DDF Sec. 30.7 (Integrated Turner Models 15a & 15b):\n• turner_model_15_celestial_plucker_ddf_graviton_unification\n• Unites Q_4 Kähler (F = 4 g^F..."
+   T-lock — v3["Signals.DDF Sec. 30.7 (Integrated Turner Models 15a &
+   15b):\n• turner_model_15_celestial_plucker_ddf_graviton_unification\n•
+   Unites Q_4 Kähler (F = 4 g^F.
 
    - **category:** Knowledge Representation
 
 TCP
-   Term/acronym used in project documentation: "| Time Crystals, Soliton Bus, & BIO-QCI / Superradiance (5 boundaries) | TautochroneSolitonBusPendingBoundary, QuantumBiologicalSimulationPendingBoundary, Bi..."
+   TCP — time Crystals, Soliton Bus, & BIO-QCI / Superradiance (5 boundaries)
+   | TautochroneSolitonBusPendingBoundary,
+   QuantumBiologicalSimulationPendingBoundary, Bi.
 
    - **category:** Knowledge Representation
 
 TE
-   Term/acronym used in project documentation: "title = "Laser Engraving Circuits on Lignin and Other Materials (KiCad Negative Plot \\& $405\text{ nm} / 532\text{ nm}$ STED-Style Helical Doughnut Nanolith..."
+   TE — title = "Laser Engraving Circuits on Lignin and Other Materials
+   (KiCad Negative Plot \\& $405\text{ nm} / 532\text{ nm}$ STED-Style
+   Helical Doughnut Nanolith.
 
    - **category:** Knowledge Representation
 
 Tequila
-   a software package for quantum computing. Referenced in project documentation: "title: "Layer-Coded Plabic Graphs, Complex Vector-Relation Configurations (VRC), and Unrestricted Grassmannian Quantum Chemistry (QCI-GXC) in MADNESS Multiwa..."
-
-   - **category:** Knowledge Representation
-
-TNT
-   Tissue Nanotransfection. Referenced in project documentation: "TNT = Tissue Nanotransfection"
-
-   - **category:** Knowledge Representation
-
-TOP
-   Tensor Operations. Referenced in project documentation: "| SemiDirac_App1_Ballistic_Klein_Diode_Transistor | U1, J1, 4 nets (Y_SOURCE, Y_DRAIN, X_GATE_TOP, GND) | 2 footprints, 4/4 r"
-
-   - **category:** Knowledge Representation
-
-TRUE
-   Term/acronym used in project documentation: "- Combining the three elementary spatial/topological channels—(M1) photons around the wormhole (exteriorPhotonInverseSquareEfficiency), (M2) photons"
+   a software package for quantum computing.
 
    - **category:** Knowledge Representation
 
 UI
-   Term/acronym used in project documentation: "description: "Phased implementation plan for the signals-tvtuner Rust crate integrating Tauri-web IPC/UI, wgpu WGSL compute/render shaders for Grassmannian P..."
+   UI — description: "Phased implementation plan for the signals-tvtuner Rust
+   crate integrating Tauri-web IPC/UI, wgpu WGSL compute/render shaders for
+   Grassmannian P.
 
    - **category:** Knowledge Representation
 
 UV-DLP
-   Term/acronym used in project documentation: "Based on our 1-meter-per-minute goal and a standard 10mm x 10mm Field of View (FOV) for the UV-DLP reduction optics:"
-
-   - **category:** Knowledge Representation
-
-VF
-   VF (linked data schema). Referenced in project documentation: "VF1["1. Gimbal Lock at High-NA 90° Tilt:\ndet J_Euler(π/2) = cos(π/2) = 0\nPolarization triad loses rank when E tilts into E_z"]"
-
-   - **category:** Knowledge Representation
-
-VM
-   Virtual Machine. Referenced in project documentation: "$\rho$ and POVM/Hermitian observables $M$ ($\max_\rho \min_M \operatorname{Tr}(\rho M) = \min_M \max_\rho \operatorname{Tr}(\rho M)$),"
+   Based on our 1-meter-per-minute goal and a standard 10mm x 10mm Field of
+   View (FOV) for the UV-DLP reduction optics:.
 
    - **category:** Knowledge Representation
 
 VQ-VAE
-   Term/acronym used in project documentation: "1. Stage 1 — Pure-safetensors Ingestion & Multiscale Residual VQ-VAE Latent Distillation: Parse HuggingFace config.json and model.safetensors (BF16/F16/F32,..."
+   VQ-VAE — 1. Stage 1 — Pure-safetensors Ingestion & Multiscale Residual VQ-
+   VAE Latent Distillation: Parse HuggingFace config.json and
+   model.safetensors (BF16/F16/F32,.
 
    - **category:** Knowledge Representation
 
 VQE
-   Term/acronym used in project documentation: "| VQE, Quantum Switch, & Non-Unitary Gates | tq.minimize(..., backend="signals") + compute_natural_gradient (QFIM = 4 g_FS) enables VQE-eigenstate OSID + cir..."
-
-   - **category:** Knowledge Representation
-
-WASM
-   WebAssembly. Referenced in project documentation: "title: "Superradiance, Superabsorption, the Penrose Process, and Zel'dovich Amplification: Ambient Solid-State Masers, Grassmannian CP^1 / ENZ Maxwell–Bloch..."
+   VQE, Quantum Switch, & Non-Unitary Gates | tq.minimize(...,
+   backend="signals") + compute_natural_gradient (QFIM = 4 g_FS) enables VQE-
+   eigenstate OSID + cir.
 
    - **category:** Knowledge Representation
 
 YAG
-   Term/acronym used in project documentation: "GSA["Classical Graphene Saturable Absorber (GSA)\n• Pauli blocking: α(I) = α₀/(1 + I/I_sat) + α_ns\n• Requires high-peak pulses (I ≫ I_sat ~ MW–GW/cm²)\n• Mo..."
+   YAG — gSA["Classical Graphene Saturable Absorber (GSA)\n• Pauli blocking:
+   α(I) = α₀/(1 + I/I_sat) + α_ns\n• Requires high-peak pulses (I ≫ I_sat ~
+   MW–GW/cm²)\n• Mo.
 
    - **category:** Knowledge Representation
 
@@ -1142,33 +1154,49 @@ YAG
 ## Materials & Chemistry
 
 ```{glossary}
-ABC-stacking
-   Term/acronym used in project documentation: "* Using a 10.6um CO2 laser to induce ABC-stacking via strain-texturing"
+A-CNT
+   Aligned Carbon Nanotubes — carbon nanotubes oriented along a common axis
+   (e.g., vertically or horizontally aligned arrays) to maximize directional
+   electrical, thermal, and mechanical properties.
 
+   - **Also known as:**
+     - *Aligned Carbon Nanotubes*
+     - *Aligned CNTs*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Carbon_nanotube>
+   - **category:** Materials \& Chemistry
+
+ABC-stacking
+   Rhombohedral (ABC) stacking order in multilayer graphene where each
+   successive layer is shifted relative to the previous two, producing flat
+   bands and correlated electronic or superconducting phases.
+
+   - **Also known as:**
+     - *Rhombohedral stacking*
+     - *ABC\-stacked graphene*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Graphene>
    - **category:** Materials \& Chemistry
 
 Al-Ion
-   Aluminum-Ion. Referenced in project documentation: "[ CENTRAL AL-ION BATTERY VAULT ]"
+   Aluminum-Ion (Al-Ion) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 B-LIG
-   Term/acronym used in project documentation: "| 3. Non-Reciprocal Space Heater | $\Delta k$ chirped (Traveling-wave bias) | Battery drives resistive B-LIG/N-LIG heater + non-reciprocal metasurface steers..."
+   Boron-doped Lignin
 
    - **category:** Materials \& Chemistry
 
 Ball mill
-   Term/acronym used in project documentation: "title = "Ball milling: a green mechanochemical approach for synthesis of nitrogen doped carbon nanoparticles","
-
-   - **category:** Materials \& Chemistry
-
-BCS
-   BCS (physics). Referenced in project documentation: "bcs-like,BCS-like,"./docs/chats/_Lignin, Super Glue, Baking Soda Mix .chatexport_abc1.md",2609"
+   title = "Ball milling: a green mechanochemical approach for synthesis of
+   nitrogen doped carbon nanoparticles",.
 
    - **category:** Materials \& Chemistry
 
 BESS
-   Term/acronym used in project documentation: "bess-box,BESS-Box,./docs/chats/_Lignin-Vitrimer Material Design .chatexport_abc1.md,207"
+   bess-box,BESS-Box,./docs/chats/_Lignin-Vitrimer Material Design
+   .chatexport_abc1.md,207 (BESS) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
@@ -1187,32 +1215,39 @@ Biochar
      - {term}`Lignin`
 
 BioTPU
-   Term/acronym used in project documentation: "BioTPU"
+   BioTPU — BioTPU (BioTPU) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 BY-SA
-   BY-SA (creative commons license terms). Referenced in project documentation: "OLIS v1.0 is released under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) license. You are free to use, manufacture, and sell..."
+   BY-SA (creative commons license terms).
 
    - **category:** Materials \& Chemistry
 
 CAM-fleece
-   Term/acronym used in project documentation: "Beyond the corn-belt runoff, the combination of hemp-fluff and CAM-fleece (Chitosan-Alginate-Magnesium) has high utility in "simple" or low-infrastructure se..."
+   CAM-fleece — beyond the corn-belt runoff, the combination of hemp-fluff
+   and CAM-fleece (Chitosan-Alginate-Magnesium) has high utility in "simple"
+   or low- infrastructure se.
 
    - **category:** Materials \& Chemistry
 
 CFD
-   Computational Fluid Dynamics. Referenced in project documentation: "### Appendix C: Dilatant Dark Fluid (DDF) Moving Sheaths, Anosov Flows, & Datacenter Impeller CFD"
+   Computational Fluid Dynamics (CFD) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 CNCF
-   Term/acronym used in project documentation: "cncf-aligned,CNCF-aligned,./docs/chats/OCI-VM-Format-for-PITR.chatexport_abc1.md,2681"
+   cncf-aligned,CNCF-aligned,./docs/chats/OCI-VM-Format-for-
+   PITR.chatexport_abc1.md,2681 (CNCF) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 CNS
-   Carbon Nanospheres. Referenced in project documentation: "c-cns,C-CNS,"./docs/chats/_Sustainable Composites_ Energy, Processing, Costs .chatexport_abc1.md",583"
+   Carbon Nanospheres (CNS) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
@@ -1236,292 +1271,420 @@ CNT
      - {term}`Vitrimer`
 
 CO
-   Carbon Monoxide. Referenced in project documentation: "A-CORE"
+   Carbon Monoxide — colorless, odorless gas (CO) used in syngas chemistry,
+   Fischer–Tropsch synthesis, and monitored as an atmospheric/combustion
+   pollutant.
 
+   - **Also known as:**
+     - *Carbon monoxide*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Carbon_monoxide>
    - **category:** Materials \& Chemistry
 
 COF
-   COF (Covalent Organic Framework). Referenced in project documentation: "cof-cnt,COF-CNT,./docs/chats/CNT Bandgap Creation with Lignin Vitrimer .chatexport_abc1.md,618"
+   COF (Covalent Organic Framework) (COF) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 CPU
-   Central Processing Unit. Referenced in project documentation: "CPU-DMA"
+   Central Processing Unit (CPU) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
+CTE
+   Coefficient of Thermal Expansion — fractional change in length or volume
+   of a material per unit temperature change, critical for PCB, optical, and
+   composite dimensional stability.
+
+   - **Also known as:**
+     - *Coefficient of thermal expansion*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Thermal_expansion>
+   - **category:** Materials \& Chemistry
+
 CTR-DRBG
-   Term/acronym used in project documentation: "*   Whitening Algorithms: Implementing different extractor functions (e.g., Keccak/SHA-3 sponges or AES-based CTR-DRBGs) in CUDA-Q."
+   CTR-DRBG — whitening Algorithms: Implementing different extractor
+   functions (e.g., Keccak/SHA-3 sponges or AES-based CTR-DRBGs) in CUDA-Q.
 
    - **category:** Materials \& Chemistry
 
 CV-QI
-   Term/acronym used in project documentation: "The DGCZ variance criterion is a standard CV-QI concept, while the proposed"
+   The DGCZ variance criterion is a standard CV-QI concept, while the
+   proposed.
 
    - **category:** Materials \& Chemistry
 
 D-Lignin
-   Term/acronym used in project documentation: "*   D-Lignin Core: Focuses on the unique use of deuterated lignin as the primary structural and phonon-conductive medium."
+   D-Lignin Core: Focuses on the unique use of deuterated lignin as the
+   primary structural and phonon-conductive medium.
 
    - **category:** Materials \& Chemistry
 
 DA-Lock
-   Term/acronym used in project documentation: "* 4. The Over-Molding Protocol: "DA-Lock Shrink-Wrap""
+   DA-Lock — 4. The Over-Molding Protocol: "DA-Lock Shrink-Wrap.
 
    - **category:** Materials \& Chemistry
 
 DAC-to-CNS
-   Term/acronym used in project documentation: "* Atmospheric Cleanup: $15\text{--}20 \text{ kg}$ of $\text{CO}_2$ is permanently sequestered from the air (via the DAC-to-CNS "Fire Shield" process) and loc..."
-
-   - **category:** Materials \& Chemistry
-
-DARM
-   Term/acronym used in project documentation: "DARM"
+   DAC-to-CNS — atmospheric Cleanup: $15\text{--}20 \text{ kg}$ of
+   $\text{CO}_2$ is permanently sequestered from the air (via the DAC-to-CNS
+   "Fire Shield" process) and loc.
 
    - **category:** Materials \& Chemistry
 
 DES
-   Term/acronym used in project documentation: "| 1 | amplitudegravitysim | mechanicsModels.js (FIELD_MODEL_OPTIONS) + amplitudeGravityModel.js (AMPLITUDE_GRAVITY_MODES) | signals-ddf, turner-3-6 .. turner..."
+   DES — 1 | amplitudegravitysim | mechanicsModels.js (FIELD_MODEL_OPTIONS) +
+   amplitudeGravityModel.js (AMPLITUDE_GRAVITY_MODES) | signals-ddf,
+   turner-3-6 .. turner.
 
    - **category:** Materials \& Chemistry
 
 DGEBA
-   Term/acronym used in project documentation: "dgeba-based,DGEBA-based,"./docs/chats/_Lignin, Super Glue, Baking Soda Mix .chatexport_abc1.md",367"
+   dgeba-based,DGEBA-based,"./docs/chats/_Lignin, Super Glue, Baking Soda Mix
+   .chatexport_abc1.md",367.
 
    - **category:** Materials \& Chemistry
 
 DMD
-   Term/acronym used in project documentation: "dmd-based,DMD-based,./docs/chats/CNT Bandgap Creation with Lignin Vitrimer .chatexport_abc1.md,1832"
+   dmd-based,DMD-based,./docs/chats/CNT Bandgap Creation with Lignin Vitrimer
+   .chatexport_abc1.md,1832.
 
    - **category:** Materials \& Chemistry
 
+DNA
+   Deoxyribonucleic Acid — double-stranded nucleic acid polymer encoding
+   genetic information, also used in DNA nanotechnology and biopolymer
+   research.
+
+   - **Also known as:**
+     - *Deoxyribonucleic acid*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/DNA>
+   - **category:** Materials \& Chemistry
+
 DOM
-   Document Object Model. Referenced in project documentation: "dom-manipulation,DOM-manipulation,./docs/chats/_Engineer-sustainable-alternatives-to-creosote-treated-wooden-ties.chatexport_abc1.md,13213"
+   Document Object Model (DOM) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 Doping / Doped
-   Standard process in semiconductor fabrication. Silicon is doped with Phosphorous to make an {term}`FR4` PCB.. Referenced in project documentation: "Doping / Doped = Standard process in semiconductor fabrication. Silicon is doped with Phosphorous to make an {term}FR4 PCB."
+   Standard process in semiconductor fabrication. Silicon is doped with
+   Phosphorous to make an {term}`FR4` PCB..
 
    - **category:** Materials \& Chemistry
 
 DRM-LOOP
-   Term/acronym used in project documentation: "title: "Implementation Plan: Loop-Scattering Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear MI-CLR / GENIE..."
+   DRM-LOOP — title: "Implementation Plan: Loop-Scattering Resummation,
+   1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and
+   Nonlinear MI- CLR / GENIE.
 
    - **category:** Materials \& Chemistry
 
 E-waste
-   Electronic waste. Referenced in project documentation: "| Depreciation | 100% Loss (E-Waste) | >90% Recoverable Material |"
+   Electronic waste (E-waste) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 EM
-   Electromagnetic radiation. Referenced in project documentation: "For a sub-wavelength nanolaminate with unit-cell period $\Lambda = d_m + d_d \ll \lambda$ and rGO volume fill fraction $f = \frac{d_m}{d_m + d_d} \in (0, 1)$..."
+   Electromagnetic radiation (EM) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 EMIM-TFSI
-   Term/acronym used in project documentation: "*   Ionic Liquids (e.g., EMIM-TFSI):"
+   EMIM-TFSI — ionic Liquids (e.g., EMIM-TFSI):.
 
    - **category:** Materials \& Chemistry
 
 ESG
-   Environmental and Social Governance. Referenced in project documentation: "ESG-focused"
+   Environmental and Social Governance (ESG) — material, chemical compound,
+   or nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 ET-CE
-   Term/acronym used in project documentation: "By proving that an ET-CE network can accurately characterize the masses and redshifts of the earliest stellar remnants, the authors validate XG observatories..."
+   ET-CE — by proving that an ET-CE network can accurately characterize the
+   masses and redshifts of the earliest stellar remnants, the authors
+   validate XG observatories.
 
+   - **category:** Materials \& Chemistry
+
+FET
+   Field-Effect Transistor — semiconductor device that uses an electric field
+   at a gate terminal to control current flow through a conducting channel.
+
+   - **Also known as:**
+     - *Field\-effect transistor*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Field-effect_transistor>
    - **category:** Materials \& Chemistry
 
 FJH
-   Flash Joule Heating. Referenced in project documentation: "b-lig,B-LIG,./docs/chats/_Refining FJH Synthesis Models .chatexport_abc1.md,679"
+   Flash Joule Heating (FJH) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
+FR-4
+   Flame Retardant 4 — woven fiberglass-reinforced epoxy laminate widely used
+   as the standard rigid substrate for printed circuit boards (PCBs).
+
+   - **Also known as:**
+     - *FR4*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/FR-4>
+   - **category:** Materials \& Chemistry
+
 FRC
-   Field-Reversed Configuration. Referenced in project documentation: "FRC-density"
+   Field-Reversed Configuration (FRC) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 FT-Raman
-   Term/acronym used in project documentation: "* The 1064 nm Laser (The Gold Standard): If you have access to an FT-Raman (Fourier Transform Raman) spectrometer with a 1064 nm Nd:YAG laser, use it. At thi..."
+   FT-Raman — the 1064 nm Laser (The Gold Standard): If you have access to an
+   FT-Raman (Fourier Transform Raman) spectrometer with a 1064 nm Nd:YAG
+   laser, use it. At thi.
 
    - **category:** Materials \& Chemistry
 
 G-Band
-   Term/acronym used in project documentation: "I'm now integrating Raman spectroscopy into the experiment. I'm focusing on its ability to confirm CNT type (metallic or semiconducting) via radial breathing..."
+   G-Band — i'm now integrating Raman spectroscopy into the experiment. I'm
+   focusing on its ability to confirm CNT type (metallic or semiconducting)
+   via radial breathing.
 
    - **category:** Materials \& Chemistry
 
 G-Code
-   Term/acronym used in project documentation: "| 1. 2D Laser-Engraved Lignin Circuits & Conformal Cylinder Mapping ([_Laser-Engraving-circuits-on-Lignin-and-other-materials.md, lines 143–195](https://gith..."
+   G-Code — 1. 2D Laser-Engraved Lignin Circuits & Conformal Cylinder Mapping
+   ([_Laser-Engraving-circuits-on-Lignin-and-other-materials.md, lines
+   143–195](https://gith.
 
    - **category:** Materials \& Chemistry
 
 G-Force
-   multiples of the force of mean gravitational acceleration at sea level. 1G = `9.81 m/s^2`, 2G (or "2 Gs") = `19.62 m/s^2`). Referenced in project documentation: "For lunar launches, the 1/6th gravity and lack of atmosphere drastically reduce the required length. For Earth-based launches, such as the proposed StarTram..."
+   multiples of the force of mean gravitational acceleration at sea level. 1G
+   = `9.81 m/s^2`, 2G (or "2 Gs") = `19.62 m/s^2`).
 
    - **category:** Materials \& Chemistry
 
 G-MAX
-   Term/acronym used in project documentation: "| Shock-Pad Underlayment | Low-density Lignin-BioPEG Foam with closed-cell microstructure | Delivers optimal G-MAX ratings, energy restitution (ASTM F355), a..."
+   G-MAX — shock-Pad Underlayment | Low-density Lignin-BioPEG Foam with
+   closed-cell microstructure | Delivers optimal G-MAX ratings, energy
+   restitution (ASTM F355), a.
 
    - **category:** Materials \& Chemistry
 
 G-Reactor
-   Term/acronym used in project documentation: "* 2. Design: The Modular G-Reactor (Glycerol-to-PG)"
+   G-Reactor — 2. Design: The Modular G-Reactor (Glycerol-to-PG).
 
    - **category:** Materials \& Chemistry
 
 HC-PCF
-   Term/acronym used in project documentation: "I've specified a fiber-optic Raman spectroscopy system using HC-PCF for isotopic analysis, achieving precise molar ratio calculations."
+   I've specified a fiber-optic Raman spectroscopy system using HC-PCF for
+   isotopic analysis, achieving precise molar ratio calculations.
 
    - **category:** Materials \& Chemistry
 
+HCF
+   High-Cycle Fatigue — material fatigue regime involving >10^4–10^5 load
+   cycles at stresses below the macroscopic yield strength.
+
+   - **Also known as:**
+     - *High\-cycle fatigue*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Fatigue_(material)>
+   - **category:** Materials \& Chemistry
+
 HHP
-   HHP (as in HHP-graphene). Referenced in project documentation: "HHP-Graphene"
+   HHP (as in HHP-graphene) (HHP) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 HS-CH
-   Term/acronym used in project documentation: "$$\text{Lignin-OH} + \text{HS-CH}_2\text{-COOH} \xrightarrow{\Delta} \text{Lignin-O-CO-CH}_2\text{-SH} + \text{H}_2\text{O}$$"
+   $$\text{Lignin-OH} + \text{HS-CH}_2\text{-COOH} \xrightarrow{\Delta}
+   \text{Lignin-O-CO-CH}_2\text{-SH} + \text{H}_2\text{O}$$.
 
    - **category:** Materials \& Chemistry
 
 HTS
-   HTS (as in HTS-Composite). Referenced in project documentation: "hts-composite,HTS-Composite,./docs/chats/Carbon Cables_ Method vs. Application .chatexport_abc1.md,4368"
+   HTS (as in HTS-Composite) (HTS) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 HV-LCS
-   Term/acronym used in project documentation: "We found our discussion on the HV-LCS-2025 (Hemp-Vitrimer-Laser Compression Shock) wing architecture. In that session, we focused on transforming the wing fr..."
+   HV-LCS — we found our discussion on the HV-LCS-2025 (Hemp-Vitrimer-Laser
+   Compression Shock) wing architecture. In that session, we focused on
+   transforming the wing fr.
 
    - **category:** Materials \& Chemistry
 
 I-beam
-   Term/acronym used in project documentation: "* Custom Column & Corner Wrapping: By heating the LVH backer and L-ENR core locally to $160^\circ\text{C}$ via induction blankets, flat standard panels can b..."
+   I-beam — custom Column & Corner Wrapping: By heating the LVH backer and
+   L-ENR core locally to $160^\circ\text{C}$ via induction blankets, flat
+   standard panels can b.
 
    - **category:** Materials \& Chemistry
 
+IC
+   Integrated Circuit — miniaturized electronic circuit fabricated on a
+   semiconductor wafer; also Initial Condition in dynamical systems.
+
+   - **Also known as:**
+     - *Integrated circuit*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Integrated_circuit>
+   - **category:** Materials \& Chemistry
+
 ICP
-   ICP (as in ICP-CVD, ICP-MS, ICP-OES). Referenced in project documentation: "icp-cvd,ICP-CVD,./docs/chats/Gemini_Nanodiamond-Laser-Synthesis-and-2DHG-FETs_20261108-1047.myst.md,197"
+   ICP (as in ICP-CVD, ICP-MS, ICP-OES).
 
    - **category:** Materials \& Chemistry
 
 Induction heating
-   Term/acronym used in project documentation: "Induction heating"
+   Induction heating — Induction heating.
 
    - **category:** Materials \& Chemistry
 
 ISO
-   ISO (standards organization). Referenced in project documentation: "date_indexed: ISO8601"
+   ISO (standards organization) (ISO) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 J-density
-   Term/acronym used in project documentation: "* Max safe continuous J-density for LIG on Vitrimers is ~8e7 A/m^2"
+   J-density — max safe continuous J-density for LIG on Vitrimers is ~8e7
+   A/m^2.
 
    - **category:** Materials \& Chemistry
 
 JSON-LD
-   Javascript Object Notation Linked Data. Referenced in project documentation: "*   JSON-LD and YAML-LD Metadata: The telemetry from the hull (acoustic strain, ion flux, thermal load) is structured as a directed graph using JSON-LD and Y..."
+   Javascript Object Notation Linked Data.
 
    - **category:** Materials \& Chemistry
 
 K-Struvite
-   Term/acronym used in project documentation: "* The "K" in NPK (Potassium-Struvite): If you introduce Potassium ($K^+$) into the runoff or dope the fleece with a potassium salt, the potassium can actuall..."
+   K-Struvite — the "K" in NPK (Potassium-Struvite): If you introduce
+   Potassium ($K^+$) into the runoff or dope the fleece with a potassium
+   salt, the potassium can actuall.
 
    - **category:** Materials \& Chemistry
 
 KOH
-   Potassium Hydroxide. Referenced in project documentation: "KOH-Doped"
+   Potassium Hydroxide (KOH) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 L-Band
-   Term/acronym used in project documentation: "| Set 2: $1.612\text{–}1.720\text{ GHz}$ L-Band Microwave ($1.665 / 1.667\text{ GHz}$ $\cdot\text{OH}$ $\Lambda$-doubling + $1.4\text{–}2.8\text{ GHz}$ Zeema..."
+   L-Band — set 2: $1.612\text{–}1.720\text{ GHz}$ L-Band Microwave ($1.665 /
+   1.667\text{ GHz}$ $\cdot\text{OH}$ $\Lambda$-doubling +
+   $1.4\text{–}2.8\text{ GHz}$ Zeema.
 
    - **category:** Materials \& Chemistry
 
 L-EMPO
-   Term/acronym used in project documentation: "| 1. L-EMPO Vitrimer<br>*(Lignin – Epoxidized Myrcene-Plant Oil Elastomer)*<br>[Recommended Drop-In] | $\beta$-Myrcene (from abundant pine turpentine/Kraft p..."
+   L-EMPO — 1. L-EMPO Vitrimer<br>*(Lignin – Epoxidized Myrcene-Plant Oil
+   Elastomer)*<br>[Recommended Drop-In] | $\beta$-Myrcene (from abundant pine
+   turpentine/Kraft p.
 
    - **category:** Materials \& Chemistry
 
 L-ENR
-   Term/acronym used in project documentation: "| B. High-Density Impact Core | Dynamic Covalent Lignin-Epoxidized Natural Rubber (L-ENR) Vitrimer Foam cross-linked with sebacic acid and zinc acetate catal..."
+   L-ENR — b. High-Density Impact Core | Dynamic Covalent Lignin-Epoxidized
+   Natural Rubber (L-ENR) Vitrimer Foam cross-linked with sebacic acid and
+   zinc acetate catal.
 
    - **category:** Materials \& Chemistry
 
 L-mPHA
-   Term/acronym used in project documentation: "| 2. L-mPHA Vitrimer<br>*(Lignin – Medium-Chain-Length PHA + ESBO)* | mcl-PHA (e.g., PHBH or PHO fermented from algae/hemp enzymatic retting waste streams) |..."
+   L-mPHA — 2. L-mPHA Vitrimer<br>*(Lignin – Medium-Chain-Length PHA + ESBO)*
+   | mcl- PHA (e.g., PHBH or PHO fermented from algae/hemp enzymatic retting
+   waste streams) |.
 
    - **category:** Materials \& Chemistry
 
 L-PEGS
-   Term/acronym used in project documentation: "| 3. L-PEGS Vitrimer<br>*(Lignin – Poly(Epoxidized Glycerol Sebacate))* | Crude Glycerol (biodiesel/algae lipid transesterification byproduct) + Sebacic Acid..."
+   L-PEGS — 3. L-PEGS Vitrimer<br>*(Lignin – Poly(Epoxidized Glycerol
+   Sebacate))* | Crude Glycerol (biodiesel/algae lipid transesterification
+   byproduct) + Sebacic Acid.
 
    - **category:** Materials \& Chemistry
 
 LBGP
-   Lignin, BioPG, Graphene, Phytic acid. Referenced in project documentation: "LBGP = Lignin, BioPG, Graphene, Phytic acid"
+   Lignin, BioPG, Graphene, Phytic acid.
 
    - **category:** Materials \& Chemistry
 
 LC-Circuit
-   Term/acronym used in project documentation: "| braidotti2024amplification | M. C. Braidotti, A. Vinante, M. Cromb, A. Sandakumar, D. Faccio, & H. Ulbricht (2024), *Amplification of electromagnetic field..."
+   LC-Circuit — braidotti2024amplification | M. C. Braidotti, A. Vinante, M.
+   Cromb, A. Sandakumar, D. Faccio, & H. Ulbricht (2024), *Amplification of
+   electromagnetic field.
 
    - **category:** Materials \& Chemistry
 
 LCE-LIG
-   Term/acronym used in project documentation: "I'm now detailing a comparative widget prompt, exploring LCE-LIG hybrid designs and contrasting Princeton's approach."
+   I'm now detailing a comparative widget prompt, exploring LCE-LIG hybrid
+   designs and contrasting Princeton's approach.
 
    - **category:** Materials \& Chemistry
 
 LCF
-   Lignin, Carbon Fiber. Referenced in project documentation: "d-lcf,D-LCF,./docs/chats/Green Fluids_ Gear and Heat Pump .chatexport_abc1.md,6663"
+   Lignin, Carbon Fiber (LCF) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LCH
-   Lignin, Chitin, Hydrophobins. Referenced in project documentation: "note = {Makefile toolchain install in src/dsport/Makefile; declared constraints: $(NIGHTLY_TOOLCHAIN)},"
+   Lignin, Chitin, Hydrophobins (LCH) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LCOS
-   Liquid Crystal on Silicon. Referenced in project documentation: "lcos-slm,LCOS-SLM,./docs/chats/Gemini-_08.chatexport_abc1.md,5573"
+   Liquid Crystal on Silicon (LCOS) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LCOS-SLM
-   Liquid Crystal on Silicon Spatial Light Modulator. Referenced in project documentation: "* The Tiled Array: We deploy an array of Fiber Lasers (e.g., 8–16 heads), each equipped with its own LCOS-SLM."
+   Liquid Crystal on Silicon Spatial Light Modulator.
 
    - **category:** Materials \& Chemistry
 
 LCS-Bragg
-   Term/acronym used in project documentation: "* 1. The Physics of "LCS-Bragg" Fabrication"
+   LCS-Bragg — 1. The Physics of "LCS-Bragg" Fabrication.
 
    - **category:** Materials \& Chemistry
 
+LDCF
+   Low-Density Carbon Foam (or Locally Decodable/Correctable Form) — porous
+   carbon material or coding/formulation term in project docs.
+
+   - **Also known as:**
+     - *Low\-density carbon foam*
+   - **category:** Materials \& Chemistry
+
 LED
-   Light-Emitting Diode. Referenced in project documentation: "LED = Light-Emitting Diode"
+   Light-Emitting Diode (LED) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LH-CP
-   Term/acronym used in project documentation: "│ (LH-CP / RH-CP conversion ──> Radial Cylindrical Vector)    │"
+   │ (LH-CP / RH-CP conversion ──> Radial Cylindrical Vector) │.
 
    - **category:** Materials \& Chemistry
 
 Li-Ion, LION
-   Lithium-Ion (as in batteries). Referenced in project documentation: "Li-Ion, LION = Lithium-Ion (as in batteries)"
+   Lithium-Ion (as in batteries) (Li-Ion, LION) — material, chemical
+   compound, or nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LIG-TENG
-   Term/acronym used in project documentation: "<Elicitation label="Calculate combined electrical power output (Mechanical + TENG + Piezo)" query="Calculate the total estimated electrical power output comb..."
+   LIG-TENG — <Elicitation label="Calculate combined electrical power output
+   (Mechanical + TENG + Piezo)" query="Calculate the total estimated
+   electrical power output comb.
 
    - **category:** Materials \& Chemistry
 
@@ -1542,507 +1705,652 @@ Lignin
      - {term}`Pyrolysis`
 
 Lignolux
-   ~= ACME Corp. Referenced in project documentation: "3. Flat Light and Lignolux Waveguides: Prior chats focused heavily on nanolithography and non-diffracting topological light generated in N-LIG (Nitrogen-dope..."
+   ~= ACME Corp (Lignolux) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LIGO
-   LIGO (gravity). Referenced in project documentation: "title = {Accuracy of gravitational waveform models for observing neutron-star–black-hole binaries in Advanced LIGO},"
+   LIGO (gravity) (LIGO) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LLVM-IR
-   Term/acronym used in project documentation: "> -   Do you want to see the resulting LLVM-IR assembly output or target-specific dialect conversions (like X86Vector) for this pipeline?"
-
-   - **category:** Materials \& Chemistry
-
-LSC
-   Term/acronym used in project documentation: "LSC-Patterned"
+   > - Do you want to see the resulting LLVM-IR assembly output or target-
+   specific dialect conversions (like X86Vector) for this pipeline?
 
    - **category:** Materials \& Chemistry
 
 LV-CNC
-   Lignin-Vitrimer, Cellulose Nanocrystal. Referenced in project documentation: "* The Composite Loadouts (LVH, LVCF, LV-CNC, LV-CNS)"
+   Lignin-Vitrimer, Cellulose Nanocrystal (LV-CNC) — material, chemical
+   compound, or nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LV-CNS
-   Lignin-Vitrimer, Carbon Nanospheres. Referenced in project documentation: "* The Composite Loadouts (LVH, LVCF, LV-CNC, LV-CNS)"
+   Lignin-Vitrimer, Carbon Nanospheres (LV-CNS) — material, chemical
+   compound, or nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LV-ESBO
-   Term/acronym used in project documentation: "Analyzing LV-ESBO Integration"
+   Analyzing LV-ESBO Integration (LV-ESBO) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LVH
-   Lignin-Vitrimer, Hemp. Referenced in project documentation: "LVH = Lignin-Vitrimer, Hemp"
+   Lignin-Vitrimer, Hemp (LVH) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 LX-
-   Lignolux product series `LX-`. Referenced in project documentation: "lx-tire,LX-Tire,./docs/chats/Athletic-Turf-System-Architecture.myst.md,295"
+   Lignolux product series `LX-` (LX-) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 MB-LCS
-   Term/acronym used in project documentation: "Claim 48: Multi-Beam Laser Compression Shock (MB-LCS)"
+   Claim 48: Multi-Beam Laser Compression Shock (MB-LCS).
 
    - **category:** Materials \& Chemistry
 
 MLIR
-   Term/acronym used in project documentation: "mlir-arrays-vs-tensors-for-optimization,MLIR-Arrays-vs-Tensors-for-Optimization,./docs/chats/MLIR-Arrays-vs-Tensors-for-Optimization.myst.md,8"
+   mlir-arrays-vs-tensors-for-optimization,MLIR-Arrays-vs-Tensors-for-
+   Optimization,./docs/chats/MLIR-Arrays-vs-Tensors-for-
+   Optimization.myst.md,8 (MLIR) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 MSC
-   Term/acronym used in project documentation: "msc-based,MSC-based,./docs/chats/_Tooth Regeneration With Nanotransfection  .chatexport_abc1.md,188"
+   msc-based,MSC-based,./docs/chats/_Tooth Regeneration With Nanotransfection
+   .chatexport_abc1.md,188.
 
    - **category:** Materials \& Chemistry
 
 MW-PECVD
-   Term/acronym used in project documentation: "* Microwave PECVD (MW-PECVD): Standard RF plasma might struggle to dissociate DAC $N_2$ efficiently. Switching to a $2.45\text{ GHz}$ Microwave plasma increa..."
+   MW-PECVD — microwave PECVD (MW-PECVD): Standard RF plasma might struggle
+   to dissociate DAC $N_2$ efficiently. Switching to a $2.45\text{ GHz}$
+   Microwave plasma increa.
 
    - **category:** Materials \& Chemistry
 
 N-adamantane
-   Term/acronym used in project documentation: "* Action: N-adamantane (nanodiamond) clusters are "parked" at regular intervals along the N-LIG ridge via DNA origami templates. They pin magnetic vortices i..."
+   N-adamantane — action: N-adamantane (nanodiamond) clusters are "parked" at
+   regular intervals along the N-LIG ridge via DNA origami templates. They
+   pin magnetic vortices i.
 
    - **category:** Materials \& Chemistry
 
 N-channel
-   Term/acronym used in project documentation: "│ N-Channel Convergent Array"
+   │ N-Channel Convergent Array (N-channel) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 N-Doped
-   nitrogen {term}`doped <doping>`. Referenced in project documentation: "*   _Benefit:_ The CNTs grow as N-doped Metallic Nanotubes. The conductivity is "baked in" at the atomic level and cannot evaporate."
+   nitrogen {term}`doped <doping>` (N-Doped) — material, chemical compound,
+   or nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 N-Fixing
-   nitrogen fixatinga. Referenced in project documentation: "* 3. The Rise of Bio-Inputs and "N-Fixing" Microbes"
+   nitrogen fixatinga (N-Fixing) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 N-LIG
-   Term/acronym used in project documentation: "not establish room-temperature N-LIG soliton stability, single-photon Kerr"
+   Nitrogen-doped Lignin
 
    - **category:** Materials \& Chemistry
 
 N-Struvite
-   Term/acronym used in project documentation: "* The "K" in NPK (Potassium-Struvite): If you introduce Potassium ($K^+$) into the runoff or dope the fleece with a potassium salt, the potassium can actuall..."
+   N-Struvite — the "K" in NPK (Potassium-Struvite): If you introduce
+   Potassium ($K^+$) into the runoff or dope the fleece with a potassium
+   salt, the potassium can actuall.
 
    - **category:** Materials \& Chemistry
 
 NB-dLIG
-   Term/acronym used in project documentation: "I'm now diving into B-NCD's potential for microwave resonators. Recent data indicates high kinetic inductance and quality factor. My research has also highli..."
+   NB-dLIG — i'm now diving into B-NCD's potential for microwave resonators.
+   Recent data indicates high kinetic inductance and quality factor. My
+   research has also highli.
 
    - **category:** Materials \& Chemistry
 
 NC-FETs
-   Term/acronym used in project documentation: "NC-FETs"
+   NC-FETs — NC-FETs (NC-FETs) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
+NCM
+   Nickel-Cobalt-Manganese (cathode chemistry) or Non-Destructive / Network
+   Causal Model — layered transition-metal oxide cathode for Li-ion
+   batteries, or causal inference model.
+
+   - **Also known as:**
+     - *NMC*
+     - *Nickel Cobalt Manganese*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Lithium_nickel_manganese_cobalt_oxides>
+   - **category:** Materials \& Chemistry
+
 NiMH
-   Nickel Metal Hydroxide (as in batteries). Referenced in project documentation: "NiMH = Nickel Metal Hydroxide (as in batteries)"
+   Nickel Metal Hydroxide (as in batteries).
 
    - **category:** Materials \& Chemistry
 
 NIR
-   NIR (Near-Infrared). Referenced in project documentation: "| telescope.rs | HST ACS/WFC, HST WFC3/UVIS, JWST NIRCam, JWST MIRI, NGR WFI catalog; single-plane & 3-band FITS cube ingestion (NAXIS3 >= 3); per-sensor 4-e..."
+   NIR (Near-Infrared) (NIR) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 NIR-II
-   Term/acronym used in project documentation: "* These defects can actually *red-shift* the emission, moving it deeper into the NIR-II window, which is even better for penetrating the dense, graphene-load..."
+   NIR-II — these defects can actually *red-shift* the emission, moving it
+   deeper into the NIR-II window, which is even better for penetrating the
+   dense, graphene-load.
 
    - **category:** Materials \& Chemistry
 
 NREL, US NREL
-   National Renewable Energy Laboratory (PDIP catalyst for {term}`Lignin-Vitrimer <LV>`,). Referenced in project documentation: "NREL, US NREL = National Renewable Energy Laboratory (PDIP catalyst for {term}Lignin-Vitrimer <LV>,)"
+   National Renewable Energy Laboratory (PDIP catalyst for {term}`Lignin-
+   Vitrimer <LV>`,).
 
    - **category:** Materials \& Chemistry
 
 O-CNT, Ox-CNT
-   Term/acronym used in project documentation: "O-CNT, Ox-CNT"
+   O-CNT, Ox-CNT — O-CNT, Ox-CNT.
 
    - **category:** Materials \& Chemistry
 
 OH-Resonance
-   Term/acronym used in project documentation: "{"frequencyBand": "800 GHz (SFG OH-Resonance)", "material": "Hemp polyCBD Carbonate", "lossTangent": 0.0078, "attenuationDbPerCm": 9.80},"
+   {"frequencyBand": "800 GHz (SFG OH-Resonance)", "material": "Hemp polyCBD
+   Carbonate", "lossTangent": 0.0078, "attenuationDbPerCm": 9.80},.
 
    - **category:** Materials \& Chemistry
 
 OPA
-   OPA (as in OPA-squeezed). Referenced in project documentation: "- The Anti-Fire Cannon and the SQG Propellant Optical Gate (chat source, lines 2345–2355 and 3020–3165) propose mixing two $400\text{ GHz}$ beams into an $"
+   OPA (as in OPA-squeezed) (OPA) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 OPS
-   Operations Per Second. Referenced in project documentation: "OPS = Operations Per Second"
+   Operations Per Second (OPS) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 OSIRIS-code
-   Term/acronym used in project documentation: "OSIRIS-code can simulate laser emissions in plasma, nonlinear optics in plasma,; and supports Checkpointing and thus probably parallelization; https://news.y..."
+   OSIRIS-code can simulate laser emissions in plasma, nonlinear optics in
+   plasma,; and supports Checkpointing and thus probably parallelization;
+   https://news.y.
 
    - **category:** Materials \& Chemistry
 
 P-CNT
-   Term/acronym used in project documentation: "*   The Device: A printed Schottky Diode made of N-LIG (Cathode) and P-CNT (Anode)."
+   P-CNT — the Device: A printed Schottky Diode made of N-LIG (Cathode) and
+   P-CNT (Anode).
 
    - **category:** Materials \& Chemistry
 
 PAN-Carbon
-   Term/acronym used in project documentation: "| Standard PAN-Carbon Fiber | 3,500–7,000 | ∼300∘C+ | Overkill:Highly expensive; high carbon footprint. |"
+   PAN-Carbon — standard PAN-Carbon Fiber | 3,500–7,000 | ∼300∘C+ |
+   Overkill:Highly expensive; high carbon footprint. |.
 
    - **category:** Materials \& Chemistry
 
 PAN-CF
-   Term/acronym used in project documentation: "I've determined that conical cyclone designs are more efficient. The tapering increases centrifugal force, leading to better particle separation. For LCF rep..."
+   PAN-CF — i've determined that conical cyclone designs are more efficient.
+   The tapering increases centrifugal force, leading to better particle
+   separation. For LCF rep.
 
    - **category:** Materials \& Chemistry
 
 PBN-b-Ph
-   Term/acronym used in project documentation: "I'm solidifying my approach, now that I have the answer. I will explain why your method's randomness hinders a transistor's bandgap. The concluding section w..."
+   PBN-b-Ph — i'm solidifying my approach, now that I have the answer. I will
+   explain why your method's randomness hinders a transistor's bandgap. The
+   concluding section w.
 
    - **category:** Materials \& Chemistry
 
 PC-free
-   Term/acronym used in project documentation: "The Pixi Series consists of small-footprint, fully assembled, enclosed plug-and-play desktop machines. They feature an integrated touchscreen running AlgoOS..."
+   PC-free — the Pixi Series consists of small-footprint, fully assembled,
+   enclosed plug-and-play desktop machines. They feature an integrated
+   touchscreen running AlgoOS.
 
    - **category:** Materials \& Chemistry
 
 PCB
-   Printed Circuit Board. Referenced in project documentation: "PCB = Printed Circuit Board"
+   Printed Circuit Board (PCB) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 PCLP
-   Photo-cleavable Lignin Polymer. Referenced in project documentation: "PCLP-CNT"
+   Photo-cleavable Lignin Polymer (PCLP) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 PCM
-   PCM (as in "PCM-enhanced"). Referenced in project documentation: "- media (media.rs, oxideav 0.0.7): OxideAvMediaIo wrapping RuntimeContext plus lossless PPM (P6) images, mono 16-bit PCM WAV audio/sonification, BT.709 rgba8..."
+   PCM (as in "PCM-enhanced") (PCM) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 PDF
-   Portable Document Format (expensive for LLMs to read). Referenced in project documentation: "- Scope: Integrates LeanArchitect's :blueprint / :blueprintJson facets with dsport's Rust sphinxdocrs engine, optional Lean LSP semantic enrichment, and rate..."
+   Portable Document Format (expensive for LLMs to read).
 
    - **category:** Materials \& Chemistry
 
 PDIP
-   PDIP (as in lignin catalysis). Referenced in project documentation: "NREL, US NREL = National Renewable Energy Laboratory (PDIP catalyst for {term}Lignin-Vitrimer <LV>,)"
+   PDIP (as in lignin catalysis).
 
    - **category:** Materials \& Chemistry
 
 PECAN
-   Term/acronym used in project documentation: "PECAN"
+   PECAN — PECAN (PECAN) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
+PEG
+   Polyethylene Glycol — polyether compound used as a biocompatible polymer,
+   binder, plasticizer, and phase-change/electrolyte host.
+
+   - **Also known as:**
+     - *Polyethylene glycol*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Polyethylene_glycol>
+   - **category:** Materials \& Chemistry
+
 PFAS
-   Polyflouroalkyl substances (waterproofing, seminconductor wash). Referenced in project documentation: "PFAS = Polyflouroalkyl substances (waterproofing, seminconductor wash)"
+   Polyflouroalkyl substances (waterproofing, seminconductor wash).
 
    - **category:** Materials \& Chemistry
 
 PFO-BPY
-   Term/acronym used in project documentation: "* 1\. LCS + PFO-BPy (The "Refiner")"
+   PFO-BPY — 1\. LCS + PFO-BPy (The "Refiner").
 
    - **category:** Materials \& Chemistry
 
 PLC
-   Programmable Logic controller. Referenced in project documentation: "| $CO_2$ Thermal Solver | Transcritical Chiller | Modbus / PLC (Pressure/Temperature regulation). |"
+   Programmable Logic controller (PLC) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
+PMMA
+   Polymethyl Methacrylate — transparent thermoplastic polymer (acrylic) used
+   as an optical substrate, e-beam resist, and structural resin.
+
+   - **Also known as:**
+     - *Polymethyl methacrylate*
+     - *Acrylic*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Poly(methyl_methacrylate)>
+   - **category:** Materials \& Chemistry
+
 PPC-CO
-   Term/acronym used in project documentation: "* PPC-CO2 Sequestration: The direct conversion of factory process gas (CO2) into Polypropylene Carbonate (PPC) for melt-blown filtration media."
+   PPC-CO2 Sequestration: The direct conversion of factory process gas (CO2)
+   into Polypropylene Carbonate (PPC) for melt-blown filtration media.
 
    - **category:** Materials \& Chemistry
 
 Pro-tip
-   Term/acronym used in project documentation: "> PRO-TIP: A "bruise" is not a fire. It is the material preventing a fire. Treat bruised areas as "Hot Spots" but understand the circuit is likely already is..."
+   PRO-TIP: A "bruise" is not a fire. It is the material preventing a fire.
+   Treat bruised areas as "Hot Spots" but understand the circuit is likely
+   already is.
 
    - **category:** Materials \& Chemistry
 
 PS-b-PMMA
-   Term/acronym used in project documentation: "* Redesign: Instead of laser-milling foam, use Directed Self-Assembly (DSA) of Block Copolymers (e.g., PS-b-PMMA)."
+   PS-b-PMMA — redesign: Instead of laser-milling foam, use Directed Self-
+   Assembly (DSA) of Block Copolymers (e.g., PS-b-PMMA).
 
    - **category:** Materials \& Chemistry
 
 Q-AAA
-   Q-AAA (battery design). Referenced in project documentation: "q-aaa-compatible,Q-AAA-Compatible,./docs/chats/_Lignin-Vitrimer Material Design .chatexport_abc1.md,3175"
+   Q-AAA (battery design) (Q-AAA) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 Q-EV
-   Term/acronym used in project documentation: "* Lignolux Q-EV Structural: The raw, unregulated Q-Node honeycomb matrix pressed into automotive body panels, feeding a central Radial I-1 powertrain inverter."
+   Q-EV — lignolux Q-EV Structural: The raw, unregulated Q-Node honeycomb
+   matrix pressed into automotive body panels, feeding a central Radial I-1
+   powertrain inverter.
 
    - **category:** Materials \& Chemistry
 
 Q-Factor
-   Term/acronym used in project documentation: "suppression rate, harvested power, control-only Q-factor, and declared"
+   suppression rate, harvested power, control-only Q-factor, and declared.
 
    - **category:** Materials \& Chemistry
 
 R-Boost
-   Term/acronym used in project documentation: "| AAC (Autoclaved) Block | $7.00 | $3.50 (Needs R-boost) | Medium (Special mortar) | $10.50 – $12.00 |"
+   R-Boost — aAC (Autoclaved) Block | $7.00 | $3.50 (Needs R-boost) | Medium
+   (Special mortar) | $10.50 – $12.00 |.
 
    - **category:** Materials \& Chemistry
 
 R-Value
-   Term/acronym used in project documentation: "For a wearable garment, solid aerogel blankets are too rigid and prone to microscopic fracturing when bent. Instead, we use the cryo-prilled aerogel bead for..."
+   R-Value — for a wearable garment, solid aerogel blankets are too rigid and
+   prone to microscopic fracturing when bent. Instead, we use the cryo-
+   prilled aerogel bead for.
 
    - **category:** Materials \& Chemistry
 
 RE-Alloy
-   Term/acronym used in project documentation: "| Material Cost | High (Copper/RE-Alloys) | Low (Fe + N) | ~100x – 1,000x |"
+   RE-Alloy — material Cost | High (Copper/RE-Alloys) | Low (Fe + N) | ~100x
+   – 1,000x |.
 
    - **category:** Materials \& Chemistry
 
 REE
-   Term/acronym used in project documentation: "REE"
+   Rare-Earth Elements — the 15 lanthanides plus scandium and yttrium,
+   critical for permanent magnets, phosphors, and catalysts.
 
+   - **Also known as:**
+     - *Rare\-earth element*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Rare-earth_element>
    - **category:** Materials \& Chemistry
 
-RF
-   Radio FREQUENCY. Referenced in project documentation: "| 400 GHz phased array | Provide two phase-controlled fields for internal mixing | Array count, aperture, element spacing, phase range, gain, and RF efficien..."
+rGO
+   Reduced Graphene Oxide — graphene-like carbon sheets produced by
+   chemically or thermally reducing graphene oxide, used in conductive
+   composites, electrodes, and membranes.
 
+   - **Also known as:**
+     - *Reduced graphene oxide*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Graphene_oxide>
    - **category:** Materials \& Chemistry
 
 RH-CP
-   Term/acronym used in project documentation: "│ (LH-CP / RH-CP conversion ──> Radial Cylindrical Vector)    │"
+   │ (LH-CP / RH-CP conversion ──> Radial Cylindrical Vector) │.
 
    - **category:** Materials \& Chemistry
 
 RH-INF-
-   Term/acronym used in project documentation: "| RH-INF-1 | Hadamard Product & Order-1 Growth of riemannXi | Foundation + Deep Jensen/Box Layer Machine-Verified (RHLayer1Infrastructure.lean, RHLayer1DeepA..."
+   RH-INF-1 | Hadamard Product & Order-1 Growth of riemannXi | Foundation +
+   Deep Jensen/Box Layer Machine-Verified (RHLayer1Infrastructure.lean,
+   RHLayer1DeepA.
 
    - **category:** Materials \& Chemistry
 
 RH-OPEN-
-   Term/acronym used in project documentation: "## 8. Remaining Open-Gate Closure Tracks (RH-OPEN-1–RH-OPEN-4)"
+   RH-OPEN- — 8. Remaining Open-Gate Closure Tracks (RH-OPEN-1–RH-OPEN-4).
 
    - **category:** Materials \& Chemistry
 
+RNA
+   Ribonucleic Acid — single-stranded nucleic acid polymer involved in gene
+   expression, catalysis, and synthetic biology.
+
+   - **Also known as:**
+     - *Ribonucleic acid*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/RNA>
+   - **category:** Materials \& Chemistry
+
 RZ-HTS-
-   Term/acronym used in project documentation: "RZ-HTS-"
+   RZ-HTS- — RZ-HTS- (RZ-HTS-) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 SAAF
-   Term/acronym used in project documentation: "saaf-processed,SAAF-processed,./docs/chats/_Scaling Sustainable Semiconductors_ R2R Processing and Bio-Solvents .chatexport_abc1.md,322"
+   saaf-processed,SAAF-processed,./docs/chats/_Scaling Sustainable
+   Semiconductors_ R2R Processing and Bio-Solvents .chatexport_abc1.md,322.
 
    - **category:** Materials \& Chemistry
 
 SAFE-STOP
-   Term/acronym used in project documentation: "6.0 SAFE-STOP STATE PROTOCOL"
+   6.0 SAFE-STOP STATE PROTOCOL (SAFE-STOP) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 SAM-OAM
-   Term/acronym used in project documentation: "* Strategy A: Parallel Spin-Orbit Locking (SAM-OAM Matching)"
+   SAM-OAM — strategy A: Parallel Spin-Orbit Locking (SAM-OAM Matching).
 
    - **category:** Materials \& Chemistry
 
 SC-FDMA
-   Term/acronym used in project documentation: "| PAPR in Multi-carrier | Phase alignment forming delta-like peaks | DFT-Spread OFDM (SC-FDMA); uses a precoding matrix to spread energy evenly, preventing t..."
+   SC-FDMA — pAPR in Multi-carrier | Phase alignment forming delta-like peaks
+   | DFT- Spread OFDM (SC-FDMA); uses a precoding matrix to spread energy
+   evenly, preventing t.
 
    - **category:** Materials \& Chemistry
 
 SCRAM
-   SCRAM (as in SCRAM-to-Flood). Referenced in project documentation: "SCRAM-to-Flood"
+   SCRAM (as in SCRAM-to-Flood) (SCRAM) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 SD-JWT
-   Term/acronym used in project documentation: "* 1\. The SD-JWT Presentation (The Wallet Layer)"
+   SD-JWT — 1\. The SD-JWT Presentation (The Wallet Layer).
 
    - **category:** Materials \& Chemistry
 
 SE-hBN
-   Term/acronym used in project documentation: "I've registered the user's focus on SE-hBN nanofluids, Lignolux, Aluminum-Ion batteries, and Omni Carbon cores, while noting the absence of data on sendust a..."
+   SE-hBN — i've registered the user's focus on SE-hBN nanofluids, Lignolux,
+   Aluminum- Ion batteries, and Omni Carbon cores, while noting the absence
+   of data on sendust a.
 
    - **category:** Materials \& Chemistry
 
 SEM
-   Scanning Electron Microscope. Referenced in project documentation: "SEM-images-of-lignin-based-carbon-fiber-a-overview-image-b-defects-at-the-surface"
+   Scanning Electron Microscope (SEM) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 Server-side
-   Server-side (as in app dev). Referenced in project documentation: ""content": "To support multiple APIs like the National Weather Service (NWS), we need a data normalization layer. The NWS API is unique because it uses a two..."
+   Server-side (as in app dev).
 
    - **category:** Materials \& Chemistry
 
 SFG-ENZ
-   Term/acronym used in project documentation: "(title := "Dimensionally consistent 3-zone 800 GHz SFG-ENZ longitudinal field E_z,800")"
+   (title := "Dimensionally consistent 3-zone 800 GHz SFG-ENZ longitudinal
+   field E_z,800").
 
    - **category:** Materials \& Chemistry
 
+SiC
+   Silicon Carbide — wide-bandgap semiconductor and high-hardness ceramic
+   used in power electronics, high-temperature structural parts, and
+   abrasives.
+
+   - **Also known as:**
+     - *Silicon carbide*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Silicon_carbide>
+   - **category:** Materials \& Chemistry
+
 SIMD
-   Term/acronym used in project documentation: "MLIR-SIMD-Operations"
+   MLIR-SIMD-Operations (SIMD) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 SKL-PDV
-   Term/acronym used in project documentation: "I'm now zeroing in on the mechanical constraints, particularly cyclic fatigue and modulus requirements for railroad ties. The SKL-PDV vitrimer data, showing..."
+   SKL-PDV — i'm now zeroing in on the mechanical constraints, particularly
+   cyclic fatigue and modulus requirements for railroad ties. The SKL-PDV
+   vitrimer data, showing.
 
    - **category:** Materials \& Chemistry
 
 SLM-LCS
-   Term/acronym used in project documentation: "| 1. Seed | SLM-LCS | Pattern nucleation seeds for COF tracks. |"
+   SLM-LCS — 1. Seed | SLM-LCS | Pattern nucleation seeds for COF tracks. |.
 
    - **category:** Materials \& Chemistry
 
 SLSA-compliant
-   Term/acronym used in project documentation: "Because you are designing specific material science pipelines, advanced custom hardware simulations, and SLSA-compliant CI/CD hooks, writing a bespoke kernel..."
+   SLSA-compliant — because you are designing specific material science
+   pipelines, advanced custom hardware simulations, and SLSA-compliant CI/CD
+   hooks, writing a bespoke kernel.
 
    - **category:** Materials \& Chemistry
 
 Sodium-Ion, SIB, NIB, Na-ion
-   Sodium ion battery. Referenced in project documentation: "Sodium-Ion, SIB, NIB, Na-ion = Sodium ion battery"
+   Sodium ion battery (Sodium-Ion, SIB, NIB, Na-ion) — material, chemical
+   compound, or nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 SOEC-NRR
-   Term/acronym used in project documentation: "The most efficient and lower-cost method for _your_ specific setup is likely Solid Oxide Electrolysis (SOEC-NRR), not the aqueous methods in the papers."
-
-   - **category:** Materials \& Chemistry
-
-SOP-LBGPC-P
-   Term/acronym used in project documentation: "* SOP-LBGPC-P2: Nano-Filtration and Self-Refinement"
+   The most efficient and lower-cost method for _your_ specific setup is
+   likely Solid Oxide Electrolysis (SOEC-NRR), not the aqueous methods in the
+   papers.
 
    - **category:** Materials \& Chemistry
 
 SOTA
-   State of the Art. Referenced in project documentation: "SOTA-Innovations-"
+   State of the Art (SOTA) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 SPDC
-   SPDC (physics). Referenced in project documentation: "SPDC (physics)"
+   SPDC (physics) (SPDC) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 SQUID
-   Term/acronym used in project documentation: "SQUID"
+   SQUID — SQUID (SQUID) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 SS-Lignin
-   Term/acronym used in project documentation: "### 4.7 The Three Metamaterial Regimes of rGO-polyCBD-SS-Lignin and the 3-Zone $400 \to 800\text{ GHz}$ Hyperbolic SFG Lens with Denisov Linear Mode Conversion"
+   SS-Lignin — 4.7 The Three Metamaterial Regimes of rGO-polyCBD-SS-Lignin
+   and the 3-Zone $400 \to 800\text{ GHz}$ Hyperbolic SFG Lens with Denisov
+   Linear Mode Conversion.
 
    - **category:** Materials \& Chemistry
 
 ST-Link
-   Term/acronym used in project documentation: "Standard soldering tips are pointy and stationary. For seam sealing, we need motion and pressure. We will replace the standard ST-Link / TS-100 tip architect..."
+   ST-Link — standard soldering tips are pointy and stationary. For seam
+   sealing, we need motion and pressure. We will replace the standard ST-Link
+   / TS-100 tip architect.
 
    - **category:** Materials \& Chemistry
 
 T-He
-   Term/acronym used in project documentation: "/-! ## Section 9: Extended Fuel-Cycle Discovery (Cat-D, p-6Li Catalytic Chain, D-B10, p-Be9, T-He3, T-T, p-N15, Triple-Alpha) & Standard Model Spin / Muon Le..."
+   T-He — /-! ## Section 9: Extended Fuel-Cycle Discovery (Cat-D, p-6Li
+   Catalytic Chain, D-B10, p-Be9, T-He3, T-T, p-N15, Triple-Alpha) & Standard
+   Model Spin / Muon Le.
 
    - **category:** Materials \& Chemistry
 
 T-junction
-   Term/acronym used in project documentation: "I'm now integrating a detailed mechanism. My current concept is a Dual-Isolation Flush Hydrant Valve (DIFHV), which can either be a 3-way T-junction or an in..."
+   T-junction — i'm now integrating a detailed mechanism. My current concept
+   is a Dual- Isolation Flush Hydrant Valve (DIFHV), which can either be a
+   3-way T-junction or an in.
 
    - **category:** Materials \& Chemistry
 
 TD-DFT
-   Term/acronym used in project documentation: "> C. Exact Modeling of Excited States (Time-Dependent DFT / TD-DFT)"
+   > C. Exact Modeling of Excited States (Time-Dependent DFT / TD-DFT).
 
    - **category:** Materials \& Chemistry
 
 TENG
-   Term/acronym used in project documentation: "LIG-TENG"
-
-   - **category:** Materials \& Chemistry
-
-TIG
-   Term/acronym used in project documentation: "TIG-welding"
+   TENG — LIG-TENG (TENG) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 TLA
-   Term/acronym used in project documentation: "author  = {{ATLAS Collaboration}},"
+   author = {{ATLAS Collaboration}}, (TLA) — material, chemical compound, or
+   nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
-TPM
-   Term/acronym used in project documentation: "TPM"
+TNT
+   Trinitrotoluene (or Titanium Dioxide Nanotube) — high-energy reference
+   compound or nanostructured titania tube depending on context.
 
+   - **Also known as:**
+     - *Trinitrotoluene*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/TNT>
    - **category:** Materials \& Chemistry
 
 TUF
-   The Update Framework. Referenced in project documentation: "<a id="tseng2020"></a> Tseng et al. (2020), "Ultrasonic Lamb Waves for Wireless Power Transfer," *IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequ..."
+   The Update Framework (TUF) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 UHMW-PE
-   Term/acronym used in project documentation: "* 3. Combustible Dust Mitigation (Lignin & UHMW-PE)"
+   UHMW-PE — 3. Combustible Dust Mitigation (Lignin & UHMW-PE).
 
    - **category:** Materials \& Chemistry
 
 UNSDG, UN SDG
-   United Nations Sustainable Development Goals. Referenced in project documentation: "UNSDG, UN SDG = United Nations Sustainable Development Goals"
+   United Nations Sustainable Development Goals.
 
    - **category:** Materials \& Chemistry
 
 UV-Bragg
-   Term/acronym used in project documentation: "Here is the revised production process for the Active UV-Bragg Modulator."
+   Here is the revised production process for the Active UV-Bragg Modulator.
 
    - **category:** Materials \& Chemistry
 
 V-CMU
-   Term/acronym used in project documentation: "* Silicium V-CMU: (Vortical-Concrete Masonry Unit) Sounds highly engineered and architectural."
+   V-CMU — silicium V-CMU: (Vortical-Concrete Masonry Unit) Sounds highly
+   engineered and architectural.
 
    - **category:** Materials \& Chemistry
 
 V-K-T-R
-   Term/acronym used in project documentation: "*Phonetic Rationale: "Life-Ark" sounds like "Life Raft" over static. "Vector" has hard consonants (V-K-T-R) and implies direction and lift.*"
+   V-K-T-R — phonetic Rationale: "Life-Ark" sounds like "Life Raft" over
+   static. "Vector" has hard consonants (V-K-T-R) and implies direction and
+   lift.*.
 
    - **category:** Materials \& Chemistry
 
 V-LCF
-   Term/acronym used in project documentation: "*   V-LCF Structural Piping: The main loops are constructed from Vitrimer-Lignin Carbon Fiber. Unlike copper or steel, these pipes are vibration-dampening, n..."
+   V-LCF Structural Piping: The main loops are constructed from Vitrimer-
+   Lignin Carbon Fiber. Unlike copper or steel, these pipes are vibration-
+   dampening, n.
 
    - **category:** Materials \& Chemistry
 
 V-Port
-   Term/acronym used in project documentation: "* 1. The V-Port: Modular Hydrogen Interface"
+   V-Port — 1. The V-Port: Modular Hydrogen Interface.
 
    - **category:** Materials \& Chemistry
 
 V-VCC
-   Term/acronym used in project documentation: "* VUV-Vascular Control Logic (V-VCC)"
+   V-VCC — vUV-Vascular Control Logic (V-VCC).
 
    - **category:** Materials \& Chemistry
 
 VACNT, VA-CNT
-   Term/acronym used in project documentation: "VACNT, VA-CNT"
+   VACNT, VA-CNT — VACNT, VA-CNT.
 
    - **category:** Materials \& Chemistry
 
 Varactor
-   Term/acronym used in project documentation: "Varactor"
+   Varactor — Varactor (Varactor) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 VFE
-   VFE (as in VFE-Lignin). Referenced in project documentation: ""content": "This three-pronged approach—Furfural precursors, Reactive Diluents, and Phytic Acid buffering—transforms Lignolux 2.0 from a \"green epoxy altern..."
+   VFE (as in VFE-Lignin) (VFE) — material, chemical compound, or nanoscale
+   structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 VID
-   VID (as in "VID adapter", "VID provisioning"). Referenced in project documentation: "NVIDIA-Lignolux"
+   VID (as in "VID adapter", "VID provisioning").
 
    - **category:** Materials \& Chemistry
 
@@ -2062,52 +2370,62 @@ Vitrimer
      - {term}`CNT`
 
 W-Band
-   Term/acronym used in project documentation: "{"frequencyBand": "100 GHz (W-Band)", "material": "Hemp polyCBD Carbonate", "lossTangent": 0.0035, "attenuationDbPerCm": 0.65},"
+   {"frequencyBand": "100 GHz (W-Band)", "material": "Hemp polyCBD
+   Carbonate", "lossTangent": 0.0035, "attenuationDbPerCm": 0.65},.
 
    - **category:** Materials \& Chemistry
 
 W-Ink
-   Term/acronym used in project documentation: "6.  Product Variants: These smart products could be named Lignolux R-Ink (Roofing Tiles) and Lignolux W-Ink (Wall Panels)."
+   6. Product Variants: These smart products could be named Lignolux R-Ink
+   (Roofing Tiles) and Lignolux W-Ink (Wall Panels).
 
    - **category:** Materials \& Chemistry
 
 WDM-MZI
-   Term/acronym used in project documentation: "| Zenodo WDM-MZI silicon photonics dataset | CC BY 4.0; WDM-MZI-Silicon-Photonics-Data.zip; MD5 86e2e1f949fab4d969f8441eba772bfe; acquired local SHA-256 d57a..."
+   WDM-MZI — zenodo WDM-MZI silicon photonics dataset | CC BY 4.0; WDM-MZI-
+   Silicon- Photonics-Data.zip; MD5 86e2e1f949fab4d969f8441eba772bfe;
+   acquired local SHA-256 d57a.
 
    - **category:** Materials \& Chemistry
 
 X-Band
-   Term/acronym used in project documentation: "Microwave radar (C-band, X-band, or L-band) covers vast swaths (typically 100 to 500 km wide) regardless of cloud cover or daylight."
+   Microwave radar (C-band, X-band, or L-band) covers vast swaths (typically
+   100 to 500 km wide) regardless of cloud cover or daylight.
 
    - **category:** Materials \& Chemistry
 
 X-Ray
-   Term/acronym used in project documentation: "independently measured X-ray result."
+   independently measured X-ray result (X-Ray) — material, chemical compound,
+   or nanoscale structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
 
 Z-GAB
-   Term/acronym used in project documentation: "Here is the design for the Zero-Gravity Arcless Bridging (Z-GAB) Interface for the M.U.L.E."
+   Here is the design for the Zero-Gravity Arcless Bridging (Z-GAB) Interface
+   for the M.U.L.E.
 
    - **category:** Materials \& Chemistry
 
 Z-gate
-   Term/acronym used in project documentation: "* The Fingerprint: Because the electron's wavefunction is "tied" to the CNT's lattice, this shift causes the phase of its state to rotate. If you rotate it b..."
+   Z-gate — the Fingerprint: Because the electron's wavefunction is "tied" to
+   the CNT's lattice, this shift causes the phase of its state to rotate. If
+   you rotate it b.
 
    - **category:** Materials \& Chemistry
 
 Z-Pinch
-   Term/acronym used in project documentation: "* A. The Self-Field Boost (The "Z-Pinch" Effect)"
+   Z-Pinch — a. The Self-Field Boost (The "Z-Pinch" Effect).
 
    - **category:** Materials \& Chemistry
 
 Zero Waste
-   Term/acronym used in project documentation: "| Key Advantage | High Volume / Established | Zero Waste / Byproduct Recovery |"
+   Zero Waste — key Advantage | High Volume / Established | Zero Waste /
+   Byproduct Recovery |.
 
    - **category:** Materials \& Chemistry
 
 ZZ
-   ZZ (as in "ZZ-coupling", "ZZ-crosstalk", "ZZ-interaction"). Referenced in project documentation: "ZZ-coupling"
+   ZZ (as in "ZZ-coupling", "ZZ-crosstalk", "ZZ-interaction").
 
    - **category:** Materials \& Chemistry
 
@@ -2116,6 +2434,16 @@ ZZ
 ## Industrial Processes
 
 ```{glossary}
+AC
+   Alternating Current — electric current that periodically reverses
+   direction, used in power distribution, inductive heating, and RF/analog
+   signal processing.
+
+   - **Also known as:**
+     - *Alternating current*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Alternating_current>
+   - **category:** Industrial Processes
+
 Additive Manufacturing
    Layer-by-layer fabrication of parts directly from a digital model,
    including fused deposition modeling (FDM), selective laser sintering (SLS),
@@ -2132,8 +2460,19 @@ Additive Manufacturing
      - {term}`Sintering`
 
 AMB
-   Active Magnetic Bearing. Referenced in project documentation: "AMB-Levitated"
+   Active Magnetic Bearing (AMB) — industrial, fabrication, or physical
+   process referenced in project documentation.
 
+   - **category:** Industrial Processes
+
+AOT
+   Acousto-Optic Tomography — hybrid imaging modality that uses focused
+   ultrasound to modulate coherent light inside scattering media for deep-
+   tissue optical imaging.
+
+   - **Also known as:**
+     - *Acousto\-Optic Tomography*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Acousto-optic_imaging>
    - **category:** Industrial Processes
 
 Carbothermic
@@ -2149,9 +2488,58 @@ Carbothermic
      - {term}`Biochar`
      - {term}`Ultrasonic`
 
-CW / CW Laser / CW-pumped
-   Continuous Wave Laser. Referenced in project documentation: "CW / CW Laser / CW-pumped = Continuous Wave Laser"
+CNC
+   Computer Numerical Control — automated machining of subtractive tools
+   (mills, routers, lathes) from G-code toolpaths; also used in materials for
+   Cellulose Nanocrystal.
 
+   - **Also known as:**
+     - *Computer Numerical Control*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Numerical_control>
+   - **category:** Industrial Processes
+
+CW / CW Laser / CW-pumped
+   Continuous Wave Laser (CW / CW Laser / CW-pumped) — industrial,
+   fabrication, or physical process referenced in project documentation.
+
+   - **category:** Industrial Processes
+
+DARM
+   Differential Arm Length — interferometric gravitational-wave readout
+   channel measuring the relative length change between orthogonal
+   interferometer arms.
+
+   - **Also known as:**
+     - *Differential arm*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/LIGO>
+   - **category:** Industrial Processes
+
+DC
+   Direct Current — unidirectional flow of electric charge, used in battery
+   systems, DC-DC power conversion, electrolysis, and digital electronics.
+
+   - **Also known as:**
+     - *Direct current*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Direct_current>
+   - **category:** Industrial Processes
+
+DLP
+   Digital Light Processing — projection technology using a digital
+   micromirror device (DMD) for stereolithography 3D printing and maskless
+   optical patterning.
+
+   - **Also known as:**
+     - *Digital Light Processing*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Digital_Light_Processing>
+   - **category:** Industrial Processes
+
+DUV
+   Deep Ultraviolet — short-wavelength ultraviolet light (typically 193–248
+   nm) used in high-resolution photolithography and semiconductor patterning.
+
+   - **Also known as:**
+     - *Deep ultraviolet*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Ultraviolet>
    - **category:** Industrial Processes
 
 Extrusion
@@ -2166,37 +2554,100 @@ Extrusion
    - **category:** Industrial Processes
 
 FT-Laser
-   Term/acronym used in project documentation: "FT-Laser"
+   FT-Laser — FT-Laser (FT-Laser) — industrial, fabrication, or physical
+   process referenced in project documentation.
 
    - **category:** Industrial Processes
 
 GRBL
-   GRBL (laser). Referenced in project documentation: "GRBL-based"
+   GRBL (laser) (GRBL) — industrial, fabrication, or physical process
+   referenced in project documentation.
 
+   - **category:** Industrial Processes
+
+LD
+   Laser Diode (or Linked Data / Linear Dichroism) — semiconductor laser
+   source, RDF-based Linked Data, or polarization-dependent absorption.
+
+   - **Also known as:**
+     - *Laser diode*
+     - *Linked Data*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Laser_diode>
+   - **category:** Industrial Processes
+
+LIFU
+   Low-Intensity Focused Ultrasound — non-invasive neuromodulation and
+   acoustic focusing technique using low-intensity ultrasound pulses.
+
+   - **Also known as:**
+     - *Low\-intensity focused ultrasound*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Focused_ultrasound>
+   - **category:** Industrial Processes
+
+LSC
+   Length Sensing and Control — interferometric control subsystem that locks
+   optical cavity lengths to resonance in gravitational-wave detectors.
+
+   - **Also known as:**
+     - *Length sensing and control*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/LIGO>
+   - **category:** Industrial Processes
+
+LV
+   Low Voltage (or Left Ventricle / Lignin-Vitrimer) — electrical
+   distribution below 1 kV, or domain-specific abbreviation in
+   biomedical/materials notes.
+
+   - **Also known as:**
+     - *Low voltage*
    - **category:** Industrial Processes
 
 MIT License
-   MIT software copyleft license. Referenced in project documentation: "MIT License = MIT software copyleft license"
+   MIT software copyleft license (MIT License) — industrial, fabrication, or
+   physical process referenced in project documentation.
 
    - **category:** Industrial Processes
 
+MRI
+   Magnetic Resonance Imaging — medical imaging technique using strong
+   magnetic fields and radiofrequency pulses to image internal soft tissues.
+
+   - **Also known as:**
+     - *Magnetic resonance imaging*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Magnetic_resonance_imaging>
+   - **category:** Industrial Processes
+
 OIDC
-   OIDC (as in OpenID). Referenced in project documentation: "OIDC (as in OpenID)"
+   OIDC (as in OpenID) (OIDC) — industrial, fabrication, or physical process
+   referenced in project documentation.
 
    - **category:** Industrial Processes
 
 PCI-BAR
-   Term/acronym used in project documentation: "In 2026, we utilize GPUDirect RDMA (for NVIDIA) or DirectGMA (for AMD/Intel). The NIC on Node A talks directly to the PCI-BAR of the GPU on Node B."
+   In 2026, we utilize GPUDirect RDMA (for NVIDIA) or DirectGMA (for
+   AMD/Intel). The NIC on Node A talks directly to the PCI-BAR of the GPU on
+   Node B.
 
    - **category:** Industrial Processes
 
 PECVD
-   Term/acronym used in project documentation: "MW-PECVD"
+   PECVD — MW-PECVD (PECVD) — industrial, fabrication, or physical process
+   referenced in project documentation.
 
    - **category:** Industrial Processes
 
+PID
+   Proportional-Integral-Derivative controller — closed-loop feedback control
+   algorithm combining proportional, integral, and derivative error terms.
+
+   - **Also known as:**
+     - *PID controller*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller>
+   - **category:** Industrial Processes
+
 PIO
-   Programmable I/O. Referenced in project documentation: "pio-based,PIO-based,./docs/chats/Red and Blue Laser Beam Mixing .chatexport_abc1.md,7236"
+   Programmable I/O (PIO) — industrial, fabrication, or physical process
+   referenced in project documentation.
 
    - **category:** Industrial Processes
 
@@ -2210,8 +2661,20 @@ Process
      - {term}`Knowledge Graph`
 
 PRST-AB
-   Term/acronym used in project documentation: "| WKF-02 | Lu Matched Blowout Radius $k_p R_b = 2\sqrt{a_0}$ | Lu et al. (2007), *PRST-AB* 10:061301 | Exact $R_b = 2\sqrt{a_0}/k_p$ ($2\sqrt{4}/k_p = 4/k_p$..."
+   PRST-AB — wKF-02 | Lu Matched Blowout Radius $k_p R_b = 2\sqrt{a_0}$ | Lu
+   et al. (2007), *PRST-AB* 10:061301 | Exact $R_b = 2\sqrt{a_0}/k_p$
+   ($2\sqrt{4}/k_p = 4/k_p$.
 
+   - **category:** Industrial Processes
+
+PWM
+   Pulse-Width Modulation — technique for encoding analog levels or
+   controlling average power by varying the duty cycle of a square-wave
+   signal.
+
+   - **Also known as:**
+     - *Pulse\-width modulation*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Pulse-width_modulation>
    - **category:** Industrial Processes
 
 Pyrolysis
@@ -2228,6 +2691,16 @@ Pyrolysis
      - {term}`Biochar`
      - {term}`Lignin`
 
+RF
+   Radio Frequency — electromagnetic oscillation rates in the ~3 kHz to 300
+   GHz range used in wireless communications, SDR, plasma generation, and
+   inductive heating.
+
+   - **Also known as:**
+     - *Radio frequency*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Radio_frequency>
+   - **category:** Industrial Processes
+
 Sintering
    A powder consolidation process that bonds particles by heating below the
    melting point.  Spark plasma sintering (SPS) applies pulsed DC current for
@@ -2241,9 +2714,50 @@ Sintering
    - **See also:**
      - {term}`Additive Manufacturing`
 
-TO-Can
-   Term/acronym used in project documentation: "| 1310nm Laser Diodes | Standard 1310nm TO-Can (from AliExpress) | $12.00 |"
+SLM
+   Spatial Light Modulator — optical device that imposes a spatially varying
+   phase or amplitude modulation on a light beam, used in holography and
+   adaptive optics.
 
+   - **Also known as:**
+     - *Spatial light modulator*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Spatial_light_modulator>
+   - **category:** Industrial Processes
+
+SOP-LBGPC-P
+   Standard Operating Procedure for Lignin-Based Graphitic/Porous Carbon
+   Pyrolysis — project-specific protocol identifier for biomass-derived
+   carbon synthesis.
+
+   - **Also known as:**
+     - *SOP\-LBGPC\-P*
+   - **category:** Industrial Processes
+
+TIG
+   Tungsten Inert Gas welding — arc welding process (GTAW) using a non-
+   consumable tungsten electrode and inert shielding gas (argon/helium).
+
+   - **Also known as:**
+     - *Gas tungsten arc welding*
+     - *GTAW*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Gas_tungsten_arc_welding>
+   - **category:** Industrial Processes
+
+TO-Can
+   TO-Can — 1310nm Laser Diodes | Standard 1310nm TO-Can (from AliExpress) |
+   $12.00 |.
+
+   - **category:** Industrial Processes
+
+TPM
+   Total Productive Maintenance (or Trusted Platform Module) — lean
+   manufacturing maintenance methodology, or hardware cryptographic security
+   module.
+
+   - **Also known as:**
+     - *Total productive maintenance*
+     - *Trusted Platform Module*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Total_productive_maintenance>
    - **category:** Industrial Processes
 
 Ultrasonic
@@ -2260,13 +2774,25 @@ Ultrasonic
    - **See also:**
      - {term}`Carbothermic`
 
+VF
+   View Factor (or Volume Fraction / Voltage-to-Frequency) — geometric
+   radiation-exchange fraction in thermal modeling, or filler volume fraction
+   in composites.
+
+   - **Also known as:**
+     - *View factor*
+     - *Volume fraction*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/View_factor>
+   - **category:** Industrial Processes
+
 XGS-PON
-   Term/acronym used in project documentation: "*   _Why:_ Standard for long-haul telecom and most home fiber internet (GPON/XGS-PON)."
+   XGS-PON — _Why:_ Standard for long-haul telecom and most home fiber
+   internet (GPON/XGS-PON).
 
    - **category:** Industrial Processes
 
 XPU-SMI
-   Term/acronym used in project documentation: "* Parsing logic for Intel XPU-SMI output"
+   XPU-SMI — parsing logic for Intel XPU-SMI output.
 
    - **category:** Industrial Processes
 
@@ -2289,12 +2815,13 @@ Circularity
      - {term}`LCA`
 
 Cold plasma
-   Term/acronym used in project documentation: "Cold plasma"
+   Cold plasma — Cold plasma.
 
    - **category:** Sustainability Metrics
 
 FTLE
-   Finite-Time Lyapunov Exponent. Referenced in project documentation: ""content": "> Elementary particles with mass are modeled not as point-masses, but as stable vortex rings—essentially topological solitons—moving through this..."
+   Finite-Time Lyapunov Exponent (FTLE) — sustainability, energy, or
+   circular-economy metric or system.
 
    - **category:** Sustainability Metrics
 
@@ -2314,7 +2841,7 @@ GWP
      - {term}`LCA`
 
 Hot plasma
-   Term/acronym used in project documentation: "Hot plasma"
+   Hot plasma — Hot plasma.
 
    - **category:** Sustainability Metrics
 
@@ -2334,37 +2861,71 @@ LCA
      - {term}`Circularity`
 
 LFP
-   Term/acronym used in project documentation: "LFP"
+   LFP — LFP (LFP) — sustainability, energy, or circular-economy metric or
+   system.
 
    - **category:** Sustainability Metrics
 
 LFP, LiFEPO4
-   Lithium Iron Phosphate (as in "solar generator" batteries). Referenced in project documentation: "LFP, LiFEPO4 = Lithium Iron Phosphate (as in "solar generator" batteries)"
+   Lithium Iron Phosphate (as in "solar generator" batteries).
 
    - **category:** Sustainability Metrics
 
+MW
+   Megawatt (MW) or Microwave — unit of power (10^6 W) or electromagnetic
+   radiation in the 300 MHz–300 GHz band.
+
+   - **Also known as:**
+     - *Megawatt*
+     - *Microwave*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Watt>
+   - **category:** Sustainability Metrics
+
 NDC-CEB
-   Term/acronym used in project documentation: "* The Design: NDC-CEB Model B-8"
+   NDC-CEB — the Design: NDC-CEB Model B-8.
 
    - **category:** Sustainability Metrics
 
 OAM-iGPE-DCE
-   Term/acronym used in project documentation: "I'm developing a Lean 4 contract modeling the energy scaling of the OAM-iGPE-DCE Spacetime Siphon."
+   I'm developing a Lean 4 contract modeling the energy scaling of the OAM-
+   iGPE-DCE Spacetime Siphon.
 
+   - **category:** Sustainability Metrics
+
+RH
+   Relative Humidity — ratio of the partial pressure of water vapor to the
+   equilibrium vapor pressure at a given temperature, expressed as a
+   percentage.
+
+   - **Also known as:**
+     - *Relative humidity*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Relative_humidity>
    - **category:** Sustainability Metrics
 
 S-Band
-   Term/acronym used in project documentation: "* 3. S-Band (Short Wavelength): $1460\text{ nm} - 1530\text{ nm}$"
+   S-Band — 3. S-Band (Short Wavelength): $1460\text{ nm} - 1530\text{ nm}$.
 
    - **category:** Sustainability Metrics
 
+SOC
+   State of Charge (batteries) or System on a Chip — remaining battery
+   capacity as a percentage, or an IC integrating CPU, memory, and
+   peripherals.
+
+   - **Also known as:**
+     - *State of charge*
+     - *System on a chip*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/State_of_charge>
+   - **category:** Sustainability Metrics
+
 U-Band
-   Term/acronym used in project documentation: "* 6. U-Band (Ultra-Long Wavelength): $1625\text{ nm} - 1675\text{ nm}$"
+   U-Band — 6. U-Band (Ultra-Long Wavelength): $1625\text{ nm} - 1675\text{
+   nm}$.
 
    - **category:** Sustainability Metrics
 
 VUV
-   VUV (as in VUV-LED, VUV-Plasma). Referenced in project documentation: "vuv-vascular,VUV-Vascular,"./docs/chats/_Sustainable Composites_ Energy, Processing, Costs .chatexport_abc1.md",702"
+   VUV (as in VUV-LED, VUV-Plasma).
 
    - **category:** Sustainability Metrics
 
@@ -2374,52 +2935,67 @@ VUV
 
 ```{glossary}
 CNF
-   Term/acronym used in project documentation: "CNF"
+   CNF — CNF (CNF) — data format, serialization, or file specification.
 
    - **category:** Formats \& Serializations
 
 DCM
-   Term/acronym used in project documentation: "dcm-verified,DCM-verified,./docs/chats/Green Fluids_ Gear and Heat Pump .chatexport_abc1.md,3392"
+   dcm-verified,DCM-verified,./docs/chats/Green Fluids_ Gear and Heat Pump
+   .chatexport_abc1.md,3392.
 
    - **category:** Formats \& Serializations
 
 DIY
-   Do it Yourself. Referenced in project documentation: "diy-able,DIY-able,"./docs/chats/Speckle, Metamaterials, and Fast Sensing .chatexport_abc1.md",1446"
+   Do it Yourself (DIY) — data format, serialization, or file specification.
 
    - **category:** Formats \& Serializations
 
 DSN
-   Deep Space Network. Referenced in project documentation: "dsn-band,DSN-band,./docs/chats/Review-Pop-III-GW-Remnants.myst.md,4409"
+   Deep Space Network (DSN) — data format, serialization, or file
+   specification.
 
    - **category:** Formats \& Serializations
 
 FBG
-   FBG (as in FBG-based). Referenced in project documentation: "fbg-based,FBG-based,./docs/chats/_Fiber Optics For Acoustic Monitoring .chatexport_abc1.md,530"
+   FBG (as in FBG-based) (FBG) — data format, serialization, or file
+   specification.
 
    - **category:** Formats \& Serializations
 
 HTTP
-   HTTP (Hypertext Transfer Protocol). Referenced in project documentation: "1. Headless / Browser tauri-web HTTP + JSON-RPC/WebSocket server (axum / tokio) serving web/ and exposing the exact same command schema as Tauri IPC (get_tun..."
+   HTTP (Hypertext Transfer Protocol) (HTTP) — data format, serialization, or
+   file specification.
 
    - **category:** Formats \& Serializations
 
 IP-based
-   IP-based (as in networking). Referenced in project documentation: "> Pro-Tip for Unfunded Demos: Since the Cloudflare Free limit is IP-based, 100 users could still theoretically hit Nominatim at 100 RPS. To truly enforce a G..."
+   IP-based (as in networking) (IP-based) — data format, serialization, or
+   file specification.
 
    - **category:** Formats \& Serializations
 
 JS
-   Javascript. Referenced in project documentation: "GRIB-to-JSON"
+   Javascript (JS) — data format, serialization, or file specification.
 
    - **category:** Formats \& Serializations
 
+JSON
+   JavaScript Object Notation — lightweight, human-readable text format for
+   structured key-value and array data interchange.
+
+   - **Also known as:**
+     - *JavaScript Object Notation*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/JSON>
+   - **category:** Formats \& Serializations
+
 JSON-Schema / jsonschema
-   Term/acronym used in project documentation: "JSON-Schema / jsonschema"
+   JSON-Schema / jsonschema — JSON-Schema / jsonschema.
 
    - **category:** Formats \& Serializations
 
 M-FORS
-   Term/acronym used in project documentation: "PKI-over-Log with Hyper-Trees, Decentralized PKI (DPKI), XMSS^MT, M-FORS and F-SPHINCS+ (stateless),"
+   PKI-over-Log with Hyper-Trees, Decentralized PKI (DPKI), XMSS^MT, M-FORS
+   and F-SPHINCS+ (stateless),.
 
    - **category:** Formats \& Serializations
 
@@ -2432,7 +3008,7 @@ Mermaid
      - {term}`MyST`
 
 MICRO-PLASMA
-   Term/acronym used in project documentation: ">           ▼               ⚡ MICRO-PLASMA FILAMENTS ⚡                ▼"
+   > ▼ ⚡ MICRO-PLASMA FILAMENTS ⚡ ▼.
 
    - **category:** Formats \& Serializations
 
@@ -2451,32 +3027,38 @@ MyST
      - {term}`Sphinx`
 
 OAM-NN
-   Term/acronym used in project documentation: "*   OAM-NN (Your Chip): The "Neuron" (Grating) can perform Topological Logic."
+   OAM-NN (Your Chip): The "Neuron" (Grating) can perform Topological Logic.
 
    - **category:** Formats \& Serializations
 
 POSIX
-   Term/acronym used in project documentation: "posix-compliant,POSIX-compliant,./docs/chats/mmap python rdma.chatexport_abc1.md,176"
+   posix-compliant,POSIX-compliant,./docs/chats/mmap python
+   rdma.chatexport_abc1.md,176 (POSIX) — data format, serialization, or file
+   specification.
 
    - **category:** Formats \& Serializations
 
 PVC
-   Term/acronym used in project documentation: "pvc-free,PVC-free,./docs/chats/_BioTPU-Tonneau-Covers-Feasibility-&-Profitability.chatexport_abc1.md,151"
+   pvc-free,PVC-free,./docs/chats/_BioTPU-Tonneau-Covers-
+   Feasibility-&-Profitability.chatexport_abc1.md,151 (PVC) — data format,
+   serialization, or file specification.
 
    - **category:** Formats \& Serializations
 
 RTOS
-   Real-time Operating System. Referenced in project documentation: "rtos-like,RTOS-like,./docs/chats/IQ-Sampling-for-Signal-Phase.myst.md,15672"
+   Real-time Operating System (RTOS) — data format, serialization, or file
+   specification.
 
    - **category:** Formats \& Serializations
 
 SASER
-   Term/acronym used in project documentation: "SASER [see also {term}MASER)"
+   SASER [see also {term}MASER) (SASER) — data format, serialization, or file
+   specification.
 
    - **category:** Formats \& Serializations
 
 SMT-WebRTC
-   Term/acronym used in project documentation: "* The TypeScript SMT-WebRTC Adapter"
+   SMT-WebRTC — the TypeScript SMT-WebRTC Adapter.
 
    - **category:** Formats \& Serializations
 
@@ -2490,22 +3072,26 @@ Sphinx
      - {term}`MyST`
 
 SVG
-   Scalable Vector Graphics. Referenced in project documentation: "SVG-based"
+   Scalable Vector Graphics (SVG) — data format, serialization, or file
+   specification.
 
    - **category:** Formats \& Serializations
 
 TLC
-   Term/acronym used in project documentation: "TLC"
+   TLC — TLC (TLC) — data format, serialization, or file specification.
 
    - **category:** Formats \& Serializations
 
 TPV
-   Term/acronym used in project documentation: "tpv-integrated,TPV-integrated,./docs/chats/Gemini-_03.chatexport_abc1.md,1194"
+   tpv-integrated,TPV-
+   integrated,./docs/chats/Gemini-_03.chatexport_abc1.md,1194 (TPV) — data
+   format, serialization, or file specification.
 
    - **category:** Formats \& Serializations
 
 TUM-PBS
-   Term/acronym used in project documentation: "*   PhiFlow (TUM-PBS):"
+   TUM-PBS — phiFlow (TUM-PBS): (TUM-PBS) — data format, serialization, or
+   file specification.
 
    - **category:** Formats \& Serializations
 
@@ -2528,7 +3114,8 @@ Turtle-star
      - {term}`RDF-star`
 
 YAML-LDCF
-   Term/acronym used in project documentation: "YAML-LDCF"
+   YAML-LDCF — YAML-LDCF (YAML-LDCF) — data format, serialization, or file
+   specification.
 
    - **category:** Formats \& Serializations
 
@@ -2537,418 +3124,700 @@ YAML-LDCF
 ## Software & Tools
 
 ```{glossary}
+ADC
+   Analog-to-Digital Converter — electronic circuit that samples a continuous
+   analog voltage and quantizes it into a discrete digital representation.
+
+   - **Also known as:**
+     - *Analog\-to\-digital converter*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Analog-to-digital_converter>
+   - **category:** Software \& Tools
+
 CAN-bus
-   Term/acronym used in project documentation: "CAN-bus"
+   CAN-bus — CAN-bus (CAN-bus) — software tool, library, hardware interface,
+   or computational method.
 
    - **category:** Software \& Tools
 
 Cermet
-   Term/acronym used in project documentation: "DARM-Cermet"
+   DARM-Cermet (Cermet) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 Client-side
-   Client-side (as in app dev). Referenced in project documentation: "Client-side (as in app dev)"
+   Client-side (as in app dev).
 
    - **category:** Software \& Tools
 
 CMB
-   Cosmic Microwave Background. Referenced in project documentation: "CMB-isotropy"
+   Cosmic Microwave Background (CMB) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
+CUDA
+   Compute Unified Device Architecture — NVIDIA parallel computing platform
+   and programming model for general-purpose GPU acceleration.
+
+   - **Also known as:**
+     - *CUDA*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/CUDA>
+   - **category:** Software \& Tools
+
 D-He / DHe
-   D-He / DHe (Deuterium-Helium). Referenced in project documentation: "D-He / DHe (Deuterium-Helium)"
+   D-He / DHe (Deuterium-Helium) (D-He / DHe) — software tool, library,
+   hardware interface, or computational method.
 
    - **category:** Software \& Tools
 
 DAC
-   Direct Air Capture. Referenced in project documentation: "DAC-CO"
+   Direct Air Capture (DAC) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 DID
-   W3C Decentralized Identifiers. Referenced in project documentation: "DID = W3C Decentralized Identifiers"
+   W3C Decentralized Identifiers (DID) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 DLIP
-   Term/acronym used in project documentation: "dlip-textured,DLIP-textured,./docs/chats/Gemini-_08.chatexport_abc1.md,7436"
+   dlip-textured,DLIP-
+   textured,./docs/chats/Gemini-_08.chatexport_abc1.md,7436 (DLIP) — software
+   tool, library, hardware interface, or computational method.
 
    - **category:** Software \& Tools
 
 DMA
-   Direct Memory Access. Referenced in project documentation: "CPU-DMA"
+   Direct Memory Access (DMA) — software tool, library, hardware interface,
+   or computational method.
 
    - **category:** Software \& Tools
 
 E-stop / Emergency Stop
-   Emergency Stop. Referenced in project documentation: "E-stop / Emergency Stop = Emergency Stop"
+   Emergency Stop (E-stop / Emergency Stop) — software tool, library,
+   hardware interface, or computational method.
 
    - **category:** Software \& Tools
 
 EBR
-   Term/acronym used in project documentation: "CEREBRO-Shell"
+   CEREBRO-Shell (EBR) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 ENZ
-   Epsilon Near Zero. Referenced in project documentation: "ENZ-Boosted"
+   Epsilon Near Zero (ENZ) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 ePaper / E-Paper
-   Term/acronym used in project documentation: "ePaper / E-Paper"
+   ePaper / E-Paper — ePaper / E-Paper.
 
    - **category:** Software \& Tools
 
 ERP
-   Enterprise Resource Planning system. Referenced in project documentation: "ERP-Ready"
+   Enterprise Resource Planning system (ERP) — software tool, library,
+   hardware interface, or computational method.
 
    - **category:** Software \& Tools
 
+FEM
+   Finite Element Method — numerical PDE solver that discretizes a continuous
+   domain into meshes of finite elements for structural, thermal, and
+   electromagnetic analysis.
+
+   - **Also known as:**
+     - *Finite element method*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Finite_element_method>
+   - **category:** Software \& Tools
+
+FFT
+   Fast Fourier Transform — O(N log N) algorithm for computing the Discrete
+   Fourier Transform, used in spectral analysis, convolution, and wave
+   propagation.
+
+   - **Also known as:**
+     - *Fast Fourier transform*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Fast_Fourier_transform>
+   - **category:** Software \& Tools
+
+FLOP
+   Floating-Point Operation — a single arithmetic operation on floating-point
+   numbers, used as a unit of computational work (FLOPs/s for throughput).
+
+   - **Also known as:**
+     - *Floating\-point operation*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/FLOPS>
+   - **category:** Software \& Tools
+
+FPGA
+   Field-Programmable Gate Array — reconfigurable integrated circuit with
+   programmable logic blocks and interconnects for custom hardware
+   acceleration and DSP.
+
+   - **Also known as:**
+     - *Field\-programmable gate array*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Field-programmable_gate_array>
+   - **category:** Software \& Tools
+
 FUSE
-   Filesystem in Userspace. Referenced in project documentation: "FUSE-based"
+   Filesystem in Userspace (FUSE) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 GDCII
-   Term/acronym used in project documentation: "GDCII"
+   GDCII — GDCII (GDCII) — software tool, library, hardware interface, or
+   computational method.
 
+   - **category:** Software \& Tools
+
+GPU
+   Graphics Processing Unit — massively parallel processor used for graphics
+   rendering, wgpu compute shaders, machine learning, and physics
+   simulations.
+
+   - **Also known as:**
+     - *Graphics processing unit*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Graphics_processing_unit>
+   - **category:** Software \& Tools
+
+GSA
+   Generalized Simulated Annealing (or Global Sensitivity Analysis) —
+   stochastic optimization or variance-based sensitivity method used in
+   parameter estimation.
+
+   - **Also known as:**
+     - *Generalized simulated annealing*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Simulated_annealing>
    - **category:** Software \& Tools
 
 GTL
-   Term/acronym used in project documentation: "GTL"
+   GTL — GTL (GTL) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
+HBM
+   High Bandwidth Memory — 3D-stacked DRAM architecture connected via silicon
+   interposers for high-throughput GPU and AI accelerator memory.
+
+   - **Also known as:**
+     - *High Bandwidth Memory*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/High_Bandwidth_Memory>
+   - **category:** Software \& Tools
+
 HDB-SPA-UpCCGSD
-   Term/acronym used in project documentation: "HDB-SPA-UpCCGSD"
+   HDB-SPA-UpCCGSD — HDB-SPA-UpCCGSD (HDB-SPA-UpCCGSD) — software tool,
+   library, hardware interface, or computational method.
 
    - **category:** Software \& Tools
 
 HDT
-   Header, Document, Triples. Referenced in project documentation: "HDT-related"
+   Header, Document, Triples (HDT) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 HVPL
-   Term/acronym used in project documentation: "HVPL-style"
+   HVPL-style (HVPL) — software tool, library, hardware interface, or
+   computational method.
 
+   - **category:** Software \& Tools
+
+IMU
+   Inertial Measurement Unit — sensor module combining accelerometers,
+   gyroscopes, and often magnetometers to measure linear acceleration and
+   angular rate.
+
+   - **Also known as:**
+     - *Inertial measurement unit*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Inertial_measurement_unit>
    - **category:** Software \& Tools
 
 IOMMU
-   Term/acronym used in project documentation: "IOMMU"
+   IOMMU — IOMMU (IOMMU) — software tool, library, hardware interface, or
+   computational method.
 
+   - **category:** Software \& Tools
+
+JAX
+   JAX — Python library for composable function transformations (autograd,
+   JIT compilation via XLA, vectorization) for numerical computing and ML.
+
+   - **Also known as:**
+     - *JAX*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/JAX_(software)>
    - **category:** Software \& Tools
 
 KP-II / KPII
-   Term/acronym used in project documentation: "KP-II / KPII"
+   KP-II / KPII — KP-II / KPII.
 
    - **category:** Software \& Tools
 
+KV
+   Key-Value (cache/store) or Kilovolt (kV) — attention key-value cache in
+   transformer inference, or high-voltage unit in power/plasma systems.
+
+   - **Also known as:**
+     - *Key\-value*
+     - *kV*
+   - **category:** Software \& Tools
+
 LCS-SLM
-   Term/acronym used in project documentation: "* Revenue Potential: The Fabricated Green LCS-SLM Stack"
+   LCS-SLM — revenue Potential: The Fabricated Green LCS-SLM Stack.
 
    - **category:** Software \& Tools
 
 LOX
-   Term/acronym used in project documentation: "LOX"
+   LOX — LOX (LOX) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 LUT
-   Term/acronym used in project documentation: "LUT"
+   LUT — LUT (LUT) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 MASER
-   Term/acronym used in project documentation: "MASER"
+   MASER — MASER (MASER) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 MBB
-   MBB (as in buck booster). Referenced in project documentation: "MBB-Flat"
+   MBB (as in buck booster).
 
    - **category:** Software \& Tools
 
 MEMS
-   Micro-electromechanical Systems. Referenced in project documentation: "C-MEMS"
+   Micro-electromechanical Systems (MEMS) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 MPI
-   Term/acronym used in project documentation: "mpi-io,MPI-IO,./src/signals/Signals/Pending.lean,8010"
+   mpi-io,MPI-IO,./src/signals/Signals/Pending.lean,8010 (MPI) — software
+   tool, library, hardware interface, or computational method.
 
    - **category:** Software \& Tools
 
 MQTT
-   Term/acronym used in project documentation: "MQTT-SN"
+   MQTT — MQTT-SN (MQTT) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 MTE
-   MTE (as in MTE-capable). Referenced in project documentation: "MTE (as in MTE-capable)"
+   MTE (as in MTE-capable) (MTE) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 N-Queens
-   Term/acronym used in project documentation: "N-Queens"
+   N-Queens — N-Queens (N-Queens) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 NAND
-   Term/acronym used in project documentation: "NAND"
+   NAND — NAND (NAND) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
+NIC
+   Network Interface Controller — hardware component connecting a computer or
+   embedded system to a local area network.
+
+   - **Also known as:**
+     - *Network interface controller*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Network_interface_controller>
+   - **category:** Software \& Tools
+
 NiCd
-   Nickel-Cadmium (as in batteries). Referenced in project documentation: "NiCd = Nickel-Cadmium (as in batteries)"
+   Nickel-Cadmium (as in batteries) (NiCd) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 NIF
-   NIF (as in NIF-scale). Referenced in project documentation: "NIF (as in NIF-scale)"
+   NIF (as in NIF-scale) (NIF) — software tool, library, hardware interface,
+   or computational method.
 
    - **category:** Software \& Tools
 
 NIST, US NIST
-   Term/acronym used in project documentation: "NIST, US NIST"
+   NIST, US NIST — NIST, US NIST.
 
    - **category:** Software \& Tools
 
 NIST-JANAF, US NIST-JANAF
-   Term/acronym used in project documentation: "NIST-JANAF, US NIST-JANAF"
+   NIST-JANAF, US NIST-JANAF — NIST-JANAF, US NIST-JANAF.
 
    - **category:** Software \& Tools
 
 NWS, US NWS
-   Term/acronym used in project documentation: "NWS, US NWS"
+   NWS, US NWS — NWS, US NWS.
 
    - **category:** Software \& Tools
 
 ODC
-   Term/acronym used in project documentation: "ODC"
+   ODC — ODC (ODC) — software tool, library, hardware interface, or
+   computational method.
 
+   - **category:** Software \& Tools
+
+OLIS
+   Online Information System / Optical-Laser Interferometric System — domain-
+   specific system identifier referenced in project documentation.
+
+   - **Also known as:**
+     - *OLIS*
    - **category:** Software \& Tools
 
 OSHA, US OSHA
-   Term/acronym used in project documentation: "OSHA, US OSHA"
+   OSHA, US OSHA — OSHA, US OSHA.
 
    - **category:** Software \& Tools
 
+OSID
+   Open Service Interface Definitions — standardized software interface
+   specifications, or Open Source ID.
+
+   - **Also known as:**
+     - *OSID*
+   - **category:** Software \& Tools
+
 OSSID-TQ
-   Term/acronym used in project documentation: "OSSID-TQ"
+   OSSID-TQ — OSSID-TQ (OSSID-TQ) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 PA
-   Phytic acid. Referenced in project documentation: "Appendices A–I detail how 2D and 3D normed tensor Gaussian splats apply across wave optics, QISM soliton buses, DDF moving sheaths and datacenter impellers,..."
+   Phytic acid (PA) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 PAN
-   Term/acronym used in project documentation: "PAN-Based"
+   PAN — PAN-Based (PAN) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 PDV
-   Term/acronym used in project documentation: "PDV"
+   PDV — PDV (PDV) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 PFO
-   Term/acronym used in project documentation: "PFO-BPY"
+   PFO — PFO-BPY (PFO) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
+PG
+   Power Good (PG pin on voltage regulators) or Propylene Glycol — digital
+   status output indicating a regulated supply rail is within tolerance.
+
+   - **Also known as:**
+     - *Power good*
+     - *Propylene glycol*
+   - **category:** Software \& Tools
+
 PINN
-   PINN (as in physics neural network). Referenced in project documentation: "PINN (as in physics neural network)"
+   PINN (as in physics neural network).
 
    - **category:** Software \& Tools
 
 PITR
-   Point-in-Time Recovery. Referenced in project documentation: "OCI-VM-Format-for-PITR"
+   Point-in-Time Recovery (PITR) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 PLA
-   Polylactic acid (3d printing material,). Referenced in project documentation: "MICRO-PLASMA"
+   Polylactic acid (3d printing material,).
 
    - **category:** Software \& Tools
 
 PolyCBD
-   Term/acronym used in project documentation: "### PolyCBD waveguides, UPT, and DDF shear-jamming"
+   PolyCBD waveguides, UPT, and DDF shear-jamming.
 
    - **category:** Software \& Tools
 
 PSD
-   PSD (as in PSD-verified). Referenced in project documentation: "PSD-Verified"
+   PSD (as in PSD-verified) (PSD) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 PV
-   Photovoltaic. Referenced in project documentation: "PV-SPD"
+   Photovoltaic (PV) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 QEC-readiness
-   Term/acronym used in project documentation: "QEC-readiness"
+   QEC-readiness — QEC-readiness (QEC-readiness) — software tool, library,
+   hardware interface, or computational method.
 
    - **category:** Software \& Tools
 
+QPU
+   Quantum Processing Unit — physical quantum hardware processor executing
+   quantum logic gates on qubits or qudits.
+
+   - **Also known as:**
+     - *Quantum processing unit*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Quantum_computing>
+   - **category:** Software \& Tools
+
 QR
-   QR (as in QR-diagonal, QR-normalized). Referenced in project documentation: "QR-diagonal"
+   QR (as in QR-diagonal, QR-normalized).
 
    - **category:** Software \& Tools
 
 RAET
-   Reliable Asynchronous Event Transport. Referenced in project documentation: "RAET = Reliable Asynchronous Event Transport"
+   Reliable Asynchronous Event Transport (RAET) — software tool, library,
+   hardware interface, or computational method.
 
    - **category:** Software \& Tools
 
 RBM
-   RBM (as in "RBM-Sleds"). Referenced in project documentation: "RBM (as in "RBM-Sleds")"
+   RBM (as in "RBM-Sleds") (RBM) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 REA
-   Term/acronym used in project documentation: "BREAK-EVEN"
+   BREAK-EVEN (REA) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
+RFID
+   Radio-Frequency Identification — wireless automatic identification
+   technology using electromagnetic fields to read/write tags.
+
+   - **Also known as:**
+     - *Radio\-frequency identification*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Radio-frequency_identification>
+   - **category:** Software \& Tools
+
 RG
-   RG (as in "RG-improved"). Referenced in project documentation: "RG (as in "RG-improved")"
+   RG (as in "RG-improved") (RG) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 RH-ENH-
-   Term/acronym used in project documentation: "RH-ENH-"
+   RH-ENH- — RH-ENH- (RH-ENH-) — software tool, library, hardware interface,
+   or computational method.
 
    - **category:** Software \& Tools
 
 RIE
-   RIE (as in "RIE-etched"). Referenced in project documentation: "RIE-Etched"
+   RIE (as in "RIE-etched") (RIE) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
+ROS
+   Robot Operating System (or Reactive Oxygen Species) — open-source robotics
+   middleware framework, or chemically reactive oxygen-containing molecules.
+
+   - **Also known as:**
+     - *Robot Operating System*
+     - *Reactive oxygen species*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Robot_Operating_System>
+   - **category:** Software \& Tools
+
 SBSP
-   SBSP (as in SBSP-to-fracture). Referenced in project documentation: "SBSP (as in SBSP-to-fracture)"
+   SBSP (as in SBSP-to-fracture) (SBSP) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 SCOP
-   SCOP (as in SCOP-acoustic). Referenced in project documentation: "SCOP-acoustic"
+   SCOP (as in SCOP-acoustic) (SCOP) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 SEV-SNP
-   Term/acronym used in project documentation: "1. Confidential Computing (AMD SEV-SNP / Intel TDX): The VM must be deployed as a Confidential VM. The hypervisor encrypts the guest RAM using hardware keys..."
+   SEV-SNP — 1. Confidential Computing (AMD SEV-SNP / Intel TDX): The VM must
+   be deployed as a Confidential VM. The hypervisor encrypts the guest RAM
+   using hardware keys.
 
    - **category:** Software \& Tools
 
 SMT
-   Term/acronym used in project documentation: "SMT"
+   SMT — SMT (SMT) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 SP-R-
-   Term/acronym used in project documentation: "SP-R-"
+   SP-R- — SP-R- (SP-R-) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
+SPICE
+   Simulation Program with Integrated Circuit Emphasis — standard analog and
+   mixed-signal electronic circuit simulator (ngspice, LTspice, Xyce).
+
+   - **Also known as:**
+     - *SPICE*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/SPICE>
+   - **category:** Software \& Tools
+
 Struvite
-   Term/acronym used in project documentation: "K-Struvite"
+   K-Struvite (Struvite) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 TEMPO
-   Term/acronym used in project documentation: "TEMPO-Oxidized"
+   TEMPO-Oxidized (TEMPO) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 TERRA
-   Term/acronym used in project documentation: "TERRA-Trek"
+   TERRA-Trek (TERRA) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
+TOP
+   Tera Operations Per Second (TOPS) / Top-level module — compute throughput
+   metric or structural/thermodynamic top-level reference.
+
+   - **Also known as:**
+     - *TOPS*
+   - **category:** Software \& Tools
+
 TPS
-   Term/acronym used in project documentation: "| 3. Hypersonic Atmospheric-Reentry Bow-Shock Heat Shifting | $\text{O}\cdot + \text{O}\cdot + M \to \text{O}_2 + M$ ($-498\text{ kJ/mol}$);<br>$\text{N}\cdo..."
+   TPS — 3. Hypersonic Atmospheric-Reentry Bow-Shock Heat Shifting |
+   $\text{O}\cdot + \text{O}\cdot + M \to \text{O}_2 + M$ ($-498\text{
+   kJ/mol}$);<br>$\text{N}\cdo.
 
    - **category:** Software \& Tools
 
 TPU
-   Term/acronym used in project documentation: "TPU"
+   TPU — TPU (TPU) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 TRUE-Conjugated, TRUE
-   Term/acronym used in project documentation: "TRUE-Conjugated, TRUE"
+   TRUE-Conjugated, TRUE — TRUE-Conjugated, TRUE.
 
    - **category:** Software \& Tools
 
 UAT-OBUDP
-   Term/acronym used in project documentation: "UAT-OBUDP"
+   UAT-OBUDP — UAT-OBUDP (UAT-OBUDP) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 UHTC
-   UHTC (as in UHTC-to-Cermet). Referenced in project documentation: "UHTC (as in UHTC-to-Cermet)"
+   UHTC (as in UHTC-to-Cermet) (UHTC) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 ULPA
-   Term/acronym used in project documentation: "ULPA-grade"
+   ULPA-grade (ULPA) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 USB
-   Universal Serial Bus. Referenced in project documentation: "USB-CDC"
+   Universal Serial Bus (USB) — software tool, library, hardware interface,
+   or computational method.
 
    - **category:** Software \& Tools
 
 USB-C
-   {term}`USB`-C. Referenced in project documentation: "USB-CDC"
+   {term}`USB`-C (USB-C) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 USB-C-PD
-   {term}`USB-C` Power Delivery. Referenced in project documentation: "USB-C-PD = {term}USB-C Power Delivery"
+   {term}`USB-C` Power Delivery (USB-C-PD) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
 UV
-   Term/acronym used in project documentation: "DUV-Grade"
+   UV — DUV-Grade (UV) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 VECTOR-Cape
-   Term/acronym used in project documentation: "* 1. The Rebrand: "The VECTOR-Cape""
+   VECTOR-Cape — 1. The Rebrand: "The VECTOR-Cape.
 
+   - **category:** Software \& Tools
+
+VM
+   Virtual Machine — software emulation of a computer system providing
+   isolated execution environments.
+
+   - **Also known as:**
+     - *Virtual machine*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Virtual_machine>
    - **category:** Software \& Tools
 
 WAAS
-   Term/acronym used in project documentation: "WAAS-enabled"
+   WAAS-enabled (WAAS) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
+WASM
+   WebAssembly — portable binary instruction format for stack-based virtual
+   machines, enabling near-native execution in browsers and edge runtimes.
+
+   - **Also known as:**
+     - *WebAssembly*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/WebAssembly>
+   - **category:** Software \& Tools
+
 WDM
-   Term/acronym used in project documentation: "WDM-Integrated"
+   WDM-Integrated (WDM) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 Wormole
-   EPR is true). Referenced in project documentation: "Wormole (same as entanglement if ER=EPR is true)"
+   EPR is true) (Wormole) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 XOR
-   Exclusive OR. Referenced in project documentation: "XOR-Accumulator"
+   Exclusive OR (XOR) — software tool, library, hardware interface, or
+   computational method.
 
    - **category:** Software \& Tools
 
 YUV
-   YUV (as in YUV-to-RGBA). Referenced in project documentation: "YUV (as in YUV-to-RGBA)"
+   YUV (as in YUV-to-RGBA) (YUV) — software tool, library, hardware
+   interface, or computational method.
 
    - **category:** Software \& Tools
 
