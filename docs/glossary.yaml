@@ -1390,3 +1390,2068 @@ terms:
     related:
       - Quantum Minimax
     wikipedia: https://en.wikipedia.org/wiki/Helstrom_bound
+  # ── Acronyms & Technical Terms (from acronyms_todo.txt) ─────────────────
+
+  A-CNT:
+    definition: 'Term/acronym used in project documentation: "- standalone classical or uncalibrated QRAM
+      speedups from $O(\log^2 L)$ Quantum Fourier Transform (QFT) Holographic Associative Memory or uncalibrated
+      $100\t..."'
+    category: knowledge-representation
+  ABC-stacking:
+    definition: 'Term/acronym used in project documentation: "* Using a 10.6um CO2 laser to induce ABC-stacking
+      via strain-texturing"'
+    category: materials
+  AOT:
+    definition: 'Term/acronym used in project documentation: "- [Multi-Spectral & Multi-Array Grassmannian
+      Imaging: Hubble $2\times$ CCD Mosaics, Cosmic-Ray Telemetry, LVP Medical Arrays, LIFU/AOT/TRUE Focusing,
+      and Sub..."'
+    category: knowledge-representation
+  AC:
+    definition: 'Alternating current. Referenced in project documentation: "1. CKW Monogamy & GHZ vs. W
+      Multi-Photon Dichotomy (MPE-01): Coffman–Kundu–Wootters (2000) monogamy separates genuine 3-photon
+      GHZ entan"'
+    category: knowledge-representation
+  DC:
+    definition: 'Direct current. Referenced in project documentation: "7. homodyne_iq_exact_recovery: subtracting
+      DC $e_s^2 + e_{\mathrm{LO}}^2$ from 0 and $\pi/2$ LO intensities yields $(I, Q) = 2 e_s e_{\mathrm{LO}}(\cos\phi,..."'
+    category: knowledge-representation
+  Al-Ion:
+    definition: 'Aluminum-Ion. Referenced in project documentation: "[ CENTRAL AL-ION BATTERY VAULT ]"'
+    category: materials
+  AMB:
+    definition: 'Active Magnetic Bearing. Referenced in project documentation: "AMB-Levitated"'
+    category: processes
+  ARC-AGI:
+    definition: 'Term/acronym used in project documentation: "normalizations and is approximate in general.
+      It does not claim general ARC-AGI"'
+    category: knowledge-representation
+  ARC-Easy:
+    definition: 'Term/acronym used in project documentation: "- Average across ARC-Easy, ARC-Challenge,
+      HellaSwag, OpenBookQA, PIQA, and WinoGrande: $40.3$ at $370\text{M}$, $46.2$ at $1.3\text{B}$, and
+      $49.9$ vs. $50.7..."'
+    category: knowledge-representation
+  ATSC:
+    definition: 'Term/acronym used in project documentation: "| 4. signals-tvtuner | src/signals-tvtuner/
+      | Remains focused on RF/SDR/ATSC/DAB/DVB-T/WX + oxideav media; donates server.rs, tauri_cmds.rs, wgpu_pipeline.rs..."'
+    category: knowledge-representation
+  RTL-SDR:
+    definition: 'Term/acronym used in project documentation: "title: "Grassmannian ATSC 1.0/3.0 Decoding
+      with RTL-SDR, wgpu, oxideav, and signals-tvtuner: Mechanics and Computational Complexity""'
+    category: knowledge-representation
+  AVX:
+    definition: 'Term/acronym used in project documentation: "- 128-Bit (u128) to 256/512-Bit Sparse Plücker
+      Quantum Chemistry Scaling (Tequila / QCI-GXC, tequila_high_n_butterfly_plucker_128bit_and_memory_ceiling_ident..."'
+    category: knowledge-representation
+  B-LIG:
+    definition: 'Term/acronym used in project documentation: "| 3. Non-Reciprocal Space Heater | $\Delta
+      k$ chirped (Traveling-wave bias) | Battery drives resistive B-LIG/N-LIG heater + non-reciprocal metasurface
+      steers..."'
+    category: materials
+  N-LIG:
+    definition: 'Term/acronym used in project documentation: "not establish room-temperature N-LIG soliton
+      stability, single-photon Kerr"'
+    category: materials
+  B-Splines:
+    definition: 'Term/acronym used in project documentation: "B-Splines"'
+    category: knowledge-representation
+  BCS:
+    definition: 'BCS (physics). Referenced in project documentation: "bcs-like,BCS-like,"./docs/chats/_Lignin,
+      Super Glue, Baking Soda Mix .chatexport_abc1.md",2609"'
+    category: materials
+  BEELINE-KGC:
+    definition: 'Term/acronym used in project documentation: "## 8. Training & Industry-Standard Benchmark
+      Validation (Including Repository CausalBench & BEELINE-KGC)"'
+    category: knowledge-representation
+  BESS:
+    definition: 'Term/acronym used in project documentation: "bess-box,BESS-Box,./docs/chats/_Lignin-Vitrimer
+      Material Design .chatexport_abc1.md,207"'
+    category: materials
+  BRST:
+    definition: 'BRST (math). Referenced in project documentation: "BRST-closed"'
+    category: knowledge-representation
+  BY-SA:
+    definition: 'BY-SA (creative commons license terms). Referenced in project documentation: "OLIS v1.0
+      is released under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) license.
+      You are free to use, manufacture, and sell..."'
+    category: materials
+  CAM-fleece:
+    definition: 'Term/acronym used in project documentation: "Beyond the corn-belt runoff, the combination
+      of hemp-fluff and CAM-fleece (Chitosan-Alginate-Magnesium) has high utility in "simple" or low-infrastructure
+      se..."'
+    category: materials
+  CAN-bus:
+    definition: 'Term/acronym used in project documentation: "CAN-bus"'
+    category: software
+  CHERI:
+    definition: 'Term/acronym used in project documentation: "- [Holographic $405\text{ nm} / 532\text{
+      nm}$ Longitudinal Carbon Nanolithography, 6-Stage Linux RISC-V (CVA6, CHERI-CVA6, & Ibex), Volumetric
+      KiCAD/GDSII E..."'
+    category: knowledge-representation
+  CHY:
+    definition: 'CHY (physics). Referenced in project documentation: "- [$\mathrm{SU}(4)$ Symmetry, Witten''s
+      Twistor String Theory, Lower Grassmannians in $\mathrm{Gr}_{\mathbb{R}}$ and $\mathrm{Gr}_{\mathbb{C}}$,
+      Relative Meri..."'
+    category: knowledge-representation
+  CMB:
+    definition: 'Cosmic Microwave Background. Referenced in project documentation: "CMB-isotropy"'
+    category: software
+  CMOS:
+    definition: 'Term/acronym used in project documentation: "| $\mathrm{Gr}_{\mathbb{R}}(d, \Lambda)$ &
+      $\mathrm{Gr}_{\mathbb{R}}(d, L_{\mathrm{layers}})$<br>($\dim_{\mathbb{R}}\mathrm{Gr}_{\mathbb{R}}(3,
+      10) = 21$, $\..."'
+    category: knowledge-representation
+  CNC:
+    definition: 'Cellulose Nanocrystal. Referenced in project documentation: "1. LHAT-v3 (120 Bragg Layers,
+      $2{,}880\text{ TB}$ Raw / $1{,}920\text{ TB}$ Usable): Doubles volumetric depth over LHAT-v2 via two-stage
+      cascaded $0\text{ dB"'
+    category: knowledge-representation
+  rGO:
+    definition: 'reduced Graphene Oxide. Referenced in project documentation: "4. CW Laser, Solar-Pumped
+      GSA, & $405/532\text{ nm}$ ENZ-Diamond Applications: We map these verified laws onto our workspace
+      photonics stack—resolving why ra..."'
+    category: knowledge-representation
+  CNCF:
+    definition: 'Term/acronym used in project documentation: "cncf-aligned,CNCF-aligned,./docs/chats/OCI-VM-Format-for-PITR.chatexport_abc1.md,2681"'
+    category: materials
+  CNF:
+    definition: 'Term/acronym used in project documentation: "CNF"'
+    category: formats
+  CNOT:
+    definition: 'CNOT (as in quantum operator). Referenced in project documentation: "| Circuit & Hamiltonian
+      Compilation | BackendCircuitSignals compiles ExpPauli, controlled rotations, SWAP, and Toffoli natively
+      into RustFastCircuit without..."'
+    category: knowledge-representation
+  CNS:
+    definition: 'Carbon Nanospheres. Referenced in project documentation: "c-cns,C-CNS,"./docs/chats/_Sustainable
+      Composites_ Energy, Processing, Costs .chatexport_abc1.md",583"'
+    category: materials
+  FET:
+    definition: 'Field Effect Transistor. Referenced in project documentation: "- Laser Compression Shock
+      (LCS) Strain-Locking & $532\text{ nm}$ Bragg Mirrors: Because lignin/polyCBD absorbs green $532\text{
+      nm}$ photons strongly, pulsed..."'
+    category: knowledge-representation
+  Varactor:
+    definition: 'Term/acronym used in project documentation: "Varactor"'
+    category: materials
+  COF:
+    definition: 'COF (Covalent Organic Framework). Referenced in project documentation: "cof-cnt,COF-CNT,./docs/chats/CNT
+      Bandgap Creation with Lignin Vitrimer .chatexport_abc1.md,618"'
+    category: materials
+  CP-ALS:
+    definition: 'Term/acronym used in project documentation: "- Hawking Radiation, Inverse Gross–Pitaevskii
+      (iGPE) Unwinding, and Amplituhedron/CP-ALS Decoding in Complex Grassmannian $Gr_{\mathbb{C}}(2,4)$
+      and Dilatant..."'
+    category: knowledge-representation
+  CP-Amplituhedron:
+    definition: 'Term/acronym used in project documentation: "| 1. R&D & Algorithm Pipeline | Development
+      of the CP-Amplituhedron compute engine, Plücker geometry shaders, and hydrodynamic simulation testbeds.
+      | $\$15\t..."'
+    category: knowledge-representation
+  CPA-TNSA:
+    definition: 'Term/acronym used in project documentation: "title: "Epsilon-Near-Zero (ENZ) and Hyperbolic
+      Metamaterials in Unified Grassmannian–DDF Mechanics: rGO-polyCBD-SS-Lignin Nanolaminates, Argon/Ionospheric
+      Tr..."'
+    category: knowledge-representation
+  CPT:
+    definition: 'Term/acronym used in project documentation: "title: "Yang–Mills Mass Gap, Electroweak Higgs
+      Symmetry Breaking, CP Violation, Sakharov Thermal Equilibrium Nullity, and Jost''s Anti-Unitary CPT
+      Involution..."'
+    category: knowledge-representation
+  CPU-DMA:
+    definition: 'Term/acronym used in project documentation: "A distributed, zero-trust Quantum-Optical
+      Entropy Mining rig. Featuring In-Transit MACsec Encryption and CPU-DMA Simulation."'
+    category: knowledge-representation
+  DMA:
+    definition: 'Direct Memory Access. Referenced in project documentation: "CPU-DMA"'
+    category: software
+  IOMMU:
+    definition: 'Term/acronym used in project documentation: "IOMMU"'
+    category: software
+  CQ:
+    definition: 'CQ (TODO). Referenced in project documentation: "- [Laser-Induced $sp^2/sp^3$ Carbon and
+      Nanodiamonds, 2DHG FETs, and Biodegradable P-CQD / Ox-s-CNT Carbon Photonics](grassmannian-nanodiamond-2dhg-biodegrad..."'
+    category: knowledge-representation
+  CS-Verlet:
+    definition: 'Term/acronym used in project documentation: "We prove the Hairer–Lubich–Wanner barrier
+      $w_0 < -1 \implies e^{-\nu k^2 w_0 \Delta t} > 1$ (measured blow-up 1.57e29 on stiff 1D heat diffusion
+      at $\Delta t..."'
+    category: knowledge-representation
+  CS-Yoshida:
+    definition: 'Term/acronym used in project documentation: "description: "Formal verification (Lean 4,
+      zero sorry), Rust/PyO3 (-O3 release) benchmarks, SymPy/45-digit mpmath proofs, and reproducible Python
+      benchmark r..."'
+    category: knowledge-representation
+  CSR-SPP:
+    definition: 'Term/acronym used in project documentation: "- polariton_spp.rs: Polariton Hopfield/LST
+      dispersion, SPP continuum and hotspot splats, CSR-SPP bunching, ''t Hooft-Susskind holography, $\chi^{(2)}$
+      SHG-OPA..."'
+    category: knowledge-representation
+  CTE:
+    definition: 'CTE (as in CTE-flattening). Referenced in project documentation: "A temperature excursion
+      $\Delta T$ across a polyCBD-SS-Lignin Spiral Phase Plate of thermal-expansion/thermo-optic coefficient
+      $\alpha_{\mathrm{C"'
+    category: knowledge-representation
+  CTR-DRBG:
+    definition: 'Term/acronym used in project documentation: "*   Whitening Algorithms: Implementing different
+      extractor functions (e.g., Keccak/SHA-3 sponges or AES-based CTR-DRBGs) in CUDA-Q."'
+    category: materials
+  CV-QC:
+    definition: 'Term/acronym used in project documentation: "I now understand squeezed states are key for
+      server-rack quantum computing via CV-QC, needing minimal cryogenics."'
+    category: knowledge-representation
+  CV-QI:
+    definition: 'Term/acronym used in project documentation: "The DGCZ variance criterion is a standard
+      CV-QI concept, while the proposed"'
+    category: materials
+  CV-X-IF:
+    definition: 'Term/acronym used in project documentation: "- src/cheri-cva6 (Capabilities-Limited/cheri-cva6)
+      & [src/cva6-cheri](https://github.com/westurner/sustainablefactory/blob/main/src/cva6-cheri/READM"'
+    category: knowledge-representation
+  CW / CW Laser / CW-pumped:
+    definition: 'Continuous Wave Laser. Referenced in project documentation: "CW / CW Laser / CW-pumped
+      = Continuous Wave Laser"'
+    category: processes
+  D-He / DHe:
+    definition: 'D-He / DHe (Deuterium-Helium). Referenced in project documentation: "D-He / DHe (Deuterium-Helium)"'
+    category: software
+  D-Lignin:
+    definition: 'Term/acronym used in project documentation: "*   D-Lignin Core: Focuses on the unique use
+      of deuterated lignin as the primary structural and phonon-conductive medium."'
+    category: materials
+  DA-Lock:
+    definition: 'Term/acronym used in project documentation: "* 4. The Over-Molding Protocol: "DA-Lock Shrink-Wrap""'
+    category: materials
+  DAC:
+    definition: 'Direct Air Capture. Referenced in project documentation: "DAC-CO"'
+    category: software
+  CO:
+    definition: 'Carbon Monoxide. Referenced in project documentation: "A-CORE"'
+    category: materials
+  DAC-to-CNS:
+    definition: 'Term/acronym used in project documentation: "* Atmospheric Cleanup: $15\text{--}20 \text{
+      kg}$ of $\text{CO}_2$ is permanently sequestered from the air (via the DAC-to-CNS "Fire Shield" process)
+      and loc..."'
+    category: materials
+  DARM:
+    definition: 'Term/acronym used in project documentation: "DARM"'
+    category: materials
+  DCM:
+    definition: 'Term/acronym used in project documentation: "dcm-verified,DCM-verified,./docs/chats/Green
+      Fluids_ Gear and Heat Pump .chatexport_abc1.md,3392"'
+    category: formats
+  DES:
+    definition: 'Term/acronym used in project documentation: "| 1 | amplitudegravitysim | mechanicsModels.js
+      (FIELD_MODEL_OPTIONS) + amplitudeGravityModel.js (AMPLITUDE_GRAVITY_MODES) | signals-ddf, turner-3-6
+      .. turner..."'
+    category: materials
+  DFT:
+    definition: 'Density Functional Theory. Referenced in project documentation: "description: "A general-audience
+      yet formally verified computational quantum physics paper explaining the photoelectric effect and
+      related ultrafast, nanoscale"'
+    category: knowledge-representation
+  DGEBA:
+    definition: 'Term/acronym used in project documentation: "dgeba-based,DGEBA-based,"./docs/chats/_Lignin,
+      Super Glue, Baking Soda Mix .chatexport_abc1.md",367"'
+    category: materials
+  DID:
+    definition: 'W3C Decentralized Identifiers. Referenced in project documentation: "DID = W3C Decentralized
+      Identifiers"'
+    category: software
+  DIY:
+    definition: 'Do it Yourself. Referenced in project documentation: "diy-able,DIY-able,"./docs/chats/Speckle,
+      Metamaterials, and Fast Sensing .chatexport_abc1.md",1446"'
+    category: formats
+  DLIP:
+    definition: 'Term/acronym used in project documentation: "dlip-textured,DLIP-textured,./docs/chats/Gemini-_08.chatexport_abc1.md,7436"'
+    category: software
+  DLP:
+    definition: 'Digital Light processing. Referenced in project documentation: "dlp-directed,DLP-Directed,./docs/chats/_Quantum
+      Processor and Soliton Discussions  .chatexport_abc1.md,755"'
+    category: knowledge-representation
+  DMD:
+    definition: 'Term/acronym used in project documentation: "dmd-based,DMD-based,./docs/chats/CNT Bandgap
+      Creation with Lignin Vitrimer .chatexport_abc1.md,1832"'
+    category: materials
+  DNA:
+    definition: 'Deoxyribonucleic acid. Referenced in project documentation: "- *Phase 3 & 4 (Consolidated
+      Argon/$\mathrm{H}_2/\mathrm{O}_2$ Cold Plasma Quartz Tube — Plasma-Sanitized)*: Streamlining the separate
+      TCF o"'
+    category: knowledge-representation
+  RNA:
+    definition: 'Ribonucleic acid. Referenced in project documentation: "RNA = Ribonucleic acid"'
+    category: knowledge-representation
+  DOM:
+    definition: 'Document Object Model. Referenced in project documentation: "dom-manipulation,DOM-manipulation,./docs/chats/_Engineer-sustainable-alternatives-to-creosote-treated-wooden-ties.chatexport_abc1.md,13213"'
+    category: materials
+  DRAM:
+    definition: 'Term/acronym used in project documentation: "| Weight Fetch Energy per Token | $\sim 1\text{–}5\text{
+      pJ/bit}$ ($\sim 2\text{–}10\text{ J/token}$ for 1T params) | Still requires external DRAM/HB"'
+    category: knowledge-representation
+  DRE:
+    definition: 'Term/acronym used in project documentation: "27. dream3-4-5-and-geneci-grassmannian-grn-plan.md
+      (*Implementation Plan: Solving DREAM3, DREAM4, and Genome-Scale DREAM5 GRN Benchmarks & Integrating
+      Grassman"'
+    category: knowledge-representation
+  DRM-LOOP:
+    definition: 'Term/acronym used in project documentation: "title: "Implementation Plan: Loop-Scattering
+      Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear
+      MI-CLR / GENIE..."'
+    category: materials
+  DRM-PROD:
+    definition: 'Term/acronym used in project documentation: "- Status: Implemented & Verified (DRM-1–DRM-5
+      + Phase 2 DRM-VRC-1–DRM-VRC-4 + Phase 3 DRM-PROD-1–DRM-PROD-4: tie-invariant sklearn.metrics audit,
+      DREAM4 AURO..."'
+    category: knowledge-representation
+  DRM-VRC:
+    definition: 'Term/acronym used in project documentation: "- Status: Implemented & Verified (DRM-1–DRM-5
+      + Phase 2 DRM-VRC-1–DRM-VRC-4 + Phase 3 DRM-PROD-1–DRM-PROD-4: tie-invariant sklearn.metrics audit,
+      DREAM4 AURO..."'
+    category: knowledge-representation
+  DSN:
+    definition: 'Deep Space Network. Referenced in project documentation: "dsn-band,DSN-band,./docs/chats/Review-Pop-III-GW-Remnants.myst.md,4409"'
+    category: formats
+  DUV:
+    definition: 'Deep Ultraviolet. Referenced in project documentation: "duv-grade,DUV-Grade,./docs/chats/_Quantum
+      Processor and Soliton Discussions  .chatexport_abc1.md,7671"'
+    category: knowledge-representation
+  ePaper / E-Paper:
+    definition: 'Term/acronym used in project documentation: "ePaper / E-Paper"'
+    category: software
+  E-stop / Emergency Stop:
+    definition: 'Emergency Stop. Referenced in project documentation: "E-stop / Emergency Stop = Emergency
+      Stop"'
+    category: software
+  E-waste:
+    definition: 'Electronic waste. Referenced in project documentation: "| Depreciation | 100% Loss (E-Waste)
+      | >90% Recoverable Material |"'
+    category: materials
+  EBR:
+    definition: 'Term/acronym used in project documentation: "CEREBRO-Shell"'
+    category: software
+  GEBR:
+    definition: 'Term/acronym used in project documentation: "3. Tryptophan Mega-Network UV Superradiance
+      in Microtubules & Amyloid Fibrils (BIO-QCI-18): Complements BIO-QCI-14 (AmyloidOrbifoldGEBR) and BIO-QCI-06
+      by model"'
+    category: knowledge-representation
+  EM:
+    definition: 'Electromagnetic radiation. Referenced in project documentation: "For a sub-wavelength nanolaminate
+      with unit-cell period $\Lambda = d_m + d_d \ll \lambda$ and rGO volume fill fraction $f = \frac{d_m}{d_m
+      + d_d} \in (0, 1)$..."'
+    category: materials
+  EMMO:
+    definition: 'Elementary Multiperspective Material ontology. Referenced in project documentation: "-
+      Generated KiCAD v8 (.kicad_mod, .kicad_sch, .kicad_pcb), Volumetric (.kicad_vol), Calma GDSII v6.0
+      (.gds), and IOF/EMMO/PROV-O (_CBOM.yaml-l"'
+    category: knowledge-representation
+  EMIM-TFSI:
+    definition: 'Term/acronym used in project documentation: "*   Ionic Liquids (e.g., EMIM-TFSI):"'
+    category: materials
+  VF:
+    definition: 'VF (linked data schema). Referenced in project documentation: "VF1["1. Gimbal Lock at High-NA
+      90° Tilt:\ndet J_Euler(π/2) = cos(π/2) = 0\nPolarization triad loses rank when E tilts into E_z"]"'
+    category: knowledge-representation
+  ENZ:
+    definition: 'Epsilon Near Zero. Referenced in project documentation: "ENZ-Boosted"'
+    category: software
+  ERP:
+    definition: 'Enterprise Resource Planning system. Referenced in project documentation: "ERP-Ready"'
+    category: software
+  ESG:
+    definition: 'Environmental and Social Governance. Referenced in project documentation: "ESG-focused"'
+    category: materials
+  ET-CE:
+    definition: 'Term/acronym used in project documentation: "By proving that an ET-CE network can accurately
+      characterize the masses and redshifts of the earliest stellar remnants, the authors validate XG observatories..."'
+    category: materials
+  ETD-RK:
+    definition: 'Term/acronym used in project documentation: "| Hybrid IMEX & Exponential (ETD) | CNAB {cite:p}ascher1995imex,
+      ETD-RK4 {cite:p}minchev2005review,hochbruck2010exponential, Bateman-IF4 | $2\text{–}4$ | Exa..."'
+    category: knowledge-representation
+  FBG:
+    definition: 'FBG (as in FBG-based). Referenced in project documentation: "fbg-based,FBG-based,./docs/chats/_Fiber
+      Optics For Acoustic Monitoring .chatexport_abc1.md,530"'
+    category: formats
+  FEM:
+    definition: 'Finite Element Method. Referenced in project documentation: "fem-optimized,FEM-optimized,./docs/chats/_Quantum
+      Processor and Soliton Discussions  .chatexport_abc1.md,9267"'
+    category: knowledge-representation
+  FFC-Cambridge:
+    definition: 'Term/acronym used in project documentation: "- Open Pilot & Kinetics Boundary (Signals.Pending.MagneticsAndMetalsPendingBoundary):
+      Pilot residence times, $\mathrm{Al}_4\mathrm{C}_3$ suppression kinetics..."'
+    category: knowledge-representation
+  FFT:
+    definition: 'Fast Fourier Transform. Referenced in project documentation: "| 3. Cross-Language Numerical
+      Parity | Rust/PyO3 vs. Python/NumPy (cargo test nash_equilibrium, pytest) | Absolute/relative discrepancy
+      $< 10^{-8}$ (FFT/PDE)..."'
+    category: knowledge-representation
+  FJH:
+    definition: 'Flash Joule Heating. Referenced in project documentation: "b-lig,B-LIG,./docs/chats/_Refining
+      FJH Synthesis Models .chatexport_abc1.md,679"'
+    category: materials
+  OPS:
+    definition: 'Operations Per Second. Referenced in project documentation: "OPS = Operations Per Second"'
+    category: materials
+  FLOP:
+    definition: 'Floating Point Operations. Referenced in project documentation: "- The proposed 490,000x
+      and larger speedups combine assumed FLOPs, trajectory"'
+    category: knowledge-representation
+  TOP:
+    definition: 'Tensor Operations. Referenced in project documentation: "| SemiDirac_App1_Ballistic_Klein_Diode_Transistor
+      | U1, J1, 4 nets (Y_SOURCE, Y_DRAIN, X_GATE_TOP, GND) | 2 footprints, 4/4 r"'
+    category: knowledge-representation
+  FPGA:
+    definition: 'Field-Programmable Gate Arrays. Referenced in project documentation: "| 2. Open-Source
+      RISC-V (NEORV32) + Yosys/nextpnr + KiCad Board Flow ([gemini_google-gemini_2026-01-25T19-40-26-0500.md,
+      lines 273–315](https://github.com/we..."'
+    category: knowledge-representation
+  ADC:
+    definition: 'Analog-to-Digital Converter. Referenced in project documentation: "In our $590\text{ nm}$
+      NV-diamond / P-CQD dowsing and OAM waveguide hardware, stray laser absorption generates local phonon
+      heat near sensitive quantum emitt..."'
+    category: knowledge-representation
+  FQAH:
+    definition: 'Term/acronym used in project documentation: "| Supersolid Vortices in Rhombohedral & Moiré
+      Graphene ($\mathrm{Gr}_{\mathbb{C}}(2,6)$, $\mathrm{Gr}_{\mathbb{C}}(2,10)$) | [Rhombohedral"'
+    category: knowledge-representation
+  FRC:
+    definition: 'Field-Reversed Configuration. Referenced in project documentation: "FRC-density"'
+    category: materials
+  Frontend:
+    definition: 'Frontend (as in app dev). Referenced in project documentation: "- Frontend (particlewavefluid):
+      5 new JS adapter wrappers in signalsSimultrWasmAdapter.js, C3 circuit presets (stratton_chu_kottler_franz,
+      drude_enz_ade_bate..."'
+    category: knowledge-representation
+  Backend:
+    definition: 'Backend (as in app dev). Referenced in project documentation: "- [A Rust/PyO3 (maturin)
+      Quantum Simulation Backend for Tequila: Complex Grassmannians $\mathrm{Gr}_{\mathbb{C}}(k, n)$, Layer-Coded
+      Plabic Vector-Relation Con"'
+    category: knowledge-representation
+  Client-side:
+    definition: 'Client-side (as in app dev). Referenced in project documentation: "Client-side (as in app
+      dev)"'
+    category: software
+  Server-side:
+    definition: 'Server-side (as in app dev). Referenced in project documentation: ""content": "To support
+      multiple APIs like the National Weather Service (NWS), we need a data normalization layer. The NWS
+      API is unique because it uses a two..."'
+    category: materials
+  FT-Laser:
+    definition: 'Term/acronym used in project documentation: "FT-Laser"'
+    category: processes
+  FT-Raman:
+    definition: 'Term/acronym used in project documentation: "* The 1064 nm Laser (The Gold Standard): If
+      you have access to an FT-Raman (Fourier Transform Raman) spectrometer with a 1064 nm Nd:YAG laser,
+      use it. At thi..."'
+    category: materials
+  FTLE:
+    definition: 'Finite-Time Lyapunov Exponent. Referenced in project documentation: ""content": "> Elementary
+      particles with mass are modeled not as point-masses, but as stable vortex rings—essentially topological
+      solitons—moving through this..."'
+    category: sustainability
+  FUSE:
+    definition: 'Filesystem in Userspace. Referenced in project documentation: "FUSE-based"'
+    category: software
+  G-Band:
+    definition: 'Term/acronym used in project documentation: "I''m now integrating Raman spectroscopy into
+      the experiment. I''m focusing on its ability to confirm CNT type (metallic or semiconducting) via
+      radial breathing..."'
+    category: materials
+  G-Code:
+    definition: 'Term/acronym used in project documentation: "| 1. 2D Laser-Engraved Lignin Circuits & Conformal
+      Cylinder Mapping ([_Laser-Engraving-circuits-on-Lignin-and-other-materials.md, lines 143–195](https://gith..."'
+    category: materials
+  G-DDF:
+    definition: 'Term/acronym used in project documentation: "| G-DDF-TEM Plücker Flux Ceiling | $\|j_{\text{LS}}\|=1.8
+      > 1$ vs. $\|j_{\text{G-DDF}}\| < 1$, $1-j_q^2 > 0$ | gddf_plucker_flux_channel_pos | py_option_gddf..."'
+    category: knowledge-representation
+  G-EBR:
+    definition: 'Term/acronym used in project documentation: "- The G-EBR and DPP code does not establish
+      that all trajectories reach distinct"'
+    category: knowledge-representation
+  G-Force:
+    definition: 'multiples of the force of mean gravitational acceleration at sea level. 1G = `9.81 m/s^2`,
+      2G (or "2 Gs") = `19.62 m/s^2`). Referenced in project documentation: "For lunar launches, the 1/6th
+      gravity and lack of atmosphere drastically reduce the required length. For Earth-based launches, such
+      as the proposed StarTram..."'
+    category: materials
+  G-MAX:
+    definition: 'Term/acronym used in project documentation: "| Shock-Pad Underlayment | Low-density Lignin-BioPEG
+      Foam with closed-cell microstructure | Delivers optimal G-MAX ratings, energy restitution (ASTM F355),
+      a..."'
+    category: materials
+  G-QD:
+    definition: 'Term/acronym used in project documentation: "*   Sustainable Alternative: Graphene-Quantum
+      Dot (G-QD) Hybrid Sensors."'
+    category: knowledge-representation
+  G-Reactor:
+    definition: 'Term/acronym used in project documentation: "* 2. Design: The Modular G-Reactor (Glycerol-to-PG)"'
+    category: materials
+  G-SHP:
+    definition: 'Term/acronym used in project documentation: "### Appendix M: Fast 4-Stage 3D Plücker/Splat
+      Collision Engine & G-SHP / G-SHP-OSID Wakefield Plasma Reactor (WakefieldReactorSim3D)"'
+    category: knowledge-representation
+  G-SHP-OSID:
+    definition: 'Term/acronym used in project documentation: "### NS-7: Integrated Sato KP-II/KdV/AKNS +
+      Bateman-IF4 + 4th-Order Yoshida + NormedTensorGaussianSplat3D + Weak-Form G-SHP-OSID (Signals.SatoNavierStokesYosh..."'
+    category: knowledge-representation
+  GDCII:
+    definition: 'Term/acronym used in project documentation: "GDCII"'
+    category: software
+  GHZ:
+    definition: 'Term/acronym used in project documentation: "ZEL --> MPE["3. Multipartite Entanglement
+      & Non-Destructive Control\n• Correlated (+l, -l) OAM pairs & GHZ/W monitoring (MPE-01, MPE-08)\n•
+      Signals.No"'
+    category: knowledge-representation
+  GJW:
+    definition: 'GJW (physics). Referenced in project documentation: "ZEL --> MPE["3. Multipartite Entanglement
+      & Non-Destructive Control\n• Correlated (+l, -l) OAM pairs & GHZ/W monitoring (MPE-01, MPE-08)\n•
+      Signals.No"'
+    category: knowledge-representation
+  GPU:
+    definition: 'Graphics Processing Unit. Referenced in project documentation: "- wgpu for WGSL GPU compute
+      (Plücker $Q_4$ Newton–Cayley projection + McWeeny $3P^2 - 2P^3$ rank-2 projector update) and WebGPU/WGSL
+      bistatic ellipsoid & 8-V..."'
+    category: knowledge-representation
+  CPU:
+    definition: 'Central Processing Unit. Referenced in project documentation: "CPU-DMA"'
+    category: materials
+  IC:
+    definition: 'Integrated Circuit. Referenced in project documentation: "3. RF / ICRH / ECRH Heating Envelopes
+      & Ponderomotive Cavities (AKNS NLS / GPE):"'
+    category: knowledge-representation
+  PCB:
+    definition: 'Printed Circuit Board. Referenced in project documentation: "PCB = Printed Circuit Board"'
+    category: materials
+  FR-4:
+    definition: '{term}`PCB` specification. Referenced in project documentation: "### 4.2 SI Vacuum Plane-Wave
+      & FR-4 Lossy Dielectric Check Figures"'
+    category: knowledge-representation
+  GRBL:
+    definition: 'GRBL (laser). Referenced in project documentation: "GRBL-based"'
+    category: processes
+  GSA:
+    definition: 'Graphene Saturable absorber. Referenced in project documentation: "- Optical-Amplification
+      Device Suite (8 Papers): [rGO-polyCBD / RTG / RPG / LCS Time Crystals](grassmannian-rgo"'
+    category: knowledge-representation
+  GTL:
+    definition: 'Term/acronym used in project documentation: "GTL"'
+    category: software
+  SiC:
+    definition: 'Silicon Carbide. Referenced in project documentation: "Modern complementary field-effect
+      transistors (CFETs), gate-all-around nanosheet/nanowire transistors (GAAFETs), wide-bandgap $\mathrm{SiC}$
+      power MOSFETs, h..."'
+    category: knowledge-representation
+  PET:
+    definition: 'Polyethylene Teraphthalate (Type `#1` Plastic). Referenced in project documentation: "<a
+      id="davis-chem-2026"></a> Davis, B., Sotzing, G., and Cakmak, M. "High-molecular-weight hemp-derived
+      polycannabidiol carbonate thermoplastic with PET-like..."'
+    category: knowledge-representation
+  Doping / Doped:
+    definition: 'Standard process in semiconductor fabrication. Silicon is doped with Phosphorous to make
+      an {term}`FR4` PCB.. Referenced in project documentation: "Doping / Doped = Standard process in semiconductor
+      fabrication. Silicon is doped with Phosphorous to make an {term}FR4 PCB."'
+    category: materials
+  HBM:
+    definition: 'HBM (memory). Referenced in project documentation: "HBM (memory)"'
+    category: knowledge-representation
+  HC-PCF:
+    definition: 'Term/acronym used in project documentation: "I''ve specified a fiber-optic Raman spectroscopy
+      system using HC-PCF for isotopic analysis, achieving precise molar ratio calculations."'
+    category: materials
+  HCB-SPA:
+    definition: 'Term/acronym used in project documentation: "4. Stage 4 — tequila_simulator.rs (signals
+      / grassmann backend): Native Rust/PyO3 (maturin) hybrid 128-bit sparse-Plücker (u128 up to $n = 126$
+      qubits) and m..."'
+    category: knowledge-representation
+  HCB-SPA-UpCCD:
+    definition: 'Term/acronym used in project documentation: "- However, make_hardcore_boson_pno_upccd_ansatz
+      (HCB-SPA-UpCCD) only entangles each reference orbital $i$ with its own disjoint PNO set $\{a \in \mathrm{PNO}..."'
+    category: knowledge-representation
+  HDB-SPA-UpCCGSD:
+    definition: 'Term/acronym used in project documentation: "HDB-SPA-UpCCGSD"'
+    category: software
+  HCF:
+    definition: 'HCF (as in HCF-compressed). Referenced in project documentation: "HCF-compressed"'
+    category: knowledge-representation
+  HDT:
+    definition: 'Header, Document, Triples. Referenced in project documentation: "HDT-related"'
+    category: software
+  HHP:
+    definition: 'HHP (as in HHP-graphene). Referenced in project documentation: "HHP-Graphene"'
+    category: materials
+  HOMO-LUMO:
+    definition: 'Term/acronym used in project documentation: "D1["Why Rational Complex Plabic Charts Fail
+      in Quantum Chemistry:\n• C_rat(x1,x2,xX) = [[1, 0, -x1, -xX], [0, 1, 1/xX, -x2]]\n• Square move x1''
+      = (x1 xX + x2..."'
+    category: knowledge-representation
+  HS-CH:
+    definition: 'Term/acronym used in project documentation: "$$\text{Lignin-OH} + \text{HS-CH}_2\text{-COOH}
+      \xrightarrow{\Delta} \text{Lignin-O-CO-CH}_2\text{-SH} + \text{H}_2\text{O}$$"'
+    category: materials
+  HTS:
+    definition: 'HTS (as in HTS-Composite). Referenced in project documentation: "hts-composite,HTS-Composite,./docs/chats/Carbon
+      Cables_ Method vs. Application .chatexport_abc1.md,4368"'
+    category: materials
+  HTTP:
+    definition: 'HTTP (Hypertext Transfer Protocol). Referenced in project documentation: "1. Headless /
+      Browser tauri-web HTTP + JSON-RPC/WebSocket server (axum / tokio) serving web/ and exposing the exact
+      same command schema as Tauri IPC (get_tun..."'
+    category: formats
+  HV-LCS:
+    definition: 'Term/acronym used in project documentation: "We found our discussion on the HV-LCS-2025
+      (Hemp-Vitrimer-Laser Compression Shock) wing architecture. In that session, we focused on transforming
+      the wing fr..."'
+    category: materials
+  HVPL:
+    definition: 'Term/acronym used in project documentation: "HVPL-style"'
+    category: software
+  I-beam:
+    definition: 'Term/acronym used in project documentation: "* Custom Column & Corner Wrapping: By heating
+      the LVH backer and L-ENR core locally to $160^\circ\text{C}$ via induction blankets, flat standard
+      panels can b..."'
+    category: materials
+  ICP:
+    definition: 'ICP (as in ICP-CVD, ICP-MS, ICP-OES). Referenced in project documentation: "icp-cvd,ICP-CVD,./docs/chats/Gemini_Nanodiamond-Laser-Synthesis-and-2DHG-FETs_20261108-1047.myst.md,197"'
+    category: materials
+  IFFL:
+    definition: 'Term/acronym used in project documentation: "IFFL"'
+    category: knowledge-representation
+  IMU:
+    definition: 'Term/acronym used in project documentation: "IMU"'
+    category: knowledge-representation
+  IP-based:
+    definition: 'IP-based (as in networking). Referenced in project documentation: "> Pro-Tip for Unfunded
+      Demos: Since the Cloudflare Free limit is IP-based, 100 users could still theoretically hit Nominatim
+      at 100 RPS. To truly enforce a G..."'
+    category: formats
+  IQ:
+    definition: 'In-phase and Quadrature. Referenced in project documentation: "| Full mode spectrum $\{c_{p,\ell}\}$
+      | No (multi-mode non-unique) | Multi-plane TIE, off-axis holography (I/Q), MPLC/mode sorter, or 4ℓ²
+      QFIM metrolog"'
+    category: knowledge-representation
+  IR:
+    definition: 'Infrared. Referenced in project documentation: "cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv
+      TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release --features extension..."'
+    category: knowledge-representation
+  ISO:
+    definition: 'ISO (standards organization). Referenced in project documentation: "date_indexed: ISO8601"'
+    category: materials
+  J-density:
+    definition: 'Term/acronym used in project documentation: "* Max safe continuous J-density for LIG on
+      Vitrimers is ~8e7 A/m^2"'
+    category: materials
+  JAX:
+    definition: 'JAX (as in ML). Referenced in project documentation: "# Set MATHJAX_CDN=1 to load MathJax
+      from jsDelivr instead of the local bundle."'
+    category: knowledge-representation
+  CFD:
+    definition: 'Computational Fluid Dynamics. Referenced in project documentation: "### Appendix C: Dilatant
+      Dark Fluid (DDF) Moving Sheaths, Anosov Flows, & Datacenter Impeller CFD"'
+    category: materials
+  JS:
+    definition: 'Javascript. Referenced in project documentation: "GRIB-to-JSON"'
+    category: formats
+  JSON:
+    definition: 'Javascript Object Notation. Referenced in project documentation: "### Schema.org Metadata
+      (JSON-LD)"'
+    category: knowledge-representation
+  JSON-LD:
+    definition: 'Javascript Object Notation Linked Data. Referenced in project documentation: "*   JSON-LD
+      and YAML-LD Metadata: The telemetry from the hull (acoustic strain, ion flux, thermal load) is structured
+      as a directed graph using JSON-LD and Y..."'
+    category: materials
+  LD:
+    definition: 'Linked Data. Referenced in project documentation: "### schema.org JSON-LD Metadata"'
+    category: knowledge-representation
+  JSON-Schema / jsonschema:
+    definition: 'Term/acronym used in project documentation: "JSON-Schema / jsonschema"'
+    category: formats
+  K-Struvite:
+    definition: 'Term/acronym used in project documentation: "* The "K" in NPK (Potassium-Struvite): If
+      you introduce Potassium ($K^+$) into the runoff or dope the fleece with a potassium salt, the potassium
+      can actuall..."'
+    category: materials
+  Struvite:
+    definition: 'Term/acronym used in project documentation: "K-Struvite"'
+    category: software
+  KOH:
+    definition: 'Potassium Hydroxide. Referenced in project documentation: "KOH-Doped"'
+    category: materials
+  KP-II / KPII:
+    definition: 'Term/acronym used in project documentation: "KP-II / KPII"'
+    category: software
+  KP-hierarchy:
+    definition: 'Term/acronym used in project documentation: "Under the standard log-spot and time-to-maturity
+      change of variables $\tau = \frac{1}{2}\sigma^2(T - t)$, $x = \ln(S/K) + (r/\sigma^2 - 1/2)\sigma^2(T
+      - t)$,..."'
+    category: knowledge-representation
+  KS-DFT:
+    definition: 'Term/acronym used in project documentation: "> However, $\text{Gr}_\mathbb{C}(2,4)$specifically
+      is usually too small for realistic molecular calculations. Instead, the generic complex Grassmannian
+      $\tex..."'
+    category: knowledge-representation
+  KV:
+    definition: 'Key/Value. Referenced in project documentation: "Autoregressive (AR) Large Language Models
+      generate text sequentially in $L$ steps ($O(L)$ sequential weight-fetch memory bottlenecks), whereas
+      discrete a"'
+    category: knowledge-representation
+  L-Band:
+    definition: 'Term/acronym used in project documentation: "| Set 2: $1.612\text{–}1.720\text{ GHz}$ L-Band
+      Microwave ($1.665 / 1.667\text{ GHz}$ $\cdot\text{OH}$ $\Lambda$-doubling + $1.4\text{–}2.8\text{
+      GHz}$ Zeema..."'
+    category: materials
+  L-EMPO:
+    definition: 'Term/acronym used in project documentation: "| 1. L-EMPO Vitrimer<br>*(Lignin – Epoxidized
+      Myrcene-Plant Oil Elastomer)*<br>[Recommended Drop-In] | $\beta$-Myrcene (from abundant pine turpentine/Kraft
+      p..."'
+    category: materials
+  L-ENR:
+    definition: 'Term/acronym used in project documentation: "| B. High-Density Impact Core | Dynamic Covalent
+      Lignin-Epoxidized Natural Rubber (L-ENR) Vitrimer Foam cross-linked with sebacic acid and zinc acetate
+      catal..."'
+    category: materials
+  L-PEGS:
+    definition: 'Term/acronym used in project documentation: "| 3. L-PEGS Vitrimer<br>*(Lignin – Poly(Epoxidized
+      Glycerol Sebacate))* | Crude Glycerol (biodiesel/algae lipid transesterification byproduct) + Sebacic
+      Acid..."'
+    category: materials
+  L-mPHA:
+    definition: 'Term/acronym used in project documentation: "| 2. L-mPHA Vitrimer<br>*(Lignin – Medium-Chain-Length
+      PHA + ESBO)* | mcl-PHA (e.g., PHBH or PHO fermented from algae/hemp enzymatic retting waste streams)
+      |..."'
+    category: materials
+  LBGP:
+    definition: 'Lignin, BioPG, Graphene, Phytic acid. Referenced in project documentation: "LBGP = Lignin,
+      BioPG, Graphene, Phytic acid"'
+    category: materials
+  LBGPC:
+    definition: 'Lignin, BioPG, Graphene, Phytic acid, Citric acid (dielectric thermofluid; TODO list applications).
+      Referenced in project documentation: "| 4. Lignolux CAM Geo-Diaper on Tilled LBGPC/Citrus/Bran Red
+      Mud (Paper 42) | $500\text{ g/m}^2$ ($5{,}000\text{ kg/ha}$): $60\%$"'
+    category: knowledge-representation
+  LC-Circuit:
+    definition: 'Term/acronym used in project documentation: "| braidotti2024amplification | M. C. Braidotti,
+      A. Vinante, M. Cromb, A. Sandakumar, D. Faccio, & H. Ulbricht (2024), *Amplification of electromagnetic
+      field..."'
+    category: materials
+  LCE-LIG:
+    definition: 'Term/acronym used in project documentation: "I''m now detailing a comparative widget prompt,
+      exploring LCE-LIG hybrid designs and contrasting Princeton''s approach."'
+    category: materials
+  LCF:
+    definition: 'Lignin, Carbon Fiber. Referenced in project documentation: "d-lcf,D-LCF,./docs/chats/Green
+      Fluids_ Gear and Heat Pump .chatexport_abc1.md,6663"'
+    category: materials
+  LDCF:
+    definition: 'Lignin-derived Carbon Fiber. Referenced in project documentation: "2. High-Power $1\text{
+      Hz}$ OmniKinetic $\mathrm{Al}^{3+}$ Pulse Buffer ({cite:p}chat_lignolux_fusion_2026, lines 3529–3780):
+      Hierarchical bast-fiber / carb"'
+    category: knowledge-representation
+  LCH:
+    definition: 'Lignin, Chitin, Hydrophobins. Referenced in project documentation: "note = {Makefile toolchain
+      install in src/dsport/Makefile; declared constraints: $(NIGHTLY_TOOLCHAIN)},"'
+    category: materials
+  LCOS-SLM:
+    definition: 'Liquid Crystal on Silicon Spatial Light Modulator. Referenced in project documentation:
+      "* The Tiled Array: We deploy an array of Fiber Lasers (e.g., 8–16 heads), each equipped with its
+      own LCOS-SLM."'
+    category: materials
+  LCOS:
+    definition: 'Liquid Crystal on Silicon. Referenced in project documentation: "lcos-slm,LCOS-SLM,./docs/chats/Gemini-_08.chatexport_abc1.md,5573"'
+    category: materials
+  SLM:
+    definition: 'Spatial Light Modulator. Referenced in project documentation: "*   Spatial Light Modulator
+      (SLM): Essential for generating the "momentum entanglement" initial state and applying the Rarity–Tapster
+      matter-wave phase control."'
+    category: knowledge-representation
+  LCS:
+    definition: 'Term/acronym used in project documentation: "- Laser Compression Shock (LCS) Strain-Locking
+      & $532\text{ nm}$ Bragg Mirrors: Because lignin/polyCBD absorbs green $532\text{ nm}$ photons strongly,
+      pulsed..."'
+    category: knowledge-representation
+  LCS-Bragg:
+    definition: 'Term/acronym used in project documentation: "* 1. The Physics of "LCS-Bragg" Fabrication"'
+    category: materials
+  LCS-SLM:
+    definition: 'Term/acronym used in project documentation: "* Revenue Potential: The Fabricated Green
+      LCS-SLM Stack"'
+    category: software
+  LFP:
+    definition: 'Term/acronym used in project documentation: "LFP"'
+    category: sustainability
+  LGV:
+    definition: 'Term/acronym used in project documentation: "description: "An arXiv-ready MyST Markdown
+      formal verification and systems engineering paper proving >6,400x (13,107.2x, 104,857.6x, and 1,310,720x)
+      spatiotempo"'
+    category: knowledge-representation
+  LH-CP:
+    definition: 'Term/acronym used in project documentation: "│ (LH-CP / RH-CP conversion ──> Radial Cylindrical
+      Vector)    │"'
+    category: materials
+  LHAT:
+    definition: 'Lignolux Holographic Archival Tape / Lignin Holographic Archival Tape. Referenced in project
+      documentation: "- [Second-Harmonic Resonant Optical Amplification (SHG-OPA), Superradiance, & Superabsorption
+      for Iodine Omni-Carbon Batteries, LHAT-v2, and Lignolux Super-HPBH"'
+    category: knowledge-representation
+  LHAT-SR:
+    definition: 'Term/acronym used in project documentation: "3. Bidirectional Non-Volatile Quantum OAM
+      Memory (LHAT-SR/SA): Faint incoming OAM modes $|-\alpha, \ell\rangle$ are superabsorbed at $t_0$,
+      shelved in Bragg/..."'
+    category: knowledge-representation
+  LIFU:
+    definition: 'Low-intensity Focused Ultrasound. Referenced in project documentation: "| Multi-Spectral
+      & Multi-Array Grassmannian Imaging (Signals.MultiArrayImaging): Hubble $2\times$ CCDs ($\mathrm{Gr}_{\mathbb{R}}(4,
+      N_{\mathrm{pixels}}) \ti..."'
+    category: knowledge-representation
+  LIG-TENG:
+    definition: 'Term/acronym used in project documentation: "<Elicitation label="Calculate combined electrical
+      power output (Mechanical + TENG + Piezo)" query="Calculate the total estimated electrical power output
+      comb..."'
+    category: materials
+  TENG:
+    definition: 'Term/acronym used in project documentation: "LIG-TENG"'
+    category: materials
+  TPU:
+    definition: 'Term/acronym used in project documentation: "TPU"'
+    category: software
+  BioTPU:
+    definition: 'Term/acronym used in project documentation: "BioTPU"'
+    category: materials
+  'TRUE':
+    definition: 'Term/acronym used in project documentation: "- Combining the three elementary spatial/topological
+      channels—(M1) photons around the wormhole (exteriorPhotonInverseSquareEfficiency), (M2) photons"'
+    category: knowledge-representation
+  LIGO:
+    definition: 'LIGO (gravity). Referenced in project documentation: "title = {Accuracy of gravitational
+      waveform models for observing neutron-star–black-hole binaries in Advanced LIGO},"'
+    category: materials
+  LMS-DFE:
+    definition: 'Term/acronym used in project documentation: "Instead of updating $L = 256$ LMS-DFE taps
+      every symbol, run_gshp_osid_qci tracks a rank-$2$ projector $P \in \mathbb{C}^{4\times 4}$ on the
+      Hardy-lifted spi..."'
+    category: knowledge-representation
+  LLVM:
+    definition: 'Term/acronym used in project documentation: "- cubecl (0.11.4) kernel status: Both --features
+      cubecl and --features cubecl-wgpu (wgpu + vulkan + wgpu-spirv, zero LLVM dependency) compile cleanly.
+      A real..."'
+    category: knowledge-representation
+  LLVM-IR:
+    definition: 'Term/acronym used in project documentation: "> -   Do you want to see the resulting LLVM-IR
+      assembly output or target-specific dialect conversions (like X86Vector) for this pipeline?"'
+    category: materials
+  LOX:
+    definition: 'Term/acronym used in project documentation: "LOX"'
+    category: software
+  LSC:
+    definition: 'Term/acronym used in project documentation: "LSC-Patterned"'
+    category: materials
+  LSP:
+    definition: 'Term/acronym used in project documentation: "- Scope: Integrates LeanArchitect''s :blueprint
+      / :blueprintJson facets with dsport''s Rust sphinxdocrs engine, optional Lean LSP semantic enrichment,
+      and rate..."'
+    category: knowledge-representation
+  LTO:
+    definition: 'Term/acronym used in project documentation: "title: "Lignolux Holographic Archival Tape
+      (LHAT, 12 um x 10 km, 720 TB Raw / 480 TB Usable vs. 18 TB LTO-9): 3,000x OAM-Bragg-Polarization Volumetric
+      Multi"'
+    category: knowledge-representation
+  LUT:
+    definition: 'Term/acronym used in project documentation: "LUT"'
+    category: software
+  LUT-CORDIC:
+    definition: 'Term/acronym used in project documentation: "I have refined the hybrid LUT-CORDIC architecture,
+      breaking down DSP configurations and data flow."'
+    category: knowledge-representation
+  CROW:
+    definition: 'Term/acronym used in project documentation: "- Semi-Dirac Soliton Bus, CROW, & Pressed-LLM
+      QRAM"'
+    category: knowledge-representation
+  LED:
+    definition: 'Light-Emitting Diode. Referenced in project documentation: "LED = Light-Emitting Diode"'
+    category: materials
+  Li-Ion, LION:
+    definition: 'Lithium-Ion (as in batteries). Referenced in project documentation: "Li-Ion, LION = Lithium-Ion
+      (as in batteries)"'
+    category: materials
+  NiCd:
+    definition: 'Nickel-Cadmium (as in batteries). Referenced in project documentation: "NiCd = Nickel-Cadmium
+      (as in batteries)"'
+    category: software
+  NiMH:
+    definition: 'Nickel Metal Hydroxide (as in batteries). Referenced in project documentation: "NiMH =
+      Nickel Metal Hydroxide (as in batteries)"'
+    category: materials
+  LFP, LiFEPO4:
+    definition: 'Lithium Iron Phosphate (as in "solar generator" batteries). Referenced in project documentation:
+      "LFP, LiFEPO4 = Lithium Iron Phosphate (as in "solar generator" batteries)"'
+    category: sustainability
+  Sodium-Ion, SIB, NIB, Na-ion:
+    definition: 'Sodium ion battery. Referenced in project documentation: "Sodium-Ion, SIB, NIB, Na-ion
+      = Sodium ion battery"'
+    category: materials
+  LV:
+    definition: 'Lignin-Vitrimer. Referenced in project documentation: "- [Multi-Spectral & Multi-Array
+      Grassmannian Imaging: Hubble $2\times$ CCD Mosaics, Cosmic-Ray Telemetry, LVP Medical Arrays, LIFU/AOT/TRUE
+      Focusing, and Sub..."'
+    category: knowledge-representation
+  LV-CNC:
+    definition: 'Lignin-Vitrimer, Cellulose Nanocrystal. Referenced in project documentation: "* The Composite
+      Loadouts (LVH, LVCF, LV-CNC, LV-CNS)"'
+    category: materials
+  LV-CNS:
+    definition: 'Lignin-Vitrimer, Carbon Nanospheres. Referenced in project documentation: "* The Composite
+      Loadouts (LVH, LVCF, LV-CNC, LV-CNS)"'
+    category: materials
+  LV-ESBO:
+    definition: 'Term/acronym used in project documentation: "Analyzing LV-ESBO Integration"'
+    category: materials
+  LVH:
+    definition: 'Lignin-Vitrimer, Hemp. Referenced in project documentation: "LVH = Lignin-Vitrimer, Hemp"'
+    category: materials
+  Lignolux:
+    definition: '~= ACME Corp. Referenced in project documentation: "3. Flat Light and Lignolux Waveguides:
+      Prior chats focused heavily on nanolithography and non-diffracting topological light generated in
+      N-LIG (Nitrogen-dope..."'
+    category: materials
+  LX-:
+    definition: 'Lignolux product series `LX-`. Referenced in project documentation: "lx-tire,LX-Tire,./docs/chats/Athletic-Turf-System-Architecture.myst.md,295"'
+    category: materials
+  M-FORS:
+    definition: 'Term/acronym used in project documentation: "PKI-over-Log with Hyper-Trees, Decentralized
+      PKI (DPKI), XMSS^MT, M-FORS and F-SPHINCS+ (stateless),"'
+    category: formats
+  MADNESS:
+    definition: 'a software package for quantum chemistry simulation. Referenced in project documentation:
+      "| WS-5 | QCI-GXC multi-reference NOCI & VRC-3 | Only conditional 2-state secular inequality formalized;
+      no complex NOCI or VRC-3 proof. | [Kohn–Sham DFT & VR..."'
+    category: knowledge-representation
+  Tequila:
+    definition: 'a software package for quantum computing. Referenced in project documentation: "title:
+      "Layer-Coded Plabic Graphs, Complex Vector-Relation Configurations (VRC), and Unrestricted Grassmannian
+      Quantum Chemistry (QCI-GXC) in MADNESS Multiwa..."'
+    category: knowledge-representation
+  MASER:
+    definition: 'Term/acronym used in project documentation: "MASER"'
+    category: software
+  MB-LCS:
+    definition: 'Term/acronym used in project documentation: "Claim 48: Multi-Beam Laser Compression Shock
+      (MB-LCS)"'
+    category: materials
+  MBB:
+    definition: 'MBB (as in buck booster). Referenced in project documentation: "MBB-Flat"'
+    category: software
+  MEMS:
+    definition: 'Micro-electromechanical Systems. Referenced in project documentation: "C-MEMS"'
+    category: software
+  MHD:
+    definition: 'Term/acronym used in project documentation: "MHD-pumped"'
+    category: knowledge-representation
+  MI-CLR:
+    definition: 'Term/acronym used in project documentation: "title: "Implementation Plan: Loop-Scattering
+      Resummation, 1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and Nonlinear
+      MI-CLR / GENIE..."'
+    category: knowledge-representation
+  MICRO-PLASMA:
+    definition: 'Term/acronym used in project documentation: ">           ▼               ⚡ MICRO-PLASMA
+      FILAMENTS ⚡                ▼"'
+    category: formats
+  MIT License:
+    definition: 'MIT software copyleft license. Referenced in project documentation: "MIT License = MIT
+      software copyleft license"'
+    category: processes
+  ML-DFT:
+    definition: 'Term/acronym used in project documentation: "| Lines 1–509 | Classical KS-DFT, Jacob''s
+      Ladder, 2024–2026 ML-DFT (Skala, Orb-v3, UMA, Egret-1), & Grand Challenges | Accurate survey of Kohn–Sham
+      equations..."'
+    category: knowledge-representation
+  MLGRU:
+    definition: 'Term/acronym used in project documentation: "| QCI-Bundle-MLGRU (Zero-FP-MAC Ternary MLGRU-Jeffrey
+      + cummax + Bundle, Graph-Only, Ours) | 0.1671 | 0.0939 | 0.1719 | 0.3026 | 0.1360 | 0.2"'
+    category: knowledge-representation
+  NCM:
+    definition: 'Next-Concept Modeling. Referenced in project documentation: "- [Quantum Causal Next-Concept
+      Modeling (QCI-NCM) & Pressed-LHAT Scale-Selective Steering Hardware](grassmannian-quantum-causal-next-concept-modeling-pressed..."'
+    category: knowledge-representation
+  MLIR:
+    definition: 'Term/acronym used in project documentation: "mlir-arrays-vs-tensors-for-optimization,MLIR-Arrays-vs-Tensors-for-Optimization,./docs/chats/MLIR-Arrays-vs-Tensors-for-Optimization.myst.md,8"'
+    category: materials
+  SIMD:
+    definition: 'Term/acronym used in project documentation: "MLIR-SIMD-Operations"'
+    category: materials
+  MOND:
+    definition: 'Term/acronym used in project documentation: "| App 3 (SemiDirac_App3) — Carnot-Normalized
+      Conversion Efficiency $\eta_{\mathrm{red}}(u)$:<br>$ZT_{yy}$ must map to a strictly bounded th"'
+    category: knowledge-representation
+  MOSFET:
+    definition: 'Term/acronym used in project documentation: "Standard electrical SPICE engines (ngspice,
+      LTspice, Xyce) excel at lumped-element RLC/MOSFET Modified Nodal Analysis (MNA) for KiCad design reviews,
+      yet the..."'
+    category: knowledge-representation
+  MPI:
+    definition: 'Term/acronym used in project documentation: "mpi-io,MPI-IO,./src/signals/Signals/Pending.lean,8010"'
+    category: software
+  MQTT:
+    definition: 'Term/acronym used in project documentation: "MQTT-SN"'
+    category: software
+  MRA-PNO:
+    definition: 'Term/acronym used in project documentation: "Layer-Coded Plabic & Complex VRC Quantum Chemistry
+      in MADNESS MRA-PNO and"'
+    category: knowledge-representation
+  MRI:
+    definition: 'Term/acronym used in project documentation: "MRI"'
+    category: knowledge-representation
+  MSC:
+    definition: 'Term/acronym used in project documentation: "msc-based,MSC-based,./docs/chats/_Tooth Regeneration
+      With Nanotransfection  .chatexport_abc1.md,188"'
+    category: materials
+  MTE:
+    definition: 'MTE (as in MTE-capable). Referenced in project documentation: "MTE (as in MTE-capable)"'
+    category: software
+  MW-PECVD:
+    definition: 'Term/acronym used in project documentation: "* Microwave PECVD (MW-PECVD): Standard RF
+      plasma might struggle to dissociate DAC $N_2$ efficiently. Switching to a $2.45\text{ GHz}$ Microwave
+      plasma increa..."'
+    category: materials
+  MW:
+    definition: 'mega-Watt. Referenced in project documentation: "Conversely, $2.5$ kW/cm$^2=25$ MW/m$^2$
+      corresponds to approximately $1.37\times10^5$ V/m peak field, or $9.7\times10^4$ V/m RMS field for
+      a sinusoidal plane..."'
+    category: knowledge-representation
+  N-channel:
+    definition: 'Term/acronym used in project documentation: "│ N-Channel Convergent Array"'
+    category: materials
+  N-Doped:
+    definition: 'nitrogen {term}`doped <doping>`. Referenced in project documentation: "*   _Benefit:_ The
+      CNTs grow as N-doped Metallic Nanotubes. The conductivity is "baked in" at the atomic level and cannot
+      evaporate."'
+    category: materials
+  N-Fixing:
+    definition: 'nitrogen fixatinga. Referenced in project documentation: "* 3. The Rise of Bio-Inputs and
+      "N-Fixing" Microbes"'
+    category: materials
+  N-Queens:
+    definition: 'Term/acronym used in project documentation: "N-Queens"'
+    category: software
+  N-Struvite:
+    definition: 'Term/acronym used in project documentation: "* The "K" in NPK (Potassium-Struvite): If
+      you introduce Potassium ($K^+$) into the runoff or dope the fleece with a potassium salt, the potassium
+      can actuall..."'
+    category: materials
+  N-Triples:
+    definition: 'Term/acronym used in project documentation: "- Remaining: Implement the standalone Rust
+      helper crate under src/docindex and benchmark against N-Triples export."'
+    category: knowledge-representation
+  N-adamantane:
+    definition: 'Term/acronym used in project documentation: "* Action: N-adamantane (nanodiamond) clusters
+      are "parked" at regular intervals along the N-LIG ridge via DNA origami templates. They pin magnetic
+      vortices i..."'
+    category: materials
+  N-body:
+    definition: 'Term/acronym used in project documentation: "> N-body gravity from QED with scattering
+      amplitudes"'
+    category: knowledge-representation
+  N-soliton:
+    definition: 'Term/acronym used in project documentation: "P2["KP2Nonlinear.lean & PDESolver.lean\n(Blocks
+      012, 018, Sec. 5)\nu = 2 ∂_x² log τ, Gr_≥0(k,n) > 0,\nKdV 1-, 2-, 3-, & N-solitons"]"'
+    category: knowledge-representation
+  NAND:
+    definition: 'Term/acronym used in project documentation: "NAND"'
+    category: software
+  NB-dLIG:
+    definition: 'Term/acronym used in project documentation: "I''m now diving into B-NCD''s potential for
+      microwave resonators. Recent data indicates high kinetic inductance and quality factor. My research
+      has also highli..."'
+    category: materials
+  NC-FETs:
+    definition: 'Term/acronym used in project documentation: "NC-FETs"'
+    category: materials
+  NCM-QCI:
+    definition: 'Term/acronym used in project documentation: "In this paper, we synthesize NCM with our
+      Grassmannian Quantum Causal Inference (QCI) (Paper 18; [Paper 20](grassmannian-quantum-causal-jev-bundle-transforme..."'
+    category: knowledge-representation
+  NDC-CEB:
+    definition: 'Term/acronym used in project documentation: "* The Design: NDC-CEB Model B-8"'
+    category: sustainability
+  NIC:
+    definition: 'Network Interface Card. Referenced in project documentation: ""content": "I will now generate
+      the theoretical derivations for the critical Deborah number $\\text{De}_c$, the emergent Proca photon
+      mass te"'
+    category: knowledge-representation
+  NIF:
+    definition: 'NIF (as in NIF-scale). Referenced in project documentation: "NIF (as in NIF-scale)"'
+    category: software
+  NIR:
+    definition: 'NIR (Near-Infrared). Referenced in project documentation: "| telescope.rs | HST ACS/WFC,
+      HST WFC3/UVIS, JWST NIRCam, JWST MIRI, NGR WFI catalog; single-plane & 3-band FITS cube ingestion
+      (NAXIS3 >= 3); per-sensor 4-e..."'
+    category: materials
+  NIR-II:
+    definition: 'Term/acronym used in project documentation: "* These defects can actually *red-shift* the
+      emission, moving it deeper into the NIR-II window, which is even better for penetrating the dense,
+      graphene-load..."'
+    category: materials
+  NIST, US NIST:
+    definition: 'Term/acronym used in project documentation: "NIST, US NIST"'
+    category: software
+  NIST-JANAF, US NIST-JANAF:
+    definition: 'Term/acronym used in project documentation: "NIST-JANAF, US NIST-JANAF"'
+    category: software
+  NREL, US NREL:
+    definition: 'National Renewable Energy Laboratory (PDIP catalyst for {term}`Lignin-Vitrimer <LV>`,).
+      Referenced in project documentation: "NREL, US NREL = National Renewable Energy Laboratory (PDIP catalyst
+      for {term}Lignin-Vitrimer <LV>,)"'
+    category: materials
+  NP:
+    definition: 'NP (as in complexity). Referenced in project documentation: "| 3. WebNN (W3C Web Neural
+      Network API) | Experimental / Hardware-Gated; varies across OS NPU drivers (DirectML, CoreML, XNNPACK)
+      | Fixed operator graph (con..."'
+    category: knowledge-representation
+  NP-hard:
+    definition: 'NP-hard (as in complexity). Referenced in project documentation: "*   Constraining a 4th-order
+      tensor to be strictly positive-definite across all spatial directions is an NP-hard problem in algebraic
+      geometry (related to Hi..."'
+    category: knowledge-representation
+  NV-Center:
+    definition: 'Term/acronym used in project documentation: "### NV-center diagnostics and widefield measurements"'
+    category: knowledge-representation
+  NV-Diamond:
+    definition: 'Term/acronym used in project documentation: "* 2. NV-Diamonds for "Dowsing": The Quantum
+      Sensor"'
+    category: knowledge-representation
+  NWS, US NWS:
+    definition: 'Term/acronym used in project documentation: "NWS, US NWS"'
+    category: software
+  O-Band:
+    definition: 'Term/acronym used in project documentation: "*   Dense Wavelength Division Multiplexing
+      (DWDM): The quantum signal is placed in a very specific "channel" (wavelength) far away from the noisy
+      classical c..."'
+    category: knowledge-representation
+  O-CNT, Ox-CNT:
+    definition: 'Term/acronym used in project documentation: "O-CNT, Ox-CNT"'
+    category: materials
+  OAM:
+    definition: 'Orbital Angular Momentum. Referenced in project documentation: "1. [Huygens–Steiner Barycentric
+      Coherence, Complex $Gr_{\mathbb{C}}(2,4)$ Plücker Channels, and Multi-Model Double-Slit & OAM Relative
+      Predictive Error in Le..."'
+    category: knowledge-representation
+  OAM-Bragg-Polarization:
+    definition: 'Term/acronym used in project documentation: "title: "Lignolux Holographic Archival Tape
+      (LHAT, 12 um x 10 km, 720 TB Raw / 480 TB Usable vs. 18 TB LTO-9): 3,000x OAM-Bragg-Polarization Volumetric
+      Multip..."'
+    category: knowledge-representation
+  OAM-NN:
+    definition: 'Term/acronym used in project documentation: "*   OAM-NN (Your Chip): The "Neuron" (Grating)
+      can perform Topological Logic."'
+    category: formats
+  OAM-PSA:
+    definition: 'Term/acronym used in project documentation: "* Conceptual RFSoC PLL for OAM-PSA"'
+    category: knowledge-representation
+  OAM-iGPE-DCE:
+    definition: 'Term/acronym used in project documentation: "I''m developing a Lean 4 contract modeling
+      the energy scaling of the OAM-iGPE-DCE Spacetime Siphon."'
+    category: sustainability
+  OCI:
+    definition: 'OCI (as in open containers). Referenced in project documentation: "Signals.MultiReferenceNOCI)
+      and place unvalidated physical/benchmark premises in"'
+    category: knowledge-representation
+  PITR:
+    definition: 'Point-in-Time Recovery. Referenced in project documentation: "OCI-VM-Format-for-PITR"'
+    category: software
+  ODC:
+    definition: 'Term/acronym used in project documentation: "ODC"'
+    category: software
+  OH-Resonance:
+    definition: 'Term/acronym used in project documentation: "{"frequencyBand": "800 GHz (SFG OH-Resonance)",
+      "material": "Hemp polyCBD Carbonate", "lossTangent": 0.0078, "attenuationDbPerCm": 9.80},"'
+    category: materials
+  OIDC:
+    definition: 'OIDC (as in OpenID). Referenced in project documentation: "OIDC (as in OpenID)"'
+    category: processes
+  OLIS:
+    definition: 'OLIS (as in OLIS-compliant). Referenced in project documentation: "OLIS (as in OLIS-compliant)"'
+    category: knowledge-representation
+  OPA:
+    definition: 'OPA (as in OPA-squeezed). Referenced in project documentation: "- The Anti-Fire Cannon
+      and the SQG Propellant Optical Gate (chat source, lines 2345–2355 and 3020–3165) propose mixing two
+      $400\text{ GHz}$ beams into an $"'
+    category: materials
+  OSHA, US OSHA:
+    definition: 'Term/acronym used in project documentation: "OSHA, US OSHA"'
+    category: software
+  OSID:
+    definition: 'One-Shot Identification. Referenced in project documentation: "- [3-, 6-, 9-, 12-, and
+      $3m$-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for $N > 3$ Modes, & G-SHP /
+      G-SHP-OSID Pip"'
+    category: knowledge-representation
+  OSID-QG:
+    definition: 'Term/acronym used in project documentation: "- Written Plan: QCI-OSID, Tequila, Sato, &
+      3+1D GR Collapse (OSID-QG-3P1D)"'
+    category: knowledge-representation
+  OSID-SATO:
+    definition: 'Term/acronym used in project documentation: "- Implementation Plan: QCI-OSID, Tequila,
+      and Sato workstreams (OSID-1–OSID-6, OSID-TQ-1–OSID-TQ-5, and OSID-SATO-1–OSID-SATO-4)."'
+    category: knowledge-representation
+  OSSID-TQ:
+    definition: 'Term/acronym used in project documentation: "OSSID-TQ"'
+    category: software
+  OSIRIS-code:
+    definition: 'Term/acronym used in project documentation: "OSIRIS-code can simulate laser emissions in
+      plasma, nonlinear optics in plasma,; and supports Checkpointing and thus probably parallelization;
+      https://news.y..."'
+    category: materials
+  P-CNT:
+    definition: 'Term/acronym used in project documentation: "*   The Device: A printed Schottky Diode made
+      of N-LIG (Cathode) and P-CNT (Anode)."'
+    category: materials
+  P-CQD:
+    definition: 'Term/acronym used in project documentation: "* 1. Phosphorus-Doped Carbon Quantum Dots
+      (P-CQDs)"'
+    category: knowledge-representation
+  P-LIG:
+    definition: 'Term/acronym used in project documentation: "- Eliminating the Quantum Capacitance ($C_Q$)
+      Bottleneck: In standard 2D Dirac graphene, vanishing density of states $D(\varepsilon) \propto |\varepsilon|$
+      n..."'
+    category: knowledge-representation
+  P-V-T:
+    definition: 'Term/acronym used in project documentation: "* 1. How to Draw a Standard 3D P-V-T Diagram
+      for Water"'
+    category: knowledge-representation
+  PA:
+    definition: 'Phytic acid. Referenced in project documentation: "Appendices A–I detail how 2D and 3D
+      normed tensor Gaussian splats apply across wave optics, QISM soliton buses, DDF moving sheaths and
+      datacenter impellers,..."'
+    category: software
+  PAN:
+    definition: 'Term/acronym used in project documentation: "PAN-Based"'
+    category: software
+  PAN-CF:
+    definition: 'Term/acronym used in project documentation: "I''ve determined that conical cyclone designs
+      are more efficient. The tapering increases centrifugal force, leading to better particle separation.
+      For LCF rep..."'
+    category: materials
+  PAN-Carbon:
+    definition: 'Term/acronym used in project documentation: "| Standard PAN-Carbon Fiber | 3,500–7,000
+      | ∼300∘C+ | Overkill:Highly expensive; high carbon footprint. |"'
+    category: materials
+  PBN-b-Ph:
+    definition: 'Term/acronym used in project documentation: "I''m solidifying my approach, now that I have
+      the answer. I will explain why your method''s randomness hinders a transistor''s bandgap. The concluding
+      section w..."'
+    category: materials
+  PC-free:
+    definition: 'Term/acronym used in project documentation: "The Pixi Series consists of small-footprint,
+      fully assembled, enclosed plug-and-play desktop machines. They feature an integrated touchscreen running
+      AlgoOS..."'
+    category: materials
+  PCI-BAR:
+    definition: 'Term/acronym used in project documentation: "In 2026, we utilize GPUDirect RDMA (for NVIDIA)
+      or DirectGMA (for AMD/Intel). The NIC on Node A talks directly to the PCI-BAR of the GPU on Node B."'
+    category: processes
+  PCLP:
+    definition: 'Photo-cleavable Lignin Polymer. Referenced in project documentation: "PCLP-CNT"'
+    category: materials
+  PCM:
+    definition: 'PCM (as in "PCM-enhanced"). Referenced in project documentation: "- media (media.rs, oxideav
+      0.0.7): OxideAvMediaIo wrapping RuntimeContext plus lossless PPM (P6) images, mono 16-bit PCM WAV
+      audio/sonification, BT.709 rgba8..."'
+    category: materials
+  PDF:
+    definition: 'Portable Document Format (expensive for LLMs to read). Referenced in project documentation:
+      "- Scope: Integrates LeanArchitect''s :blueprint / :blueprintJson facets with dsport''s Rust sphinxdocrs
+      engine, optional Lean LSP semantic enrichment, and rate..."'
+    category: materials
+  PDIP:
+    definition: 'PDIP (as in lignin catalysis). Referenced in project documentation: "NREL, US NREL = National
+      Renewable Energy Laboratory (PDIP catalyst for {term}Lignin-Vitrimer <LV>,)"'
+    category: materials
+  PDV:
+    definition: 'Term/acronym used in project documentation: "PDV"'
+    category: software
+  PECAN:
+    definition: 'Term/acronym used in project documentation: "PECAN"'
+    category: materials
+  PECVD:
+    definition: 'Term/acronym used in project documentation: "MW-PECVD"'
+    category: processes
+  PEG:
+    definition: 'Polyethylene Glycol. Referenced in project documentation: "- oxideav (0.0.7) for media
+      facade registration, HEVC/MPEG-2 video + AC-4/AC-3 audio sink dispatch, and PCM volume/mute scaling."'
+    category: knowledge-representation
+  PFAS:
+    definition: 'Polyflouroalkyl substances (waterproofing, seminconductor wash). Referenced in project
+      documentation: "PFAS = Polyflouroalkyl substances (waterproofing, seminconductor wash)"'
+    category: materials
+  PFO:
+    definition: 'Term/acronym used in project documentation: "PFO-BPY"'
+    category: software
+  PFO-BPY:
+    definition: 'Term/acronym used in project documentation: "* 1\. LCS + PFO-BPy (The "Refiner")"'
+    category: materials
+  PG:
+    definition: 'Propylene glycol. Referenced in project documentation: "| 2. Open-Source RISC-V (NEORV32)
+      + Yosys/nextpnr + KiCad Board Flow ([gemini_google-gemini_2026-01-25T19-40-26-0500.md, lines 273–315](https://github.com/we..."'
+    category: knowledge-representation
+  PHA:
+    definition: 'PHA (as in PHA-Soybean, PHA-lignin). Referenced in project documentation: "- Epistemic
+      Quarantine (Signals.Pending): Machine-checked theorems prove exact logical consequences of their stated
+      hypotheses; they do not claim physical real"'
+    category: knowledge-representation
+  PIC:
+    definition: 'Term/acronym used in project documentation: "| External Solvers (Open Gates) | 3D Monte
+      Carlo neutronics (OpenMC/MCNP), activation (FISPACT-II), free-boundary MHD (NIMROD) | Kinetic Vlasov–Fokker–Planck..."'
+    category: knowledge-representation
+  PID:
+    definition: 'PID (as in PID-controlled). Referenced in project documentation: "description: "Unified
+      architecture specification integrating all six soliton-bus papers, Signals.SolitonBus, MetaplecticTautochrone,
+      LHAT-v3–v5, inline measu..."'
+    category: knowledge-representation
+  PINN:
+    definition: 'PINN (as in physics neural network). Referenced in project documentation: "PINN (as in
+      physics neural network)"'
+    category: software
+  PIO:
+    definition: 'Programmable I/O. Referenced in project documentation: "pio-based,PIO-based,./docs/chats/Red
+      and Blue Laser Beam Mixing .chatexport_abc1.md,7236"'
+    category: processes
+  PLA:
+    definition: 'Polylactic acid (3d printing material,). Referenced in project documentation: "MICRO-PLASMA"'
+    category: software
+  PLC:
+    definition: 'Programmable Logic controller. Referenced in project documentation: "| $CO_2$ Thermal Solver
+      | Transcritical Chiller | Modbus / PLC (Pressure/Temperature regulation). |"'
+    category: materials
+  PMMA:
+    definition: 'PMMA (as in PMMA-thickness). Referenced in project documentation: "| Discovered Materials
+      Problem 05 (*Predicting Heat Transport across Solid Interfaces*): Grassmannian Thermal Boundary Conductance
+      (G-TBC), $\mathrm{Al/Si}$..."'
+    category: knowledge-representation
+  PNO-MP:
+    definition: 'Term/acronym used in project documentation: "description: "An arXiv-ready MyST Markdown
+      formal verification and computational chemistry paper presenting our 4-stage layer-coding derivation
+      from finite r..."'
+    category: knowledge-representation
+  POD-Galerkin:
+    definition: 'Term/acronym used in project documentation: "5. 3D Divergence-Free NormedTensorGaussianSplat3D
+      Viscous Vortex (\sigma^2(t) = \sigma_0^2 + 2\nu t) & Mahalanobis-Pruned OSID: Evolving a 3D Lamb–Oseen–Gaus..."'
+    category: knowledge-representation
+  POSIX:
+    definition: 'Term/acronym used in project documentation: "posix-compliant,POSIX-compliant,./docs/chats/mmap
+      python rdma.chatexport_abc1.md,176"'
+    category: formats
+  PPC-CO:
+    definition: 'Term/acronym used in project documentation: "* PPC-CO2 Sequestration: The direct conversion
+      of factory process gas (CO2) into Polypropylene Carbonate (PPC) for melt-blown filtration media."'
+    category: materials
+  Pro-tip:
+    definition: 'Term/acronym used in project documentation: "> PRO-TIP: A "bruise" is not a fire. It is
+      the material preventing a fire. Treat bruised areas as "Hot Spots" but understand the circuit is likely
+      already is..."'
+    category: materials
+  PRST-AB:
+    definition: 'Term/acronym used in project documentation: "| WKF-02 | Lu Matched Blowout Radius $k_p
+      R_b = 2\sqrt{a_0}$ | Lu et al. (2007), *PRST-AB* 10:061301 | Exact $R_b = 2\sqrt{a_0}/k_p$ ($2\sqrt{4}/k_p
+      = 4/k_p$..."'
+    category: processes
+  PS-b-PMMA:
+    definition: 'Term/acronym used in project documentation: "* Redesign: Instead of laser-milling foam,
+      use Directed Self-Assembly (DSA) of Block Copolymers (e.g., PS-b-PMMA)."'
+    category: materials
+  PSD:
+    definition: 'PSD (as in PSD-verified). Referenced in project documentation: "PSD-Verified"'
+    category: software
+  PTFE:
+    definition: 'Term/acronym used in project documentation: "| 1. Pressurized Solvolysis | PTFE-lined Stainless
+      Steel Autoclave<br>150°C – 180°C<br>2 – 5 atm | LVCF composite is submerged in acetic acid. Pressure
+      force..."'
+    category: knowledge-representation
+  PV:
+    definition: 'Photovoltaic. Referenced in project documentation: "PV-SPD"'
+    category: software
+  PVC:
+    definition: 'Term/acronym used in project documentation: "pvc-free,PVC-free,./docs/chats/_BioTPU-Tonneau-Covers-Feasibility-&-Profitability.chatexport_abc1.md,151"'
+    category: formats
+  PWM:
+    definition: 'Pulse-Width Modulation. Referenced in project documentation: "- Lean 4: src/signals/Signals/SolitonBus.lean
+      (classical/quantum routing, Fredkin/CSWAP, Yang–Baxter, CROW, QNIC, LUT+CORDIC, PWM, LHAT-v3–v5) and
+      src/"'
+    category: knowledge-representation
+  PZ-CF-:
+    definition: 'Term/acronym used in project documentation: "- Exact load-matched superradiant extraction
+      regime ($R_{\mathrm{ind}}/R_{\mathrm{loss}} < -1$, e.g. PZ-2, PZ-3a, PZ-3b, PZ-4): steady-state s"'
+    category: knowledge-representation
+  Q-AA:
+    definition: 'Q-AA (battery design). Referenced in project documentation: "| {download}_Lignin-Vitrimer
+      Material Design .md, lines 1850-2640 <../data/chats/_Lignin-Vitrimer Material Design .md> | Lignolux
+      E-Caps, Q-Node Quinone Pseu..."'
+    category: knowledge-representation
+  Q-AAA:
+    definition: 'Q-AAA (battery design). Referenced in project documentation: "q-aaa-compatible,Q-AAA-Compatible,./docs/chats/_Lignin-Vitrimer
+      Material Design .chatexport_abc1.md,3175"'
+    category: materials
+  Q-Factor:
+    definition: 'Term/acronym used in project documentation: "suppression rate, harvested power, control-only
+      Q-factor, and declared"'
+    category: materials
+  Q-EV:
+    definition: 'Term/acronym used in project documentation: "* Lignolux Q-EV Structural: The raw, unregulated
+      Q-Node honeycomb matrix pressed into automotive body panels, feeding a central Radial I-1 powertrain
+      inverter."'
+    category: materials
+  Q-Boost:
+    definition: 'Term/acronym used in project documentation: "* Static Meta-Correction: Adjusts for lens
+      aberrations (intrinsic Q-boost)."'
+    category: knowledge-representation
+  QAHE:
+    definition: 'Quantum Anomalous Hall Effect. Referenced in project documentation: "title: "Superconductivity,
+      Quantum Anomalous Hall Effects, and Topological Quantum Computing in Trilayer and Pentalayer Rhombohedral
+      & Moiré Graphene: Grassm..."'
+    category: knowledge-representation
+  QAHE-SC:
+    definition: 'Term/acronym used in project documentation: "--      suppression, flat-band kinetic inductance
+      enhancement, and QAHE-SC BdG topological gap reopening."'
+    category: knowledge-representation
+  QCI-Bundle-MLGRU:
+    definition: 'Term/acronym used in project documentation: "| BEELINE-KGC | DREAM4 80/20 split (Graph-Only)
+      | QCI-Bundle-MLGRU (SIMD + cummax) | MRR $= 0.1671$ (+47.9% vs. Cosine-RAG), Hits@10 $= 0.3026$ |
+      Measured Li..."'
+    category: knowledge-representation
+  QCI-GraphRAG:
+    definition: 'Term/acronym used in project documentation: "| QCI-GraphRAG (Graph-Only, Ours) | 0.1815
+      | 0.1099 | 0.1793 | 0.3001 | 0.1340 | 0.2821 | 0.6137 |"'
+    category: knowledge-representation
+  QCI-GraphRAG-Bundle:
+    definition: 'Term/acronym used in project documentation: "| BEELINE-KGC | DREAM4 80/20 split (Graph-Only)
+      | QCI-GraphRAG-Bundle | MRR $= 0.1914$ (+69.4% vs. Cosine-RAG), Hits@10 $= 0.3498$ | Measured Live
+      (pytest 3/..."'
+    category: knowledge-representation
+  QCI-Grassmannian:
+    definition: 'Term/acronym used in project documentation: "> Here is your file: qci grassmannian xc py
+      Below is a complete, publication-grade submission blueprint targeting the Discovered Materials Speed-Accuracy
+      Bar..."'
+    category: knowledge-representation
+  QCI-MI:
+    definition: 'Term/acronym used in project documentation: "| QCI-GXC (55-Subset Two-Electron ERI + RI-J
+      / COSX Verified) | Unrestricted Complex Grassmannian VRC + McWeeny + QCI-MI + RI-J ERI | $1.64$ *(55-subset
+      GMTK..."'
+    category: knowledge-representation
+  QCI-NCM-MLGRU:
+    definition: 'Term/acronym used in project documentation: "- QCI-NCM-MLGRU & Ternary Neuromorphic Hosting"'
+    category: knowledge-representation
+  QCI-OSID:
+    definition: 'Term/acronym used in project documentation: "description: "Phased plan (DRM-1 through DRM-5)
+      to download DREAM3, DREAM4, and DREAM5 via GENECI / open-access Zenodo mirrors, solve all three challenges
+      wi..."'
+    category: knowledge-representation
+  QCI-VRC:
+    definition: 'Term/acronym used in project documentation: "subgraph ParallelGen["Stage 2 (155 μm): QCI-VRC
+      Parallel Level Generator"]"'
+    category: knowledge-representation
+  QEC-readiness:
+    definition: 'Term/acronym used in project documentation: "QEC-readiness"'
+    category: software
+  QED-DFT:
+    definition: 'Term/acronym used in project documentation: "> Yes, polaritons and plasmons are exactly
+      the physical manifestations of these superpositions. When moving from the Positive Grassmannian (where
+      states are..."'
+    category: knowledge-representation
+  QED-gauge:
+    definition: 'Term/acronym used in project documentation: "In the research corpus (Superfluid Quantum
+      Gravity and Hawking Radiation, lines 46–2890; Review Pop III GW Remnants, lines 400–855; [Gravity
+      Models: Dilatant..."'
+    category: knowledge-representation
+  QFIM-DDF-VRC:
+    definition: 'Term/acronym used in project documentation: ""headline": "Time Crystals and Optical Time-Reflection
+      (arXiv:2605.15632) in Unified Grassmannian-Twistor-QFIM-DDF-VRC Mechanics","'
+    category: knowledge-representation
+  QFT-RK:
+    definition: 'Term/acronym used in project documentation: "| 7 | LHAT-v1 720 TB Holographic Archival
+      Tape | 3,000× mux (2×5×10×30), 720 TB raw / 480 TB usable, 100 ps (10 GHz) canonical VACNT Kapit"'
+    category: knowledge-representation
+  QG-ENG-:
+    definition: 'Term/acronym used in project documentation: "| 2. SatoRiemannSpectralPendingBoundary |
+      Embeds rhBoundary (RB-6); shares SchubertQFIM.sharoglazova_klaers_evanescent_speed_law with PhotoelectricEmissionPe..."'
+    category: knowledge-representation
+  QG-NS:
+    definition: 'Term/acronym used in project documentation: "*Legacy ID Crosswalk (LEGACY_QG_CRITERIA_MAP):*
+      QG-1..QG-6 $\mapsto$ QGC-A01..QGC-A06, QG-10 $\mapsto$ QGC-A07, QG-7..QG-9 $\mapsto$ QGC-B01..QGC-B03,
+      QG-NS1..."'
+    category: knowledge-representation
+  QG-OPEN-:
+    definition: 'Term/acronym used in project documentation: "QG-OPEN-"'
+    category: knowledge-representation
+  QGT-Phase:
+    definition: 'Term/acronym used in project documentation: "* Gamma (Gen 2): $99.9999\%$ ($< 10^{-6}$
+      error). Achieved via QGT-Phase Lock."'
+    category: knowledge-representation
+  QHJ-to-Euler:
+    definition: 'Term/acronym used in project documentation: "/-- Madelung Field Legendre Hamiltonian, QHJ-to-Euler
+      Momentum Bridge, $\text{AdS}_5$/DDF Plücker Lapse, and $405\text{ nm}/532\text{ nm}$ STED Nanolithograp..."'
+    category: knowledge-representation
+  QHO-QFIM:
+    definition: 'Term/acronym used in project documentation: "title: "Research, Validation, Backtesting,
+      Open-Data Benchmarking, and Complexity Plan for Grassmannian Options Pricing, G-DDF-TEM, QHO-QFIM,
+      and QCI""'
+    category: knowledge-representation
+  QPU:
+    definition: 'Quantum Processing Unit. Referenced in project documentation: "While $1550\text{ nm}$ (Telecom
+      C-band SWIR) is the fundamental low-loss transmission and through-wafer inspection window of the Lignolux
+      stack, a co"'
+    category: knowledge-representation
+  QR:
+    definition: 'QR (as in QR-diagonal, QR-normalized). Referenced in project documentation: "QR-diagonal"'
+    category: software
+  QRAM:
+    definition: 'Quantum RAM. Referenced in project documentation: "- [Hosting Pressed / Mask-Locked 1-Trillion-Parameter
+      LLMs on Lignolux Holographic Archival Tape (LHAT) with Passive Optical Matrix-Vector Multiplicati"'
+    category: knowledge-representation
+  R-Matrix:
+    definition: 'Term/acronym used in project documentation: "-- (3) Secret Symmetries in AdS/CFT (arXiv:1204.2366):
+      braided central charges, supertrace, Cartan DA, & 16x16 R-matrix:"'
+    category: knowledge-representation
+  R-Value:
+    definition: 'Term/acronym used in project documentation: "For a wearable garment, solid aerogel blankets
+      are too rigid and prone to microscopic fracturing when bent. Instead, we use the cryo-prilled aerogel
+      bead for..."'
+    category: materials
+  R-Boost:
+    definition: 'Term/acronym used in project documentation: "| AAC (Autoclaved) Block | $7.00 | $3.50 (Needs
+      R-boost) | Medium (Special mortar) | $10.50 – $12.00 |"'
+    category: materials
+  R-symmetry:
+    definition: 'Term/acronym used in project documentation: "SU(4) is the R-symmetry group in 4D N=4 supersymmetric
+      Yang-Mills theory."'
+    category: knowledge-representation
+  RA:
+    definition: 'RA (as in "RA-Adapter", "RA-Hub"). Referenced in project documentation: "| 012 | Markdown
+      GraphRAG proposal | 1654 | Not implemented; the proposed causal and verifier-free guarantees are unsupported.
+      |"'
+    category: knowledge-representation
+  RAET:
+    definition: 'Reliable Asynchronous Event Transport. Referenced in project documentation: "RAET = Reliable
+      Asynchronous Event Transport"'
+    category: software
+  RBM:
+    definition: 'RBM (as in "RBM-Sleds"). Referenced in project documentation: "RBM (as in "RBM-Sleds")"'
+    category: software
+  RDMA:
+    definition: 'Term/acronym used in project documentation: "33. [Revised Semi-Dirac and Complex Grassmannian
+      $\mathrm{Gr}_{\mathbb{C}}(2,4)$ / $\mathrm{Gr}_{\mathbb{C}}(2,6)$ Soliton Bus Architecture: Dispersionless
+      $..."'
+    category: knowledge-representation
+  CUDA:
+    definition: 'Term/acronym used in project documentation: "CUDA"'
+    category: knowledge-representation
+  RE-Alloy:
+    definition: 'Term/acronym used in project documentation: "| Material Cost | High (Copper/RE-Alloys)
+      | Low (Fe + N) | ~100x – 1,000x |"'
+    category: materials
+  REA:
+    definition: 'Term/acronym used in project documentation: "BREAK-EVEN"'
+    category: software
+  REE:
+    definition: 'Term/acronym used in project documentation: "REE"'
+    category: materials
+  RF:
+    definition: 'Radio FREQUENCY. Referenced in project documentation: "| 400 GHz phased array | Provide
+      two phase-controlled fields for internal mixing | Array count, aperture, element spacing, phase range,
+      gain, and RF efficien..."'
+    category: materials
+  RFID:
+    definition: 'Radiofrequency Identification. Referenced in project documentation: "RFID-like"'
+    category: knowledge-representation
+  RG:
+    definition: 'RG (as in "RG-improved"). Referenced in project documentation: "RG (as in "RG-improved")"'
+    category: software
+  RG-scaling:
+    definition: 'Term/acronym used in project documentation: "In Signals.Pending, four verified witness
+      certificates (ContinuumYangMillsOSCertificate, CelestialConfiningSpectralCertificate, BsmHiggsCpDiscoveryCertificat..."'
+    category: knowledge-representation
+  RH:
+    definition: 'Riemann Hypothesis. Referenced in project documentation: "We prove the Hairer–Lubich–Wanner
+      barrier $w_0 < -1 \implies e^{-\nu k^2 w_0 \Delta t} > 1$ (measured blow-up 1.57e29 on stiff 1D heat
+      diffusion at $\Delta"'
+    category: knowledge-representation
+  RH-CP:
+    definition: 'Term/acronym used in project documentation: "│ (LH-CP / RH-CP conversion ──> Radial Cylindrical
+      Vector)    │"'
+    category: materials
+  RH-ENH-:
+    definition: 'Term/acronym used in project documentation: "RH-ENH-"'
+    category: software
+  RH-INF-:
+    definition: 'Term/acronym used in project documentation: "| RH-INF-1 | Hadamard Product & Order-1 Growth
+      of riemannXi | Foundation + Deep Jensen/Box Layer Machine-Verified (RHLayer1Infrastructure.lean, RHLayer1DeepA..."'
+    category: materials
+  RH-OPEN-:
+    definition: 'Term/acronym used in project documentation: "## 8. Remaining Open-Gate Closure Tracks (RH-OPEN-1–RH-OPEN-4)"'
+    category: materials
+  RIE:
+    definition: 'RIE (as in "RIE-etched"). Referenced in project documentation: "RIE-Etched"'
+    category: software
+  ROS:
+    definition: 'Reactive Oxygen Species. Referenced in project documentation: "- Machine-Checked Core (Lean
+      4, Rust/PyO3, SymPy, 45-digit mpmath): All four Quantum Gravity criteria groups (QGC-A01–QGC-A07,
+      QGC-B01–QGC-B03, Q"'
+    category: knowledge-representation
+  RS-II:
+    definition: 'Term/acronym used in project documentation: "| C4 | C. Wave / Optics / Time-Crystal | turner_model_19.rs
+      | run_turner_model_19_audit | Integrated (Sec. 4.9) | Turner Models -19a-19b- Scalar Optics: Frau..."'
+    category: knowledge-representation
+  RTD-NDR:
+    definition: 'Term/acronym used in project documentation: "LHAT["lhat.rs & Signals.SolitonBus\nLHAT-v1..v5,
+      SA, RTD-NDR, PCM, Dicke N²,\nFredkin, 8-Row Adder, All-Optical LIF"]"'
+    category: knowledge-representation
+  RTOS:
+    definition: 'Real-time Operating System. Referenced in project documentation: "rtos-like,RTOS-like,./docs/chats/IQ-Sampling-for-Signal-Phase.myst.md,15672"'
+    category: formats
+  RZ-HTS-:
+    definition: 'Term/acronym used in project documentation: "RZ-HTS-"'
+    category: materials
+  S-Band:
+    definition: 'Term/acronym used in project documentation: "* 3. S-Band (Short Wavelength): $1460\text{
+      nm} - 1530\text{ nm}$"'
+    category: sustainability
+  SAAF:
+    definition: 'Term/acronym used in project documentation: "saaf-processed,SAAF-processed,./docs/chats/_Scaling
+      Sustainable Semiconductors_ R2R Processing and Bio-Solvents .chatexport_abc1.md,322"'
+    category: materials
+  SAFE-STOP:
+    definition: 'Term/acronym used in project documentation: "6.0 SAFE-STOP STATE PROTOCOL"'
+    category: materials
+  SAM-OAM:
+    definition: 'Term/acronym used in project documentation: "* Strategy A: Parallel Spin-Orbit Locking
+      (SAM-OAM Matching)"'
+    category: materials
+  SASER:
+    definition: 'Term/acronym used in project documentation: "SASER [see also {term}MASER)"'
+    category: formats
+  SBSP:
+    definition: 'SBSP (as in SBSP-to-fracture). Referenced in project documentation: "SBSP (as in SBSP-to-fracture)"'
+    category: software
+  SC-FDMA:
+    definition: 'Term/acronym used in project documentation: "| PAPR in Multi-carrier | Phase alignment
+      forming delta-like peaks | DFT-Spread OFDM (SC-FDMA); uses a precoding matrix to spread energy evenly,
+      preventing t..."'
+    category: materials
+  SCOP:
+    definition: 'SCOP (as in SCOP-acoustic). Referenced in project documentation: "SCOP-acoustic"'
+    category: software
+  SCRAM:
+    definition: 'SCRAM (as in SCRAM-to-Flood). Referenced in project documentation: "SCRAM-to-Flood"'
+    category: materials
+  SD-JWT:
+    definition: 'Term/acronym used in project documentation: "* 1\. The SD-JWT Presentation (The Wallet
+      Layer)"'
+    category: materials
+  SD-Tautochrone:
+    definition: 'Term/acronym used in project documentation: "S3["Stage 3: SD-Tautochrone\nT_arr=0.425 ps,
+      R_Klein=101\nTap M3: 3-plane astig. TIE"]"'
+    category: knowledge-representation
+  SE-hBN:
+    definition: 'Term/acronym used in project documentation: "I''ve registered the user''s focus on SE-hBN
+      nanofluids, Lignolux, Aluminum-Ion batteries, and Omni Carbon cores, while noting the absence of data
+      on sendust a..."'
+    category: materials
+  SEM:
+    definition: 'Scanning Electron Microscope. Referenced in project documentation: "SEM-images-of-lignin-based-carbon-fiber-a-overview-image-b-defects-at-the-surface"'
+    category: materials
+  SEV-SNP:
+    definition: 'Term/acronym used in project documentation: "1. Confidential Computing (AMD SEV-SNP / Intel
+      TDX): The VM must be deployed as a Confidential VM. The hypervisor encrypts the guest RAM using hardware
+      keys..."'
+    category: software
+  SFG-ENZ:
+    definition: 'Term/acronym used in project documentation: "(title := "Dimensionally consistent 3-zone
+      800 GHz SFG-ENZ longitudinal field E_z,800")"'
+    category: materials
+  SHG-OPA:
+    definition: 'Term/acronym used in project documentation: "- Surface Plasmon Polariton (SPP) dispersion
+      ($n_{\mathrm{SPP}}^2 > \varepsilon_d$), $Gr_{\mathbb{C}}(2,4)$ Plücker skin-depth ratio ($|\varepsilon_m|/\varep..."'
+    category: knowledge-representation
+  SI:
+    definition: 'International System of Units. Referenced in project documentation: "- [3-, 6-, 9-, 12-,
+      and $3m$-Channel Schubert–QFIM Decompositions, Grassmannian Rank Lifting for $N > 3$ Modes, & G-SHP
+      / G-SHP-OSID Pip"'
+    category: knowledge-representation
+  SKL-PDV:
+    definition: 'Term/acronym used in project documentation: "I''m now zeroing in on the mechanical constraints,
+      particularly cyclic fatigue and modulus requirements for railroad ties. The SKL-PDV vitrimer data,
+      showing..."'
+    category: materials
+  SLM-LCS:
+    definition: 'Term/acronym used in project documentation: "| 1. Seed | SLM-LCS | Pattern nucleation seeds
+      for COF tracks. |"'
+    category: materials
+  SLSA-compliant:
+    definition: 'Term/acronym used in project documentation: "Because you are designing specific material
+      science pipelines, advanced custom hardware simulations, and SLSA-compliant CI/CD hooks, writing a
+      bespoke kernel..."'
+    category: materials
+  SMT:
+    definition: 'Term/acronym used in project documentation: "SMT"'
+    category: software
+  SMT-WebRTC:
+    definition: 'Term/acronym used in project documentation: "* The TypeScript SMT-WebRTC Adapter"'
+    category: formats
+  SOC:
+    definition: 'System on Chip. Referenced in project documentation: "R5["R5: Spin–Orbit Proximitized R5G–WS₂
+      Large QAHE (C = ±5)\n• LAF gap Δ_LAF + displacement Δ_D + Ising Δ_SOC inverts only K''↑\n• C_{K↑}
+      + C_{K''↑} = −5/2 − 5/2"'
+    category: knowledge-representation
+  SOEC-NRR:
+    definition: 'Term/acronym used in project documentation: "The most efficient and lower-cost method for
+      _your_ specific setup is likely Solid Oxide Electrolysis (SOEC-NRR), not the aqueous methods in the
+      papers."'
+    category: materials
+  SOP-LBGPC-P:
+    definition: 'Term/acronym used in project documentation: "* SOP-LBGPC-P2: Nano-Filtration and Self-Refinement"'
+    category: materials
+  SOTA:
+    definition: 'State of the Art. Referenced in project documentation: "SOTA-Innovations-"'
+    category: materials
+  SP-R-:
+    definition: 'Term/acronym used in project documentation: "SP-R-"'
+    category: software
+  SPA-UpCCD:
+    definition: 'Term/acronym used in project documentation: "Tequila ({cite:p}tequila2021; {cite:p}kottmann2021direct)
+      pairs MADNESS pno_integrals with Hard-Core Boson (HCB) Separable Pair Ansatz (SPA-UpCCD) and genera..."'
+    category: knowledge-representation
+  SPDC:
+    definition: 'SPDC (physics). Referenced in project documentation: "SPDC (physics)"'
+    category: materials
+  SPICE:
+    definition: 'SPICE (circuit simulator). Referenced in project documentation: "SPICE (circuit simulator)"'
+    category: knowledge-representation
+  SPP:
+    definition: 'Surface Plasmon Polariton. Referenced in project documentation: "7. [Polaritons and Surface
+      Plasmon Polaritons (SPPs) in Unified Grassmannian–DDF Mechanics: Hopfield–Rabi Anticrossing, Lyddane–Sachs–Teller
+      Reststrahlen Ban..."'
+    category: knowledge-representation
+  SQUID:
+    definition: 'Term/acronym used in project documentation: "SQUID"'
+    category: materials
+  SRAM:
+    definition: 'Term/acronym used in project documentation: "When scaling NCM from $100\text{M}\text{--}725\text{M}$
+      parameters (Section 4.5) to a 1-Trillion-Parameter ($10^{12}$) foundation model, each o"'
+    category: knowledge-representation
+  SS-Lignin:
+    definition: 'Term/acronym used in project documentation: "### 4.7 The Three Metamaterial Regimes of
+      rGO-polyCBD-SS-Lignin and the 3-Zone $400 \to 800\text{ GHz}$ Hyperbolic SFG Lens with Denisov Linear
+      Mode Conversion"'
+    category: materials
+  PolyCBD:
+    definition: 'Term/acronym used in project documentation: "### PolyCBD waveguides, UPT, and DDF shear-jamming"'
+    category: software
+  SSP-RK:
+    definition: 'Strong Stability Preserving Runge-Kutta. Referenced in project documentation: "| Explicit
+      Single-Step | Forward Euler, SSP-RK3, Classical RK4 | $1\text{–}4$ | Conditional ($\nu k_{\max}^2
+      \Delta t \le 2.785$ for RK4) | None (secular ene..."'
+    category: knowledge-representation
+  ST-Link:
+    definition: 'Term/acronym used in project documentation: "Standard soldering tips are pointy and stationary.
+      For seam sealing, we need motion and pressure. We will replace the standard ST-Link / TS-100 tip architect..."'
+    category: materials
+  STED:
+    definition: 'Term/acronym used in project documentation: "title = "Laser Engraving Circuits on Lignin
+      and Other Materials (KiCad Negative Plot \\& $405\text{ nm} / 532\text{ nm}$ STED-Style Helical Doughnut
+      Nanolith..."'
+    category: knowledge-representation
+  SVG:
+    definition: 'Scalable Vector Graphics. Referenced in project documentation: "SVG-based"'
+    category: formats
+  SWAP:
+    definition: 'SWAP (as in SWAP gate). Referenced in project documentation: "| Circuit & Hamiltonian Compilation
+      | BackendCircuitSignals compiles ExpPauli, controlled rotations, SWAP, and Toffoli natively into RustFastCircuit
+      without..."'
+    category: knowledge-representation
+  SWIR:
+    definition: 'Term/acronym used in project documentation: "We formalize the 13-band wavelength hierarchy
+      $405 < 475 < \frac{1550}{3} \approx 516.67 < 532 < 540 < 590 < 650 < 775 < 785 < 800 < 1030 < 1310
+      <"'
+    category: knowledge-representation
+  T-He:
+    definition: 'Term/acronym used in project documentation: "/-! ## Section 9: Extended Fuel-Cycle Discovery
+      (Cat-D, p-6Li Catalytic Chain, D-B10, p-Be9, T-He3, T-T, p-N15, Triple-Alpha) & Standard Model Spin
+      / Muon Le..."'
+    category: materials
+  T-involution:
+    definition: 'Term/acronym used in project documentation: "description: "An arXiv-ready MyST Markdown
+      formal verification and physics synthesis paper auditing Daniel Toupin''s Celestial Holography monograph
+      (TOUQGA-2...."'
+    category: knowledge-representation
+  T-junction:
+    definition: 'Term/acronym used in project documentation: "I''m now integrating a detailed mechanism.
+      My current concept is a Dual-Isolation Flush Hydrant Valve (DIFHV), which can either be a 3-way T-junction
+      or an in..."'
+    category: materials
+  T-linear:
+    definition: 'Term/acronym used in project documentation: "G3["Dual-Grassmannian Pseudogap & Fubini–Study
+      Planckian Metric\n• Pseudogap T*(p) = T*_0(1 − p/0.19)_+ & Fermi arcs (Target 4)\n• Loram entropy
+      suppression..."'
+    category: knowledge-representation
+  T-lock:
+    definition: 'Term/acronym used in project documentation: "V3["Signals.DDF Sec. 30.7 (Integrated Turner
+      Models 15a & 15b):\n• turner_model_15_celestial_plucker_ddf_graviton_unification\n• Unites Q_4 Kähler
+      (F = 4 g^F..."'
+    category: knowledge-representation
+  TCP:
+    definition: 'Term/acronym used in project documentation: "| Time Crystals, Soliton Bus, & BIO-QCI /
+      Superradiance (5 boundaries) | TautochroneSolitonBusPendingBoundary, QuantumBiologicalSimulationPendingBoundary,
+      Bi..."'
+    category: knowledge-representation
+  TD-DFT:
+    definition: 'Term/acronym used in project documentation: "> C. Exact Modeling of Excited States (Time-Dependent
+      DFT / TD-DFT)"'
+    category: materials
+  TE:
+    definition: 'Term/acronym used in project documentation: "title = "Laser Engraving Circuits on Lignin
+      and Other Materials (KiCad Negative Plot \\& $405\text{ nm} / 532\text{ nm}$ STED-Style Helical Doughnut
+      Nanolith..."'
+    category: knowledge-representation
+  TEMPO:
+    definition: 'Term/acronym used in project documentation: "TEMPO-Oxidized"'
+    category: software
+  TERRA:
+    definition: 'Term/acronym used in project documentation: "TERRA-Trek"'
+    category: software
+  TIG:
+    definition: 'Term/acronym used in project documentation: "TIG-welding"'
+    category: materials
+  TLA:
+    definition: 'Term/acronym used in project documentation: "author  = {{ATLAS Collaboration}},"'
+    category: materials
+  TLC:
+    definition: 'Term/acronym used in project documentation: "TLC"'
+    category: formats
+  TNT:
+    definition: 'Tissue Nanotransfection. Referenced in project documentation: "TNT = Tissue Nanotransfection"'
+    category: knowledge-representation
+  TO-Can:
+    definition: 'Term/acronym used in project documentation: "| 1310nm Laser Diodes | Standard 1310nm TO-Can
+      (from AliExpress) | $12.00 |"'
+    category: processes
+  TPM:
+    definition: 'Term/acronym used in project documentation: "TPM"'
+    category: materials
+  TPS:
+    definition: 'Term/acronym used in project documentation: "| 3. Hypersonic Atmospheric-Reentry Bow-Shock
+      Heat Shifting | $\text{O}\cdot + \text{O}\cdot + M \to \text{O}_2 + M$ ($-498\text{ kJ/mol}$);<br>$\text{N}\cdo..."'
+    category: software
+  TPV:
+    definition: 'Term/acronym used in project documentation: "tpv-integrated,TPV-integrated,./docs/chats/Gemini-_03.chatexport_abc1.md,1194"'
+    category: formats
+  TRUE-Conjugated, TRUE:
+    definition: 'Term/acronym used in project documentation: "TRUE-Conjugated, TRUE"'
+    category: software
+  TUF:
+    definition: 'The Update Framework. Referenced in project documentation: "<a id="tseng2020"></a> Tseng
+      et al. (2020), "Ultrasonic Lamb Waves for Wireless Power Transfer," *IEEE Transactions on Ultrasonics,
+      Ferroelectrics, and Frequ..."'
+    category: materials
+  TUM-PBS:
+    definition: 'Term/acronym used in project documentation: "*   PhiFlow (TUM-PBS):"'
+    category: formats
+  U-Band:
+    definition: 'Term/acronym used in project documentation: "* 6. U-Band (Ultra-Long Wavelength): $1625\text{
+      nm} - 1675\text{ nm}$"'
+    category: sustainability
+  UAT-OBUDP:
+    definition: 'Term/acronym used in project documentation: "UAT-OBUDP"'
+    category: software
+  UHMW-PE:
+    definition: 'Term/acronym used in project documentation: "* 3. Combustible Dust Mitigation (Lignin &
+      UHMW-PE)"'
+    category: materials
+  UHTC:
+    definition: 'UHTC (as in UHTC-to-Cermet). Referenced in project documentation: "UHTC (as in UHTC-to-Cermet)"'
+    category: software
+  Cermet:
+    definition: 'Term/acronym used in project documentation: "DARM-Cermet"'
+    category: software
+  UI:
+    definition: 'Term/acronym used in project documentation: "description: "Phased implementation plan for
+      the signals-tvtuner Rust crate integrating Tauri-web IPC/UI, wgpu WGSL compute/render shaders for
+      Grassmannian P..."'
+    category: knowledge-representation
+  ULPA:
+    definition: 'Term/acronym used in project documentation: "ULPA-grade"'
+    category: software
+  USB:
+    definition: 'Universal Serial Bus. Referenced in project documentation: "USB-CDC"'
+    category: software
+  USB-C:
+    definition: '{term}`USB`-C. Referenced in project documentation: "USB-CDC"'
+    category: software
+  USB-C-PD:
+    definition: '{term}`USB-C` Power Delivery. Referenced in project documentation: "USB-C-PD = {term}USB-C
+      Power Delivery"'
+    category: software
+  UV:
+    definition: 'Term/acronym used in project documentation: "DUV-Grade"'
+    category: software
+  UV-Bragg:
+    definition: 'Term/acronym used in project documentation: "Here is the revised production process for
+      the Active UV-Bragg Modulator."'
+    category: materials
+  UV-DLP:
+    definition: 'Term/acronym used in project documentation: "Based on our 1-meter-per-minute goal and a
+      standard 10mm x 10mm Field of View (FOV) for the UV-DLP reduction optics:"'
+    category: knowledge-representation
+  UNSDG, UN SDG:
+    definition: 'United Nations Sustainable Development Goals. Referenced in project documentation: "UNSDG,
+      UN SDG = United Nations Sustainable Development Goals"'
+    category: materials
+  V-K-T-R:
+    definition: 'Term/acronym used in project documentation: "*Phonetic Rationale: "Life-Ark" sounds like
+      "Life Raft" over static. "Vector" has hard consonants (V-K-T-R) and implies direction and lift.*"'
+    category: materials
+  V-Port:
+    definition: 'Term/acronym used in project documentation: "* 1. The V-Port: Modular Hydrogen Interface"'
+    category: materials
+  V-CMU:
+    definition: 'Term/acronym used in project documentation: "* Silicium V-CMU: (Vortical-Concrete Masonry
+      Unit) Sounds highly engineered and architectural."'
+    category: materials
+  V-LCF:
+    definition: 'Term/acronym used in project documentation: "*   V-LCF Structural Piping: The main loops
+      are constructed from Vitrimer-Lignin Carbon Fiber. Unlike copper or steel, these pipes are vibration-dampening,
+      n..."'
+    category: materials
+  V-VCC:
+    definition: 'Term/acronym used in project documentation: "* VUV-Vascular Control Logic (V-VCC)"'
+    category: materials
+  VACNT, VA-CNT:
+    definition: 'Term/acronym used in project documentation: "VACNT, VA-CNT"'
+    category: materials
+  VECTOR-Cape:
+    definition: 'Term/acronym used in project documentation: "* 1. The Rebrand: "The VECTOR-Cape""'
+    category: software
+  VFE:
+    definition: 'VFE (as in VFE-Lignin). Referenced in project documentation: ""content": "This three-pronged
+      approach—Furfural precursors, Reactive Diluents, and Phytic Acid buffering—transforms Lignolux 2.0
+      from a \"green epoxy altern..."'
+    category: materials
+  VID:
+    definition: 'VID (as in "VID adapter", "VID provisioning"). Referenced in project documentation: "NVIDIA-Lignolux"'
+    category: materials
+  VM:
+    definition: 'Virtual Machine. Referenced in project documentation: "$\rho$ and POVM/Hermitian observables
+      $M$ ($\max_\rho \min_M \operatorname{Tr}(\rho M) = \min_M \max_\rho \operatorname{Tr}(\rho M)$),"'
+    category: knowledge-representation
+  VQ-VAE:
+    definition: 'Term/acronym used in project documentation: "1. Stage 1 — Pure-safetensors Ingestion &
+      Multiscale Residual VQ-VAE Latent Distillation: Parse HuggingFace config.json and model.safetensors
+      (BF16/F16/F32,..."'
+    category: knowledge-representation
+  VQE:
+    definition: 'Term/acronym used in project documentation: "| VQE, Quantum Switch, & Non-Unitary Gates
+      | tq.minimize(..., backend="signals") + compute_natural_gradient (QFIM = 4 g_FS) enables VQE-eigenstate
+      OSID + cir..."'
+    category: knowledge-representation
+  VUV:
+    definition: 'VUV (as in VUV-LED, VUV-Plasma). Referenced in project documentation: "vuv-vascular,VUV-Vascular,"./docs/chats/_Sustainable
+      Composites_ Energy, Processing, Costs .chatexport_abc1.md",702"'
+    category: sustainability
+  W-Band:
+    definition: 'Term/acronym used in project documentation: "{"frequencyBand": "100 GHz (W-Band)", "material":
+      "Hemp polyCBD Carbonate", "lossTangent": 0.0035, "attenuationDbPerCm": 0.65},"'
+    category: materials
+  W-Ink:
+    definition: 'Term/acronym used in project documentation: "6.  Product Variants: These smart products
+      could be named Lignolux R-Ink (Roofing Tiles) and Lignolux W-Ink (Wall Panels)."'
+    category: materials
+  WAAS:
+    definition: 'Term/acronym used in project documentation: "WAAS-enabled"'
+    category: software
+  WASM:
+    definition: 'WebAssembly. Referenced in project documentation: "title: "Superradiance, Superabsorption,
+      the Penrose Process, and Zel''dovich Amplification: Ambient Solid-State Masers, Grassmannian CP^1
+      / ENZ Maxwell–Bloch..."'
+    category: knowledge-representation
+  WDM:
+    definition: 'Term/acronym used in project documentation: "WDM-Integrated"'
+    category: software
+  WDM-MZI:
+    definition: 'Term/acronym used in project documentation: "| Zenodo WDM-MZI silicon photonics dataset
+      | CC BY 4.0; WDM-MZI-Silicon-Photonics-Data.zip; MD5 86e2e1f949fab4d969f8441eba772bfe; acquired local
+      SHA-256 d57a..."'
+    category: materials
+  X-Band:
+    definition: 'Term/acronym used in project documentation: "Microwave radar (C-band, X-band, or L-band)
+      covers vast swaths (typically 100 to 500 km wide) regardless of cloud cover or daylight."'
+    category: materials
+  X-Ray:
+    definition: 'Term/acronym used in project documentation: "independently measured X-ray result."'
+    category: materials
+  XOR:
+    definition: 'Exclusive OR. Referenced in project documentation: "XOR-Accumulator"'
+    category: software
+  XGS-PON:
+    definition: 'Term/acronym used in project documentation: "*   _Why:_ Standard for long-haul telecom
+      and most home fiber internet (GPON/XGS-PON)."'
+    category: processes
+  XPU-SMI:
+    definition: 'Term/acronym used in project documentation: "* Parsing logic for Intel XPU-SMI output"'
+    category: processes
+  YAG:
+    definition: 'Term/acronym used in project documentation: "GSA["Classical Graphene Saturable Absorber
+      (GSA)\n• Pauli blocking: α(I) = α₀/(1 + I/I_sat) + α_ns\n• Requires high-peak pulses (I ≫ I_sat ~
+      MW–GW/cm²)\n• Mo..."'
+    category: knowledge-representation
+  YAML-LDCF:
+    definition: 'Term/acronym used in project documentation: "YAML-LDCF"'
+    category: formats
+  YUV:
+    definition: 'YUV (as in YUV-to-RGBA). Referenced in project documentation: "YUV (as in YUV-to-RGBA)"'
+    category: software
+  Z-GAB:
+    definition: 'Term/acronym used in project documentation: "Here is the design for the Zero-Gravity Arcless
+      Bridging (Z-GAB) Interface for the M.U.L.E."'
+    category: materials
+  Z-Pinch:
+    definition: 'Term/acronym used in project documentation: "* A. The Self-Field Boost (The "Z-Pinch" Effect)"'
+    category: materials
+  Z-gate:
+    definition: 'Term/acronym used in project documentation: "* The Fingerprint: Because the electron''s
+      wavefunction is "tied" to the CNT''s lattice, this shift causes the phase of its state to rotate.
+      If you rotate it b..."'
+    category: materials
+  Zero Waste:
+    definition: 'Term/acronym used in project documentation: "| Key Advantage | High Volume / Established
+      | Zero Waste / Byproduct Recovery |"'
+    category: materials
+  ZZ:
+    definition: 'ZZ (as in "ZZ-coupling", "ZZ-crosstalk", "ZZ-interaction"). Referenced in project documentation:
+      "ZZ-coupling"'
+    category: materials
+  ER:
+    definition: 'ER (as in Einstein-Rosen). Referenced in project documentation: "title: "Multi-Photon &
+      Multipartite Entanglement on Gr_C(k,n), Multipartite ER=EPR Wormholes, Non-Destructive Dispersive
+      Readout, and Closed-Lo"'
+    category: knowledge-representation
+  EPR:
+    definition: 'EPR (as in Einstein-Poslosky-Rosen). Referenced in project documentation: "title: "Multi-Photon
+      & Multipartite Entanglement on Gr_C(k,n), Multipartite ER=EPR Wormholes, Non-Destructive Dispersive
+      Readout, and Closed-Lo"'
+    category: knowledge-representation
+  Wormole:
+    definition: 'EPR is true). Referenced in project documentation: "Wormole (same as entanglement if ER=EPR
+      is true)"'
+    category: software
+  Hot plasma:
+    definition: 'Term/acronym used in project documentation: "Hot plasma"'
+    category: sustainability
+  Cold plasma:
+    definition: 'Term/acronym used in project documentation: "Cold plasma"'
+    category: sustainability
+  Induction heating:
+    definition: 'Term/acronym used in project documentation: "Induction heating"'
+    category: materials
+  Ball mill:
+    definition: 'Term/acronym used in project documentation: "title = "Ball milling: a green mechanochemical
+      approach for synthesis of nitrogen doped carbon nanoparticles","'
+    category: materials
+  Soliton:
+    definition: 'Term/acronym used in project documentation: "- [Formalizing the Infinite-Dimensional Sato
+      Grassmannian $\mathrm{Gr}_p(H)$, Plabic $\mathrm{Gr}_{\ge 0}(2,4)$ KP-II / KdV / AKNS Soliton P"'
+    category: knowledge-representation
