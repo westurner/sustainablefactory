@@ -94,6 +94,10 @@ def test_enhanced_searchtools_renders_separate_docindex_mode(tmp_path):
         line for line in search_page.splitlines() if "docindex-search.js" in line
     )
     assert 'type="module"' in docindex_script
+    assert 'toolname="sphinx.native_search"' in search_page
+    assert 'toolname="docindex.search"' in search_page
+    assert 'toolparamdescription="Search query string"' in search_page
+    assert 'toolparamdescription="DocIndex search query string"' in search_page
     index_page = (output / "index.html").read_text(encoding="utf-8")
     assert "window.MathJax =" in index_page
     assert 'src="./"' not in index_page

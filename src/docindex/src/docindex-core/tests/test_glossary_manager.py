@@ -231,6 +231,42 @@ def test_to_myst_skips_terms_without_definition():
     assert "Empty" not in myst
 
 
+def test_to_myst_includes_search_link_for_every_term():
+    data = {
+        "categories": {},
+        "terms": {
+            "OnlyDef": {"definition": "No extra attributes."},
+            "A & B": {"definition": "Special chars.", "category": "other"},
+        },
+    }
+
+    myst = GlossaryManager.to_myst(data)
+
+    assert (
+        '   - **Search:** <a href="search.html?q=OnlyDef&amp;docindex_q=OnlyDef">Search for OnlyDef</a>'
+        in myst
+    )
+    assert (
+        '   - **Search:** <a href="search.html?q=A+%26+B&amp;docindex_q=A+%26+B">Search for A &amp; B</a>'
+        in myst
+    )
+
+
+def test_to_myst_custom_and_disabled_search_page():
+    data = {
+        "categories": {},
+        "terms": {"Term": {"definition": "Has a definition."}},
+    }
+
+    custom = GlossaryManager.to_myst(data, search_page="../search.html")
+    assert 'href="../search.html?q=Term&amp;docindex_q=Term"' in custom
+
+    disabled_none = GlossaryManager.to_myst(data, search_page=None)
+    disabled_empty = GlossaryManager.to_myst(data, search_page="")
+    assert "**Search:**" not in disabled_none
+    assert "**Search:**" not in disabled_empty
+
+
 # ---------------------------------------------------------------------------
 # write_myst_if_changed
 # ---------------------------------------------------------------------------

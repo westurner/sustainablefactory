@@ -9,10 +9,11 @@ definitions.  The generated MyST file is consumed directly by Sphinx.
 
 import logging
 import re
+from html import escape as html_escape
 from pathlib import Path
 from string import punctuation
 from typing import Any
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, quote_plus, urlsplit
 
 import yaml
 
@@ -239,11 +240,21 @@ class GlossaryManager:
         return lines
 
     @staticmethod
+    def _render_search_link(term_key: str, search_page: str) -> str:
+        encoded = quote_plus(term_key)
+        href = html_escape(
+            f"{search_page}?q={encoded}&docindex_q={encoded}", quote=True
+        )
+        label = html_escape(f"Search for {term_key}")
+        return f'<a href="{href}">{label}</a>'
+
+    @staticmethod
     def to_myst(
         data: dict[str, Any],
         source_path: Path|None = None,
         label: str = "glossary",
         title: str = "Glossary",
+        search_page: str | None = "search.html",
     ) -> str:
         """Render glossary data as a MyST Markdown document for Sphinx.
 
@@ -255,6 +266,8 @@ class GlossaryManager:
             source_path: Path of the YAML file (used in the header comment).
             label: Sphinx cross-reference label placed above the H1 heading.
             title: H1 heading text.
+            search_page: Relative path to the Sphinx/DocIndex search page used
+                for per-term search links. Pass ``None`` or ``""`` to omit.
 
         Returns:
             String containing the complete MyST document.
@@ -327,7 +340,7 @@ class GlossaryManager:
                     and value != []
                     and value != {}
                 ]
-                if attributes:
+                if attributes or search_page:
                     category_lines.append("")
                     for name, value in attributes:
                         label = {"synonyms": "Also known as", "related": "See also"}.get(
@@ -348,6 +361,11 @@ class GlossaryManager:
                             category_lines.append(
                                 f"   - **{escaped_label}:** {rendered}"
                             )
+                    if search_page:
+                        category_lines.append(
+                            "   - **Search:** "
+                            + GlossaryManager._render_search_link(term_key, search_page)
+                        )
 
                 category_lines.append("")  # blank line between entries
 

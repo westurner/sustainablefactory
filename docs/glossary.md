@@ -61,6 +61,11 @@ BCS
    - **wikipedia:** <https://en.wikipedia.org/wiki/BCS_theory>
    - **category:** Knowledge Representation
 
+BDF2
+   Second-order Backward Differentiation Formula stiff ODE integrator.
+
+   - **category:** Knowledge Representation
+
 BEELINE-KGC
    BEELINE-KGC — 8. Training & Industry-Standard Benchmark Validation
    (Including Repository CausalBench & BEELINE-KGC).
@@ -91,6 +96,12 @@ BRST
    - **wikipedia:** <https://en.wikipedia.org/wiki/BRST_quantization>
    - **category:** Knowledge Representation
 
+CBF
+   Control Barrier Function thermal safety clamp ($T < T_g =
+   85^\circ\text{C}$).
+
+   - **category:** Knowledge Representation
+
 CHERI
    CHERI — [Holographic $405\text{ nm} / 532\text{ nm}$ Longitudinal Carbon
    Nanolithography, 6-Stage Linux RISC-V (CVA6, CHERI-CVA6, & Ibex),
@@ -106,6 +117,11 @@ CHY
    - **Also known as:**
      - *Cachazo\-He\-Yuan formalism*
    - **wikipedia:** <https://en.wikipedia.org/wiki/Scattering_amplitudes>
+   - **category:** Knowledge Representation
+
+CKW
+   Coffman–Kundu–Wootters multipartite entanglement monogamy inequality.
+
    - **category:** Knowledge Representation
 
 CMOS
@@ -203,6 +219,18 @@ CV-X-IF
 
    - **category:** Knowledge Representation
 
+CWDM4
+   Coarse Wavelength-Division Multiplexing 4-lane O-band
+   (`1271/1291/1311/1331 nm`) datacenter standard.
+
+   - **category:** Knowledge Representation
+
+DCI
+   Data Center Interconnect long-reach coherent optical link (`1550 nm` /
+   `1590 nm`).
+
+   - **category:** Knowledge Representation
+
 DFT
    Density Functional Theory — quantum-mechanical electronic-structure method
    using electron density functionals; also Discrete Fourier Transform in
@@ -215,37 +243,26 @@ DFT
    - **category:** Knowledge Representation
 
 DRAM
-   DRAM — weight Fetch Energy per Token | $\sim 1\text{–}5\text{ pJ/bit}$
-   ($\sim 2\text{–}10\text{ J/token}$ for 1T params) | Still requires
-   external DRAM/HB.
+   Dynamic Random Access Memory (DRAM)
 
-   - **category:** Knowledge Representation
+   DDR (e.g. DDR4, DDR5, GDDR6x), LPDDR, HBM, DIMMS, SO-DIMMS, ECC, and RDIMMS are all DRAM.
 
-DRE
-   27. dream3-4-5-and-geneci-grassmannian-grn-plan.md (*Implementation Plan:
-   Solving DREAM3, DREAM4, and Genome-Scale DREAM5 GRN Benchmarks &
-   Integrating Grassman.
+   DRAM requires continuously-applied voltage in order to not lose RAM state.
 
-   - **category:** Knowledge Representation
-
-DRM-PROD
-   DRM-PROD — status: Implemented & Verified (DRM-1–DRM-5 + Phase 2 DRM-
-   VRC-1–DRM- VRC-4 + Phase 3 DRM-PROD-1–DRM-PROD-4: tie-invariant
-   sklearn.metrics audit, DREAM4 AURO.
-
-   - **category:** Knowledge Representation
-
-DRM-VRC
-   DRM-VRC — status: Implemented & Verified (DRM-1–DRM-5 + Phase 2 DRM-
-   VRC-1–DRM- VRC-4 + Phase 3 DRM-PROD-1–DRM-PROD-4: tie-invariant
-   sklearn.metrics audit, DREAM4 AURO.
-
+   - **Also known as:**
+     - *Dynamic Random Access Memory*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Dynamic_random-access_memory>
    - **category:** Knowledge Representation
 
 EMMO
-   Elementary Multiperspective Material ontology (EMMO) — concept or
-   formalism used in knowledge representation, physics, or mathematical
-   modeling.
+   Elementary Multiperspective Material ontology (EMMO) is a linked data schema
+   for materials.
+
+   - **category:** Knowledge Representation
+
+ENZ
+   Epsilon-Near-Zero optical dispersion regime ($\operatorname{Re}\varepsilon
+   \approx 0$).
 
    - **category:** Knowledge Representation
 
@@ -350,6 +367,11 @@ GJW
    - **wikipedia:** <https://en.wikipedia.org/wiki/Wormhole>
    - **category:** Knowledge Representation
 
+GTE
+   Gires–Tournois Etalon phase-multiplying resonant cavity mirror.
+
+   - **category:** Knowledge Representation
+
 HCB-SPA
    HCB-SPA — 4. Stage 4 — tequila_simulator.rs (signals / grassmann backend):
    Native Rust/PyO3 (maturin) hybrid 128-bit sparse-Plücker (u128 up to $n =
@@ -368,6 +390,12 @@ HOMO-LUMO
    HOMO-LUMO — d1["Why Rational Complex Plabic Charts Fail in Quantum
    Chemistry:\n• C_rat(x1,x2,xX) = [[1, 0, -x1, -xX], [0, 1, 1/xX, -x2]]\n•
    Square move x1' = (x1 xX + x2.
+
+   - **category:** Knowledge Representation
+
+HPC
+   High-Performance Computing optical bus interconnect (`1030 nm`, `1310
+   nm`).
 
    - **category:** Knowledge Representation
 
@@ -410,6 +438,11 @@ IR
 
    - **category:** Knowledge Representation
 
+KLU
+   Sparse direct LU linear solver tailored to circuit MNA matrices.
+
+   - **category:** Knowledge Representation
+
 Knowledge Graph
    A structured representation of entities and the relationships between them,
    encoded as an RDF graph and queryable with SPARQL.
@@ -443,9 +476,7 @@ LBGPC
    - **category:** Knowledge Representation
 
 LCS
-   LCS — laser Compression Shock (LCS) Strain-Locking & $532\text{ nm}$ Bragg
-   Mirrors: Because lignin/polyCBD absorbs green $532\text{ nm}$ photons
-   strongly, pulsed.
+   Laser Compression Shock (`532 nm`) uniaxial strain-locking process.
 
    - **category:** Knowledge Representation
 
@@ -457,7 +488,7 @@ LGV
    - **category:** Knowledge Representation
 
 LHAT
-   Lignolux Holographic Archival Tape / Lignin Holographic Archival Tape.
+   Lignin-Vitrimer Holographic Archival Tape (`LHAT-v1`..`LHAT-v5`).
 
    - **category:** Knowledge Representation
 
@@ -465,6 +496,11 @@ LHAT-SR
    LHAT-SR — 3. Bidirectional Non-Volatile Quantum OAM Memory (LHAT-SR/SA):
    Faint incoming OAM modes $|-\alpha, \ell\rangle$ are superabsorbed at
    $t_0$, shelved in Bragg/.
+
+   - **category:** Knowledge Representation
+
+LIF
+   Leaky Integrate-and-Fire spiking neuron model.
 
    - **category:** Knowledge Representation
 
@@ -537,6 +573,12 @@ MLGRU
 
    - **category:** Knowledge Representation
 
+MNA
+   Modified Nodal Analysis circuit formulation combining node voltages and
+   voltage-source branch currents.
+
+   - **category:** Knowledge Representation
+
 MOND
    MOND — app 3 (SemiDirac_App3) — Carnot-Normalized Conversion Efficiency
    $\eta_{\mathrm{red}}(u)$:<br>$ZT_{yy}$ must map to a strictly bounded th.
@@ -552,6 +594,11 @@ MOSFET
 
 MRA-PNO
    Layer-Coded Plabic & Complex VRC Quantum Chemistry in MADNESS MRA-PNO and.
+
+   - **category:** Knowledge Representation
+
+MZM
+   Majorana Zero Mode topological qubit carrier ($d=2$).
 
    - **category:** Knowledge Representation
 
@@ -576,6 +623,12 @@ NCM-QCI
    NCM-QCI — in this paper, we synthesize NCM with our Grassmannian Quantum
    Causal Inference (QCI) (Paper 18; [Paper 20](grassmannian-quantum-causal-
    jev- bundle-transforme.
+
+   - **category:** Knowledge Representation
+
+NDM
+   Non-Destructive Measurement (`Signals.NonDestructive`, zero absorbed
+   probe/signal energy).
 
    - **category:** Knowledge Representation
 
@@ -609,6 +662,13 @@ NV-Diamond
 
    - **category:** Knowledge Representation
 
+NVRAM
+   Non-volatile RAM (NVRAM) retains data without applied voltage.
+
+   - **Also known as:**
+     - *Static RAM*
+   - **category:** Knowledge Representation
+
 O-Band
    O-Band — dense Wavelength Division Multiplexing (DWDM): The quantum signal
    is placed in a very specific "channel" (wavelength) far away from the
@@ -617,13 +677,9 @@ O-Band
    - **category:** Knowledge Representation
 
 OAM
-   Orbital Angular Momentum — angular momentum of a light beam associated
-   with its helical phase front (optical vortices), used in multiplexing and
-   trapping.
+   Orbital Angular Momentum spatial multiplexing mode / carbon qudit basis
+   ($d=100$).
 
-   - **Also known as:**
-     - *Orbital angular momentum of light*
-   - **wikipedia:** <https://en.wikipedia.org/wiki/Orbital_angular_momentum_of_light>
    - **category:** Knowledge Representation
 
 OAM-Bragg-Polarization
@@ -690,6 +746,11 @@ P-LIG
 
 P-V-T
    P-V-T — 1. How to Draw a Standard 3D P-V-T Diagram for Water.
+
+   - **category:** Knowledge Representation
+
+PDN
+   Power Distribution Network impedance analysis.
 
    - **category:** Knowledge Representation
 
@@ -796,6 +857,11 @@ QCI-Grassmannian
 
    - **category:** Knowledge Representation
 
+QCI-GXC
+   Quantum Causal Inference Grassmannian Exchange-Correlation Kohn–Sham DFT.
+
+   - **category:** Knowledge Representation
+
 QCI-MI
    QCI-MI — qCI-GXC (55-Subset Two-Electron ERI + RI-J / COSX Verified) |
    Unrestricted Complex Grassmannian VRC + McWeeny + QCI-MI + RI-J ERI |
@@ -835,6 +901,12 @@ QED-gauge
 
    - **category:** Knowledge Representation
 
+QFIM
+   Quantum Fisher Information Metric ($F_{\mu\nu} =
+   4\,g_{\mu\nu}^{\mathrm{FS}}$).
+
+   - **category:** Knowledge Representation
+
 QFIM-DDF-VRC
    "headline": "Time Crystals and Optical Time-Reflection (arXiv:2605.15632)
    in Unified Grassmannian-Twistor-QFIM-DDF-VRC Mechanics",.
@@ -842,9 +914,7 @@ QFIM-DDF-VRC
    - **category:** Knowledge Representation
 
 QFT-RK
-   QFT-RK — 7 | LHAT-v1 720 TB Holographic Archival Tape | 3,000× mux
-   (2×5×10×30), 720 TB raw / 480 TB usable, 100 ps (10 GHz) canonical VACNT
-   Kapit.
+   Photo-assisted transesterification selective erase beam (`635 nm`).
 
    - **category:** Knowledge Representation
 
@@ -870,6 +940,11 @@ QG-OPEN-
      - *QG\-OPEN*
    - **category:** Knowledge Representation
 
+QGT
+   Quantum Geometric Tensor (reset at periodic `CNC` checkpoints).
+
+   - **category:** Knowledge Representation
+
 QGT-Phase
    QGT-Phase — gamma (Gen 2): $99.9999\%$ ($< 10^{-6}$ error). Achieved via
    QGT-Phase Lock.
@@ -890,6 +965,11 @@ QHO-QFIM
 
    - **category:** Knowledge Representation
 
+QND
+   Quantum Non-Demolition dispersive readout.
+
+   - **category:** Knowledge Representation
+
 QRAM
    Quantum Random Access Memory — quantum memory architecture enabling
    coherent superposition queries over classical or quantum data.
@@ -897,6 +977,11 @@ QRAM
    - **Also known as:**
      - *Quantum RAM*
    - **wikipedia:** <https://en.wikipedia.org/wiki/Quantum_computing>
+   - **category:** Knowledge Representation
+
+QTT
+   Quantum Trajectory Theory (`MCWF` / Lindblad unravelings).
+
    - **category:** Knowledge Representation
 
 QUDT
@@ -971,6 +1056,11 @@ RG-scaling
 
    - **category:** Knowledge Representation
 
+RIE
+   Reactive-Ion Etching (avoided via etch-free Semi-Dirac confinement).
+
+   - **category:** Knowledge Representation
+
 RS-II
    RS-II — c4 | C. Wave / Optics / Time-Crystal | turner_model_19.rs |
    run_turner_model_19_audit | Integrated (Sec. 4.9) | Turner Models
@@ -997,9 +1087,7 @@ SD-Tautochrone
    - **category:** Knowledge Representation
 
 SHG-OPA
-   SHG-OPA — surface Plasmon Polariton (SPP) dispersion ($n_{\mathrm{SPP}}^2
-   > \varepsilon_d$), $Gr_{\mathbb{C}}(2,4)$ Plücker skin-depth ratio
-   ($|\varepsilon_m|/\varep.
+   Second-Harmonic Resonant Optical Parametric Amplification.
 
    - **category:** Knowledge Representation
 
@@ -1036,19 +1124,29 @@ SPARQL
      - {term}`RDF`
 
 SPP
-   Surface Plasmon Polariton — electromagnetic surface wave coupled to
-   collective electron oscillations at a metal-dielectric interface.
+   Context-dependent: **Surface Plasmon Polariton** (bound electromagnetic
+   surface wave on a conductor/dielectric interface) in Section 4.2/4.3, or
+   **Spiral Phase Plate** ($h_{\mathrm{SPP}} = \ell\lambda / (n - 1)$) in
+   Semi-Dirac App 4 / Section 4.1.
 
-   - **Also known as:**
-     - *Surface plasmon polariton*
-   - **wikipedia:** <https://en.wikipedia.org/wiki/Surface_plasmon_polariton>
+   - **category:** Knowledge Representation
+
+SR
+   Short-Reach multimode datacenter optical standard (`850 nm` VCSEL).
+
    - **category:** Knowledge Representation
 
 SRAM
-   When scaling NCM from $100\text{M}\text{--}725\text{M}$ parameters
-   (Section 4.5) to a 1-Trillion-Parameter ($10^{12}$) foundation model, each
-   o.
+   Static RAM (SRAM) is a category of computer memory technologies.
 
+   SRAM is faster, denser, and more expensive than DRAM.
+
+   Internal CPU caches are usually {term}`SRAM`.
+
+   SRAM requires continuously-applied voltage in order to not lose RAM state.
+
+   - **Also known as:**
+     - *Static RAM*
    - **category:** Knowledge Representation
 
 SSP-RK
@@ -1058,9 +1156,8 @@ SSP-RK
    - **category:** Knowledge Representation
 
 STED
-   STED — title = "Laser Engraving Circuits on Lignin and Other Materials
-   (KiCad Negative Plot \\& $405\text{ nm} / 532\text{ nm}$ STED-Style
-   Helical Doughnut Nanolith.
+   Stimulated Emission Depletion sub-diffraction lithography (`405/532 nm`,
+   `18.08 nm`).
 
    - **category:** Knowledge Representation
 
@@ -1128,6 +1225,12 @@ UV-DLP
 
    - **category:** Knowledge Representation
 
+VACNT
+   Vertically Aligned Carbon Nanotube thermal-quench cladding (`100 ps`
+   canonical reset).
+
+   - **category:** Knowledge Representation
+
 VQ-VAE
    VQ-VAE — 1. Stage 1 — Pure-safetensors Ingestion & Multiscale Residual VQ-
    VAE Latent Distillation: Parse HuggingFace config.json and
@@ -1139,6 +1242,12 @@ VQE
    VQE, Quantum Switch, & Non-Unitary Gates | tq.minimize(...,
    backend="signals") + compute_natural_gradient (QFIM = 4 g_FS) enables VQE-
    eigenstate OSID + cir.
+
+   - **category:** Knowledge Representation
+
+VRC
+   Complex Plabic Vector-Relation Configuration ($(V, K)$ with $V K^\top =
+   0$).
 
    - **category:** Knowledge Representation
 
@@ -1373,24 +1482,23 @@ Doping / Doped
 
    - **category:** Materials \& Chemistry
 
-DRM-LOOP
-   DRM-LOOP — title: "Implementation Plan: Loop-Scattering Resummation,
-   1-Loop Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and
-   Nonlinear MI- CLR / GENIE.
-
-   - **category:** Materials \& Chemistry
-
 E-waste
    Electronic waste (E-waste) — material, chemical compound, or nanoscale
    structure referenced in sustainable manufacturing.
 
    - **category:** Materials \& Chemistry
+   - **wikipedia:**
+     - <https://en.wikipedia.org/wiki/Electronic_waste>
+     - <https://en.wikipedia.org/wiki/Electronic_waste_recycling>
+     - <https://en.wikipedia.org/wiki/Electronic_waste_in_the_United_States>
 
 EM
-   Electromagnetic radiation (EM) — material, chemical compound, or nanoscale
-   structure referenced in sustainable manufacturing.
+   Photon waves are described as Electromagnetic radiation (EM).
+
+   EM includes radio, microwave, infrared (IR), visible light, ultraviolet (UV), X-rays, gamma rays.
 
    - **category:** Materials \& Chemistry
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Electromagnetic_radiation>
 
 EMIM-TFSI
    EMIM-TFSI — ionic Liquids (e.g., EMIM-TFSI):.
@@ -1398,9 +1506,11 @@ EMIM-TFSI
    - **category:** Materials \& Chemistry
 
 ESG
-   Environmental and Social Governance (ESG) — material, chemical compound,
-   or nanoscale structure referenced in sustainable manufacturing.
+   Environmental, Social, and Governance (ESG) criteria are considered by investors, employees, managers, and boards.
 
+   Sustainability is an ESG concern.
+
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Environmental,_social,_and_governance>
    - **category:** Materials \& Chemistry
 
 ET-CE
@@ -2542,6 +2652,15 @@ DUV
    - **wikipedia:** <https://en.wikipedia.org/wiki/Ultraviolet>
    - **category:** Industrial Processes
 
+EUV
+   Extreme Ultraviolet — short-wavelength ultraviolet light (typically 193–248
+   nm) used in high-resolution photolithography and semiconductor patterning.
+
+   - **wikipedia:** <https://en.wikipedia.org/wiki/EUV_lithography>
+   - **Also known as:**
+     - *Extreme Ultraviolet*
+   - **category:** Industrial Processes
+
 Extrusion
    A continuous forming process in which material is forced through a shaped
    die.  Twin-screw extrusion is widely used for melt-compounding of polymers
@@ -2775,14 +2894,10 @@ Ultrasonic
      - {term}`Carbothermic`
 
 VF
-   View Factor (or Volume Fraction / Voltage-to-Frequency) — geometric
-   radiation-exchange fraction in thermal modeling, or filler volume fraction
-   in composites.
+   Value Flows vocabulary (`vf`) is an open linked data schema for economic resources.
 
    - **Also known as:**
-     - *View factor*
-     - *Volume fraction*
-   - **wikipedia:** <https://en.wikipedia.org/wiki/View_factor>
+     - *Value Flows*
    - **category:** Industrial Processes
 
 XGS-PON
@@ -2951,9 +3066,12 @@ DIY
    - **category:** Formats \& Serializations
 
 DSN
-   Deep Space Network (DSN) — data format, serialization, or file
-   specification.
+   Deep Space Network (DSN)
 
+   - **Also known as:**
+     - *Deep Space Network*
+     - *NASA Deep Space Network*
+   - **wikipedia:** <https://en.wikipedia.org/wiki/NASA_Deep_Space_Network>
    - **category:** Formats \& Serializations
 
 FBG
@@ -3196,11 +3314,17 @@ DMA
 
    - **category:** Software \& Tools
 
-E-stop / Emergency Stop
+E-stop
    Emergency Stop (E-stop / Emergency Stop) — software tool, library,
    hardware interface, or computational method.
 
+   - **Also known as:**
+     - *Emergency stop \(E\-stop\)*
+     - *Emergency brake*
+     - *Kill switch*
+     - *Emergency Off \(EMO\)*
    - **category:** Software \& Tools
+   - **wikipedia:** <https://en.wikipedia.org/wiki/Kill_switch>
 
 EBR
    CEREBRO-Shell (EBR) — software tool, library, hardware interface, or
@@ -3208,21 +3332,21 @@ EBR
 
    - **category:** Software \& Tools
 
-ENZ
-   Epsilon Near Zero (ENZ) — software tool, library, hardware interface, or
-   computational method.
-
-   - **category:** Software \& Tools
-
-ePaper / E-Paper
+ePaper
    ePaper / E-Paper — ePaper / E-Paper.
 
+   - **Also known as:**
+     - *ePaper*
+     - *E\-Paper*
    - **category:** Software \& Tools
 
 ERP
-   Enterprise Resource Planning system (ERP) — software tool, library,
-   hardware interface, or computational method.
+   An Enterprise Resource Planning system (ERP) is software for managing a business.
 
+   ERP systems typically have modules for contacts, suppliers, products, inventory, etc.
+
+   - **Also known as:**
+     - *Enterprise Resource Planning*
    - **category:** Software \& Tools
 
 FEM
@@ -3626,12 +3750,6 @@ RH-ENH-
 
    - **category:** Software \& Tools
 
-RIE
-   RIE (as in "RIE-etched") (RIE) — software tool, library, hardware
-   interface, or computational method.
-
-   - **category:** Software \& Tools
-
 ROS
    Robot Operating System (or Reactive Oxygen Species) — open-source robotics
    middleware framework, or chemically reactive oxygen-containing molecules.
@@ -3675,7 +3793,10 @@ SP-R-
 
 SPICE
    Simulation Program with Integrated Circuit Emphasis — standard analog and
-   mixed-signal electronic circuit simulator (ngspice, LTspice, Xyce).
+   mixed-signal electronic circuit simulator.
+
+   There are multiple SPICE-compatible circuit simulators; including
+   ngspice, LTspice, Xyce, and **s.
 
    - **Also known as:**
      - *SPICE*
@@ -4155,14 +4276,6 @@ Minkowski spacetime
 
    - **wikipedia:** <https://en.wikipedia.org/wiki/Minkowski_spacetime>
 
-MZM
-   Majorana Zero Fermion; topologically protected quantum state
-
-   - **Also known as:**
-     - *Majorana near\-zero Fermion*
-   - **wikipedia:**
-     - <https://en.wikipedia.org/wiki/Majorana_fermion>
-
 Nash Bargaining Solution
    The unique Pareto-optimal, scale-invariant, symmetric, and IIA-consistent
    bargaining outcome maximizing the Nash product $\prod_i (u_i - d_i)$ over
@@ -4292,17 +4405,6 @@ Price of Stability
      - {term}`Pareto Optimality`
    - **wikipedia:** <https://en.wikipedia.org/wiki/Price_of_stability>
 
-QCI-GXC
-   Quantum Causal Inference Grassmannian Exchange-Correlation (`QCI-GXC`) unrestricted spin-polarized Kohn–Sham Density Functional Theory on $\mathrm{Gr}_{\mathbb{C}}(N_\alpha, M) \times \mathrm{Gr}_{\mathbb{C}}(N_\beta, M)$ with unitary Cayley retractions and McWeeny idempotency purification.
-
-   - **name:** QCI\-GXC
-   - **hame:** QCIGXC
-   - **hame\_lower:** qcigxc
-   - **name\_full:** Quantum Causal Inference Grassmannian Exchange\-Correlation Functional
-   - **Also known as:**
-     - *Quantum Causal Inference Grassmannian Exchange\-Correlation Functional*
-   - **definedBy:** \/workspaces\/sustainablefactory\/docs\/grassmannian\-kohn\-sham\-dft\-complex\-plabic\-vrc\-paper\.md
-
 QED
    Quantum Electrodynamics
 
@@ -4323,17 +4425,6 @@ QG
 
    - **wikipedia:**
      - <https://en.wikipedia.org/wiki/Quantum_gravity>
-
-QTT
-   Quantum Trajectory Theory ({cite:p}`carmichael1993open,dalibard1992wave,plenio1998quantum,murch2013observing,roch2014observation,campagne2016observing,santos2012quantum,minev2019catch`).
-   See `docs/grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md`.
-
-   - **Also known as:**
-     - *Quantum Trajectory Theory*
-     - *quantum jump method*
-     - *Monte Carlo Wave Function method*
-     - *MCWF*
-   - **wikipedia:** <https://en.wikipedia.org/wiki/Quantum_Trajectory_Theory>
 
 Quantum mechanics
    - {term}`Scattering amplitudes`
@@ -4394,20 +4485,6 @@ SQG
    - **definedBy:**
      - {cite:p}`fedi2017darksuperfluid`
      - {cite:p}`unif\-fedi2017`
-
-SR
-   Special Relativity (Einstein, Galilei, Michelson, Lorentz, Poincaré, Planck, Minkowski,)
-
-   - **Also known as:**
-     - *Special Relativity*
-   - **wikipedia:**
-     - <https://en.wikipedia.org/wiki/Special_relativity>
-     - <https://en.wikipedia.org/wiki/History_of_special_relativity>
-     - <https://en.wikipedia.org/wiki/Tests_of_special_relativity>
-     - <https://en.wikipedia.org/wiki/Minkowski_spacetime>
-   - **definedBy:**
-     - {cite:p}`Einstein1905`
-     - https:\/\/en\.wikipedia\.org\/wiki\/Annus\_mirabilis\_papers\#Special\_relativity
 
 Standard Model
    Standard Model of particle physics

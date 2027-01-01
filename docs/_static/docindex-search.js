@@ -147,20 +147,7 @@
     return Promise.reject(new Error("Unsupported docindex backend: " + name));
   }
 
-  function runSearch(event) {
-    event.preventDefault();
-    var form = event.currentTarget;
-    var query = form.elements.docindex_q.value.trim();
-    var output = byId("docindex-search-results");
-    var config = window.DOCINDEX_SEARCH_CONFIG || {};
-    var docindex = config.docindex || {};
-    output.replaceChildren();
-    if (!query) return;
-    if (!docindex.enabled) {
-      addText(output, "DocIndex search is disabled.");
-      return;
-    }
-
+  function configuredBackends(docindex) {
     var backends = [];
     if (docindex.oxirs && docindex.oxirs.enabled) {
       backends.push("oxirs-wasm");
@@ -169,29 +156,85 @@
     if (docindex.meilisearch && docindex.meilisearch.enabled && docindex.meilisearch.url) {
       backends.push("meilisearch");
     }
-    if (!backends.length) {
-      addText(output, "No DocIndex backend is configured.");
-      return;
+    return backends;
+  }
+
+  function renderGroups(output, groups) {
+    groups.forEach(function (group) {
+      var heading = document.createElement("h3");
+      heading.textContent = group.name === "oxirs-wasm" ? "DocIndex: OxiRS WASM" :
+        (group.name === "oxirs" ? "DocIndex: OxiRS URL" : "DocIndex: Meilisearch");
+      output.appendChild(heading);
+      var list = document.createElement("ul");
+      group.results.forEach(function (result) { addResult(list, result); });
+      if (!group.results.length) addText(output, "No results.");
+      else output.appendChild(list);
+    });
+  }
+
+  function executeSearch(query, output) {
+    var config = window.DOCINDEX_SEARCH_CONFIG || {};
+    var docindex = config.docindex || {};
+    output.replaceChildren();
+    if (!query) return Promise.resolve({query: "", groups: []});
+    if (!docindex.enabled) {
+      addText(output, "DocIndex search is disabled.");
+      return Promise.resolve({query: query, disabled: true, groups: []});
     }
 
-    Promise.all(backends.map(function (name) {
-      return searchBackend(name, docindex[name], query, docindex.index)
+    var backends = configuredBackends(docindex);
+    if (!backends.length) {
+      addText(output, "No DocIndex backend is configured.");
+      return Promise.resolve({query: query, unconfigured: true, groups: []});
+    }
+
+    return Promise.all(backends.map(function (name) {
+      var backendConfig = name === "oxirs-wasm" ? docindex.oxirs : docindex[name];
+      return searchBackend(name, backendConfig, query, docindex.index)
         .then(function (payload) {
           return {name: name, results: extractResults(payload)};
         });
     })).then(function (groups) {
-      groups.forEach(function (group) {
-        var heading = document.createElement("h3");
-        heading.textContent = group.name === "oxirs-wasm" ? "DocIndex: OxiRS WASM" :
-          (group.name === "oxirs" ? "DocIndex: OxiRS URL" : "DocIndex: Meilisearch");
-        output.appendChild(heading);
-        var list = document.createElement("ul");
-        group.results.forEach(function (result) { addResult(list, result); });
-        if (!group.results.length) addText(output, "No results.");
-        else output.appendChild(list);
-      });
+      renderGroups(output, groups);
+      return {query: query, groups: groups};
     }).catch(function (error) {
       addText(output, "DocIndex search failed: " + error.message);
+      return {query: query, error: error.message, groups: []};
+    });
+  }
+
+  function runSearch(event) {
+    event.preventDefault();
+    var form = event.currentTarget;
+    var query = form.elements.docindex_q.value.trim();
+    var output = byId("docindex-search-results");
+    return executeSearch(query, output);
+  }
+
+  function registerWebMcpTools(input, output) {
+    if (!document.modelContext || typeof document.modelContext.registerTool !== "function") {
+      return;
+    }
+    document.modelContext.registerTool({
+      name: "docindex.search",
+      title: "Search DocIndex",
+      description: "Search configured DocIndex OxiRS WASM, OxiRS URL, and Meilisearch backends.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          query: {type: "string", minLength: 1}
+        },
+        required: ["query"]
+      },
+      annotations: {readOnlyHint: true, untrustedContentHint: true},
+      execute: function (params) {
+        if (!params || typeof params.query !== "string" || !params.query.trim()) {
+          return Promise.reject(new TypeError("query must be a non-empty string"));
+        }
+        var query = params.query.trim();
+        if (input) input.value = query;
+        return executeSearch(query, output);
+      }
     });
   }
 
@@ -202,7 +245,9 @@
 
     var query = new URLSearchParams(window.location.search).get("docindex_q") || "";
     var input = byId("docindex-search-query");
+    var output = byId("docindex-search-results");
     input.value = query;
+    registerWebMcpTools(input, output);
     if (query) form.dispatchEvent(new Event("submit", {cancelable: true}));
   }
 
