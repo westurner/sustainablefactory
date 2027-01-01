@@ -5,25 +5,11 @@
     return document.getElementById(id);
   }
 
-  function addText(parent, text) {
+  function addText(parent, text, className) {
     var node = document.createElement("p");
+    if (className) node.className = className;
     node.textContent = text;
     parent.appendChild(node);
-  }
-
-  function addResult(parent, result) {
-    var item = document.createElement("li");
-    var title = document.createElement("a");
-    title.href = result.url || result.source_uri || "#";
-    title.textContent = result.title || result.filename || result.id || "Result";
-    item.appendChild(title);
-
-    if (result.content_snippet || result.content) {
-      var snippet = document.createElement("p");
-      snippet.textContent = result.content_snippet || result.content;
-      item.appendChild(snippet);
-    }
-    parent.appendChild(item);
   }
 
   function extractResults(payload) {
@@ -35,6 +21,7 @@
           id: binding.id && binding.id.value,
           title: binding.title && binding.title.value,
           url: binding.url && binding.url.value,
+          type: binding.type && binding.type.value,
           content: binding.content && binding.content.value
         };
       });
@@ -69,10 +56,11 @@
     var graph = config.graph || config.index || index || "all";
     var namespace = "http://westurner.github.io/sustainablefactory/docindex/#";
     var queryText = "PREFIX docindex: <" + namespace + ">\n" +
-      "SELECT ?id ?title ?url ?content WHERE { GRAPH <" +
+      "SELECT ?id ?title ?url ?type ?content WHERE { GRAPH <" +
       "http://westurner.github.io/sustainablefactory/docindex/graph/" + graph +
       "> { ?subject docindex:id ?id ; docindex:title ?title ; " +
       "docindex:content ?content . OPTIONAL { ?subject docindex:url ?url } " +
+      "OPTIONAL { ?subject docindex:type ?type } " +
       (terms.length ? "FILTER (" + terms.join(" && ") + ") " : "") +
       "} } LIMIT " + (config.limit || 20);
     var body = new URLSearchParams({query: queryText});
@@ -126,9 +114,10 @@
       return '(regex(str(?content), ' + JSON.stringify(escaped) + ', "i") || ' +
         'regex(str(?title), ' + JSON.stringify(escaped) + ', "i"))';
     });
-    var sparql = "PREFIX docindex: <" + namespace + "> SELECT ?id ?title ?url ?content WHERE { " +
+    var sparql = "PREFIX docindex: <" + namespace + "> SELECT ?id ?title ?url ?type ?content WHERE { " +
       "?subject docindex:id ?id ; docindex:title ?title ; docindex:content ?content . " +
-      "OPTIONAL { ?subject docindex:url ?url } FILTER (" + terms.join(" && ") + ") } LIMIT " +
+      "OPTIONAL { ?subject docindex:url ?url } OPTIONAL { ?subject docindex:type ?type } " +
+      "FILTER (" + terms.join(" && ") + ") } LIMIT " +
       (config.limit || 20);
     return getWasmStore(config).then(function (store) {
       return {results: {bindings: store.query(sparql).map(function (row) {
@@ -159,23 +148,237 @@
     return backends;
   }
 
-  function renderGroups(output, groups) {
-    groups.forEach(function (group) {
-      var heading = document.createElement("h3");
-      heading.textContent = group.name === "oxirs-wasm" ? "DocIndex: OxiRS WASM" :
-        (group.name === "oxirs" ? "DocIndex: OxiRS URL" : "DocIndex: Meilisearch");
-      output.appendChild(heading);
-      var list = document.createElement("ul");
-      group.results.forEach(function (result) { addResult(list, result); });
-      if (!group.results.length) addText(output, "No results.");
-      else output.appendChild(list);
+  function backendLabel(name) {
+    if (name === "oxirs-wasm") return "OxiRS WASM";
+    if (name === "oxirs") return "OxiRS URL";
+    if (name === "meilisearch") return "Meilisearch";
+    return name;
+  }
+
+  function makeResultRecord(result, backend, index, usedNames) {
+    result = result && typeof result === "object" ? result : {title: String(result)};
+    var identity = result.name || result.id || result.url || result.source_uri ||
+      result.filename || result.title;
+    var name = String(identity || "result-" + (index + 1)).slice(0, 120);
+    if (typeof name.normalize === "function") name = name.normalize("NFKD");
+    name = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    if (!name) name = "result-" + (index + 1);
+    var baseName = name;
+    var suffix = 2;
+    while (usedNames[name]) {
+      name = baseName + "-" + suffix;
+      suffix += 1;
+    }
+    usedNames[name] = true;
+
+    var type = result.type || result.resource_type || result["@type"];
+    if (type && typeof type === "object" && type.value) type = type.value;
+    if (Array.isArray(type)) type = type.join(", ");
+    type = type == null || !String(type).trim() ? "Unknown" : String(type).trim();
+    if (type.indexOf("#") !== -1 || type.indexOf("/") !== -1) {
+      type = type.substring(Math.max(type.lastIndexOf("#"), type.lastIndexOf("/")) + 1);
+    }
+
+    var snippet = result.content_snippet || result.content || result.summary || "";
+    snippet = String(snippet);
+    if (snippet.length > 360) snippet = snippet.slice(0, 357) + "...";
+
+    return {
+      name: name,
+      title: String(result.title || result.filename || result.id || "Result " + (index + 1)),
+      type: type,
+      backend: backendLabel(backend),
+      snippet: snippet,
+      url: result.url || result.source_uri || ""
+    };
+  }
+
+  function makeSidebarIndex() {
+    var sidebar = document.querySelector("#sidebar-wrapper .sidebar");
+    if (!sidebar) return null;
+
+    var existing = byId("docindex-search-sidebar-index");
+    if (existing) {
+      return {
+        count: byId("docindex-search-sidebar-count"),
+        list: byId("docindex-search-sidebar-list")
+      };
+    }
+
+    var section = document.createElement("section");
+    section.id = "docindex-search-sidebar-index";
+    section.className = "docindex-search-sidebar-index";
+    var heading = document.createElement("h3");
+    heading.textContent = "Search Result Index (";
+    var count = document.createElement("span");
+    count.id = "docindex-search-sidebar-count";
+    count.textContent = "0";
+    heading.appendChild(count);
+    var suffix = document.createElement("span");
+    suffix.textContent = " results)";
+    heading.appendChild(suffix);
+
+    var nav = document.createElement("nav");
+    nav.setAttribute("aria-label", "Search result index");
+    var list = document.createElement("ol");
+    list.id = "docindex-search-sidebar-list";
+    nav.appendChild(list);
+    section.appendChild(heading);
+    section.appendChild(nav);
+    sidebar.appendChild(section);
+    return {count: count, list: list};
+  }
+
+  function updateIndexes(indexes, records) {
+    indexes.forEach(function (index) {
+      if (!index || !index.list) return;
+      index.list.replaceChildren();
+      records.forEach(function (record) {
+        var item = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = "#result-" + record.name;
+        link.textContent = record.title;
+        item.appendChild(link);
+        index.list.appendChild(item);
+      });
+      if (index.count) index.count.textContent = String(records.length);
     });
   }
 
-  function executeSearch(query, output) {
+  function createSearchIndexes() {
+    var main = {
+      count: byId("docindex-search-result-count"),
+      list: byId("docindex-search-result-index")
+    };
+    var sidebar = makeSidebarIndex();
+    return [main, sidebar].filter(Boolean);
+  }
+
+  function updateProgress(ui, searching, resultCount) {
+    if (ui.progress) ui.progress.hidden = !searching;
+    if (ui.progressCount) {
+      ui.progressCount.textContent = resultCount + " results so far";
+    }
+  }
+
+  function safeResultHref(record) {
+    if (!record.url) return "#result-" + record.name;
+    try {
+      var url = new URL(record.url, window.location.href);
+      if (["http:", "https:", "file:"].indexOf(url.protocol) !== -1) {
+        return record.url;
+      }
+    } catch (error) {
+      return "#result-" + record.name;
+    }
+    return "#result-" + record.name;
+  }
+
+  function renderSearchResults(output, records, state, failures, completed, ui) {
+    var visibleRecords = records.slice();
+    if (state.key) {
+      visibleRecords.sort(function (left, right) {
+        var comparison = left[state.key].localeCompare(right[state.key], undefined, {
+          sensitivity: "base"
+        });
+        return comparison * state.direction;
+      });
+    }
+
+    output.replaceChildren();
+    output.setAttribute("aria-busy", String(!completed));
+    if (visibleRecords.length) {
+      var wrapper = document.createElement("div");
+      wrapper.className = "docindex-search-results-scroll";
+      var table = document.createElement("table");
+      table.className = "docindex-search-results-table";
+      var caption = document.createElement("caption");
+      caption.textContent = "DocIndex search results";
+      table.appendChild(caption);
+
+      var columns = [
+        {key: "title", label: "Resource"},
+        {key: "type", label: "Type"},
+        {key: "backend", label: "Source"},
+        {key: "snippet", label: "Snippet"}
+      ];
+      var head = document.createElement("thead");
+      var headerRow = document.createElement("tr");
+      columns.forEach(function (column) {
+        var header = document.createElement("th");
+        header.setAttribute("scope", "col");
+        header.setAttribute(
+          "aria-sort",
+          state.key === column.key
+            ? (state.direction === 1 ? "ascending" : "descending")
+            : "none"
+        );
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "docindex-search-sort-button";
+        button.textContent = column.label;
+        button.addEventListener("click", function () {
+          if (state.key === column.key) state.direction *= -1;
+          else {
+            state.key = column.key;
+            state.direction = 1;
+          }
+          renderSearchResults(output, records, state, failures, completed, ui);
+        });
+        header.appendChild(button);
+        headerRow.appendChild(header);
+      });
+      head.appendChild(headerRow);
+      table.appendChild(head);
+
+      var body = document.createElement("tbody");
+      visibleRecords.forEach(function (record) {
+        var row = document.createElement("tr");
+        row.id = "result-" + record.name;
+
+        var resource = document.createElement("td");
+        var link = document.createElement("a");
+        link.href = safeResultHref(record);
+        link.textContent = record.title;
+        resource.appendChild(link);
+        row.appendChild(resource);
+
+        ["type", "backend", "snippet"].forEach(function (key) {
+          var cell = document.createElement("td");
+          cell.textContent = record[key];
+          row.appendChild(cell);
+        });
+        body.appendChild(row);
+      });
+      table.appendChild(body);
+      wrapper.appendChild(table);
+      output.appendChild(wrapper);
+    }
+
+    failures.forEach(function (failure) {
+      addText(output, failure, "docindex-search-error");
+    });
+    if (completed && !visibleRecords.length && !failures.length) {
+      addText(output, "No results.");
+    }
+    updateIndexes(ui.indexes, visibleRecords);
+  }
+
+  var activeSearchId = 0;
+
+  function executeSearch(query, output, ui) {
+    var searchId = ++activeSearchId;
+    var sortState = {key: "", direction: 1};
+    var usedNames = Object.create(null);
+    var records = [];
+    var failures = [];
+    var groups = [];
     var config = window.DOCINDEX_SEARCH_CONFIG || {};
     var docindex = config.docindex || {};
     output.replaceChildren();
+    output.setAttribute("aria-busy", "false");
+    updateProgress(ui, false, 0);
+    updateIndexes(ui.indexes, []);
     if (!query) return Promise.resolve({query: "", groups: []});
     if (!docindex.enabled) {
       addText(output, "DocIndex search is disabled.");
@@ -188,18 +391,49 @@
       return Promise.resolve({query: query, unconfigured: true, groups: []});
     }
 
-    return Promise.all(backends.map(function (name) {
+    updateProgress(ui, true, 0);
+    output.setAttribute("aria-busy", "true");
+    var pending = backends.map(function (name, backendIndex) {
       var backendConfig = name === "oxirs-wasm" ? docindex.oxirs : docindex[name];
-      return searchBackend(name, backendConfig, query, docindex.index)
+      var group = {name: name, results: [], pending: true};
+      groups[backendIndex] = group;
+      return Promise.resolve()
+        .then(function () {
+          return searchBackend(name, backendConfig, query, docindex.index);
+        })
         .then(function (payload) {
-          return {name: name, results: extractResults(payload)};
+          group.results = extractResults(payload);
+          group.pending = false;
+          var received = group.results.map(function (result, resultIndex) {
+            return makeResultRecord(result, name, records.length + resultIndex, usedNames);
+          });
+          records = records.concat(received);
+          if (searchId === activeSearchId) {
+            renderSearchResults(output, records, sortState, failures, false, ui);
+            updateProgress(ui, true, records.length);
+          }
+          return group;
+        }, function (error) {
+          group.pending = false;
+          group.error = error.message;
+          failures.push("DocIndex " + backendLabel(name) + " search failed: " + error.message);
+          if (searchId === activeSearchId) {
+            renderSearchResults(output, records, sortState, failures, false, ui);
+            updateProgress(ui, true, records.length);
+          }
+          return group;
         });
-    })).then(function (groups) {
-      renderGroups(output, groups);
-      return {query: query, groups: groups};
-    }).catch(function (error) {
-      addText(output, "DocIndex search failed: " + error.message);
-      return {query: query, error: error.message, groups: []};
+    });
+
+    return Promise.all(pending).then(function () {
+      if (searchId !== activeSearchId) {
+        return {query: query, groups: groups, stale: true};
+      }
+      renderSearchResults(output, records, sortState, failures, true, ui);
+      updateProgress(ui, false, records.length);
+      var result = {query: query, groups: groups};
+      if (failures.length) result.error = failures[0];
+      return result;
     });
   }
 
@@ -208,10 +442,10 @@
     var form = event.currentTarget;
     var query = form.elements.docindex_q.value.trim();
     var output = byId("docindex-search-results");
-    return executeSearch(query, output);
+    return executeSearch(query, output, form.docindexSearchUi);
   }
 
-  function registerWebMcpTools(input, output) {
+  function registerWebMcpTools(input, output, ui) {
     if (!document.modelContext || typeof document.modelContext.registerTool !== "function") {
       return;
     }
@@ -233,7 +467,7 @@
         }
         var query = params.query.trim();
         if (input) input.value = query;
-        return executeSearch(query, output);
+        return executeSearch(query, output, ui);
       }
     });
   }
@@ -243,11 +477,18 @@
     if (!form) return;
     form.addEventListener("submit", runSearch);
 
-    var query = new URLSearchParams(window.location.search).get("docindex_q") || "";
+    var searchParams = new URLSearchParams(window.location.search);
+    var query = searchParams.get("docindex_q") || searchParams.get("q") || "";
     var input = byId("docindex-search-query");
     var output = byId("docindex-search-results");
+    var ui = {
+      indexes: createSearchIndexes(),
+      progress: byId("docindex-search-progress"),
+      progressCount: byId("docindex-search-progress-count")
+    };
+    form.docindexSearchUi = ui;
     input.value = query;
-    registerWebMcpTools(input, output);
+    registerWebMcpTools(input, output, ui);
     if (query) form.dispatchEvent(new Event("submit", {cancelable: true}));
   }
 

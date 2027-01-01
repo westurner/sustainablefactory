@@ -89,6 +89,13 @@ def test_enhanced_searchtools_renders_separate_docindex_mode(tmp_path):
 
     search_page = (output / "search.html").read_text(encoding="utf-8")
     assert 'id="native-sphinx-search"' in search_page
+    sidebar_start = search_page.index('id="sidebar-wrapper"')
+    content_start = search_page.index('id="content-wrapper"', sidebar_start)
+    assert 'id="searchbox"' in search_page[sidebar_start:content_start]
+    assert 'id="docindex-search-index"' in search_page
+    assert 'id="docindex-search-progress"' in search_page
+    assert "docindex-search.css" in search_page
+    assert (output / "_static" / "docindex-search.css").exists()
     assert "DocIndex search" in search_page
     docindex_script = next(
         line for line in search_page.splitlines() if "docindex-search.js" in line

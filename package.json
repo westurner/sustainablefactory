@@ -8,8 +8,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
+    "test:docindex-search": "node --test tests/test_docindex_search_js.mjs",
     "e2e": "sh e2etest.sh",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "coverage:docindex-search": "node --experimental-test-coverage --test tests/test_docindex_search_js.mjs"
   },
   "dependencies": {
     "@cooljapan/oxirs": "^0.4.1"

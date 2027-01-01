@@ -56,7 +56,19 @@
       <input id="docindex-search-query" type="text" name="docindex_q" autocomplete="off" toolparamdescription="DocIndex search query string" />
       <input type="submit" value="{{ _('search') }}" />
     </form>
-    <div id="docindex-search-results" role="region" aria-live="polite"></div>
+    <details id="docindex-search-index" class="docindex-search-index">
+      <summary>Search Result Index (<span id="docindex-search-result-count">0</span> results)</summary>
+      <nav aria-label="Search result index">
+        <ol id="docindex-search-result-index"></ol>
+      </nav>
+    </details>
+    <div id="docindex-search-progress" class="docindex-search-progress"
+         role="status" aria-live="polite" hidden>
+      <span class="docindex-search-spinner" aria-hidden="true"></span>
+      <span>Searching DocIndex...</span>
+      <span id="docindex-search-progress-count">0 results so far</span>
+    </div>
+    <div id="docindex-search-results" role="region" aria-live="polite" aria-busy="false"></div>
   </section>
   {% endif %}
 {% endblock %}
