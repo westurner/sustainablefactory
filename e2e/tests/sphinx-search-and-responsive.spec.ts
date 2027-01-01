@@ -33,6 +33,8 @@ test.describe('Sphinx docs search and responsive behavior', () => {
 
     const queryInput = page.locator('input[name="q"]:visible').first();
     await expect(queryInput).toHaveValue('sustainable');
+    await expect.poll(() => page.evaluate(() => typeof (window as any).Stemmer))
+      .toBe('function');
     await expect(page.locator('#search-results li').first()).toBeVisible();
     await expect(page.locator('#search-results')).toContainText('sustainable');
   });
@@ -53,6 +55,8 @@ test.describe('Sphinx docs search and responsive behavior', () => {
     await expect(page.locator('script[src*="searchindex.js"]')).toHaveCount(1);
     await expect(page.locator('#native-search-query')).toBeVisible();
     await expect(page.locator('#search-results')).toBeAttached();
+    await expect.poll(() => page.evaluate(() => typeof (window as any).Stemmer))
+      .toBe('function');
   });
 
   test('enhanced search is a separate labeled mode and is disabled without backends', async ({ page }) => {
@@ -151,7 +155,7 @@ test.describe('Sphinx docs search and responsive behavior', () => {
       `<${subject}> ${predicate('type')} "sphinx_html" .`,
       `<${subject}> ${predicate('url')} "readme.html" .`,
     ].join('\n');
-    await page.route('**/docindex-search-test.nt', route => route.fulfill({
+    await page.context().route('**/docindex-search-test.nt', route => route.fulfill({
       status: 200,
       contentType: 'application/n-triples',
       body: fixture,

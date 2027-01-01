@@ -86,6 +86,7 @@ function makeSandbox({
   search = "",
   config = {},
   fetchImpl = null,
+  workerClass = null,
   modelContext = null,
 } = {}) {
   const form = new FakeElement("form");
@@ -189,6 +190,7 @@ function makeSandbox({
     AbortController,
     fetch: fetchImpl || (async () => ({ ok: true, json: async () => ({ hits: [] }), text: async () => "" })),
   };
+  if (workerClass) sandbox.Worker = workerClass;
 
   const context = vm.createContext(sandbox);
   const script = new vm.Script(SCRIPT_SOURCE, {
@@ -637,6 +639,183 @@ test("results stream into both indexes and the sortable table while a backend is
   assert.doesNotMatch(wasmSparql, /regex\(str\(\?content/);
   assert.match(wasmSparql, /\?subject docindex:id \?id \. \?subject docindex:title/);
   assert.equal(box.output.getAttribute("aria-busy"), "false");
+});
+
+test("the WASM worker loads static data off the main thread and streams rows", async () => {
+  class FakeWorker {
+    constructor(url, options) {
+      this.url = url;
+      this.options = options;
+      this.messages = [];
+      this.listeners = {};
+    }
+
+    addEventListener(name, handler) {
+      if (!this.listeners[name]) this.listeners[name] = [];
+      this.listeners[name].push(handler);
+    }
+
+    removeEventListener(name, handler) {
+      this.listeners[name] = (this.listeners[name] || []).filter(
+        (listener) => listener !== handler
+      );
+    }
+
+    emit(data) {
+      for (const listener of this.listeners.message || []) listener({data});
+    }
+
+    postMessage(message) {
+      this.messages.push(message);
+      if (message.type === "init") {
+        this.emit({type: "ready"});
+      } else if (message.type === "search") {
+        setImmediate(() => {
+          this.emit({
+            type: "result",
+            requestId: message.requestId,
+            result: {
+              id: '"worker-result"',
+              title: '"Worker result"',
+              type: '"sphinx_html"',
+              url: '"/worker.html"',
+              content: '"sustainable worker result"',
+            },
+          });
+          this.emit({type: "done", requestId: message.requestId});
+        });
+      }
+    }
+
+    terminate() {}
+  }
+
+  const workers = [];
+  class TrackedWorker extends FakeWorker {
+    constructor(url, options) {
+      super(url, options);
+      workers.push(this);
+    }
+  }
+  let fetchCalls = 0;
+  const box = makeSandbox({
+    config: {
+      docindex: {
+        enabled: true,
+        index: "all",
+        oxirs: {
+          enabled: true,
+          wasm_module: "_static/oxirs_wasm.js",
+          static_data: "_static/docindex.nt",
+        },
+      },
+    },
+    workerClass: TrackedWorker,
+    fetchImpl: async () => {
+      fetchCalls += 1;
+      throw new Error("WASM data should load in the worker");
+    },
+  });
+
+  await box.submit("sustainable");
+  assert.equal(fetchCalls, 0);
+  assert.equal(workers.length, 1);
+  assert.equal(workers[0].options.type, "module");
+  assert.match(workers[0].url, /docindex-wasm-worker\.js$/);
+  assert.equal(workers[0].messages[0].type, "init");
+  assert.match(workers[0].messages[0].config.staticData, /_static\/docindex\.nt$/);
+  assert.equal(workers[0].messages[1].type, "search");
+  assert.match(workers[0].messages[1].sparql, /regex\(\?content/);
+  assert.deepEqual(resultRows(box).map((row) => row.id), [
+    "result-worker-result",
+  ]);
+  assert.equal(resultRows(box)[0].children[1].textContent, "sphinx_html");
+  assert.equal(resultRows(box)[0].children[0].children[0].href, "/worker.html");
+});
+
+test("WASM worker initialization and query errors are surfaced", async () => {
+  class WorkerBase {
+    constructor() {
+      this.listeners = {};
+      this.terminated = false;
+    }
+
+    addEventListener(name, handler) {
+      if (!this.listeners[name]) this.listeners[name] = [];
+      this.listeners[name].push(handler);
+    }
+
+    removeEventListener(name, handler) {
+      this.listeners[name] = (this.listeners[name] || []).filter(
+        (listener) => listener !== handler
+      );
+    }
+
+    emit(name, data) {
+      for (const listener of this.listeners[name] || []) listener(data);
+    }
+
+    terminate() {
+      this.terminated = true;
+    }
+  }
+
+  const config = {
+    docindex: {
+      enabled: true,
+      oxirs: {enabled: true, wasm_module: "_static/oxirs_wasm.js"},
+    },
+  };
+  class InitFailureWorker extends WorkerBase {
+    postMessage(message) {
+      if (message.type === "init") {
+        this.emit("message", {
+          data: {type: "init-error", message: "worker init failed"},
+        });
+      }
+    }
+  }
+  const initFailure = makeSandbox({
+    config,
+    workerClass: InitFailureWorker,
+  });
+  const initResult = await initFailure.submit("query");
+  assert.match(initResult.error, /worker init failed/);
+
+  class CrashedWorker extends WorkerBase {
+    postMessage(message) {
+      if (message.type === "init") {
+        this.emit("error", {message: "worker crashed during init"});
+      }
+    }
+  }
+  const crashed = makeSandbox({config, workerClass: CrashedWorker});
+  const crashResult = await crashed.submit("query");
+  assert.match(crashResult.error, /worker crashed during init/);
+
+  class SearchFailureWorker extends WorkerBase {
+    postMessage(message) {
+      if (message.type === "init") {
+        this.emit("message", {data: {type: "ready"}});
+      } else if (message.type === "search") {
+        setImmediate(() => {
+          this.emit("message", {
+            data: {
+              type: "search-error",
+              requestId: message.requestId,
+              message: "worker query failed",
+            },
+          });
+        });
+      }
+    }
+  }
+  const searchFailure = makeSandbox({
+    config,
+    workerClass: SearchFailureWorker,
+  });
+  const searchResult = await searchFailure.submit("query");
+  assert.match(searchResult.error, /worker query failed/);
 });
 
 test("NDJSON responses render each backend result before the stream completes", async () => {

@@ -80,6 +80,7 @@
   }
 
   var wasmStorePromise;
+  var wasmWorkerState;
 
   function getWasmStore(config) {
     if (!wasmStorePromise) {
@@ -129,7 +130,140 @@
     return text;
   }
 
-  function searchOxirsWasm(config, query, index) {
+  function wasmWorkerConfig(config) {
+    return {
+      wasmModule: documentationAssetUrl(
+        config.wasm_module || "_static/oxirs_wasm.js"
+      ),
+      staticData: documentationAssetUrl(
+        config.static_data || "_static/docindex.nt"
+      ),
+      hdtEnabled: Boolean(config.hdt_enabled),
+      hdtModule: config.hdt_module
+        ? documentationAssetUrl(config.hdt_module)
+        : "",
+      staticHdt: documentationAssetUrl(
+        config.static_hdt || "_static/docindex.hdt"
+      )
+    };
+  }
+
+  function getWasmWorker(config) {
+    if (wasmWorkerState) return wasmWorkerState.ready;
+
+    var workerUrl = documentationAssetUrl(
+      config.worker_url || "_static/docindex-wasm-worker.js"
+    );
+    var worker = new Worker(workerUrl, {type: "module"});
+    var state = {
+      worker: worker,
+      nextRequestId: 0,
+      ready: null
+    };
+    wasmWorkerState = state;
+    state.ready = new Promise(function (resolve, reject) {
+      function removeInitializationListeners() {
+        worker.removeEventListener("message", onMessage);
+        worker.removeEventListener("error", onError);
+      }
+
+      function fail(error) {
+        removeInitializationListeners();
+        worker.terminate();
+        if (wasmWorkerState === state) wasmWorkerState = null;
+        reject(error);
+      }
+
+      function onMessage(event) {
+        if (event.data.type === "ready") {
+          removeInitializationListeners();
+          resolve(state);
+        } else if (event.data.type === "init-error") {
+          fail(new Error(event.data.message || "OxiRS WASM worker initialization failed."));
+        }
+      }
+
+      function onError(event) {
+        fail(new Error(event.message || "OxiRS WASM worker failed to initialize."));
+      }
+
+      worker.addEventListener("message", onMessage);
+      worker.addEventListener("error", onError);
+      try {
+        worker.postMessage({type: "init", config: wasmWorkerConfig(config)});
+      } catch (error) {
+        fail(error);
+      }
+    });
+    return state.ready;
+  }
+
+  function createWasmWorkerResultQueue(state, requestId) {
+    var buffered = [];
+    var waiters = [];
+    var completed = false;
+    var failure = null;
+
+    function settleWaiters() {
+      while (waiters.length) {
+        if (buffered.length) {
+          waiters.shift().resolve({value: buffered.shift(), done: false});
+        } else if (failure) {
+          waiters.shift().reject(failure);
+        } else if (completed) {
+          waiters.shift().resolve({done: true});
+        } else {
+          return;
+        }
+      }
+    }
+
+    function onMessage(event) {
+      var message = event.data || {};
+      if (message.requestId !== requestId) return;
+      if (message.type === "result") buffered.push(message.result);
+      else if (message.type === "done") completed = true;
+      else if (message.type === "search-error") {
+        failure = new Error(
+          message.message || "OxiRS WASM worker search failed."
+        );
+        completed = true;
+      }
+      settleWaiters();
+    }
+
+    function onError(event) {
+      failure = new Error(event.message || "OxiRS WASM worker failed.");
+      completed = true;
+      settleWaiters();
+    }
+
+    state.worker.addEventListener("message", onMessage);
+    state.worker.addEventListener("error", onError);
+    return {
+      next: function () {
+        if (buffered.length) {
+          return Promise.resolve({value: buffered.shift(), done: false});
+        }
+        if (failure) return Promise.reject(failure);
+        if (completed) return Promise.resolve({done: true});
+        return new Promise(function (resolve, reject) {
+          waiters.push({resolve: resolve, reject: reject});
+        });
+      },
+      fail: function (error) {
+        failure = error;
+        completed = true;
+        settleWaiters();
+      },
+      close: function () {
+        state.worker.removeEventListener("message", onMessage);
+        state.worker.removeEventListener("error", onError);
+      }
+    };
+  }
+
+  function buildOxirsWasmQuery(config, query, index) {
     var namespace = "http://westurner.github.io/sustainablefactory/docindex/#";
     var terms = query.trim().split(/\s+/).filter(Boolean).map(function (term) {
       var escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -142,6 +276,48 @@
       "OPTIONAL { ?subject docindex:url ?url } OPTIONAL { ?subject docindex:type ?type } " +
       "FILTER (" + terms.join(" && ") + ") } LIMIT " +
       (config.limit || 20);
+    return sparql;
+  }
+
+  async function* streamOxirsWasmWorker(config, query, index, signal) {
+    var state = await getWasmWorker(config);
+    var requestId = ++state.nextRequestId;
+    var queue = createWasmWorkerResultQueue(state, requestId);
+    var onAbort = function () {
+      state.worker.postMessage({type: "cancel", requestId: requestId});
+      queue.fail(new Error("Search aborted."));
+    };
+
+    if (signal) signal.addEventListener("abort", onAbort, {once: true});
+    try {
+      if (signal && signal.aborted) onAbort();
+      else {
+        state.worker.postMessage({
+          type: "search",
+          requestId: requestId,
+          sparql: buildOxirsWasmQuery(config, query, index)
+        });
+      }
+      while (true) {
+        var result = await queue.next();
+        if (result.done) return;
+        yield normalizeWasmRow(result.value);
+      }
+    } finally {
+      if (signal) signal.removeEventListener("abort", onAbort);
+      queue.close();
+    }
+  }
+
+  function normalizeWasmRow(row) {
+    return Object.keys(row).reduce(function (result, key) {
+      result[key] = normalizeWasmValue(row[key]);
+      return result;
+    }, {});
+  }
+
+  function searchOxirsWasm(config, query, index) {
+    var sparql = buildOxirsWasmQuery(config, query, index);
     return getWasmStore(config).then(function (store) {
       return {results: {bindings: store.query(sparql).map(function (row) {
         return Object.keys(row).reduce(function (binding, key) {
@@ -229,6 +405,10 @@
   async function* backendResultStream(name, config, query, index, signal) {
     if (name === "docindex-stream") {
       yield* streamDocindexResults(config, query, index, signal);
+      return;
+    }
+    if (name === "oxirs-wasm" && typeof Worker === "function") {
+      yield* streamOxirsWasmWorker(config, query, index, signal);
       return;
     }
     var payload = await searchBackend(name, config, query, index, signal);

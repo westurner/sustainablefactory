@@ -97,6 +97,7 @@ def test_enhanced_searchtools_renders_separate_docindex_mode(tmp_path):
     assert 'id="docindex-search-progress"' in search_page
     assert "docindex-search.css" in search_page
     assert (output / "_static" / "docindex-search.css").exists()
+    assert (output / "_static" / "docindex-wasm-worker.js").exists()
     assert '"stream_url": "http://stream.test/search/stream"' in search_page
     assert "DocIndex search" in search_page
     docindex_script = next(
