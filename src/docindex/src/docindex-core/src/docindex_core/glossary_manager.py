@@ -296,11 +296,16 @@ class GlossaryManager:
 
         for term_key in sorted(terms.keys(), key=str.lower):
             entry = terms[term_key]
-            cat = entry.get("category", "") if isinstance(entry, dict) else ""
-            if cat in groups:
+            _cat = entry.get("category", "") if isinstance(entry, dict) else ""
+            if isinstance(_cat, (str, bytes)):
+                _cat = (_cat,)
+            for cat in _cat:
+                groups.setdefault(cat,[])
                 groups[cat].append(term_key)
-            else:
-                groups["_uncategorised"].append(term_key)
+                # if cat in groups:
+                #     groups[cat].append(term_key)
+                # else:
+                #     groups["_uncategorised"].append(term_key)
 
         # ── Render each category group ─────────────────────────────────────────
         for cat_key, cat_label in list(categories.items()) + [
