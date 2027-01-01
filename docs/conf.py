@@ -64,10 +64,11 @@ docindex_searchtools = {
     "docindex": {
         "enabled": True,
         "index": "all",
+        "stream_url": os.environ.get("DOCINDEX_STREAM_URL", ""),
         "oxirs": {
             "enabled": True,
             "url": "",
-            "query_url": "http://localhost:7878/query",
+            "query_url": os.environ.get("OXIRS_QUERY_URL", ""),
             "static_data": "_static/docindex.nt",
             "wasm_module": "_static/oxirs_wasm.js",
             "static_hdt": "_static/docindex.hdt",
@@ -96,7 +97,7 @@ docindex_webmcp = {
             "oxirs": {
                 "enabled": True,
                 "url": "",
-                "query_url": "http://localhost:7878/query",
+                "query_url": os.environ.get("OXIRS_QUERY_URL", ""),
                 "static_data": "_static/docindex.nt",
                 "wasm_module": "_static/oxirs_wasm.js",
                 "static_hdt": "_static/docindex.hdt",

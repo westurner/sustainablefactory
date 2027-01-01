@@ -18,7 +18,8 @@ from .config import (
     IndexingStats,
     DocumentMetadata,
 )
-from .indexer import DocumentIndexer
+from .indexer import DocumentIndexer, create_search_backend
+from .streaming import create_app as create_streaming_app
 from .synonyms_manager import SynonymsManager
 from .glossary_manager import GlossaryManager
 from .chat_parser import ChatParser, BatchChatIndexer
@@ -44,6 +45,8 @@ __all__ = [
     "IndexingStats",
     "DocumentMetadata",
     "DocumentIndexer",
+    "create_search_backend",
+    "create_streaming_app",
     "ChatParser",
     "BatchChatIndexer",
     "SphinxHTMLParser",

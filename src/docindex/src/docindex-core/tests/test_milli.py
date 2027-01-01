@@ -83,3 +83,29 @@ def test_milli_backend_methods():
     # delete_index_if_exists (not found)
     mock_client.delete_index.side_effect = MeilisearchError("index_not_found")
     assert backend.delete_index_if_exists("test_index") is False
+
+
+def test_milli_stream_search_yields_individual_results():
+    from docindex_core.config import DocumentType
+
+    backend = MilliBackend.__new__(MilliBackend)
+    backend.config = MilliConfig(host="localhost", port=7700)
+    backend._client = MagicMock()
+    index = backend.client.index.return_value
+    index.search.return_value = {
+        "hits": [
+            {"id": "one", "type": "chat", "title": "First", "content": "one"},
+            {"id": "two", "type": "sphinx_html", "title": "Second", "content": "two"},
+        ]
+    }
+
+    results = backend.stream_search("all", "term", limit=2)
+    first = next(results)
+    assert first.id == "one"
+    assert first.type == DocumentType.CHAT
+    second = next(results)
+    assert second.id == "two"
+    assert second.type == DocumentType.SPHINX_HTML
+    with pytest.raises(StopIteration):
+        next(results)
+    index.search.assert_called_once()

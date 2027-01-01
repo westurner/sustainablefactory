@@ -111,3 +111,43 @@ def test_hdt_export_uses_configured_encoder(monkeypatch, tmp_path):
 
     assert hooks._try_write_hdt(source, target) is True
     assert target.read_bytes() == source.read_bytes()
+
+
+def test_static_wasm_assets_use_a_browser_native_loader(tmp_path):
+    from pathlib import Path
+
+    import docindex_sphinx.hooks as hooks
+    from docindex_core.backends.oxirs import OxiRSBackend, OxiRSConfig
+
+    source_dir = tmp_path / "docs"
+    package_dir = tmp_path / "node_modules" / "@cooljapan" / "oxirs"
+    package_dir.mkdir(parents=True)
+    source_dir.mkdir()
+    (package_dir / "oxirs_wasm.js").write_text(
+        'import * as wasm from "./oxirs_wasm_bg.wasm";\n',
+        encoding="utf-8",
+    )
+    (package_dir / "oxirs_wasm_bg.js").write_text(
+        "export function __wbg_set_wasm(value) {}\n",
+        encoding="utf-8",
+    )
+    (package_dir / "oxirs_wasm_bg.wasm").write_bytes(b"wasm-binary")
+
+    app = SimpleNamespace(
+        srcdir=str(source_dir),
+        outdir=str(tmp_path / "build"),
+        config=SimpleNamespace(docindex_rdf_hdt_enabled=False),
+    )
+    backend = OxiRSBackend(OxiRSConfig())
+
+    hooks._write_static_wasm_assets(app, backend)
+
+    static_dir = Path(app.outdir) / "_static"
+    loader = (static_dir / "oxirs_wasm.js").read_text(encoding="utf-8")
+    assert 'new URL("./oxirs_wasm_bg.wasm", import.meta.url)' in loader
+    assert 'WebAssembly.instantiate(await response.arrayBuffer()' in loader
+    assert 'import * as wasm from "./oxirs_wasm_bg.wasm"' not in loader
+    assert (static_dir / "oxirs_wasm_bg.js").read_text(encoding="utf-8") == (
+        "export function __wbg_set_wasm(value) {}\n"
+    )
+    assert (static_dir / "oxirs_wasm_bg.wasm").read_bytes() == b"wasm-binary"

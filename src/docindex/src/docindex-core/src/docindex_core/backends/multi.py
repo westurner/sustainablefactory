@@ -1,5 +1,5 @@
 import logging
-from typing import List, Dict, Any, Optional
+from typing import Iterator, List, Dict, Any, Optional
 
 from docindex_core.backends.base import BaseSearchBackend
 from docindex_core.config import Document, SearchResult, IndexingStats
@@ -103,6 +103,25 @@ class MultiBackend(BaseSearchBackend):
     ) -> List[SearchResult]:
         """Search documents. Routed only to the primary backend."""
         return self.primary_backend.search(
+            index_name=index_name,
+            query=query,
+            limit=limit,
+            offset=offset,
+            filters=filters,
+            sort=sort,
+        )
+
+    def stream_search(
+        self,
+        index_name: str,
+        query: str,
+        limit: int = 20,
+        offset: int = 0,
+        filters: Optional[str] = None,
+        sort: Optional[List[str]] = None,
+    ) -> Iterator[SearchResult]:
+        """Stream results from the primary backend."""
+        yield from self.primary_backend.stream_search(
             index_name=index_name,
             query=query,
             limit=limit,

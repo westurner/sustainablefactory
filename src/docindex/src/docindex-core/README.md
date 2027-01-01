@@ -46,6 +46,34 @@ for result in results:
     print(result.title, result.url)
 ```
 
+## Streaming HTTP search
+
+Backends expose `stream_search()` as an iterator of individual `SearchResult`
+objects. To serve those results to a browser as newline-delimited JSON (NDJSON),
+install the optional streaming dependencies:
+
+```bash
+python -m pip install -e 'src/docindex/src/docindex-core[streaming]'
+DOCINDEX_BACKEND=oxirs OXIRS_URL=http://localhost:7878/query \
+DOCINDEX_STREAM_ALLOWED_ORIGINS=http://localhost:5174 \
+  docindex-stream --host 127.0.0.1 --port 7879
+```
+
+The read-only `GET /search/stream` endpoint accepts `q`, `index`, `limit`, and
+`offset` query parameters and emits one JSON result per line. For a local
+Sustainable Factory docs build, point the service at the generated static index:
+
+```bash
+DOCINDEX_STREAM_URL=http://localhost:7879/search/stream make docs
+DOCINDEX_BACKEND=oxirs OXIRS_URL= OXIRS_STORAGE_PATH= \
+DOCINDEX_STREAM_NTRIPLES=docs/_build/html/_static/docindex.nt \
+DOCINDEX_STREAM_ALLOWED_ORIGINS=http://localhost:5174 \
+  docindex-stream --host 127.0.0.1 --port 7879
+```
+
+The service binds to localhost by default and sends no cross-origin permission
+unless `DOCINDEX_STREAM_ALLOWED_ORIGINS` is configured.
+
 ## Running Tests with 100% Coverage
 
 ```bash

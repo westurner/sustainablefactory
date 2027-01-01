@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import List, Optional, Dict, Any
+from typing import Iterator, List, Optional, Dict, Any
 
 from ..config import Document, SearchResult, IndexingStats
 
@@ -45,6 +45,25 @@ class BaseSearchBackend(ABC):
     ) -> List[SearchResult]:
         """Search documents in index."""
         raise NotImplementedError
+
+    def stream_search(
+        self,
+        index_name: str,
+        query: str,
+        limit: int = 20,
+        offset: int = 0,
+        filters: Optional[str] = None,
+        sort: Optional[List[str]] = None,
+    ) -> Iterator[SearchResult]:
+        """Yield search results individually; backends may override for lazy reads."""
+        yield from self.search(
+            index_name=index_name,
+            query=query,
+            limit=limit,
+            offset=offset,
+            filters=filters,
+            sort=sort,
+        )
 
     @abstractmethod
     def delete_index(self, index_name: str) -> bool:

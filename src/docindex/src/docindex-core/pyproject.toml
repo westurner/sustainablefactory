@@ -17,6 +17,15 @@ dependencies = [
   "pyoxigraph>=0.3.0"
 ]
 
+[project.optional-dependencies]
+streaming = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29"
+]
+
+[project.scripts]
+docindex-stream = "docindex_core.streaming:main"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 

@@ -27,11 +27,18 @@ def test_html_section_extractor_basic_and_script_style_ignored():
     assert sections[0]["title"] == "Title"
 
 
-def test_html_section_extractor_paragraph_before_heading_raises():
-    html = "<p>orphan paragraph</p>"
+def test_html_section_extractor_ignores_paragraph_before_heading():
+    html = (
+        "<p>orphan paragraph</p><h1>Page heading</h1>"
+        "<p>content after heading</p>"
+    )
     ex = HTMLSectionExtractor()
-    with pytest.raises(TypeError):
-        ex.feed(html)
+    ex.feed(html)
+    sections = ex.get_sections()
+
+    assert len(sections) == 1
+    assert sections[0]["title"] == "Page heading"
+    assert sections[0]["content"] == ["content after heading"]
 
 
 def test_html_section_extractor_unmatched_endtags_and_empty_paragraph():

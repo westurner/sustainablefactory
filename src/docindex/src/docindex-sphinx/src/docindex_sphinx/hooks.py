@@ -16,6 +16,25 @@ from docindex_core import DocumentIndexer, DocIndexConfig
 
 logger = logging.getLogger(__name__)
 
+_BROWSER_WASM_LOADER = """\
+import * as bindings from "./oxirs_wasm_bg.js";
+
+const wasmUrl = new URL("./oxirs_wasm_bg.wasm", import.meta.url);
+const response = await fetch(wasmUrl);
+if (!response.ok) {
+    throw new Error("OxiRS WASM asset returned " + response.status);
+}
+const result = await WebAssembly.instantiate(await response.arrayBuffer(), {
+    "./oxirs_wasm_bg.js": bindings
+});
+bindings.__wbg_set_wasm(result.instance.exports);
+result.instance.exports.__wbindgen_start();
+
+export {
+    OxiRSStore, QueryResult, Triple, WasmSparqlStore, init, log, version
+} from "./oxirs_wasm_bg.js";
+"""
+
 
 def setup_meilisearch_hooks(app):
     """Register Meilisearch/OxiRS event handlers with Sphinx.
@@ -157,11 +176,15 @@ def _write_static_wasm_assets(app, backend) -> None:
         _try_write_hdt(ntriples_path, static_dir / "docindex.hdt")
 
     package_dir = Path(app.srcdir).parent / "node_modules" / "@cooljapan" / "oxirs"
-    for filename in ("oxirs_wasm.js", "oxirs_wasm_bg.js", "oxirs_wasm_bg.wasm"):
+    for filename in ("oxirs_wasm_bg.js", "oxirs_wasm_bg.wasm"):
         source = package_dir / filename
         if not source.exists():
             raise FileNotFoundError(f"OxiRS WASM asset not found: {source}")
         shutil.copy2(source, static_dir / filename)
+    (static_dir / "oxirs_wasm.js").write_text(
+        _BROWSER_WASM_LOADER,
+        encoding="utf-8",
+    )
 
 
 def _try_write_hdt(ntriples_path: Path, hdt_path: Path) -> bool:

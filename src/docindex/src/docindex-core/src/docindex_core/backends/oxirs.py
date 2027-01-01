@@ -8,7 +8,7 @@ import os
 import re
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 import httpx
 from pydantic import BaseModel, Field
@@ -125,6 +125,16 @@ class OxiRSBackend(BaseSearchBackend):
         ):
             lines.append(f"{subject} {predicate} {object_} .")
         return ("\n".join(lines) + ("\n" if lines else "")).encode("utf-8")
+
+    def load_ntriples(self, path: str | Path, index_name: str = "all") -> None:
+        """Load a static N-Triples export into a named index graph."""
+        if self._local_store is None:
+            raise RuntimeError("Static import requires a local OxiRS store.")
+        self._local_store.load(
+            path=str(path),
+            format=ox.RdfFormat.N_TRIPLES,
+            to_graph=ox.NamedNode(self._get_graph_uri(index_name)),
+        )
 
     @staticmethod
     def _is_missing_graph_error(error: Exception) -> bool:
@@ -507,6 +517,27 @@ class OxiRSBackend(BaseSearchBackend):
         sort: list[str] | None = None,
     ) -> list[SearchResult]:
         """Search documents in named graph index via SPARQL query."""
+        return list(
+            self.stream_search(
+                index_name,
+                query,
+                limit=limit,
+                offset=offset,
+                filters=filters,
+                sort=sort,
+            )
+        )
+
+    def stream_search(
+        self,
+        index_name: str,
+        query: str,
+        limit: int = 20,
+        offset: int = 0,
+        filters: str | None = None,
+        sort: list[str] | None = None,
+    ) -> Iterator[SearchResult]:
+        """Yield matching documents as the local or remote query produces them."""
         graph_uri = self._get_graph_uri(index_name)
 
         terms = [term for term in query.split() if term]
@@ -544,8 +575,6 @@ class OxiRSBackend(BaseSearchBackend):
         LIMIT {limit} OFFSET {offset}
         """
 
-        results = []
-
         if self._local_store is not None:
             # Query local store
             solutions = self._local_store.query(sparql_query)
@@ -574,17 +603,15 @@ class OxiRSBackend(BaseSearchBackend):
                     content_val, title_val, terms
                 )
 
-                results.append(
-                    SearchResult(
-                        id=id_val,
-                        type=type_val,
-                        title=title_val,
-                        url=url_val,
-                        source_uri=source_uri,
-                        content_snippet=snippet,
-                        relevance_score=1.0,  # Regex doesn't supply relevance score
-                        matched_fields=matched_fields,
-                    )
+                yield SearchResult(
+                    id=id_val,
+                    type=type_val,
+                    title=title_val,
+                    url=url_val,
+                    source_uri=source_uri,
+                    content_snippet=snippet,
+                    relevance_score=1.0,  # Regex doesn't supply relevance score
+                    matched_fields=matched_fields,
                 )
         elif self.config.url:
             # Query HTTP endpoint
@@ -615,23 +642,19 @@ class OxiRSBackend(BaseSearchBackend):
                         content_val, title_val, terms
                     )
 
-                    results.append(
-                        SearchResult(
-                            id=id_val,
-                            type=type_val,
-                            title=title_val,
-                            url=url_val,
-                            source_uri=source_uri,
-                            content_snippet=snippet,
-                            relevance_score=1.0,
-                            matched_fields=matched_fields,
-                        )
+                    yield SearchResult(
+                        id=id_val,
+                        type=type_val,
+                        title=title_val,
+                        url=url_val,
+                        source_uri=source_uri,
+                        content_snippet=snippet,
+                        relevance_score=1.0,
+                        matched_fields=matched_fields,
                     )
             except (httpx.HTTPError, KeyError, TypeError, ValueError):
                 logger.exception("OxiRS HTTP SPARQL query failed")
                 raise
-
-        return results
 
     def delete_index(self, index_name: str) -> bool:
         """Clear all triples associated with this graph index."""

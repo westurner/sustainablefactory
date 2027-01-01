@@ -87,7 +87,7 @@ class HTMLSectionExtractor(HTMLParser):
             self.current_text = []
         elif tag == "p":
             # End of paragraph
-            if self.current_text:
+            if self.current_section and self.current_text:
                 self.current_section["content"].append(" ".join(self.current_text))
                 self.current_text = []
 

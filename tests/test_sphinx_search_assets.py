@@ -59,7 +59,8 @@ def test_enhanced_searchtools_renders_separate_docindex_mode(tmp_path):
         "mathjax4_config = {'options': {'processHtmlClass': 'math'}}\n"
         "docindex_searchtools_enhanced = True\n"
         "docindex_searchtools = {'native': {'enabled': True}, 'docindex': "
-        "{'enabled': True, 'oxirs': {'enabled': False}, "
+        "{'enabled': True, 'stream_url': 'http://stream.test/search/stream', "
+        "'oxirs': {'enabled': False}, "
         "'meilisearch': {'enabled': False}}}\n"
     )
     (source / "index.md").write_text(
@@ -96,6 +97,7 @@ def test_enhanced_searchtools_renders_separate_docindex_mode(tmp_path):
     assert 'id="docindex-search-progress"' in search_page
     assert "docindex-search.css" in search_page
     assert (output / "_static" / "docindex-search.css").exists()
+    assert '"stream_url": "http://stream.test/search/stream"' in search_page
     assert "DocIndex search" in search_page
     docindex_script = next(
         line for line in search_page.splitlines() if "docindex-search.js" in line

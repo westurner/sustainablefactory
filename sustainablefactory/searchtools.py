@@ -10,6 +10,7 @@ DEFAULT_SEARCH_CONFIG: dict[str, Any] = {
     "docindex": {
         "enabled": False,
         "index": "all",
+        "stream_url": "",
         "oxirs": {"enabled": False, "url": ""},
         "meilisearch": {
             "enabled": False,

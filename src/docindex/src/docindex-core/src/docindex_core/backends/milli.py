@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import logging
-from typing import List, Optional, Dict, Any
+from typing import Iterator, List, Optional, Dict, Any
 from datetime import datetime, timezone
 
 import meilisearch
@@ -352,6 +352,27 @@ class MilliBackend(BaseSearchBackend):
         sort: Optional[List[str]] = None,
     ) -> List[SearchResult]:
         """Search documents in index."""
+        return list(
+            self.stream_search(
+                index_name,
+                query,
+                limit=limit,
+                offset=offset,
+                filters=filters,
+                sort=sort,
+            )
+        )
+
+    def stream_search(
+        self,
+        index_name: str,
+        query: str,
+        limit: int = 20,
+        offset: int = 0,
+        filters: Optional[str] = None,
+        sort: Optional[List[str]] = None,
+    ) -> Iterator[SearchResult]:
+        """Yield each result from the Meilisearch response individually."""
         try:
             index = self.client.index(index_name)
             response = index.search(
@@ -365,22 +386,20 @@ class MilliBackend(BaseSearchBackend):
                 },
             )
 
-            results = []
+            result_count = 0
             for hit in response.get("hits", []):
-                results.append(
-                    SearchResult(
-                        id=hit.get("id", ""),
-                        type=hit.get("type", DocumentType.SPHINX_HTML),
-                        title=hit.get("title", ""),
-                        url=hit.get("url"),
-                        content_snippet=hit.get("content", "")[:200],
-                        relevance_score=hit.get("_rankingScore", 0.0),
-                        matched_fields=hit.get("_matchedFields", []),
-                    )
+                yield SearchResult(
+                    id=hit.get("id", ""),
+                    type=hit.get("type", DocumentType.SPHINX_HTML),
+                    title=hit.get("title", ""),
+                    url=hit.get("url"),
+                    content_snippet=hit.get("content", "")[:200],
+                    relevance_score=hit.get("_rankingScore", 0.0),
+                    matched_fields=hit.get("_matchedFields", []),
                 )
+                result_count += 1
 
-            logger.debug(f"Search '{query}' returned {len(results)} results")
-            return results
+            logger.debug(f"Search '{query}' returned {result_count} results")
 
         except MeilisearchError as e:
             logger.error(f"Search failed for query '{query}': {e}")

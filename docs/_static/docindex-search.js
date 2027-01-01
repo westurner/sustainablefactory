@@ -29,7 +29,7 @@
     return [];
   }
 
-  function searchMeilisearch(config, query, index) {
+  function searchMeilisearch(config, query, index, signal) {
     var base = (config.url || "").replace(/\/$/, "");
     var endpoint = config.search_url || base + "/indexes/" +
       encodeURIComponent(config.index || index || "all") + "/search";
@@ -40,14 +40,15 @@
     return fetch(endpoint, {
       method: "POST",
       headers: headers,
-      body: JSON.stringify({q: query, limit: config.limit || 20})
+      body: JSON.stringify({q: query, limit: config.limit || 20}),
+      signal: signal
     }).then(function (response) {
       if (!response.ok) throw new Error("Meilisearch returned " + response.status);
       return response.json();
     });
   }
 
-  function searchOxirs(config, query, index) {
+  function searchOxirs(config, query, index, signal) {
     var terms = query.trim().split(/\s+/).filter(Boolean).map(function (term) {
       var escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       return '(regex(str(?content), ' + JSON.stringify(escaped) + ', "i") || ' +
@@ -70,7 +71,8 @@
         "Content-Type": "application/x-www-form-urlencoded",
         Accept: "application/sparql-results+json"
       },
-      body: body
+      body: body,
+      signal: signal
     }).then(function (response) {
       if (!response.ok) throw new Error("OxiRS returned " + response.status);
       return response.json();
@@ -81,17 +83,25 @@
 
   function getWasmStore(config) {
     if (!wasmStorePromise) {
-      var moduleUrl = config.wasm_module || "_static/oxirs_wasm.js";
-      var hdtUrl = config.hdt_enabled && config.hdt_module ? config.hdt_module : "";
+      var moduleUrl = documentationAssetUrl(
+        config.wasm_module || "_static/oxirs_wasm.js"
+      );
+      var hdtUrl = config.hdt_enabled && config.hdt_module
+        ? documentationAssetUrl(config.hdt_module)
+        : "";
       wasmStorePromise = (hdtUrl ? import(hdtUrl) : Promise.resolve(null)).then(function (hdt) {
         if (hdt && typeof hdt.loadHDT === "function") {
-          return hdt.loadHDT(config.static_hdt || "_static/docindex.hdt");
+          return hdt.loadHDT(
+            documentationAssetUrl(config.static_hdt || "_static/docindex.hdt")
+          );
         }
         return import(moduleUrl);
       }).then(function (module) {
         if (module && typeof module.query === "function") return module;
         return Promise.resolve(module.init()).then(function () {
-          return fetch(config.static_data || "_static/docindex.nt")
+          return fetch(
+            documentationAssetUrl(config.static_data || "_static/docindex.nt")
+          )
             .then(function (response) {
               if (!response.ok) throw new Error("Static OxiRS data returned " + response.status);
               return response.text();
@@ -107,36 +117,129 @@
     return wasmStorePromise;
   }
 
+  function normalizeWasmValue(value) {
+    var text = String(value);
+    if (text.length >= 2 && text[0] === '"' && text[text.length - 1] === '"') {
+      try {
+        return JSON.parse(text);
+      } catch (error) {
+        return text.slice(1, -1);
+      }
+    }
+    return text;
+  }
+
   function searchOxirsWasm(config, query, index) {
     var namespace = "http://westurner.github.io/sustainablefactory/docindex/#";
     var terms = query.trim().split(/\s+/).filter(Boolean).map(function (term) {
       var escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return '(regex(str(?content), ' + JSON.stringify(escaped) + ', "i") || ' +
-        'regex(str(?title), ' + JSON.stringify(escaped) + ', "i"))';
+      return '(regex(?content, ' + JSON.stringify(escaped) + ', "i") || ' +
+        'regex(?title, ' + JSON.stringify(escaped) + ', "i"))';
     });
     var sparql = "PREFIX docindex: <" + namespace + "> SELECT ?id ?title ?url ?type ?content WHERE { " +
-      "?subject docindex:id ?id ; docindex:title ?title ; docindex:content ?content . " +
+      "?subject docindex:id ?id . ?subject docindex:title ?title . " +
+      "?subject docindex:content ?content . " +
       "OPTIONAL { ?subject docindex:url ?url } OPTIONAL { ?subject docindex:type ?type } " +
       "FILTER (" + terms.join(" && ") + ") } LIMIT " +
       (config.limit || 20);
     return getWasmStore(config).then(function (store) {
       return {results: {bindings: store.query(sparql).map(function (row) {
         return Object.keys(row).reduce(function (binding, key) {
-          binding[key] = {value: row[key]};
+          binding[key] = {value: normalizeWasmValue(row[key])};
           return binding;
         }, {});
       })}};
     });
   }
 
-  function searchBackend(name, config, query, index) {
+  function searchBackend(name, config, query, index, signal) {
     if (name === "oxirs-wasm") return searchOxirsWasm(config, query, index);
-    if (name === "meilisearch") return searchMeilisearch(config, query, index);
-    if (name === "oxirs") return searchOxirs(config, query, index);
+    if (name === "meilisearch") return searchMeilisearch(config, query, index, signal);
+    if (name === "oxirs") return searchOxirs(config, query, index, signal);
     return Promise.reject(new Error("Unsupported docindex backend: " + name));
   }
 
+  function documentationAssetUrl(resource) {
+    var contentRoot = document.documentElement &&
+      document.documentElement.dataset &&
+      document.documentElement.dataset.content_root || "./";
+    return new URL(resource, new URL(contentRoot, window.location.href)).href;
+  }
+
+  function parseStreamLine(line) {
+    var result;
+    try {
+      result = JSON.parse(line);
+    } catch (error) {
+      throw new Error("DocIndex stream returned invalid NDJSON.");
+    }
+    if (result && typeof result === "object" && result.error) {
+      throw new Error(String(result.error));
+    }
+    if (!result || typeof result !== "object" || Array.isArray(result)) {
+      throw new Error("DocIndex stream returned a non-object result.");
+    }
+    return result.result && typeof result.result === "object" ? result.result : result;
+  }
+
+  async function* streamDocindexResults(config, query, index, signal) {
+    var endpoint = new URL(config.stream_url, window.location.href);
+    endpoint.searchParams.set("q", query);
+    endpoint.searchParams.set("index", config.index || index || "all");
+    endpoint.searchParams.set("limit", String(config.limit || 20));
+    endpoint.searchParams.set("offset", String(config.offset || 0));
+    var response = await fetch(endpoint.toString(), {
+      headers: {Accept: "application/x-ndjson"},
+      signal: signal
+    });
+    if (!response.ok) throw new Error("DocIndex stream returned " + response.status);
+
+    if (!response.body || typeof response.body.getReader !== "function") {
+      var payload = await response.json();
+      var fallbackResults = extractResults(payload);
+      for (var fallbackIndex = 0; fallbackIndex < fallbackResults.length; fallbackIndex += 1) {
+        yield fallbackResults[fallbackIndex];
+      }
+      return;
+    }
+
+    var reader = response.body.getReader();
+    var decoder = new TextDecoder("utf-8");
+    var buffered = "";
+    var finished = false;
+    try {
+      while (!finished) {
+        var chunk = await reader.read();
+        buffered += decoder.decode(chunk.value || new Uint8Array(), {
+          stream: !chunk.done
+        });
+        var lines = buffered.split(/\r?\n/);
+        buffered = lines.pop();
+        for (var lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+          if (lines[lineIndex].trim()) yield parseStreamLine(lines[lineIndex]);
+        }
+        finished = chunk.done;
+      }
+      if (buffered.trim()) yield parseStreamLine(buffered);
+    } finally {
+      reader.releaseLock();
+    }
+  }
+
+  async function* backendResultStream(name, config, query, index, signal) {
+    if (name === "docindex-stream") {
+      yield* streamDocindexResults(config, query, index, signal);
+      return;
+    }
+    var payload = await searchBackend(name, config, query, index, signal);
+    var results = extractResults(payload);
+    for (var resultIndex = 0; resultIndex < results.length; resultIndex += 1) {
+      yield results[resultIndex];
+    }
+  }
+
   function configuredBackends(docindex) {
+    if (docindex.stream_url) return ["docindex-stream"];
     var backends = [];
     if (docindex.oxirs && docindex.oxirs.enabled) {
       backends.push("oxirs-wasm");
@@ -149,6 +252,7 @@
   }
 
   function backendLabel(name) {
+    if (name === "docindex-stream") return "stream";
     if (name === "oxirs-wasm") return "OxiRS WASM";
     if (name === "oxirs") return "OxiRS URL";
     if (name === "meilisearch") return "Meilisearch";
@@ -365,9 +469,14 @@
   }
 
   var activeSearchId = 0;
+  var activeSearchController = null;
 
   function executeSearch(query, output, ui) {
     var searchId = ++activeSearchId;
+    if (activeSearchController) activeSearchController.abort();
+    activeSearchController = typeof AbortController === "function"
+      ? new AbortController()
+      : null;
     var sortState = {key: "", direction: 1};
     var usedNames = Object.create(null);
     var records = [];
@@ -379,14 +488,19 @@
     output.setAttribute("aria-busy", "false");
     updateProgress(ui, false, 0);
     updateIndexes(ui.indexes, []);
-    if (!query) return Promise.resolve({query: "", groups: []});
+    if (!query) {
+      activeSearchController = null;
+      return Promise.resolve({query: "", groups: []});
+    }
     if (!docindex.enabled) {
+      activeSearchController = null;
       addText(output, "DocIndex search is disabled.");
       return Promise.resolve({query: query, disabled: true, groups: []});
     }
 
     var backends = configuredBackends(docindex);
     if (!backends.length) {
+      activeSearchController = null;
       addText(output, "No DocIndex backend is configured.");
       return Promise.resolve({query: query, unconfigured: true, groups: []});
     }
@@ -394,35 +508,47 @@
     updateProgress(ui, true, 0);
     output.setAttribute("aria-busy", "true");
     var pending = backends.map(function (name, backendIndex) {
-      var backendConfig = name === "oxirs-wasm" ? docindex.oxirs : docindex[name];
+      var backendConfig = name === "docindex-stream" ? docindex :
+        (name === "oxirs-wasm" ? docindex.oxirs : docindex[name]);
       var group = {name: name, results: [], pending: true};
       groups[backendIndex] = group;
-      return Promise.resolve()
-        .then(function () {
-          return searchBackend(name, backendConfig, query, docindex.index);
-        })
-        .then(function (payload) {
-          group.results = extractResults(payload);
-          group.pending = false;
-          var received = group.results.map(function (result, resultIndex) {
-            return makeResultRecord(result, name, records.length + resultIndex, usedNames);
-          });
-          records = records.concat(received);
+      var signal = activeSearchController ? activeSearchController.signal : undefined;
+      return (async function () {
+        var iterator = backendResultStream(
+          name,
+          backendConfig,
+          query,
+          docindex.index,
+          signal
+        )[Symbol.asyncIterator]();
+        while (true) {
+          var step;
+          try {
+            step = await iterator.next();
+          } catch (error) {
+            group.pending = false;
+            group.error = error && error.message ? error.message : String(error);
+            failures.push(
+              "DocIndex " + backendLabel(name) + " search failed: " + group.error
+            );
+            if (searchId === activeSearchId) {
+              renderSearchResults(output, records, sortState, failures, false, ui);
+              updateProgress(ui, true, records.length);
+            }
+            return group;
+          }
+          if (step.done) {
+            group.pending = false;
+            return group;
+          }
+          group.results.push(step.value);
+          records.push(makeResultRecord(step.value, name, records.length, usedNames));
           if (searchId === activeSearchId) {
             renderSearchResults(output, records, sortState, failures, false, ui);
             updateProgress(ui, true, records.length);
           }
-          return group;
-        }, function (error) {
-          group.pending = false;
-          group.error = error.message;
-          failures.push("DocIndex " + backendLabel(name) + " search failed: " + error.message);
-          if (searchId === activeSearchId) {
-            renderSearchResults(output, records, sortState, failures, false, ui);
-            updateProgress(ui, true, records.length);
-          }
-          return group;
-        });
+        }
+      })();
     });
 
     return Promise.all(pending).then(function () {
@@ -431,6 +557,7 @@
       }
       renderSearchResults(output, records, sortState, failures, true, ui);
       updateProgress(ui, false, records.length);
+      activeSearchController = null;
       var result = {query: query, groups: groups};
       if (failures.length) result.error = failures[0];
       return result;
@@ -477,8 +604,7 @@
     if (!form) return;
     form.addEventListener("submit", runSearch);
 
-    var searchParams = new URLSearchParams(window.location.search);
-    var query = searchParams.get("docindex_q") || searchParams.get("q") || "";
+    var query = new URLSearchParams(window.location.search).get("docindex_q") || "";
     var input = byId("docindex-search-query");
     var output = byId("docindex-search-results");
     var ui = {
@@ -489,7 +615,19 @@
     form.docindexSearchUi = ui;
     input.value = query;
     registerWebMcpTools(input, output, ui);
-    if (query) form.dispatchEvent(new Event("submit", {cancelable: true}));
+    if (query) {
+      var submitInitialSearch = function () {
+        form.dispatchEvent(new Event("submit", {cancelable: true}));
+      };
+      var scheduleInitialSearch = function () {
+        window.setTimeout(submitInitialSearch, 0);
+      };
+      if (document.readyState === "complete") {
+        scheduleInitialSearch();
+      } else {
+        window.addEventListener("load", scheduleInitialSearch, {once: true});
+      }
+    }
   }
 
   if (document.readyState === "loading") {

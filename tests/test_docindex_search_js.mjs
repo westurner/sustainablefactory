@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import vm from "node:vm";
+import { TextDecoder, TextEncoder } from "node:util";
 import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -125,9 +126,11 @@ function makeSandbox({
   }
 
   const docListeners = {};
+  const windowListeners = {};
   const document = {
     readyState,
     modelContext,
+    documentElement: {dataset: {content_root: "./"}},
     getElementById(id) {
       return elements[id] || null;
     },
@@ -145,6 +148,10 @@ function makeSandbox({
   const window = {
     location: { search, href: "https://docs.example/search.html" },
     DOCINDEX_SEARCH_CONFIG: config,
+    setTimeout,
+    addEventListener(name, handler) {
+      windowListeners[name] = handler;
+    },
   };
 
   const registeredTools = [];
@@ -177,6 +184,9 @@ function makeSandbox({
     Array,
     Object,
     URL,
+    Uint8Array,
+    TextDecoder,
+    AbortController,
     fetch: fetchImpl || (async () => ({ ok: true, json: async () => ({ hits: [] }), text: async () => "" })),
   };
 
@@ -194,6 +204,7 @@ function makeSandbox({
     sidebar,
     elements,
     docListeners,
+    windowListeners,
     registeredTools,
     submit(query) {
       input.value = query;
@@ -553,7 +564,7 @@ test("results stream into both indexes and the sortable table while a backend is
   const wasmModule =
     "data:text/javascript," +
     encodeURIComponent(
-      "export function query() { return [{ id: 'fast-resource', title: 'Fast resource', type: 'sphinx_html', url: '/fast.html' }]; }"
+      "export function query(sparql) { return [{ id: '\"fast-resource\"', title: '\"Fast resource\"', type: '\"sphinx_html\"', url: '\"/fast.html\"', content: sparql }]; }"
     );
   const box = makeSandbox({
     config: {
@@ -575,6 +586,9 @@ test("results stream into both indexes and the sortable table while a backend is
   }
   assert.equal(resultRows(box).length, 1);
   assert.equal(resultRows(box)[0].id, "result-fast-resource");
+  assert.equal(resultRows(box)[0].children[0].children[0].textContent, "Fast resource");
+  assert.equal(resultRows(box)[0].children[1].textContent, "sphinx_html");
+  assert.equal(resultRows(box)[0].children[0].children[0].href, "/fast.html");
   assert.equal(box.elements["docindex-search-result-count"].textContent, "1");
   assert.equal(sidebarIndex(box).count.textContent, "1");
   assert.equal(box.elements["docindex-search-progress"].hidden, false);
@@ -590,7 +604,7 @@ test("results stream into both indexes and the sortable table while a backend is
       {id: "slow-resource", title: "Slow resource", type: "chat", url: "/slow.html"},
     ],
   });
-  await search;
+  const searchResult = await search;
   assert.equal(resultRows(box).length, 2);
   assert.equal(box.elements["docindex-search-result-count"].textContent, "2");
   assert.equal(sidebarIndex(box).list.children.length, 2);
@@ -618,7 +632,164 @@ test("results stream into both indexes and the sortable table while a backend is
     box.output.children[0].children[0].children[1].children[0].children[1].getAttribute("aria-sort"),
     "descending"
   );
+  const wasmSparql = searchResult.groups[0].results[0].content;
+  assert.match(wasmSparql, /regex\(\?content/);
+  assert.doesNotMatch(wasmSparql, /regex\(str\(\?content/);
+  assert.match(wasmSparql, /\?subject docindex:id \?id \. \?subject docindex:title/);
   assert.equal(box.output.getAttribute("aria-busy"), "false");
+});
+
+test("NDJSON responses render each backend result before the stream completes", async () => {
+  const encoder = new TextEncoder();
+  const firstChunks = [
+    Promise.resolve({
+      value: encoder.encode('{"id":"one","title":"One",'),
+      done: false,
+    }),
+    Promise.resolve({
+      value: encoder.encode('"type":"chat"}\n'),
+      done: false,
+    }),
+  ];
+  let releaseSecond;
+  const secondChunk = new Promise((resolve) => {
+    releaseSecond = resolve;
+  });
+  const laterChunks = [
+    secondChunk,
+    Promise.resolve({
+      value: encoder.encode('"type":"sphinx_html"}}'),
+      done: false,
+    }),
+    Promise.resolve({done: true}),
+  ];
+  const reads = [...firstChunks, ...laterChunks];
+  let readCount = 0;
+  let lockReleased = false;
+  const requests = [];
+  const box = makeSandbox({
+    config: {
+      docindex: {
+        enabled: true,
+        index: "docs",
+        stream_url: "https://stream.example/search/stream",
+        limit: 7,
+        offset: 2,
+      },
+    },
+    fetchImpl: async (url, init) => {
+      requests.push({url, init});
+      return {
+        ok: true,
+        body: {
+          getReader() {
+            return {
+              read() {
+                return reads[readCount++];
+              },
+              releaseLock() {
+                lockReleased = true;
+              },
+            };
+          },
+        },
+      };
+    },
+  });
+
+  const search = box.submit("stream me");
+  for (let attempt = 0; attempt < 20 && resultRows(box).length === 0; attempt += 1) {
+    await flush();
+  }
+  assert.equal(resultRows(box).length, 1);
+  assert.equal(resultRows(box)[0].id, "result-one");
+  assert.equal(box.elements["docindex-search-result-count"].textContent, "1");
+  assert.equal(box.elements["docindex-search-progress"].hidden, false);
+  assert.equal(new URL(requests[0].url).searchParams.get("q"), "stream me");
+  assert.equal(new URL(requests[0].url).searchParams.get("limit"), "7");
+  assert.equal(requests[0].init.headers.Accept, "application/x-ndjson");
+
+  releaseSecond({
+    value: encoder.encode('{"result":{"id":"two","title":"Two",'),
+    done: false,
+  });
+  await search;
+
+  assert.deepEqual(resultRows(box).map((row) => row.id), [
+    "result-one",
+    "result-two",
+  ]);
+  assert.equal(box.elements["docindex-search-result-count"].textContent, "2");
+  assert.equal(sidebarIndex(box).list.children.length, 2);
+  assert.equal(box.elements["docindex-search-progress"].hidden, true);
+  assert.equal(lockReleased, true);
+});
+
+test("NDJSON stream fallback and protocol errors are surfaced", async () => {
+  const fallback = makeSandbox({
+    config: {
+      docindex: {
+        enabled: true,
+        stream_url: "https://stream.example/search/stream",
+      },
+    },
+    fetchImpl: async () => ({
+      ok: true,
+      body: null,
+      json: async () => ({hits: [{id: "fallback", title: "Fallback"}]}),
+    }),
+  });
+  await fallback.submit("fallback");
+  assert.equal(resultRows(fallback)[0].id, "result-fallback");
+
+  const encoder = new TextEncoder();
+  const invalidLines = [
+    ["not json\n", /invalid NDJSON/],
+    ["[]\n", /non-object result/],
+    ['{"error":"backend unavailable"}\n', /backend unavailable/],
+  ];
+  for (const [line, message] of invalidLines) {
+    const broken = makeSandbox({
+      config: {
+        docindex: {
+          enabled: true,
+          stream_url: "https://stream.example/search/stream",
+        },
+      },
+      fetchImpl: async () => {
+        let sent = false;
+        return {
+          ok: true,
+          body: {
+            getReader() {
+              return {
+                async read() {
+                  if (sent) return {done: true};
+                  sent = true;
+                  return {value: encoder.encode(line), done: false};
+                },
+                releaseLock() {},
+              };
+            },
+          },
+        };
+      },
+    });
+    const result = await broken.submit("broken");
+    assert.match(result.error, message);
+  }
+
+  const unavailable = makeSandbox({
+    config: {
+      docindex: {
+        enabled: true,
+        stream_url: "https://stream.example/search/stream",
+      },
+    },
+    fetchImpl: async () => ({ok: false, status: 503}),
+  });
+  const failure = await unavailable.submit("offline");
+  assert.match(failure.error, /DocIndex stream returned 503/);
 });
 
 test("a newer search ignores results from an older pending request", async () => {
@@ -658,7 +829,7 @@ test("a newer search ignores results from an older pending request", async () =>
 test("URL query parameter auto-submits and WebMCP registers docindex.search tool", async () => {
   const calls = [];
   const box = makeSandbox({
-    search: "?q=IOF",
+    search: "?docindex_q=IOF&q=native",
     config: {
       docindex: {
         enabled: true,
@@ -676,6 +847,7 @@ test("URL query parameter auto-submits and WebMCP registers docindex.search tool
     },
   });
 
+  await new Promise((resolve) => setTimeout(resolve, 10));
   await flush();
   assert.equal(box.input.value, "IOF");
   assert.equal(calls.length, 1);
@@ -690,6 +862,45 @@ test("URL query parameter auto-submits and WebMCP registers docindex.search tool
   assert.equal(box.input.value, "CNT");
   assert.equal(execRes.query, "CNT");
   assert.equal(execRes.groups[0].results[0].title, "IOF");
+
+  const nativeOnly = makeSandbox({
+    search: "?q=IOF",
+    config: {
+      docindex: {
+        enabled: true,
+        meilisearch: {enabled: true, url: "https://meili.example"},
+      },
+    },
+    fetchImpl: async () => {
+      calls.push(true);
+      return {ok: true, json: async () => ({hits: [{title: "IOF"}]})};
+    },
+  });
+  await flush();
+  assert.equal(nativeOnly.input.value, "");
+  assert.equal(calls.length, 2);
+
+  const afterLoadCalls = [];
+  const afterLoad = makeSandbox({
+    readyState: "loading",
+    search: "?docindex_q=after-load",
+    config: {
+      docindex: {
+        enabled: true,
+        meilisearch: {enabled: true, url: "https://meili.example"},
+      },
+    },
+    fetchImpl: async () => {
+      afterLoadCalls.push(true);
+      return {ok: true, json: async () => ({hits: [{title: "After load"}]})};
+    },
+  });
+  afterLoad.docListeners.DOMContentLoaded();
+  assert.equal(afterLoadCalls.length, 0);
+  afterLoad.windowListeners.load();
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  await flush();
+  assert.equal(afterLoadCalls.length, 1);
 
   const explicitDocindexQuery = makeSandbox({
     search: "?docindex_q=docindex&q=native",

@@ -29,6 +29,49 @@ def datetime_now():
     return datetime.datetime.now(datetime.UTC)
 
 
+def create_search_backend(
+    config: DocIndexConfig | MeilisearchConfig | None = None,
+) -> BaseSearchBackend:
+    """Create configured backend clients without initializing their indices."""
+    config = config or DocIndexConfig.from_env()
+    backends_list = getattr(config, "backends", [])
+    if not backends_list:
+        backends_list = [getattr(config, "backend", "oxirs") or "oxirs"]
+
+    clients = []
+    for backend_type in backends_list:
+        if backend_type == "oxirs":
+            from .backends.oxirs import OxiRSBackend, OxiRSConfig
+
+            oxirs_conf = OxiRSConfig(
+                url=config.url,
+                storage_path=config.storage_path,
+                batch_size=config.batch_size,
+                enabled=config.enabled,
+            )
+            clients.append(OxiRSBackend(oxirs_conf))
+        else:
+            from .backends.milli import MilliConfig
+
+            milli_conf = MilliConfig(
+                host=config.host,
+                port=config.port,
+                api_key=config.api_key,
+                batch_size=config.batch_size,
+                index_name=config.index_name,
+                enabled=config.enabled,
+            )
+            clients.append(MeilisearchClient(milli_conf))
+
+    if len(clients) > 1:
+        from .backends.multi import MultiBackend
+
+        return MultiBackend(clients)
+    if clients:
+        return clients[0]
+    raise ValueError("No active search backend configured.")
+
+
 try:
     from tqdm.auto import tqdm as _tqdm
 
@@ -57,49 +100,7 @@ class DocumentIndexer:
             self.config = getattr(backend, "config", None)
         else:
             self.config = config or DocIndexConfig.from_env()
-
-            # Dynamically import and build backend(s)
-            backends_list = getattr(self.config, "backends", [])
-            if not backends_list:
-                backends_list = [
-                    getattr(self.config, "backend", "oxirs") or "oxirs"
-                ]  # pragma: no cover
-
-            clients = []
-            for backend_type in backends_list:
-                if backend_type == "oxirs":
-                    from .backends.oxirs import OxiRSBackend, OxiRSConfig
-
-                    oxirs_conf = OxiRSConfig(
-                        url=self.config.url,
-                        storage_path=self.config.storage_path,
-                        batch_size=self.config.batch_size,
-                        enabled=self.config.enabled,
-                    )
-                    clients.append(OxiRSBackend(oxirs_conf))
-                else:
-                    from .backends.milli import MilliConfig
-
-                    milli_conf = MilliConfig(
-                        host=self.config.host,
-                        port=self.config.port,
-                        api_key=self.config.api_key,
-                        batch_size=self.config.batch_size,
-                        index_name=self.config.index_name,
-                        enabled=self.config.enabled,
-                    )
-                    clients.append(MeilisearchClient(milli_conf))
-
-            if len(clients) > 1:
-                from .backends.multi import MultiBackend
-
-                self.client = MultiBackend(clients)
-            elif clients:
-                self.client = clients[0]
-            else:
-                raise ValueError(
-                    "No active search backend configured."
-                )  # pragma: no cover
+            self.client = create_search_backend(self.config)
 
         # Ensure default indices exist
         self._init_indices()

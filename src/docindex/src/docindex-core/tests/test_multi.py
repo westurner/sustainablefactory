@@ -180,6 +180,35 @@ def test_multi_backend_search(mock_backends):
     b2.search.assert_not_called()
 
 
+def test_multi_backend_stream_search_uses_primary_backend(mock_backends):
+    b1, b2 = mock_backends
+    multi = MultiBackend([b1, b2])
+    expected = [object(), object()]
+    b1.stream_search.return_value = iter(expected)
+
+    results = list(
+        multi.stream_search(
+            "my_index",
+            "query",
+            limit=3,
+            offset=2,
+            filters="type=chat",
+            sort=["title:asc"],
+        )
+    )
+
+    assert results == expected
+    b1.stream_search.assert_called_once_with(
+        index_name="my_index",
+        query="query",
+        limit=3,
+        offset=2,
+        filters="type=chat",
+        sort=["title:asc"],
+    )
+    b2.stream_search.assert_not_called()
+
+
 def test_multi_backend_get_index_stats(mock_backends):
     b1, b2 = mock_backends
     multi = MultiBackend([b1, b2])

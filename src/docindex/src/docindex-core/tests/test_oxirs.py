@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import pytest
-from docindex_core.backends.oxirs import OxiRSBackend, OxiRSConfig
+from docindex_core.backends.oxirs import OxiRSBackend, OxiRSConfig, RDF_TYPE
 from docindex_core.config import (
     Document,
     DocumentMetadata,
@@ -99,6 +99,48 @@ def test_oxirs_backend_in_memory_lifecycle(doc_list):
     backend.clear_index(index_name)
     stats_info_cleared = backend.get_index_stats(index_name)
     assert stats_info_cleared["numberOfDocuments"] == 0
+
+
+def test_oxirs_stream_search_yields_matching_results_individually(doc_list):
+    backend = OxiRSBackend(OxiRSConfig())
+    backend.create_or_update_index("stream_index")
+    backend.add_documents("stream_index", doc_list)
+
+    results = backend.stream_search("stream_index", "document")
+    first = next(results)
+    assert first.id in {"doc1", "doc2"}
+    second = next(results)
+    assert second.id in {"doc1", "doc2"}
+    assert second.id != first.id
+    with pytest.raises(StopIteration):
+        next(results)
+
+
+def test_oxirs_load_ntriples_into_streamable_index(tmp_path):
+    namespace = "http://westurner.github.io/sustainablefactory/docindex/#"
+    subject = "http://example.test/doc/sustainable"
+    ntriples = tmp_path / "docindex.nt"
+    ntriples.write_text(
+        "\n".join(
+            [
+                f"<{subject}> <{RDF_TYPE}> <{namespace}Document> .",
+                f'<{subject}> <{namespace}id> "fixture-1" .',
+                f'<{subject}> <{namespace}type> "sphinx_html" .',
+                f'<{subject}> <{namespace}title> "Sustainable fixture" .',
+                f'<{subject}> <{namespace}content> "A sustainable example." .',
+                f'<{subject}> <{namespace}filename> "fixture.html" .',
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    backend = OxiRSBackend(OxiRSConfig())
+
+    backend.load_ntriples(ntriples)
+    results = list(backend.stream_search("all", "sustainable"))
+
+    assert [result.id for result in results] == ["fixture-1"]
+    assert results[0].title == "Sustainable fixture"
 
 
 def test_oxirs_backend_on_disk_lifecycle(tmp_path, doc_list):
@@ -439,6 +481,7 @@ def test_oxirs_build_id_and_fallback_error(monkeypatch):
 def test_oxirs_optimize_and_base():
     from docindex_core.backends.base import BaseSearchBackend
     from docindex_core.backends.oxirs import OxiRSBackend, OxiRSConfig
+    from docindex_core.config import SearchResult
 
     # Test BaseSearchBackend.optimize
     class DummyBackend(BaseSearchBackend):
@@ -449,7 +492,15 @@ def test_oxirs_optimize_and_base():
             pass
 
         def search(self, *a, **k):
-            pass
+            return [
+                SearchResult(
+                    id="streamed",
+                    type=DocumentType.CHAT,
+                    title="Streamed",
+                    content_snippet="",
+                    relevance_score=1.0,
+                )
+            ]
 
         def delete_index(self, *a, **k):
             pass
@@ -474,6 +525,9 @@ def test_oxirs_optimize_and_base():
 
     dummy = DummyBackend()
     assert dummy.optimize() is None
+    assert [result.id for result in dummy.stream_search("all", "term")] == [
+        "streamed"
+    ]
 
     # Test OxiRSBackend.optimize (with local store)
     backend = OxiRSBackend(OxiRSConfig())
