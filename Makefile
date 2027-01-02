@@ -355,7 +355,7 @@ test:
 .PHONY: pytest
 pytest:
 	@echo "pytest  #  Run pytest with coverage report"
-	pytest --cov=. --cov-report=term-missing tests/
+	COLUMNS=999 pytest --cov=. --cov-report=term-missing tests/
 
 
 .PHONY: e2etest
