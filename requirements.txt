@@ -8,6 +8,8 @@
 -e ./src/signals/numerical_adapter
 h5py
 
+nautilus_trader
+
 -e ./src/schematool
 -e ./src/transform_md
 

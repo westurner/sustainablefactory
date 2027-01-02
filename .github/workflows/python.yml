@@ -33,9 +33,9 @@ jobs:
       - name: Install Qulacs build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libboost-dev cmake
+          sudo apt-get install -y libboost-dev libclang-dev cmake
 
-      - name: Build and install Qulacs for Python 3.14
+      - name: Install (build) Qulacs CPU quantum simulator
         run: |
           git clone https://github.com/qulacs/qulacs.git src/qulacs
           git -C src/qulacs checkout --detach 6b9aa4faca3547a0b7d4c28fbf4c5d7432a9164a
@@ -44,7 +44,7 @@ jobs:
           USE_GPU: 'No'
           SETUPTOOLS_SCM_PRETEND_VERSION_FOR_QULACS: 'v0.6.14'
 
-      - name: Install CUDA-Q CPU simulator
+      - name: Install CUDA-Q CPU quantum simulator
         run: python -m pip install --no-deps -r requirements-cuda-cpu.txt
         env:
           PIP_ONLY_BINARY: ':all:'
