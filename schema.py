@@ -14699,7 +14699,7 @@ class EMMO:
     - Hierarchy: EMMO_53ed8611_2cd7_4286_9ef0_36572117b963 > EMMO_c5ddfdba_c074_4aa4_ad6b_1ac4942d300d > EMMO_49267eba_5548_4163_8f36_518d65b583f9 > EMMO_1e877c70_3b01_45a8_a8f6_8ce4f6a24660 > EMMO_3e7add3d_e6ed_489a_a796_8e31fef9b490 > EMMO_c66ad523_3937_485e_91bb_ad488ddb373f > EMMO_be8592a7_68d1_4a06_ad23_82f2b56ef926 > EMMO_057e7d57_aff0_49de_911a_8861d85cef40 > EMMO_d8d2144e_5c8d_455d_a643_5caf4d8d9df8 > EMMO_54ee6b5e_5261_44a8_86eb_5717e7fdb9d0 > EMMO_28fbea28_2204_4613_87ff_6d877b855fcd > EMMO_06658d8d_dcde_4fc9_aae1_17f71c0bcdec
     """
     EMMO_066937f0_ea5c_4b06_8739_53f66d5ef89e: ox.NamedNode = ox.NamedNode(EMMO + "EMMO_066937f0_ea5c_4b06_8739_53f66d5ef89e")
-    """
+    r"""
     The physical dimension can change based on the stoichiometric numbers of the substances involved. for solutions, product for all substances B of concentration c_B of substance B in power of its stoichiometric number v_B: K_p = \sum_B{c_B^{v_B}}.
     - Label: @en: EquilibriumConstant
     - Hierarchy: EMMO_4a2bf359_c47b_4aa3_9811_b59c3e1dac1e > EMMO_35d2e130_6e01_41ed_94f7_00b333d46cf9 > EMMO_7286b164_df4c_4c14_a4b5_d41ad9c121f3 > EMMO_38f31ba5_348f_4ac2_9a67_a62b5dd7aadd > EMMO_b7bcff25_ffc3_474e_9ab5_01b1664bd4ba > EMMO_0650c031_42b6_4f0a_b62d_d88f071da6bf > EMMO_dbbbf0ed_a446_4f9e_877c_8c46e7842f43 > EMMO_02c0621e_a527_4790_8a0f_2bb51973c819 > EMMO_9159bb16_8a70_49f9_bac4_f5cf2a82c39a > EMMO_71f6ab56_342c_484b_bbe0_de86b7367cb3 > EMMO_2946d40b_24a1_47fa_8176_e3f79bb45064 > EMMO_066937f0_ea5c_4b06_8739_53f66d5ef89e
