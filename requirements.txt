@@ -1,8 +1,9 @@
 ## sustainablefactory pip requirements.txt
 
--e .
 
 -e ./src/tequila
+
+-e .
 
 -e ./src/signals/numerical_adapter
 h5py
