@@ -2348,7 +2348,7 @@ pub fn simulate_quantum_trajectories_mcwf_msb(
 fn parse_py_gates(gates_list: &Bound<'_, PyList>) -> PyResult<Vec<TequilaGateOp>> {
     let mut ops = Vec::with_capacity(gates_list.len());
     for item in gates_list.iter() {
-        let d = item.downcast::<PyDict>()?;
+        let d = item.cast::<PyDict>()?;
         let kind: String = d
             .get_item("kind")?
             .map(|v| v.extract())

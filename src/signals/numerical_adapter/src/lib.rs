@@ -3530,7 +3530,7 @@ fn py_boffetta_osborne_zs_extract(
             "psi_re_batch and psi_im_batch must have equal length",
         ));
     }
-    let results = py.allow_threads(|| {
+    let results = py.detach(|| {
         psi_re_batch
             .par_iter()
             .zip(psi_im_batch.par_iter())
@@ -4708,29 +4708,36 @@ pub struct PyAtscOcclusionState {
 #[pyfunction]
 #[pyo3(signature = (rx_pos_m, transmitters, obs, init_pos_m=[0.0, 0.0, 100.0], init_vel_mps=[0.0, 0.0, 0.0], max_iters=25))]
 fn py_solve_atsc_occlusion_3d(
+    py: Python<'_>,
     rx_pos_m: [f64; 3],
-    transmitters: Vec<PyAtscTransmitterNode>,
-    obs: Vec<PyAtscBistaticObservation>,
+    transmitters: Vec<Py<PyAtscTransmitterNode>>,
+    obs: Vec<Py<PyAtscBistaticObservation>>,
     init_pos_m: [f64; 3],
     init_vel_mps: [f64; 3],
     max_iters: usize,
 ) -> PyResult<Option<PyAtscOcclusionState>> {
     let txs: Vec<atsc::occlusion_solver::TransmitterNode> = transmitters
         .into_iter()
-        .map(|t| atsc::occlusion_solver::TransmitterNode {
-            pos_m: t.pos_m,
-            carrier_hz: t.carrier_hz,
+        .map(|t| {
+            let t = t.borrow(py);
+            atsc::occlusion_solver::TransmitterNode {
+                pos_m: t.pos_m,
+                carrier_hz: t.carrier_hz,
+            }
         })
         .collect();
     let observations: Vec<atsc::occlusion_solver::BistaticObservation> = obs
         .into_iter()
-        .map(|o| atsc::occlusion_solver::BistaticObservation {
-            tx_idx: o.tx_idx,
-            tau_s: o.tau_s,
-            nu_hz: o.nu_hz,
-            sigma_tau: o.sigma_tau,
-            sigma_nu: o.sigma_nu,
-            aoa_rad: o.aoa_rad,
+        .map(|o| {
+            let o = o.borrow(py);
+            atsc::occlusion_solver::BistaticObservation {
+                tx_idx: o.tx_idx,
+                tau_s: o.tau_s,
+                nu_hz: o.nu_hz,
+                sigma_tau: o.sigma_tau,
+                sigma_nu: o.sigma_nu,
+                aoa_rad: o.aoa_rad,
+            }
         })
         .collect();
     Ok(atsc::occlusion_solver::solve_occlusion_3d(
