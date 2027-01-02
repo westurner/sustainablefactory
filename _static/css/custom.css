@@ -1359,18 +1359,6 @@ code.xref, a code {
 }
 
 
-.std.std-doc {
-}
-
-.reference.internal:hover {
-}
-
-.reference.internal {
-}
-
-.reference.internal {
-}
-
 
 
 
@@ -1425,4 +1413,96 @@ ul {
 .navbar-brand {
   z-index: 200;
   position: relative;
+}
+
+
+/* Inline | http://localhost:33859/simultr/api-python.html#module-sustainablefactory.fusion_reactor_3d */
+
+/* div.sidebar a.reference.internal {
+  font-size: 0.8em;
+} */
+
+/* local.css | http://localhost:33859/_static/css/local.css */
+
+div.sidebar ul ul li {
+  /* margin-bottom: 4px; */
+  border-left: 0px solid rgb(204, 204, 204);
+  padding-left: 4px;
+  margin-bottom: 2px;
+  margin-left: -10px;
+  margin-left: -10px;
+}
+
+
+
+
+/* local.css | http://localhost:33859/_static/css/local.css */
+
+.reference.internal {
+  /* font-size: 0px; */
+  /* font-size: 0.8em; */
+}
+
+div.sidebar ul ul {
+  padding-left: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  html div.sidebar .theme-darker-red code, html tt, html .literal {
+    /* background-color: rgb(33, 28, 28); */
+    background-color: transparent;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html a.internal span.pre:hover,
+  html a.internal span.pre:focus {
+    /* color: rgb(145, 202, 255); */
+    color: rgb(251, 184, 184) !important;
+  }
+
+
+  dt:target, span.highlighted {
+    /* background-color: #fbe54e; */
+    background-color: #154b60;
+  }
+}
+
+
+
+/* local.css | http://localhost:33859/_static/css/local.css?t=1798661618778 */
+
+#sidebar-wrapper a.youarehere, #navbar-top a.youarehere {
+  /* font-size: 1.2em; */
+  /* margin-left: -1px; */
+  color: rgb(251, 184, 184) !important;
+}
+
+#sidebar-wrapper li.youarehere {
+  /* margin-left: -12px; */
+  padding-left: -4px;
+}
+
+
+
+/* local.css | http://localhost:33859/_static/css/local.css */
+
+#sidebar-wrapper a.youarehere, #navbar-top a.youarehere {
+  /* font-size: 1.2em; */
+  /* overflow-wrap: break-word; */
+  /* font-size: 0.8em !important; */
+  font-weight: normal;
+  margin-left: 2px !important;
+  text-decoration-color: rgb(185, 130, 130) !important;
+}
+
+
+
+/* local.css | http://localhost:33859/_static/css/local.css */
+
+@media (prefers-color-scheme: dark) {
+  html a.internal span.pre {
+    /* color: rgb(145, 202, 255); */
+    color: rgb(145, 214, 255);
+  }
 }

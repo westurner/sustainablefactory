@@ -106,10 +106,27 @@
     return [];
   }
 
+  function backendEndpoint(backend) {
+    return backend && (backend.query_url || backend.search_url || backend.url);
+  }
+
   function configuredBackends(manifest) {
     var docindex = (manifest.search || {}).docindex || {};
     return ["oxirs", "meilisearch"].filter(function (name) {
-      return docindex[name] && docindex[name].enabled && docindex[name].url;
+      return docindex[name] && docindex[name].enabled && backendEndpoint(docindex[name]);
+    });
+  }
+
+  function searchGlossary(manifest, query) {
+    var entries = Array.isArray(manifest.glossary) ? manifest.glossary : [];
+    var needle = typeof query === "string" ? query.trim().toLowerCase() : "";
+    if (!needle) {
+      return entries;
+    }
+    return entries.filter(function (entry) {
+      var term = (entry.term || "").toLowerCase();
+      var definition = (entry.definition || "").toLowerCase();
+      return term.indexOf(needle) >= 0 || definition.indexOf(needle) >= 0;
     });
   }
 
@@ -133,7 +150,7 @@
     var names = mode === "docindex" ? configuredBackends(manifest) : [mode];
     return Promise.all(names.map(function (name) {
       var config = docindex[name];
-      if (!config || !config.enabled || !config.url) {
+      if (!config || !config.enabled || !backendEndpoint(config)) {
         return {backend: name, results: [], disabled: true};
       }
       var request = name === "oxirs"
@@ -206,7 +223,7 @@
         type: "object",
         properties: {
           query: {type: "string", minLength: 1},
-          mode: {type: "string", enum: ["native", "docindex", "oxirs", "meilisearch"]}
+          mode: {type: "string", enum: ["auto", "native", "docindex", "oxirs", "meilisearch"]}
         },
         required: ["query"]
       },
@@ -215,7 +232,27 @@
         if (!input || typeof input.query !== "string" || !input.query.trim()) {
           return Promise.reject(new TypeError("query must be a non-empty string"));
         }
-        return search(manifest, input.query.trim(), input.mode || "native");
+        return search(manifest, input.query.trim(), input.mode);
+      }
+    });
+
+    addTool("glossary", {
+      name: "sphinx.search_glossary",
+      title: "Search glossary terms",
+      description: "Search or list glossary terms with definitions, anchor URLs, and Sphinx/DocIndex search links.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          query: {type: "string"}
+        }
+      },
+      annotations: annotations,
+      execute: function (input) {
+        var query = input && typeof input.query === "string" ? input.query.trim() : "";
+        return Promise.resolve({
+          query: query,
+          terms: searchGlossary(manifest, query)
+        });
       }
     });
 

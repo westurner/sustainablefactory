@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman &amp; Nonlinear Burgers Propagation, QHO–GPE Hydrodynamics, and Quantum Causal Inference (ICO / Pearl \(\operatorname{do}(\cdot)\)) in Lean 4, Rust/PyO3, and Python/SymPy &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="Grassmannian Nash Equilibria, Zampetakis (2612.06298v1) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/PyO3, and Python/SymPy" href="grassmannian-nash-equilibrium-plucker-qfim-paper.html" />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-Q/jpK0gWCpPNpv3N5nvJHumPTrluzfy7wGBbsEjZ/udbtKI/kHCGTByulBRf+y5F" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-8rfDVOu6tuWeMsM6SulIDgOZ8reY0jRRZU6i/0WaOLJQ2/SsjXDxo+8dqY9RiKZg" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman &amp; Nonlinear Burgers Propagation, QHO–GPE Hydrodynamics, and Quantum Causal Inference (<code class="docutils literal notranslate"><span class="pre">ICO</span></code> / Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span>) in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#check-figures-evidence-boundary-summary">Check Figures &amp; Evidence Boundary Summary</a></li>
+<li><a class="reference internal" href="#projective-2-times-2-plucker-minor-options-pricing-sato-grassmannian-embedding">1. Projective <span class="math notranslate nohighlight">\(2 \times 2\)</span> Plücker-Minor Options Pricing &amp; Sato Grassmannian Embedding</a><ul>
+<li><a class="reference internal" href="#uncertain-volatility-hedging-games-on-mathrm-gr-0-and-boundary-cells">1.1 Uncertain-Volatility Hedging Games on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}\)</span> and Boundary Cells</a></li>
+<li><a class="reference internal" href="#embedding-blackscholes-into-the-sato-grassmannian-mathrm-gr-mathcal-h">1.2 Embedding Black–Scholes into the Sato Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}(\mathcal{H})\)</span></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#finite-speed-lordshulman-blackscholes-nonlinear-burgers-gamma-feedback">2. Finite-Speed Lord–Shulman Black–Scholes &amp; Nonlinear Burgers Gamma-Feedback</a><ul>
+<li><a class="reference internal" href="#hyperbolic-lordshulman-cattaneovernotte-blackscholes-pde">2.1 Hyperbolic Lord–Shulman (Cattaneo–Vernotte) Black–Scholes PDE</a></li>
+<li><a class="reference internal" href="#nonlinear-viscous-burgers-gamma-feedback-pde">2.2 Nonlinear Viscous Burgers Gamma-Feedback PDE</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#non-equilibrium-rebalancing-1d-landau-double-well-financial-mpemba-effect">3. Non-Equilibrium Rebalancing: 1D Landau Double-Well Financial Mpemba Effect</a></li>
+<li><a class="reference internal" href="#whole-exchange-qhogpe-hydrodynamics-three-channel-qfim-decomposition">4. Whole-Exchange QHO–GPE Hydrodynamics &amp; Three-Channel QFIM Decomposition</a><ul>
+<li><a class="reference internal" href="#d-qho-with-grosspitaevskii-market-impact-nonlinearity">4.1 1D QHO with Gross–Pitaevskii Market-Impact Nonlinearity</a></li>
+<li><a class="reference internal" href="#three-channel-madelungqfim-decomposition-schubertqfim-bridge">4.2 Three-Channel Madelung–QFIM Decomposition &amp; <code class="docutils literal notranslate"><span class="pre">SchubertQFIM</span></code> Bridge</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#coupled-2-field-lordshulman-tensor-ico-causal-switch-pearl-operatorname-do-cdot">5. Coupled 2-Field Lord–Shulman Tensor, ICO Causal Switch, &amp; Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span></a><ul>
+<li><a class="reference internal" href="#coupled-pricevolatility-relaxation-tensor-mathbf-t-q-w-eta">5.1 Coupled Price–Volatility Relaxation Tensor <span class="math notranslate nohighlight">\(\mathbf{T}_q(w, \eta)\)</span></a></li>
+<li><a class="reference internal" href="#ico-phase-transition-mathrm-gr-0-to-mathrm-gr-mathbb-c-setminus-mathrm-gr-ge-0-pearl-operatorname-do-cdot-restoration">5.2 ICO Phase Transition (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0} \to \mathrm{Gr}_{\mathbb{C}} \setminus \mathrm{Gr}_{\ge 0}\)</span>) &amp; Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span> Restoration</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nonlinear-integrable-conformal-symplectic-pde-solvers-from-signals">6. Nonlinear Integrable &amp; Conformal-Symplectic PDE Solvers from <code class="docutils literal notranslate"><span class="pre">Signals</span></code></a></li>
+<li><a class="reference internal" href="#literature-benchmark-criteria-cross-verification">7. Literature Benchmark Criteria &amp; Cross-Verification</a></li>
+<li><a class="reference internal" href="#quantitative-benchmark-against-normal-blackscholes">8. Quantitative Benchmark Against Normal Black–Scholes</a></li>
+<li><a class="reference internal" href="#epistemic-boundaries-non-claims">9. Epistemic Boundaries &amp; Non-Claims</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+<li><a class="reference internal" href="#bibtex">BibTeX</a></li>
+<li><a class="reference internal" href="#json-ld">JSON-LD</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-nash-equilibrium-plucker-qfim-paper.html" title="Grassmannian Nash Equilibria, Zampetakis (2612.06298v1) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/PyO3, and Python/SymPy" accesskey="P">previous </a></li>
+              <li><a href="references.html" title="References" accesskey="N">next </a></li>
+              <li><a href="py-modindex.html" title="Python Module Index" >modules </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-options-pricing-qho-lord-shulman-qci-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman &amp; Nonlinear Burgers Propagation, QHO–GPE Hydrodynamics, and Quantum Causal Inference (<code class="docutils literal notranslate"><span class="pre">ICO</span></code> / Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span>) in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#check-figures-evidence-boundary-summary">Check Figures &amp; Evidence Boundary Summary</a></li>
+<li><a class="reference internal" href="#projective-2-times-2-plucker-minor-options-pricing-sato-grassmannian-embedding">1. Projective <span class="math notranslate nohighlight">\(2 \times 2\)</span> Plücker-Minor Options Pricing &amp; Sato Grassmannian Embedding</a><ul>
+<li><a class="reference internal" href="#uncertain-volatility-hedging-games-on-mathrm-gr-0-and-boundary-cells">1.1 Uncertain-Volatility Hedging Games on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}\)</span> and Boundary Cells</a></li>
+<li><a class="reference internal" href="#embedding-blackscholes-into-the-sato-grassmannian-mathrm-gr-mathcal-h">1.2 Embedding Black–Scholes into the Sato Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}(\mathcal{H})\)</span></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#finite-speed-lordshulman-blackscholes-nonlinear-burgers-gamma-feedback">2. Finite-Speed Lord–Shulman Black–Scholes &amp; Nonlinear Burgers Gamma-Feedback</a><ul>
+<li><a class="reference internal" href="#hyperbolic-lordshulman-cattaneovernotte-blackscholes-pde">2.1 Hyperbolic Lord–Shulman (Cattaneo–Vernotte) Black–Scholes PDE</a></li>
+<li><a class="reference internal" href="#nonlinear-viscous-burgers-gamma-feedback-pde">2.2 Nonlinear Viscous Burgers Gamma-Feedback PDE</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#non-equilibrium-rebalancing-1d-landau-double-well-financial-mpemba-effect">3. Non-Equilibrium Rebalancing: 1D Landau Double-Well Financial Mpemba Effect</a></li>
+<li><a class="reference internal" href="#whole-exchange-qhogpe-hydrodynamics-three-channel-qfim-decomposition">4. Whole-Exchange QHO–GPE Hydrodynamics &amp; Three-Channel QFIM Decomposition</a><ul>
+<li><a class="reference internal" href="#d-qho-with-grosspitaevskii-market-impact-nonlinearity">4.1 1D QHO with Gross–Pitaevskii Market-Impact Nonlinearity</a></li>
+<li><a class="reference internal" href="#three-channel-madelungqfim-decomposition-schubertqfim-bridge">4.2 Three-Channel Madelung–QFIM Decomposition &amp; <code class="docutils literal notranslate"><span class="pre">SchubertQFIM</span></code> Bridge</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#coupled-2-field-lordshulman-tensor-ico-causal-switch-pearl-operatorname-do-cdot">5. Coupled 2-Field Lord–Shulman Tensor, ICO Causal Switch, &amp; Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span></a><ul>
+<li><a class="reference internal" href="#coupled-pricevolatility-relaxation-tensor-mathbf-t-q-w-eta">5.1 Coupled Price–Volatility Relaxation Tensor <span class="math notranslate nohighlight">\(\mathbf{T}_q(w, \eta)\)</span></a></li>
+<li><a class="reference internal" href="#ico-phase-transition-mathrm-gr-0-to-mathrm-gr-mathbb-c-setminus-mathrm-gr-ge-0-pearl-operatorname-do-cdot-restoration">5.2 ICO Phase Transition (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0} \to \mathrm{Gr}_{\mathbb{C}} \setminus \mathrm{Gr}_{\ge 0}\)</span>) &amp; Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span> Restoration</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nonlinear-integrable-conformal-symplectic-pde-solvers-from-signals">6. Nonlinear Integrable &amp; Conformal-Symplectic PDE Solvers from <code class="docutils literal notranslate"><span class="pre">Signals</span></code></a></li>
+<li><a class="reference internal" href="#literature-benchmark-criteria-cross-verification">7. Literature Benchmark Criteria &amp; Cross-Verification</a></li>
+<li><a class="reference internal" href="#quantitative-benchmark-against-normal-blackscholes">8. Quantitative Benchmark Against Normal Black–Scholes</a></li>
+<li><a class="reference internal" href="#epistemic-boundaries-non-claims">9. Epistemic Boundaries &amp; Non-Claims</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+<li><a class="reference internal" href="#bibtex">BibTeX</a></li>
+<li><a class="reference internal" href="#json-ld">JSON-LD</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-nash-equilibrium-plucker-qfim-paper.html"
+                          title="previous chapter">Grassmannian Nash Equilibria, Zampetakis (<code class="docutils literal notranslate"><span class="pre">2612.06298v1</span></code>) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="references.html"
+                          title="next chapter">References</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-options-pricing-qho-lord-shulman-qci-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+      <div class="input-append input-group">
+        <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+        <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+        </span>
+      </div>
+      <input type="hidden" name="check_keywords" value="yes" />
+      <input type="hidden" name="area" value="default" />
+    </form>
+    <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+    </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-options-pricing-qho-lord-shulman-qci-paper">
+<span id="grassmannian-plucker-minor-options-pricing-hyperbolic-lordshulman-nonlinear-burgers-propagation-qhogpe-hydrodynamics-and-quantum-causal-inference-ico-pearl-operatorname-do-cdot-in-lean-4-rust-pyo3-and-python-sympy"></span><span id="grassmannian-plücker-minor-options-pricing-hyperbolic-lordshulman--nonlinear-burgers-propagation-qhogpe-hydrodynamics-and-quantum-causal-inference-ico--pearl--in-lean-4-rustpyo3-and-pythonsympy"></span><h1>Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman &amp; Nonlinear Burgers Propagation, QHO–GPE Hydrodynamics, and Quantum Causal Inference (<code class="docutils literal notranslate"><span class="pre">ICO</span></code> / Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span>) in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code><a class="headerlink" href="#grassmannian-options-pricing-qho-lord-shulman-qci-paper" title="Link to this heading">¶</a></h1>
+<p><strong>Authors:</strong> Wesley Turner, with AI-assisted formalization and numerical auditing<br />
+<strong>Date:</strong> December 29, 2026<br />
+<strong>Source Provenance:</strong> <code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md</span></code><br />
+<strong>Formal &amp; Executable Artifacts:</strong></p>
+<ul class="simple">
+<li><p><strong>Lean 4:</strong> <a class="reference download internal" download="" href="_downloads/ae02d020cd9b7cfa9b79b5410a322a40/OptionGame.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/OptionGame.lean</span></code></span></a> (bridging <a class="reference download internal" download="" href="_downloads/f888a2040d0487d73e318f70fa04243d/NashEquilibrium.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">NashEquilibrium.lean</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/f913f018b55aa6bf33b886341c599de4/DFT.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">DFT.lean</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/2c6458103d2e474e790c5c461164787a/DissipativeSymplectic.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">DissipativeSymplectic.lean</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/d02e0d14cad46b5de4f1c00c86991bdd/SatoNavierStokesYoshida.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">SatoNavierStokesYoshida.lean</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/c5c42a2bb6515c8206671663673c6d59/QuantumCausalInference.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">QuantumCausalInference.lean</span></code></span></a>, and <a class="reference download internal" download="" href="_downloads/e152e7ef6b965ea3d82e3a1026c283a8/SchubertQFIM.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">SchubertQFIM.lean</span></code></span></a>) &amp; <a class="reference download internal" download="" href="_downloads/c9007d5ba8ba0befa95c091f5287e3fc/SignalsTests.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/SignalsTests.lean</span></code></span></a></p></li>
+<li><p><strong>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>:</strong> <a class="reference download internal" download="" href="_downloads/1a021c0b9119b91a81b0dd5809b37b0b/nash_equilibrium.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/nash_equilibrium.rs</span></code></span></a> &amp; <a class="reference download internal" download="" href="_downloads/35a06ed67cf4bc8db40506df17b315ff/lib.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code></span></a></p></li>
+<li><p><strong>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code>:</strong> <a class="reference download internal" download="" href="_downloads/695b8f0a4befc19a46ded9cca152f08c/option_pricing_game.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">sustainablefactory/option_pricing_game.py</span></code></span></a> (reusing <a class="reference download internal" download="" href="_downloads/d53242407c8e52a600de17c1e1793edb/nash_equilibrium.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">sustainablefactory/nash_equilibrium.py</span></code></span></a>)</p></li>
+<li><p><strong>Parameterized Tests:</strong> <a class="reference download internal" download="" href="_downloads/9f99deeac6ad161eccabbd96ae5b10ae/test_option_pricing_game_pyo3.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">tests/test_option_pricing_game_pyo3.py</span></code></span></a></p></li>
+<li><p><strong>Companion Papers:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-nash-equilibrium-plucker-qfim-paper.html"><span class="std std-doc">Grassmannian Nash Equilibria, Zampetakis (<code class="docutils literal notranslate"><span class="pre">2612.06298v1</span></code>) Algebraic Verification, and Certified Hybrid Solvers</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-thermo-electro-magnetics-lord-shulman-paper.html"><span class="std std-doc">Grassmannian–DDF Thermo-Electro-Magnetics (<code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>) as a Complete Alternative to Lord–Shulman</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>We extend our Grassmannian bimatrix Nash equilibrium and thermo-electro-magnetic frameworks to <strong>linear, nonlinear, quantum-harmonic-oscillator (QHO), and quantum-causal-inference (QCI) options pricing</strong>, verified across <strong>Lean 4</strong> (zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>), <strong>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code></strong>, and <strong>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></strong>. First, we model <span class="math notranslate nohighlight">\(2 \times 2\)</span> uncertain-volatility (UVM) hedging games via signed Plücker kernel minors (<code class="docutils literal notranslate"><span class="pre">HedgingGame2x2</span></code>), proving both the interior mixed positroid super-replication bound (<code class="docutils literal notranslate"><span class="pre">super_replication_bound</span></code>) and boundary pure-strategy dominance (<code class="docutils literal notranslate"><span class="pre">dominant_col1_minimax_bound</span></code>), and embedding the Black–Scholes heat equation into the Sato Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}(\mathcal{H})\)</span>. Second, we replace instantaneous parabolic Black–Scholes diffusion with a <strong>finite-speed hyperbolic Lord–Shulman (Cattaneo–Vernotte) PDE</strong> that suppresses far-wing tail overshoot, alongside a <strong>nonlinear viscous Burgers gamma-feedback PDE</strong> capturing dealer-hedging shock steepening and a <strong>1D Landau double-well financial Mpemba model</strong> in which high-stress shocks relax faster than mild perturbations. Third, we simulate a <strong>1D QHO with Gross–Pitaevskii (GPE) market-impact nonlinearity</strong> via Strang split-step Fourier evolution and prove in Lean 4 that its kinetic energy splits orthogonally into hydrodynamic, scalar Fisher/Bohm, and projective Fubini–Study/QFIM channels (<code class="docutils literal notranslate"><span class="pre">three_channel_energy_bounds</span></code>), equating the 2-mode <span class="math notranslate nohighlight">\(\mathbb{C}^2\)</span> QFIM term to the squared Plücker minor <span class="math notranslate nohighlight">\(|z_1 dz_2 - z_2 dz_1|^2\)</span> (<code class="docutils literal notranslate"><span class="pre">qfim_eq_pluckerMinor_normSq</span></code>) and bridging it directly to <code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.SchubertQFIM.fubiniStudy</span></code> (<code class="docutils literal notranslate"><span class="pre">market_qfim_eq_schubert_fubiniStudy</span></code>). Fourth, we couple price and implied volatility through a <strong>2-field Lord–Shulman relaxation tensor <span class="math notranslate nohighlight">\(\mathbf{T}_q(w, \eta)\)</span></strong> driven by <strong>Indefinite Causal Order (ICO)</strong> coherence <span class="math notranslate nohighlight">\(\eta\)</span>: we prove that classical causal mixtures (<span class="math notranslate nohighlight">\(\eta = 0\)</span>) remain strictly hyperbolic (<span class="math notranslate nohighlight">\(\det(\mathbf{T}_q) &gt; 0\)</span>) and inside <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}\)</span> (<code class="docutils literal notranslate"><span class="pre">classical_stays_in_Gr_pos</span></code>), whereas constructive ICO coherence <span class="math notranslate nohighlight">\(\eta &gt; 0\)</span> drives the Plücker minor negative (<code class="docutils literal notranslate"><span class="pre">ico_coherence_crosses_boundary</span></code>) and breaks hyperbolicity (<code class="docutils literal notranslate"><span class="pre">det_neg_under_strong_ico</span></code>), while a <strong>Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span> surgical intervention</strong> (<code class="docutils literal notranslate"><span class="pre">do_intervention_restores_hyperbolicity_and_Gr_pos</span></code>) severs confounding and feedback loops to restore both. Throughout, we maintain a strict epistemic boundary (<code class="docutils literal notranslate"><span class="pre">OptionGamePendingBoundary</span></code>): <strong>verified finite algebra and PDE/QHO simulations do not claim empirical market completeness, real-money arbitrage-free calibration, or physical ICO/QHO realization in financial order books.</strong></p>
+</section>
+<hr class="docutils" />
+<section id="check-figures-evidence-boundary-summary">
+<span id="check-figures--evidence-boundary-summary"></span><h2>Check Figures &amp; Evidence Boundary Summary<a class="headerlink" href="#check-figures-evidence-boundary-summary" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Verified Check Figure</p></th>
+<th class="head"><p>Lean 4 Status</p></th>
+<th class="head"><p>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code> Status</p></th>
+<th class="head"><p>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code> Status</p></th>
+<th class="head"><p>Source Citation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Non-convex Call Spread (<span class="math notranslate nohighlight">\(2\times 2\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(p=(5/11,6/11)\)</span>, <span class="math notranslate nohighlight">\(q=(7/11,4/11)\)</span>, <span class="math notranslate nohighlight">\(v^*=46/11\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OptionGameTests</span></code> (<code class="docutils literal notranslate"><span class="pre">norm_num</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_plucker_2x2</span></code> (<span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span>)</p></td>
+<td><p>Exact <code class="docutils literal notranslate"><span class="pre">Rational(46,</span> <span class="pre">11)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Grassmannian-Nash-Equilibrium-applied.md:522-573</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>UVM Super-Replication &amp; Boundary</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">expectedCost</span> <span class="pre">≤</span> <span class="pre">nashValue</span></code>, <code class="docutils literal notranslate"><span class="pre">≤</span> <span class="pre">min</span> <span class="pre">b</span> <span class="pre">d</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">super_replication_bound</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_col1_minimax_bound</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">option_plucker_zero_sum_2x2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plucker_zero_sum_2x2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Grassmannian-Nash-Equilibrium-applied.md:344-514</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Lord–Shulman Black–Scholes PDE</p></td>
+<td><p>Hyperbolic <span class="math notranslate nohighlight">\(\tau_q=0.05\)</span> wing <span class="math notranslate nohighlight">\(L^2 &lt; 0.5\times\)</span> parabolic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">decoupled_relaxation_tensor_matches_lordShulman_prod</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_lord_shulman_bs</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-10}\)</span> vs. Rust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Grassmannian-Nash-Equilibrium-applied.md:643-684</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Burgers Gamma-Feedback PDE</p></td>
+<td><p>Nonlinear <span class="math notranslate nohighlight">\(\lambda=2.0\)</span> max gradient <span class="math notranslate nohighlight">\(&gt;\)</span> linear <span class="math notranslate nohighlight">\(\lambda=0\)</span></p></td>
+<td><p>— (nonlinear PDE)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_burgers_gamma_feedback</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-10}\)</span> vs. Rust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Grassmannian-Nash-Equilibrium-applied.md:697-722</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Landau Double-Well Mpemba</p></td>
+<td><p>Shock <span class="math notranslate nohighlight">\(\phi_0=2.20\)</span> equilibrates faster than <span class="math notranslate nohighlight">\(\phi_0=-0.35\)</span></p></td>
+<td><p>— (ODE/free energy)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_landau_mpemba_relax</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span> vs. Rust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Grassmannian-Nash-Equilibrium-applied.md:737-753</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>1D QHO–GPE Split-Step (<span class="math notranslate nohighlight">\(g \in \{0, 2, -1.5\}\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(E_{\text{hydro}}, E_{\text{fisher}} \ge 0\)</span>; <span class="math notranslate nohighlight">\(g=-1.5\)</span> squeezes peak <span class="math notranslate nohighlight">\(\rho\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">three_channel_energy_bounds</span></code>, <code class="docutils literal notranslate"><span class="pre">qfim_eq_pluckerMinor_normSq</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_qho_gpe_market</span></code> (radix-2 FFT)</p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-8}\)</span> vs. Rust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Grassmannian-Nash-Equilibrium-applied.md:822-985</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>2-Mode QFIM <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">SchubertQFIM</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(|z'|^2 - |\langle z, z'\rangle|^2 = \mathrm{fubiniStudy}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">market_qfim_eq_schubert_fubiniStudy</span></code></p></td>
+<td><p>— (exact identity)</p></td>
+<td><p>—</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SchubertQFIM.lean</span></code>, <code class="docutils literal notranslate"><span class="pre">OptionGame.lean</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Coupled 2-Field Lord–Shulman PDE</p></td>
+<td><p><span class="math notranslate nohighlight">\(c_+ &gt; c_- &gt; 0\)</span>, <span class="math notranslate nohighlight">\(\sigma\)</span>-leakage <span class="math notranslate nohighlight">\(&gt; 0\)</span> for <span class="math notranslate nohighlight">\(D_{\text{coup}} &gt; 0\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">det_pos_definite_causal_order</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_coupled_lord_shulman</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-10}\)</span> vs. Rust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Grassmannian-Nash-Equilibrium-applied.md:1117-1169</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>ICO Boundary Crossing &amp; <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\((w,\eta)=(0.5, 0.6) \implies p_1 &lt; 0\)</span>; <span class="math notranslate nohighlight">\(\operatorname{do}(1,0)\)</span> restores</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ico_coherence_crosses_boundary</span></code>, <code class="docutils literal notranslate"><span class="pre">do_intervention_restores_hyperbolicity_and_Gr_pos</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_ico_lord_shulman_nash</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span> vs. Rust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Grassmannian-Nash-Equilibrium-applied.md:1270-1571</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Cole–Hopf Sato Multi-Shock Burgers</p></td>
+<td><p><span class="math notranslate nohighlight">\(\tau_{\min} &gt; 0\)</span>, exact CFL-free shock profile</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coleHopf_gamma_feedback_pos_and_heat</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_cole_hopf_burgers</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span> vs. Rust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SatoNavierStokesYoshida.lean</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Yoshida4 QHO–GPE Split-Step (<span class="math notranslate nohighlight">\(O(\Delta t^4)\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(2w_1 + w_0 = 1\)</span>, <span class="math notranslate nohighlight">\(L^2\)</span> norm <span class="math notranslate nohighlight">\(= 1 \pm 10^{-10}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">yoshida4_weights_sum_one</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_qho_gpe_yoshida4</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-8}\)</span> vs. Rust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DissipativeSymplectic.lean</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Conformal-Bateman Spectral LS BS</p></td>
+<td><p><span class="math notranslate nohighlight">\(0 &lt; e^{-t/(2\tau_q)} \le 1\)</span>, exact modal split</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lordShulmanBatemanDamping_pos_le_one</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_lord_shulman_bateman_spectral</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-10}\)</span> vs. Rust</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DissipativeSymplectic.lean</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>AKNS Focusing NLS Bright Soliton</p></td>
+<td><p><span class="math notranslate nohighlight">\(A=1.5 \implies L^2 = 6.0\)</span>, <span class="math notranslate nohighlight">\(v_{\text{sol}} = 1.0\)</span></p></td>
+<td><p>— (analytic NLS benchmark)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_akns_nls_soliton</span></code></p></td>
+<td><p>Exact <code class="docutils literal notranslate"><span class="pre">4A</span></code>, <code class="docutils literal notranslate"><span class="pre">2v</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AKNS.lean</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>UVM BSB Butterfly (<span class="math notranslate nohighlight">\(K=90,100,110\)</span>)</p></td>
+<td><p>Worst-long <span class="math notranslate nohighlight">\(\approx 2.29769\)</span>, <span class="math notranslate nohighlight">\(V_{\text{bid}} \le V_{\text{mid}} \le V_{\text{ask}}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uvmHjbVol_bounds_and_collapse</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_uvm_bsb_butterfly</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">abs(bid</span> <span class="pre">-</span> <span class="pre">2.29769)</span> <span class="pre">&lt;</span> <span class="pre">0.05</span></code></p></td>
+<td><p><a class="reference internal" href="#ref-pooley2003">Pooley et al. 2003</a>; <a class="reference internal" href="#ref-lefloch2021">Le Floc’h 2021</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Telegrapher Kac Limit (<span class="math notranslate nohighlight">\(c=\sqrt{2},\lambda=50\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(D = c^2/(2\lambda) = \sigma^2/2 = 0.02\)</span>, <span class="math notranslate nohighlight">\(\tau_c = 0.01\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">kac_telegraph_diffusivity_eq_bs</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Exact SymPy check</p></td>
+<td><p><a class="reference internal" href="#ref-ratanov2007">Ratanov 2007</a>; <a class="reference internal" href="#ref-giona2017">Giona et al. 2017</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Frey–Stremme Ellipticity (<span class="math notranslate nohighlight">\(S=100,\Gamma=0.02\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(\rho S \Gamma = 0.2 &lt; 1\)</span>, <span class="math notranslate nohighlight">\(\sigma_{\text{eff}} = 0.25\)</span>, <span class="math notranslate nohighlight">\(F'(\Gamma) &gt; 0\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">freyStremme_ellipticity_and_neg_gamma_breakdown</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_frey_stremme_check</span></code></p></td>
+<td><p>Exact SymPy <span class="math notranslate nohighlight">\(F'(\Gamma)\)</span></p></td>
+<td><p><a class="reference internal" href="#ref-freystremme1997">Frey–Stremme 1997</a>; <a class="reference internal" href="#ref-cruz2019">Cruz–Ševčovič 2019</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Ahn et al. (2018) QHO Return Mixture</p></td>
+<td><p><span class="math notranslate nohighlight">\(E_0 = 0.5\)</span>, <span class="math notranslate nohighlight">\(\psi_0(0) = \pi^{-1/4} \approx 0.751126\)</span>, <span class="math notranslate nohighlight">\(m_2 = (3/2 - w_0)/\alpha^2\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ahn2018_qho_eigenenergy_and_mixture</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_ahn2018_qho_mixture</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 10^{-10}\)</span> vs. SymPy</p></td>
+<td><p><a class="reference internal" href="#ref-ahn2018">Ahn et al. 2018</a>; <a class="reference internal" href="#ref-baaquie2004">Baaquie 2004</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Lu &amp; Raz (2017) 3-State Arrhenius Mpemba</p></td>
+<td><p><span class="math notranslate nohighlight">\(|a_2(T_h)| &lt; |a_2(T_c)|\)</span> (<span class="math notranslate nohighlight">\(T_b=0.1, T_c=0.42, T_h=1.3\)</span>)</p></td>
+<td><p>— (<code class="docutils literal notranslate"><span class="pre">strongMpembaCrossingTime</span></code> in <code class="docutils literal notranslate"><span class="pre">QCI</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_lu_raz_mpemba</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mpemba_criteria_met</span> <span class="pre">=</span> <span class="pre">True</span></code></p></td>
+<td><p><a class="reference internal" href="#ref-luraz2017">Lu–Raz 2017</a>; <a class="reference internal" href="#ref-klich2019">Klich et al. 2019</a></p></td>
+</tr>
+<tr class="row-even"><td><p>OCB Causal Inequality Bound</p></td>
+<td><p><span class="math notranslate nohighlight">\(p_{\text{succ}} \le 3/4 &lt; (2+\sqrt{2})/4 \approx 0.853553\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qho_ground_energy_and_ocb_separation</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Exact SymPy check</p></td>
+<td><p><a class="reference internal" href="#ref-oreshkov2012">Oreshkov et al. 2012</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="projective-2-times-2-plucker-minor-options-pricing-sato-grassmannian-embedding">
+<span id="1-projective--plücker-minor-options-pricing--sato-grassmannian-embedding"></span><h2>1. Projective <span class="math notranslate nohighlight">\(2 \times 2\)</span> Plücker-Minor Options Pricing &amp; Sato Grassmannian Embedding<a class="headerlink" href="#projective-2-times-2-plucker-minor-options-pricing-sato-grassmannian-embedding" title="Link to this heading">¶</a></h2>
+<section id="uncertain-volatility-hedging-games-on-mathrm-gr-0-and-boundary-cells">
+<span id="11-uncertain-volatility-hedging-games-on--and-boundary-cells"></span><h3>1.1 Uncertain-Volatility Hedging Games on <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}\)</span> and Boundary Cells<a class="headerlink" href="#uncertain-volatility-hedging-games-on-mathrm-gr-0-and-boundary-cells" title="Link to this heading">¶</a></h3>
+<p>Consider a <span class="math notranslate nohighlight">\(2 \times 2\)</span> zero-sum hedging game (<code class="docutils literal notranslate"><span class="pre">HedgingGame2x2</span></code> in <a class="reference download internal" download="" href="_downloads/ae02d020cd9b7cfa9b79b5410a322a40/OptionGame.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">OptionGame.lean</span></code></span></a>) with cost matrix <span class="math notranslate nohighlight">\(A = \begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}\)</span>, where rows index hedger strategies and columns index market volatility regimes <span class="math notranslate nohighlight">\(\{\sigma_{\min}, \sigma_{\max}\}\)</span> (<code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md:242-304</span></code>, <code class="docutils literal notranslate"><span class="pre">344-407</span></code>). Using the signed Plücker kernel minors <span class="math notranslate nohighlight">\(p_1 = (d - c)/D\)</span>, <span class="math notranslate nohighlight">\(p_2 = (a - b)/D\)</span> with <span class="math notranslate nohighlight">\(D = a - b - c + d \neq 0\)</span>:</p>
+<ul>
+<li><p><strong>Interior positroid cell (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}\)</span>):</strong> When <span class="math notranslate nohighlight">\((d - c)\)</span> and <span class="math notranslate nohighlight">\((a - b)\)</span> share the same strict sign (and similarly for the market minors <span class="math notranslate nohighlight">\(d - b\)</span> and <span class="math notranslate nohighlight">\(a - c\)</span>), <code class="docutils literal notranslate"><span class="pre">plucker_prob_sum_one</span></code> and <code class="docutils literal notranslate"><span class="pre">super_replication_bound</span></code> prove <span class="math notranslate nohighlight">\(p_1 + p_2 = 1\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[  \operatorname{expectedCost}(p_1, p_2, q_1, q_2) \le v^* = \frac{ad - bc}{a - b - c + d}\]</div>
+<p>for every market mix <span class="math notranslate nohighlight">\((q_1, q_2)\)</span> on the 1-simplex. For the stylized non-convex call-spread payoff matrix <span class="math notranslate nohighlight">\(A_{\text{spread}} = \begin{pmatrix} 2 &amp; 8 \\ 6 &amp; 1 \end{pmatrix}\)</span> (<code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md:522-573</span></code>), <code class="docutils literal notranslate"><span class="pre">plucker_zero_sum_2x2</span></code> and <code class="docutils literal notranslate"><span class="pre">py_option_plucker_2x2</span></code> both return the exact interior equilibrium <span class="math notranslate nohighlight">\(p = (5/11, 6/11)\)</span>, <span class="math notranslate nohighlight">\(q = (7/11, 4/11)\)</span>, and <span class="math notranslate nohighlight">\(v^* = 46/11 \approx 4.1818\)</span>.</p>
+</li>
+<li><p><strong>Boundary (pure-strategy) cell:</strong> For a convex European call where <span class="math notranslate nohighlight">\(\sigma_{\max}\)</span> dominates <span class="math notranslate nohighlight">\(\sigma_{\min}\)</span> in every hedging state (<span class="math notranslate nohighlight">\(a \le b\)</span> and <span class="math notranslate nohighlight">\(c \le d\)</span>), <code class="docutils literal notranslate"><span class="pre">dominant_col1_minimax_bound</span></code> proves that a pure hedge <span class="math notranslate nohighlight">\((1, 0)\)</span> or <span class="math notranslate nohighlight">\((0, 1)\)</span> achieves the minimax super-replication bound <span class="math notranslate nohighlight">\(\min(b, d)\)</span>.</p></li>
+<li><p><strong>Klein quadric bridge:</strong> <code class="docutils literal notranslate"><span class="pre">hedging_payoff_segre_quadric</span></code> reuses <code class="docutils literal notranslate"><span class="pre">Signals.NashEquilibrium.segre_plucker_quadric</span></code> to certify that any outer product <span class="math notranslate nohighlight">\((p_1 q_1, p_1 q_2, p_2 q_1, p_2 q_2)\)</span> lies identically on the Klein quadric.</p></li>
+</ul>
+</section>
+<section id="embedding-blackscholes-into-the-sato-grassmannian-mathrm-gr-mathcal-h">
+<span id="12-embedding-blackscholes-into-the-sato-grassmannian-"></span><h3>1.2 Embedding Black–Scholes into the Sato Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}(\mathcal{H})\)</span><a class="headerlink" href="#embedding-blackscholes-into-the-sato-grassmannian-mathrm-gr-mathcal-h" title="Link to this heading">¶</a></h3>
+<p>Under the standard log-spot and time-to-maturity change of variables <span class="math notranslate nohighlight">\(\tau = \frac{1}{2}\sigma^2(T - t)\)</span>, <span class="math notranslate nohighlight">\(x = \ln(S/K) + (r/\sigma^2 - 1/2)\sigma^2(T - t)\)</span>, the linear Black–Scholes PDE reduces to the 1D heat equation <span class="math notranslate nohighlight">\(\partial_\tau u = \partial_{xx} u\)</span>. Inside the Sato Grassmannian <span class="math notranslate nohighlight">\(\mathrm{Gr}(\mathcal{H})\)</span> (<code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian</span></code>), this corresponds to the linear KP-hierarchy flow <span class="math notranslate nohighlight">\(t_2 = 0\)</span>, <span class="math notranslate nohighlight">\(t_1 = x\)</span>, <span class="math notranslate nohighlight">\(t_3 = 0\)</span> on the vacuum point <span class="math notranslate nohighlight">\(W_0 = \mathbb{C}[z]\)</span>, where the <span class="math notranslate nohighlight">\(\tau\)</span>-function <span class="math notranslate nohighlight">\(\tau(x, \tau)\)</span> generates the heat kernel without nonlinear soliton dressing.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="finite-speed-lordshulman-blackscholes-nonlinear-burgers-gamma-feedback">
+<span id="2-finite-speed-lordshulman-blackscholes--nonlinear-burgers-gamma-feedback"></span><h2>2. Finite-Speed Lord–Shulman Black–Scholes &amp; Nonlinear Burgers Gamma-Feedback<a class="headerlink" href="#finite-speed-lordshulman-blackscholes-nonlinear-burgers-gamma-feedback" title="Link to this heading">¶</a></h2>
+<section id="hyperbolic-lordshulman-cattaneovernotte-blackscholes-pde">
+<span id="21-hyperbolic-lordshulman-cattaneovernotte-blackscholes-pde"></span><h3>2.1 Hyperbolic Lord–Shulman (Cattaneo–Vernotte) Black–Scholes PDE<a class="headerlink" href="#hyperbolic-lordshulman-cattaneovernotte-blackscholes-pde" title="Link to this heading">¶</a></h3>
+<p>Classical parabolic Black–Scholes (<span class="math notranslate nohighlight">\(\tau_q = 0\)</span>) exhibits infinite signal-front propagation speed, instantaneously populating far out-of-the-money wings. Introducing a finite order-book relaxation time <span class="math notranslate nohighlight">\(\tau_q &gt; 0\)</span> yields the hyperbolic telegrapher’s Black–Scholes PDE (<code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md:643-684</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[\tau_q \frac{\partial^2 u}{\partial t^2} + \frac{\partial u}{\partial t} = D \frac{\partial^2 u}{\partial x^2}, \qquad c_{\mathrm{mkt}} = \sqrt{\frac{D}{\tau_q}}.\]</div>
+<p>Both <code class="docutils literal notranslate"><span class="pre">solve_lord_shulman_bs</span></code> in Python and <code class="docutils literal notranslate"><span class="pre">py_option_lord_shulman_bs</span></code> in Rust confirm (to <span class="math notranslate nohighlight">\(&lt; 10^{-10}\)</span>) that at <span class="math notranslate nohighlight">\(\tau_q = 0.05\)</span>, <span class="math notranslate nohighlight">\(D = 0.04\)</span>, <span class="math notranslate nohighlight">\(T = 0.25\)</span>, the far-wing <span class="math notranslate nohighlight">\(L^2\)</span> tail (<span class="math notranslate nohighlight">\(|x| &gt; 0.45\)</span>) is strictly suppressed relative to parabolic Black–Scholes (<span class="math notranslate nohighlight">\(\tau_q = 0\)</span>).</p>
+</section>
+<section id="nonlinear-viscous-burgers-gamma-feedback-pde">
+<span id="22-nonlinear-viscous-burgers-gamma-feedback-pde"></span><h3>2.2 Nonlinear Viscous Burgers Gamma-Feedback PDE<a class="headerlink" href="#nonlinear-viscous-burgers-gamma-feedback-pde" title="Link to this heading">¶</a></h3>
+<p>When dealer gamma-hedging induces endogenous order-flow impact <span class="math notranslate nohighlight">\(\lambda v \partial_x v\)</span>, the hedging residual obeys the 1D viscous Burgers equation (<code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md:697-722</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial v}{\partial t} + \lambda v \frac{\partial v}{\partial x} = \nu \frac{\partial^2 v}{\partial x^2}.\]</div>
+<p>Upwind-stabilized Python and Rust solvers (<code class="docutils literal notranslate"><span class="pre">py_option_burgers_gamma_feedback</span></code>) agree to <span class="math notranslate nohighlight">\(&lt; 10^{-10}\)</span> that nonlinear gamma feedback (<span class="math notranslate nohighlight">\(\lambda = 2.0\)</span>) strictly steepens the maximum gradient <span class="math notranslate nohighlight">\(\max |\partial_x v|\)</span> compared to linear diffusion (<span class="math notranslate nohighlight">\(\lambda = 0.0\)</span>).</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="non-equilibrium-rebalancing-1d-landau-double-well-financial-mpemba-effect">
+<span id="3-non-equilibrium-rebalancing-1d-landau-double-well-financial-mpemba-effect"></span><h2>3. Non-Equilibrium Rebalancing: 1D Landau Double-Well Financial Mpemba Effect<a class="headerlink" href="#non-equilibrium-rebalancing-1d-landau-double-well-financial-mpemba-effect" title="Link to this heading">¶</a></h2>
+<p>In a tilted Landau double-well free energy <span class="math notranslate nohighlight">\(F(\phi) = \frac{a}{4}(\phi^2 - 1)^2 - h\phi\)</span> (<code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference.landauFreeEnergy</span></code>), relaxational rebalancing <span class="math notranslate nohighlight">\(\dot{\phi} = -\gamma \partial_\phi F\)</span> exhibits a <strong>financial Mpemba effect</strong> (<code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md:737-753</span></code>): a high-stress initial state (<span class="math notranslate nohighlight">\(\phi_0 = 2.20\)</span>) slides down the steep quartic wall into the target equilibrium (<span class="math notranslate nohighlight">\(\phi^* \approx 1.107\)</span>) strictly faster than a milder negative-side perturbation (<span class="math notranslate nohighlight">\(\phi_0 = -0.35\)</span>) that must cross the flat central plateau. Both <code class="docutils literal notranslate"><span class="pre">landau_mpemba_relax</span></code> and <code class="docutils literal notranslate"><span class="pre">py_option_landau_mpemba_relax</span></code> match to <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span>.</p>
+</section>
+<hr class="docutils" />
+<section id="whole-exchange-qhogpe-hydrodynamics-three-channel-qfim-decomposition">
+<span id="4-whole-exchange-qhogpe-hydrodynamics--three-channel-qfim-decomposition"></span><h2>4. Whole-Exchange QHO–GPE Hydrodynamics &amp; Three-Channel QFIM Decomposition<a class="headerlink" href="#whole-exchange-qhogpe-hydrodynamics-three-channel-qfim-decomposition" title="Link to this heading">¶</a></h2>
+<section id="d-qho-with-grosspitaevskii-market-impact-nonlinearity">
+<span id="41-1d-qho-with-grosspitaevskii-market-impact-nonlinearity"></span><h3>4.1 1D QHO with Gross–Pitaevskii Market-Impact Nonlinearity<a class="headerlink" href="#d-qho-with-grosspitaevskii-market-impact-nonlinearity" title="Link to this heading">¶</a></h3>
+<p>Modeling an order-book density <span class="math notranslate nohighlight">\(\rho(x, t) = |\psi(x, t)|^2\)</span> confined by a harmonic mean-reversion trap <span class="math notranslate nohighlight">\(V_{\mathrm{trap}}(x) = \frac{1}{2} m \omega^2 x^2\)</span> with cubic market-impact nonlinearity <span class="math notranslate nohighlight">\(g|\psi|^2\)</span> (<code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md:926-985</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[i\hbar \frac{\partial \psi}{\partial t} = \left(-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + \frac{1}{2}m\omega^2 x^2 + g|\psi|^2\right)\psi.\]</div>
+<p>Our Strang split-step Fourier solvers (<code class="docutils literal notranslate"><span class="pre">simulate_qho_gpe_market</span></code> in Python and <code class="docutils literal notranslate"><span class="pre">py_option_qho_gpe_market</span></code> with a zero-dependency radix-2 FFT in Rust) agree to <span class="math notranslate nohighlight">\(&lt; 10^{-8}\)</span> across <span class="math notranslate nohighlight">\(g \in \{0.0, +2.0, -1.5\}\)</span>, demonstrating repulsive defocusing (<span class="math notranslate nohighlight">\(g &gt; 0\)</span>, <span class="math notranslate nohighlight">\(E_{\text{impact}} &gt; 0\)</span>) versus attractive squeezing (<span class="math notranslate nohighlight">\(g &lt; 0\)</span>, <span class="math notranslate nohighlight">\(E_{\text{impact}} &lt; 0\)</span>, higher peak <span class="math notranslate nohighlight">\(\rho\)</span>).</p>
+</section>
+<section id="three-channel-madelungqfim-decomposition-schubertqfim-bridge">
+<span id="42-three-channel-madelungqfim-decomposition--schubertqfim-bridge"></span><h3>4.2 Three-Channel Madelung–QFIM Decomposition &amp; <code class="docutils literal notranslate"><span class="pre">SchubertQFIM</span></code> Bridge<a class="headerlink" href="#three-channel-madelungqfim-decomposition-schubertqfim-bridge" title="Link to this heading">¶</a></h3>
+<p>For a 2-mode market state <code class="docutils literal notranslate"><span class="pre">MarketState2Mode</span></code> with amplitude <span class="math notranslate nohighlight">\(r = \sqrt{\rho}\)</span> and unit-norm internal mode vector <span class="math notranslate nohighlight">\(z = (z_1, z_2) \in \mathbb{C}^2\)</span> (<code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md:822-914</span></code>, <code class="docutils literal notranslate"><span class="pre">1064-1107</span></code>), Lean 4 proves:</p>
+<ol class="arabic">
+<li><p><strong>Three-channel non-negativity (<code class="docutils literal notranslate"><span class="pre">three_channel_energy_bounds</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">hydroEnergy</span> <span class="pre">≥</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">fisherEnergy</span> <span class="pre">≥</span> <span class="pre">0</span></code>, and <code class="docutils literal notranslate"><span class="pre">qfimEnergy</span> <span class="pre">≥</span> <span class="pre">0</span></code>, with <code class="docutils literal notranslate"><span class="pre">fisher_density_equiv</span></code> equating the amplitude and density Fisher forms.</p></li>
+<li><p><strong>Complex Lagrange / Plücker-minor identity (<code class="docutils literal notranslate"><span class="pre">qfim_eq_pluckerMinor_normSq</span></code>):</strong> On <span class="math notranslate nohighlight">\(|z_1|^2 + |z_2|^2 = 1\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[   \|z'\|^2 - |\langle z, z'\rangle|^2 = |z_1 dz_2 - z_2 dz_1|^2 = |p_{12}|^2,\]</div>
+<p>so mode-rotation friction vanishes if and only if the Plücker minor <span class="math notranslate nohighlight">\(p_{12} = 0\)</span> (<code class="docutils literal notranslate"><span class="pre">qfim_vanishes_iff_plucker_zero</span></code>).</p>
+</li>
+<li><p><strong>Bridge to <code class="docutils literal notranslate"><span class="pre">Signals.SatoGrassmannian.SchubertQFIM</span></code> (<code class="docutils literal notranslate"><span class="pre">market_qfim_eq_schubert_fubiniStudy</span></code>):</strong> Embedding <span class="math notranslate nohighlight">\((z_1, z_2) \in \mathbb{C}^2\)</span> into <code class="docutils literal notranslate"><span class="pre">SchubertQFIM.Plucker6</span></code> equates the 2-mode market Fubini–Study term identically with <code class="docutils literal notranslate"><span class="pre">SchubertQFIM.fubiniStudy</span></code>.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="coupled-2-field-lordshulman-tensor-ico-causal-switch-pearl-operatorname-do-cdot">
+<span id="5-coupled-2-field-lordshulman-tensor-ico-causal-switch--pearl-"></span><h2>5. Coupled 2-Field Lord–Shulman Tensor, ICO Causal Switch, &amp; Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span><a class="headerlink" href="#coupled-2-field-lordshulman-tensor-ico-causal-switch-pearl-operatorname-do-cdot" title="Link to this heading">¶</a></h2>
+<section id="coupled-pricevolatility-relaxation-tensor-mathbf-t-q-w-eta">
+<span id="51-coupled-pricevolatility-relaxation-tensor-"></span><h3>5.1 Coupled Price–Volatility Relaxation Tensor <span class="math notranslate nohighlight">\(\mathbf{T}_q(w, \eta)\)</span><a class="headerlink" href="#coupled-pricevolatility-relaxation-tensor-mathbf-t-q-w-eta" title="Link to this heading">¶</a></h3>
+<p>Coupling log-price <span class="math notranslate nohighlight">\(u_S\)</span> and implied volatility <span class="math notranslate nohighlight">\(u_\sigma\)</span> via a <span class="math notranslate nohighlight">\(2 \times 2\)</span> Lord–Shulman relaxation tensor <span class="math notranslate nohighlight">\(\mathbf{T}_q\)</span> and diffusivity tensor <span class="math notranslate nohighlight">\(\mathbf{D}\)</span> (<code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md:1117-1169</span></code>, <code class="docutils literal notranslate"><span class="pre">1270-1320</span></code>):</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{T}_q(w, \eta) = \begin{pmatrix} \tau_S &amp; (1-w)\tau_c + \eta \tau_{\mathrm{int}} \\ w\tau_c + \eta \tau_{\mathrm{int}} &amp; \tau_\sigma \end{pmatrix}, \qquad
+\mathbf{D}(w) = \begin{pmatrix} D_S &amp; (1-w) D_c \\ w D_c &amp; D_\sigma \end{pmatrix},\end{split}\]</div>
+<p>splits propagation into fast (<span class="math notranslate nohighlight">\(c_+\)</span>) and slow (<span class="math notranslate nohighlight">\(c_-\)</span>) characteristic wave speeds whenever <span class="math notranslate nohighlight">\(\det(\mathbf{T}_q) &gt; 0\)</span> and <span class="math notranslate nohighlight">\(\mathbf{T}_q^{-1}\mathbf{D}\)</span> has positive real eigenvalues. In the decoupled definite-causal limit (<span class="math notranslate nohighlight">\(w=1, \eta=0\)</span>), <code class="docutils literal notranslate"><span class="pre">decoupled_relaxation_tensor_matches_lordShulman_prod</span></code> bridges <span class="math notranslate nohighlight">\(\mathbf{T}_q\)</span> directly to <code class="docutils literal notranslate"><span class="pre">Signals.DFT.lordShulmanWaveSpeedProd</span></code>.</p>
+</section>
+<section id="ico-phase-transition-mathrm-gr-0-to-mathrm-gr-mathbb-c-setminus-mathrm-gr-ge-0-pearl-operatorname-do-cdot-restoration">
+<span id="52-ico-phase-transition---pearl--restoration"></span><h3>5.2 ICO Phase Transition (<span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0} \to \mathrm{Gr}_{\mathbb{C}} \setminus \mathrm{Gr}_{\ge 0}\)</span>) &amp; Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span> Restoration<a class="headerlink" href="#ico-phase-transition-mathrm-gr-0-to-mathrm-gr-mathbb-c-setminus-mathrm-gr-ge-0-pearl-operatorname-do-cdot-restoration" title="Link to this heading">¶</a></h3>
+<p>Driving a <span class="math notranslate nohighlight">\(2 \times 2\)</span> bimatrix hedging game with effective ICO coupling <span class="math notranslate nohighlight">\(\kappa_{\mathrm{eff}}(w, \eta) = \kappa_0 (4w(1-w) + \gamma\eta)\)</span> for <span class="math notranslate nohighlight">\(\kappa_0 \in (0, 2)\)</span> (<code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium-applied.md:1337-1571</span></code>):</p>
+<ul class="simple">
+<li><p><strong>Classical interiority (<code class="docutils literal notranslate"><span class="pre">classical_stays_in_Gr_pos</span></code>):</strong> For <span class="math notranslate nohighlight">\(\eta = 0\)</span>, <span class="math notranslate nohighlight">\(p_1(w, 0) = 2 - \kappa_0 \cdot 4w(1-w) &gt; 0\)</span> for all <span class="math notranslate nohighlight">\(w \in [0, 1]\)</span>, and <code class="docutils literal notranslate"><span class="pre">det_pos_definite_causal_order</span></code> proves <span class="math notranslate nohighlight">\(\det(\mathbf{T}_q) &gt; 0\)</span> at <span class="math notranslate nohighlight">\(w \in \{0, 1\}\)</span>.</p></li>
+<li><p><strong>ICO boundary crossing (<code class="docutils literal notranslate"><span class="pre">ico_coherence_crosses_boundary</span></code>, <code class="docutils literal notranslate"><span class="pre">det_neg_under_strong_ico</span></code>):</strong> At balanced superposition <span class="math notranslate nohighlight">\(w = 1/2\)</span>, constructive ICO coherence <span class="math notranslate nohighlight">\(\eta &gt; 0\)</span> drives <span class="math notranslate nohighlight">\(p_1(1/2, \eta) &lt; 0\)</span> (exiting <span class="math notranslate nohighlight">\(\mathrm{Gr}_{&gt;0}\)</span> while <span class="math notranslate nohighlight">\(q_1\)</span> stays positive, <code class="docutils literal notranslate"><span class="pre">ico_crossing_preserves_q1Minor</span></code>) and strong <span class="math notranslate nohighlight">\(\eta\)</span> drives <span class="math notranslate nohighlight">\(\det(\mathbf{T}_q(1/2, \eta)) &lt; 0\)</span> (breaking PDE hyperbolicity).</p></li>
+<li><p><strong>Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span> surgical restoration (<code class="docutils literal notranslate"><span class="pre">do_intervention_restores_hyperbolicity_and_Gr_pos</span></code>):</strong> Bridging to <code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference.causalInterventionalDoTransfer</span></code> and <code class="docutils literal notranslate"><span class="pre">causalConfoundingBias</span></code>, applying <span class="math notranslate nohighlight">\(\operatorname{do}(S \to \sigma)\)</span> (<span class="math notranslate nohighlight">\(w := 1, \eta := 0\)</span>) severs both observational backdoor confounding and ICO feedback, simultaneously restoring <span class="math notranslate nohighlight">\(\det(\mathbf{T}_q) &gt; 0\)</span> and <span class="math notranslate nohighlight">\(p_1 &gt; 0\)</span>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="nonlinear-integrable-conformal-symplectic-pde-solvers-from-signals">
+<span id="6-nonlinear-integrable--conformal-symplectic-pde-solvers-from-signals"></span><h2>6. Nonlinear Integrable &amp; Conformal-Symplectic PDE Solvers from <code class="docutils literal notranslate"><span class="pre">Signals</span></code><a class="headerlink" href="#nonlinear-integrable-conformal-symplectic-pde-solvers-from-signals" title="Link to this heading">¶</a></h2>
+<p>Extending the finite-difference baselines in Sections 2 and 4, we reuse four nonlinear and conformal-symplectic PDE solvers already formalized in <a class="reference download internal" download="" href="_downloads/d02e0d14cad46b5de4f1c00c86991bdd/SatoNavierStokesYoshida.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">SatoNavierStokesYoshida.lean</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/2c6458103d2e474e790c5c461164787a/DissipativeSymplectic.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">DissipativeSymplectic.lean</span></code></span></a>, and <a class="reference download internal" download="" href="_downloads/ea7bb1e4d173dcd6d16135596e74f6ab/AKNS.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">AKNS.lean</span></code></span></a>:</p>
+<ol class="arabic simple">
+<li><p><strong>Cole–Hopf Sato Multi-Shock Burgers Solver (<code class="docutils literal notranslate"><span class="pre">coleHopf_gamma_feedback_pos_and_heat</span></code>):</strong> Bridging to <code class="docutils literal notranslate"><span class="pre">SatoNavierStokesYoshida.coleHopf_plabic_sato_burgers_shock_equivalence</span></code>, any positive multi-shock exponential <span class="math notranslate nohighlight">\(\tau\)</span>-function <span class="math notranslate nohighlight">\(\tau(x,t) = \sum_{i\in S} c_i \exp(\alpha_i x + \nu\alpha_i^2 t)\)</span> (<span class="math notranslate nohighlight">\(c_i &gt; 0\)</span>) solves the 1D heat equation globally, yielding an exact CFL-free solution <span class="math notranslate nohighlight">\(v(x,t) = -\frac{2\nu}{\lambda}\frac{\tau_x}{\tau}\)</span> for <span class="math notranslate nohighlight">\(\lambda\)</span>-scaled Burgers gamma-feedback (<code class="docutils literal notranslate"><span class="pre">py_option_cole_hopf_burgers</span></code>, agreeing with Python to <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span>).</p></li>
+<li><p><strong>Yoshida 4th-Order Symplectic QHO–GPE Splitting (<code class="docutils literal notranslate"><span class="pre">yoshida4_weights_sum_one</span></code>):</strong> Replacing 2nd-order Strang splitting with the symmetric 3-stage Yoshida4 composition (<span class="math notranslate nohighlight">\(2w_1 + w_0 = 1\)</span>, <code class="docutils literal notranslate"><span class="pre">py_option_qho_gpe_yoshida4</span></code>) preserves <span class="math notranslate nohighlight">\(L^2\)</span> mass to <span class="math notranslate nohighlight">\(&lt; 10^{-10}\)</span> and achieves <span class="math notranslate nohighlight">\(O(\Delta t^4)\)</span> accuracy.</p></li>
+<li><p><strong>Conformal-Bateman Spectral Lord–Shulman Solver (<code class="docutils literal notranslate"><span class="pre">lordShulmanBatemanDamping_pos_le_one</span></code>):</strong> Solving <span class="math notranslate nohighlight">\(\tau_q u_{tt} + u_t = D u_{xx}\)</span> in Fourier space with exact Bateman damping <span class="math notranslate nohighlight">\(0 &lt; e^{-t/(2\tau_q)} \le 1\)</span> (<code class="docutils literal notranslate"><span class="pre">py_option_lord_shulman_bateman_spectral</span></code>) separates underdamped oscillatory modes (<span class="math notranslate nohighlight">\(4 D \tau_q k^2 &gt; 1\)</span>) from overdamped diffusive modes with zero CFL restriction.</p></li>
+<li><p><strong>AKNS Focusing NLS Bright Soliton (<code class="docutils literal notranslate"><span class="pre">py_option_akns_nls_soliton</span></code>):</strong> Provides an exact <span class="math notranslate nohighlight">\(g &lt; 0\)</span> focusing-NLS <span class="math notranslate nohighlight">\(\operatorname{sech}\)</span> liquidity-pulse benchmark (<span class="math notranslate nohighlight">\(\|\psi\|_{L^2}^2 = 4A\)</span>, soliton velocity <span class="math notranslate nohighlight">\(2v\)</span>).</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="literature-benchmark-criteria-cross-verification">
+<span id="7-literature-benchmark-criteria--cross-verification"></span><h2>7. Literature Benchmark Criteria &amp; Cross-Verification<a class="headerlink" href="#literature-benchmark-criteria-cross-verification" title="Link to this heading">¶</a></h2>
+<p>To ground our Grassmannian option-game and PDE solvers against peer-reviewed benchmarks, we implement six quantitative acceptance criteria across Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code>:</p>
+<ol class="arabic simple">
+<li><p><strong>UVM Black–Scholes–Barenblatt Butterfly (<a class="reference internal" href="#ref-pooley2003">Pooley, Forsyth &amp; Vetzal 2003</a>; <a class="reference internal" href="#ref-lefloch2021">Le Floc’h 2021</a>):</strong> For a butterfly spread with strikes <span class="math notranslate nohighlight">\(K_1=90, K_2=100, K_3=110\)</span>, <span class="math notranslate nohighlight">\(T=0.25\)</span>, <span class="math notranslate nohighlight">\(r=0.10\)</span>, <span class="math notranslate nohighlight">\(\sigma_{\min}=0.15\)</span>, <span class="math notranslate nohighlight">\(\sigma_{\max}=0.25\)</span>, <code class="docutils literal notranslate"><span class="pre">uvmHjbVol_bounds_and_collapse</span></code> certifies <span class="math notranslate nohighlight">\(\sigma_{\mathrm{bid}}, \sigma_{\mathrm{ask}} \in [\sigma_{\min}, \sigma_{\max}]\)</span> and constant-volatility collapse, while <code class="docutils literal notranslate"><span class="pre">py_option_uvm_bsb_butterfly</span></code> at <span class="math notranslate nohighlight">\(S_0=100\)</span> verifies <span class="math notranslate nohighlight">\(V_{\mathrm{bid}} \le V_{\mathrm{mid}} \le V_{\mathrm{ask}}\)</span> and reproduces the published worst-long reference <code class="docutils literal notranslate"><span class="pre">2.29769</span></code>.</p></li>
+<li><p><strong>Telegrapher’s Kac Limit &amp; Upwind Positivity (<a class="reference internal" href="#ref-ratanov2007">Ratanov 2007</a>; <a class="reference internal" href="#ref-giona2017">Giona, Brasiello &amp; Crescitelli 2017</a>):</strong> <code class="docutils literal notranslate"><span class="pre">kac_telegraph_diffusivity_eq_bs</span></code> proves <span class="math notranslate nohighlight">\(D = c^2/(2\lambda) = \sigma^2/2\)</span> when <span class="math notranslate nohighlight">\(c^2 = \lambda \sigma^2\)</span> (e.g., <span class="math notranslate nohighlight">\(\sigma=0.2, \lambda=50, c=\sqrt{2} \implies D=0.02, \tau_c=0.01\)</span>), with explicit upwind positivity <span class="math notranslate nohighlight">\(\Delta t(c/\Delta x + \lambda) \le 1\)</span>.</p></li>
+<li><p><strong>Frey–Stremme Nonlinear Gamma-Feedback Ellipticity (<a class="reference internal" href="#ref-freystremme1997">Frey &amp; Stremme 1997</a>; <a class="reference internal" href="#ref-cruz2019">Cruz &amp; Ševčovič 2019</a>):</strong> <code class="docutils literal notranslate"><span class="pre">freyStremme_ellipticity_and_neg_gamma_breakdown</span></code> proves that <span class="math notranslate nohighlight">\(F'(\Gamma) = \frac{\sigma^2 S^2}{2}\frac{1 + \rho S \Gamma}{(1 - \rho S \Gamma)^3} &gt; 0\)</span> requires <span class="math notranslate nohighlight">\(|\rho S \Gamma| &lt; 1\)</span>; denominator positivity <span class="math notranslate nohighlight">\(1 - \rho S \Gamma &gt; 0\)</span> alone fails when <span class="math notranslate nohighlight">\(\rho S \Gamma &lt; -1\)</span>. At <span class="math notranslate nohighlight">\((S, \Gamma, \rho, \sigma) = (100, 0.02, 0.1, 0.2)\)</span>, <code class="docutils literal notranslate"><span class="pre">py_option_frey_stremme_check</span></code> yields <span class="math notranslate nohighlight">\(\rho S \Gamma = 0.2\)</span>, <span class="math notranslate nohighlight">\(\sigma_{\mathrm{eff}} = 0.25\)</span>, and <span class="math notranslate nohighlight">\(F'(\Gamma) &gt; 0\)</span>.</p></li>
+<li><p><strong>Quantum Harmonic Oscillator Return Distributions (<a class="reference internal" href="#ref-ahn2018">Ahn, Choi, Dai, Sohn &amp; Yang 2018</a>; <a class="reference internal" href="#ref-baaquie2004">Baaquie 2004</a>):</strong> While the constant-coefficient Black–Scholes Hamiltonian <span class="math notranslate nohighlight">\(H_{\mathrm{BS}}\)</span> of Baaquie (2004) is not itself a harmonic oscillator, Ahn et al. (2018, <em>EPL</em> <strong>120</strong>, 38003) model mean-reverting stock returns via a QHO Schrödinger equation whose mixed-eigenstate <span class="math notranslate nohighlight">\(|\psi_n(r)|^2\)</span> return distributions capture non-Gaussian fat tails. <code class="docutils literal notranslate"><span class="pre">ahn2018_qho_eigenenergy_and_mixture</span></code> proves <span class="math notranslate nohighlight">\(E_n = \hbar\omega(n+1/2)\)</span> and the <span class="math notranslate nohighlight">\(n \in \{0,1\}\)</span> second-moment law <span class="math notranslate nohighlight">\((3/2 - w_0)/\alpha^2\)</span>, while <code class="docutils literal notranslate"><span class="pre">py_option_ahn2018_qho_mixture</span></code> verifies <span class="math notranslate nohighlight">\(E_0 = 0.5\)</span> and <span class="math notranslate nohighlight">\(\psi_0(0) = \pi^{-1/4} \approx 0.75112554\)</span>.</p></li>
+<li><p><strong>Markovian Mpemba Criterion (<a class="reference internal" href="#ref-luraz2017">Lu &amp; Raz 2017</a>; <a class="reference internal" href="#ref-klich2019">Klich et al. 2019</a>):</strong> <code class="docutils literal notranslate"><span class="pre">py_option_lu_raz_mpemba</span></code> implements the 3-state Arrhenius generator (<span class="math notranslate nohighlight">\(E = (0, 0.1, 0.7)\)</span>, barriers <span class="math notranslate nohighlight">\((1.5, 0.8, 1.2)\)</span>, <span class="math notranslate nohighlight">\(T_b=0.1, T_c=0.42, T_h=1.3\)</span>), verifying <span class="math notranslate nohighlight">\(0 &gt; \lambda_2 &gt; \lambda_3\)</span> and <span class="math notranslate nohighlight">\(|a_2(T_h)| &lt; |a_2(T_c)|\)</span>.</p></li>
+<li><p><strong>OCB Causal Inequality Separation (<a class="reference internal" href="#ref-oreshkov2012">Oreshkov, Costa &amp; Brukner 2012</a>):</strong> <code class="docutils literal notranslate"><span class="pre">qho_ground_energy_and_ocb_separation</span></code> bridges to <code class="docutils literal notranslate"><span class="pre">Signals.QuantumCausalInference</span></code> to prove <span class="math notranslate nohighlight">\(p_{\mathrm{causal}} \le 3/4 &lt; p_{\mathrm{OCB}} = (2 + \sqrt{2})/4 \approx 0.8535533906\)</span>.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="quantitative-benchmark-against-normal-blackscholes">
+<span id="8-quantitative-benchmark-against-normal-blackscholes"></span><h2>8. Quantitative Benchmark Against Normal Black–Scholes<a class="headerlink" href="#quantitative-benchmark-against-normal-blackscholes" title="Link to this heading">¶</a></h2>
+<p>To quantify how each Grassmannian, hyperbolic, nonlinear, and QHO model differs from standard analytical and parabolic Black–Scholes, <code class="docutils literal notranslate"><span class="pre">py_option_benchmark_vs_bs</span></code> (<a class="reference download internal" download="" href="_downloads/1a021c0b9119b91a81b0dd5809b37b0b/nash_equilibrium.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">nash_equilibrium.rs</span></code></span></a>) and <code class="docutils literal notranslate"><span class="pre">test_benchmark_against_normal_black_scholes</span></code> (<a class="reference download internal" download="" href="_downloads/9f99deeac6ad161eccabbd96ae5b10ae/test_option_pricing_game_pyo3.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">test_option_pricing_game_pyo3.py</span></code></span></a>) execute a side-by-side suite:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Benchmark Axis</p></th>
+<th class="head"><p>Normal Black–Scholes Baseline</p></th>
+<th class="head"><p>Grassmannian / PDE / QHO Method</p></th>
+<th class="head"><p>Measured Result &amp; Separation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>UVM Butterfly (<span class="math notranslate nohighlight">\(K=90,100,110\)</span>)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BS(0.25)=2.9284</span></code>, <code class="docutils literal notranslate"><span class="pre">BS(0.20)=3.5254</span></code>, <code class="docutils literal notranslate"><span class="pre">BS(0.15)=4.3638</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_option_uvm_bsb_butterfly</span></code> (<span class="math notranslate nohighlight">\(\Gamma\)</span>-switching HJB, <code class="docutils literal notranslate"><span class="pre">4.29</span> <span class="pre">ms</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bid=2.29758</span></code> (<span class="math notranslate nohighlight">\(-21.5\%\)</span> below <code class="docutils literal notranslate"><span class="pre">BS(0.25)</span></code>), <code class="docutils literal notranslate"><span class="pre">ask=4.88923</span></code> (<span class="math notranslate nohighlight">\(+12.0\%\)</span> above <code class="docutils literal notranslate"><span class="pre">BS(0.15)</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Far-Wing Tail (<span class="math notranslate nohighlight">\(|x|&gt;0.45\)</span>)</strong></p></td>
+<td><p>Parabolic BS PDE (<span class="math notranslate nohighlight">\(\tau_q=0\)</span>): <code class="docutils literal notranslate"><span class="pre">wing_L2</span> <span class="pre">=</span> <span class="pre">0.017205</span></code> (<code class="docutils literal notranslate"><span class="pre">0.020</span> <span class="pre">ms</span></code>)</p></td>
+<td><p>Hyperbolic Lord–Shulman (<span class="math notranslate nohighlight">\(\tau_q=0.05\)</span>) &amp; Bateman Spectral (<code class="docutils literal notranslate"><span class="pre">0.027</span> <span class="pre">ms</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.001668</span></code> (<strong><span class="math notranslate nohighlight">\(10.31\times\)</span></strong> smaller) / <code class="docutils literal notranslate"><span class="pre">0.002008</span></code> (<strong><span class="math notranslate nohighlight">\(8.57\times\)</span></strong> smaller, CFL-free)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Gamma-Feedback Liquidity</strong></p></td>
+<td><p>Analytical <code class="docutils literal notranslate"><span class="pre">BS(σ=0.20)</span> <span class="pre">=</span> <span class="pre">7.9656</span></code>; linear <span class="math notranslate nohighlight">\(\lambda=0\)</span> <code class="docutils literal notranslate"><span class="pre">max_grad</span> <span class="pre">=</span> <span class="pre">1.1946</span></code></p></td>
+<td><p>Frey–Stremme (<span class="math notranslate nohighlight">\(\sigma_{\text{eff}}=0.25\)</span>) &amp; Burgers (<span class="math notranslate nohighlight">\(\lambda=2.0\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BS(0.25)</span> <span class="pre">=</span> <span class="pre">9.9477</span></code> (<span class="math notranslate nohighlight">\(+24.9\%\)</span>); <code class="docutils literal notranslate"><span class="pre">max_grad</span> <span class="pre">=</span> <span class="pre">4.8307</span></code> (<strong><span class="math notranslate nohighlight">\(4.04\times\)</span></strong> shock steepening)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Return Distribution Tails</strong></p></td>
+<td><p>Gaussian (<span class="math notranslate nohighlight">\(w_0=1.0\)</span>): excess kurtosis <span class="math notranslate nohighlight">\(= 0.0000\)</span></p></td>
+<td><p>Ahn et al. (2018) QHO mixture (<span class="math notranslate nohighlight">\(w_0=0.4\)</span>) &amp; Yoshida4 QHO–GPE</p></td>
+<td><p>Excess kurtosis <span class="math notranslate nohighlight">\(= -0.8926\)</span> (non-Gaussian); Yoshida4 <code class="docutils literal notranslate"><span class="pre">22.05</span> <span class="pre">ms</span></code> (<span class="math notranslate nohighlight">\(L^2 = 1 \pm 10^{-10}\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="epistemic-boundaries-non-claims">
+<span id="9-epistemic-boundaries--non-claims"></span><h2>9. Epistemic Boundaries &amp; Non-Claims<a class="headerlink" href="#epistemic-boundaries-non-claims" title="Link to this heading">¶</a></h2>
+<p>Recorded formally in <code class="docutils literal notranslate"><span class="pre">OptionGamePendingBoundary</span></code> (<code class="docutils literal notranslate"><span class="pre">defaultOptionGamePendingBoundary</span></code> in <a class="reference download internal" download="" href="_downloads/ae02d020cd9b7cfa9b79b5410a322a40/OptionGame.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">OptionGame.lean</span></code></span></a>):</p>
+<ol class="arabic simple">
+<li><p><strong>No empirical market completeness:</strong> Algebraic super-replication bounds hold only within the stylized <span class="math notranslate nohighlight">\(2 \times 2\)</span> payoff matrix; they do not prove market completeness or real-money arbitrage-free pricing.</p></li>
+<li><p><strong>No physical QHO or ICO claim in financial order books:</strong> The QHO–GPE simulator and ICO parameter <span class="math notranslate nohighlight">\(\eta\)</span> are mathematical and numerical models of nonlinear impact and causal-order mixing, not claims of physical quantum coherence or indefinite causal order in exchanges.</p></li>
+</ol>
+<hr class="docutils" />
+<section id="scholarly-references">
+<h3>Scholarly References<a class="headerlink" href="#scholarly-references" title="Link to this heading">¶</a></h3>
+<ul class="simple" id="ref-lordshulman1967">
+<li><p>Lord, H. W., &amp; Shulman, Y. (1967). <em>A generalized dynamical theory of thermoelasticity</em>. <em>J. Mech. Phys. Solids</em> <strong>15</strong>(5), 299–309.</p></li>
+</ul>
+<ul class="simple" id="ref-avellaneda1995">
+<li><p>Avellaneda, M., Levy, A., &amp; Parás, A. (1995). <em>Pricing and hedging derivative securities in markets with uncertain volatilities</em>. <em>Applied Mathematical Finance</em> <strong>2</strong>(2), 73–88, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1080/13504869500000005</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-pooley2003">
+<li><p>Pooley, D. M., Forsyth, P. A., &amp; Vetzal, K. R. (2003). <em>Numerical convergence properties of option pricing PDEs with uncertain volatility</em>. <em>IMA J. Numer. Anal.</em> <strong>23</strong>(2), 241–267, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1093/imanum/23.2.241</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-lefloch2021">
+<li><p>Le Floc’h, F. (2021). <em>Explicit finite difference schemes for the Black–Scholes–Barenblatt equation</em>. <code class="docutils literal notranslate"><span class="pre">arXiv:2106.12049</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-ratanov2007">
+<li><p>Ratanov, N. (2007). <em>A jump telegraph model for option pricing</em>. <em>Quantitative Finance</em> <strong>7</strong>(5), 575–583, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1080/14697680600991226</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-giona2017">
+<li><p>Giona, M., Brasiello, A., &amp; Crescitelli, S. (2017). <em>Stochastic foundations of undulatory transport phenomena: Generalized Poisson–Kac processes—Part I</em>. <em>J. Phys. A</em> <strong>50</strong>, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1088/1751-8121/aa79d4</span></code> (<code class="docutils literal notranslate"><span class="pre">arXiv:1609.07605</span></code>).</p></li>
+</ul>
+<ul class="simple" id="ref-freystremme1997">
+<li><p>Frey, R., &amp; Stremme, A. (1997). <em>Market volatility and feedback effects from dynamic hedging</em>. <em>Mathematical Finance</em> <strong>7</strong>(4), 351–374, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1111/1467-9965.00036</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-cruz2019">
+<li><p>Cruz, J., &amp; Ševčovič, D. (2019). <em>On solutions of a nonlinear Black–Scholes equation for illiquid markets</em>. <code class="docutils literal notranslate"><span class="pre">arXiv:1901.06467</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-baaquie2004">
+<li><p>Baaquie, B. E. (2004). <em>Quantum Finance: Path Integrals and Hamiltonians for Options and Interest Rates</em>. Cambridge University Press, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1017/CBO9780511617577</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-ahn2018">
+<li><p>Ahn, K., Choi, M. Y., Dai, B., Sohn, S., &amp; Yang, B. (2018). <em>Modeling stock return distributions with a quantum harmonic oscillator</em>. <em>EPL (Europhysics Letters)</em> <strong>120</strong>(3), 38003, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1209/0295-5075/120/38003</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-luraz2017">
+<li><p>Lu, Z., &amp; Raz, O. (2017). <em>Nonequilibrium thermodynamics of the Markovian Mpemba effect and its inverse</em>. <em>PNAS</em> <strong>114</strong>(20), 5083–5088, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1073/pnas.1701264114</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-klich2019">
+<li><p>Klich, I., Raz, O., Hirschberg, O., &amp; Vucelja, M. (2019). <em>The Mpemba index and anomalous relaxation</em>. <em>Phys. Rev. X</em> <strong>9</strong>, 021060, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1103/PhysRevX.9.021060</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-oreshkov2012">
+<li><p>Oreshkov, O., Costa, F., &amp; Brukner, Č. (2012). <em>Quantum correlations with no causal order</em>. <em>Nature Communications</em> <strong>3</strong>, 1092, <code class="docutils literal notranslate"><span class="pre">https://doi.org/10.1038/ncomms2076</span></code>.</p></li>
+</ul>
+<ul class="simple" id="ref-pearl2009">
+<li><p>Pearl, J. (2009). <em>Causality: Models, Reasoning, and Inference</em> (2nd ed.). Cambridge University Press.</p></li>
+</ul>
+</section>
+<section id="bibtex">
+<h3>BibTeX<a class="headerlink" href="#bibtex" title="Link to this heading">¶</a></h3>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@misc</span><span class="p">{</span><span class="nl">chat_grassmannian_nash_applied</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{Turner, Wesley and Google Gemini}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">        </span><span class="p">=</span><span class="w"> </span><span class="s">{Grassmannian Nash Equilibrium applied}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">howpublished</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{AI chat log}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">note</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{Source: data/chats/Grassmannian-Nash-Equilibrium-applied.md, lines 242-1571}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="json-ld">
+<h3>JSON-LD<a class="headerlink" href="#json-ld" title="Link to this heading">¶</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"@context"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schema.org"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"@type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ScholarlyArticle"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"headline"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Grassmannian Plücker-Minor Options Pricing, Hyperbolic Lord–Shulman &amp; Nonlinear Burgers Propagation, QHO–GPE Hydrodynamics, and Quantum Causal Inference (ICO / Pearl do())"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"isBasedOn"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"data/chats/Grassmannian-Nash-Equilibrium-applied.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"docs/grassmannian-nash-equilibrium-plucker-qfim-paper.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"dateModified"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-29"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-nash-equilibrium-plucker-qfim-paper.html" title="Grassmannian Nash Equilibria, Zampetakis (2612.06298v1) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/PyO3, and Python/SymPy" >previous</a></li>
+        <li><a href="references.html" title="References" >next</a></li>
+        <li><a href="py-modindex.html" title="Python Module Index" >modules</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.1.1.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

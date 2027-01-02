@@ -47,9 +47,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-uC+4m3bPZtOVXQ7eYi0UZLXbH5PNc9oWJ1IfR9a6CqCa1NMhrKe+YLwBx8f5iQoZ"  />
   
-  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-wfBBqxpbhW9YsYRpm0TPIDoIg8fFtxPmXqVJT5hoWjRqEbaUJPvbpBWbwHj3SMK5"  />
   <link rel="stylesheet" href="../../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
@@ -528,7 +528,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">`G-DDF-TEM`, Turner `17a`/`17b`, and `G-SHP-OSID` Dissipative Systems.</span>
 
 <span class="sd">Run from the repository root to execute live Rust/PyO3 (`-O3` release), SymPy, and</span>
-<span class="sd">45-digit `mpmath` benchmarks and print or update Tables 1–6 in the companion paper:</span>
+<span class="sd">45-digit `mpmath` benchmarks and print or update Tables 1–6 in the companion paper::</span>
 
 <span class="sd">    python3 -m sustainablefactory.dissipative_symplectic_benchmark --markdown</span>
 <span class="sd">    python3 -m sustainablefactory.dissipative_symplectic_benchmark --update-paper</span>
@@ -539,8 +539,9 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">mpmath</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mp</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">signals_numerical_adapter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sna</span>

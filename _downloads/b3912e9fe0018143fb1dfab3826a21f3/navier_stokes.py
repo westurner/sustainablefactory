@@ -5,7 +5,9 @@ Three-Channel Plücker–Madelung and Six-Channel Dual-Schubert QFIM `F_μν = 4
 
 Cross-verifies all three Lean 4 modules (`PluckerFrame.lean`, `Incompressible.lean`,
 `Compressible.lean`) and the compiled Rust/PyO3 `signals_numerical_adapter` solvers:
+
 1. **20 Exact Symbolic SymPy Proofs (`verify_symbolic_navier_stokes_qfim_identities`):**
+
    - `4 × 2` jet-frame Klein quadric & `1/p₀₁²` Madelung denominator cancellation.
    - Schubert divisor `Σ₁ = {p₀₁ = 0}` cross-balance & smooth `Ω₀ ↔ Ω₀₂` transition.
    - 2-component Clebsch spinor unit norm, Berry connection, `QFIM = 4 g_FS`, and
@@ -21,6 +23,7 @@ Cross-verifies all three Lean 4 modules (`PluckerFrame.lean`, `Incompressible.le
    - Bresch–Desjardins Dual-Schubert kinetic+Fisher split & 3-channel QFIM bridge.
    - Cole–Hopf heat-to-Burgers identity & exact moving viscous Burgers tanh shock PDE.
    - Linearized compressible Stokes acoustic dispersion `ω² + i δ k² ω - c_s² k² = 0`.
+
 2. **Rust/PyO3 Analytical & Time-Marching Convergence Audits (`run_pyo3_navier_stokes_benchmark_suite`).**
 """
 

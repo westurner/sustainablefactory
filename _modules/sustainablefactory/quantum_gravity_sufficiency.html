@@ -47,9 +47,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-uC+4m3bPZtOVXQ7eYi0UZLXbH5PNc9oWJ1IfR9a6CqCa1NMhrKe+YLwBx8f5iQoZ"  />
   
-  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-wfBBqxpbhW9YsYRpm0TPIDoIg8fFtxPmXqVJT5hoWjRqEbaUJPvbpBWbwHj3SMK5"  />
   <link rel="stylesheet" href="../../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
@@ -527,7 +527,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">`Signals.QuantumGravitySufficiency`.</span>
 
 <span class="sd">Cross-verifies:</span>
+
 <span class="sd">1. **Exact Symbolic SymPy Proofs** (`verify_symbolic_quantum_gravity_sufficiency_identities`):</span>
+
 <span class="sd">   - Donoghue 1-loop universal QG coefficient `41/(10*pi)` vs. Turner bare Plancherel `M_1 = 1/8`.</span>
 <span class="sd">   - Goroff-Sagnotti 2-loop pure-gravity counterterm `209/2880` and 4D superficial divergence `2 + 2L`.</span>
 <span class="sd">   - Stelle (1977) / Witten (2004) `1/(q^2 (q^2 - m_gh^2))` Ostrogradsky ghost partial-fraction split.</span>
@@ -542,6 +544,7 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">     Kretschmann invariant** `K(r) = (f'')^2 + 4 (f'/r)^2 + 4 ((1-f)/r^2)^2` proving</span>
 <span class="sd">     `lim_{r-&gt;0} K(r) = 24 / l_core^4` (finite de Sitter core vs. Schwarzschild `48 G^2 M^2 / (c^4 r^6)`).</span>
 <span class="sd">   - BMV gravitationally induced entanglement concurrence `C(0) = 0`, `C(pi) = 1`.</span>
+
 <span class="sd">2. **45-Digit `mpmath` + Rust/PyO3 Audit** (`run_pyo3_and_mpmath_qg_sufficiency_audit`):</span>
 <span class="sd">   Cross-checks `signals_numerical_adapter.py_audit_quantum_gravity_sufficiency()` against</span>
 <span class="sd">   arbitrary-precision `mpmath` across all CODATA Planck constants, GR/PPN/GW/ALPHA-g/MICROSCOPE</span>

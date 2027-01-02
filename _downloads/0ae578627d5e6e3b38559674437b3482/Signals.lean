@@ -38,6 +38,8 @@ public import Signals.NavierStokes
 public import Signals.NonDestructive
 public import Signals.NuclearFusion
 public import Signals.OAM
+public import Signals.OptionGame
+public import Signals.ParetoOptimality
 public import Signals.PenroseZeldovichQ
 public import Signals.PhaseRetrieval
 public import Signals.Photoelectric
@@ -50,6 +52,7 @@ public import Signals.QISM
 public import Signals.Quadrature
 public import Signals.QuantumCausalInference
 public import Signals.QuantumCooling
+public import Signals.QuantumMinimax
 public import Signals.QuantumGravity.ContinuumDiracClosure
 public import Signals.QuantumGravity.ContinuumOSReflection
 public import Signals.QuantumGravity.EuclideanMeasureConstruction

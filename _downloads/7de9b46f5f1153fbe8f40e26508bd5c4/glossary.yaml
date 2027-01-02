@@ -1,0 +1,5577 @@
+# docs/glossary.yaml
+# Source of truth for the project glossary.
+#
+# HOW TO UPDATE
+# 1. Edit term entries in this file.
+# 2. Run: docindex generate-glossary
+#    (also runs automatically during `make docs`)
+# 3. Review the generated docs/glossary.md before committing.
+#
+# To sync synonym aliases from synonyms.yaml:
+#   docindex generate-glossary --merge-synonyms src/docindex-core/src/docindex_core/synonyms.yaml
+#
+# FORMAT
+#   categories:  ordered display groupings
+#   terms:
+#     <Term Key>:        # canonical label used in {term}`Term Key`
+#       definition: |    # required — full definition text (multiline OK)
+#       synonyms: []     # optional — populates Meilisearch synonyms too
+#       abbreviation: "" # optional — e.g. "IOF" for "Industrial Ontologies Foundry"
+#       related: []      # optional — other term keys to cross-reference
+#       category: ""     # optional — must match a key in `categories`
+
+categories:
+  knowledge-representation: Knowledge Representation
+  materials: Materials & Chemistry
+  processes: Industrial Processes
+  sustainability: Sustainability Metrics
+  formats: Formats & Serializations
+  software: Software & Tools
+
+terms:
+
+  # ── Knowledge Representation ────────────────────────────────────────────────
+
+  BFO:
+    definition: |
+      Basic Formal Ontology — a top-level foundational ontology that provides
+      abstract categories (continuant, occurrent, etc.) used as upper classes by
+      IOF and many domain ontologies.
+    synonyms:
+      - basic formal ontology
+    abbreviation: BFO
+    category: knowledge-representation
+    related:
+      - IOF
+      - RDF
+
+  IOF:
+    definition: |
+      Industrial Ontologies Foundry — a consortium of ontology developers and
+      industrial stakeholders that publishes a suite of interoperable foundational
+      ontologies for manufacturing, supply chain, and related domains.
+    synonyms:
+      - industrial ontology foundry
+      - iof core
+    abbreviation: IOF
+    category: knowledge-representation
+    related:
+      - BFO
+      - RDF
+
+  Knowledge Graph:
+    definition: |
+      A structured representation of entities and the relationships between them,
+      encoded as an RDF graph and queryable with SPARQL.
+    synonyms:
+      - knowledge representation
+      - semantic model
+    category: knowledge-representation
+    related:
+      - RDF
+      - SPARQL
+
+  Linked Data:
+    definition: |
+      - https://5stardata.info/
+    wikipedia: https://en.wikipedia.org/wiki/Linked_data
+
+  Ontology:
+    definition: |
+      A formal, machine-readable specification of the concepts within a domain
+      and the relationships between them. In this project, ontologies are encoded
+      as RDF/OWL and follow the IOF architecture.
+    synonyms:
+      - ontology
+      - knowledge representation
+      - semantic model
+    category: knowledge-representation
+    related:
+      - IOF
+      - RDF
+
+  QUDT:
+    definition: |
+      Quantities, Units, Dimensions, and Types — an ontology suite that provides
+      a machine-readable vocabulary for physical quantities and their units of
+      measure, used to annotate numeric data in the knowledge graph.
+    synonyms:
+      - quantities units dimensions types
+      - units of measure
+      - uom
+    abbreviation: QUDT
+    category: knowledge-representation
+    related:
+      - RDF
+
+  RDF:
+    definition: |
+      Resource Description Framework — a W3C standard for representing information
+      as subject–predicate–object triples, forming the basis of linked data and
+      knowledge graphs.
+    synonyms:
+      - Resource Description Framework
+      - semantic web
+      - "{term}`Linked Data`"
+    abbreviation: RDF
+    category: knowledge-representation
+    related:
+      - Turtle
+      - SPARQL
+      - Knowledge Graph
+
+  RDF-star:
+    definition: |
+      An extension of RDF that allows triples to be used as the subject or object
+      of another triple, enabling metadata (such as confidence scores or
+      provenance) to be attached directly to individual statements.
+
+      RDF-star is now part of {term}`RDF` 1.2.
+    category: knowledge-representation
+    related:
+      - RDF
+      - Turtle-star
+
+  SPARQL:
+    definition: |
+      SPARQL Protocol and RDF Query Language — the W3C-standard query language
+      for retrieving and manipulating data stored in RDF format.
+    abbreviation: SPARQL
+    category: knowledge-representation
+    related:
+      - RDF
+
+  # ── Materials & Chemistry ────────────────────────────────────────────────────
+
+  Biochar:
+    definition: |
+      A carbon-rich solid produced by pyrolysis of biomass in a low-oxygen
+      environment.  Used as a soil amendment, reductant in carbothermic
+      processes, and precursor to activated carbon.
+    synonyms:
+      - activated carbon
+      - pyrolytic carbon
+      - charcoal
+    category: materials
+    related:
+      - Pyrolysis
+      - Lignin
+
+  CNT:
+    definition: |
+      Carbon nanotube — a cylindrical nanostructure of graphitic carbon with
+      exceptional mechanical, thermal, and electrical properties.  Both
+      single-walled (SWCNT) and multi-walled (MWCNT) forms are studied as
+      reinforcing agents in polymer composites.
+    synonyms:
+      - carbon nanotube
+      - carbon nanotubes
+      - multi-walled carbon nanotube
+      - single-walled carbon nanotube
+      - mwcnt
+      - swcnt
+      - nanotube
+    abbreviation: CNT
+    category: materials
+    related:
+      - Vitrimer
+
+  Lignin:
+    definition: |
+      A complex aromatic polymer found in plant cell walls and a major
+      by-product of pulping processes.  Kraft lignin (from the kraft pulping
+      process) is the most abundant industrial form and is being explored as a
+      renewable carbon source for binders, carbon fibers, and biochar.
+    synonyms:
+      - kraft lignin
+      - kraft-lignin
+      - organosolv lignin
+      - soda lignin
+    category: materials
+    related:
+      - Biochar
+      - Pyrolysis
+
+  Vitrimer:
+    definition: |
+      A class of covalent adaptable network (CAN) polymer that behaves like a
+      thermoset at low temperatures but can be reshaped, welded, or recycled
+      above an activation temperature via bond-exchange reactions, offering a
+      route to closed-loop recyclability.
+    synonyms:
+      - vitrimer polymer
+      - vitrimeric
+      - Covalent Adaptable Network
+      - CAN polymer
+    category: materials
+    related:
+      - CNT
+
+  LIG:
+    definition: |
+      Laser-Induced Graphene is {term}`Graphene` which is manufactured by laser processing.
+    synonyms:
+    - Laser-Induced Graphene
+    wikipedia: https://en.wikipedia.org/wiki/Graphene_production_techniques#Laser-Induced_Graphene_(LIG)
+
+  # ── Industrial Processes ─────────────────────────────────────────────────────
+
+  Additive Manufacturing:
+    definition: |
+      Layer-by-layer fabrication of parts directly from a digital model,
+      including fused deposition modeling (FDM), selective laser sintering (SLS),
+      and other techniques.  Enables complex geometries and low-waste production.
+    synonyms:
+      - 3d printing
+      - Fused Deposition Modeling
+      - FDM
+      - Selective Laser Sintering
+      - SLS
+    category: processes
+    related:
+      - Sintering
+
+  Carbothermic:
+    definition: |
+      A high-temperature reduction process in which a carbon source (coke,
+      biochar, or graphite) reacts with a metal oxide to produce the elemental
+      metal or carbide and CO/CO₂ off-gas.
+    synonyms:
+      - carbothermal reduction
+      - carbothermal
+    category: processes
+    related:
+      - Biochar
+      - Ultrasonic
+
+  Extrusion:
+    definition: |
+      A continuous forming process in which material is forced through a shaped
+      die.  Twin-screw extrusion is widely used for melt-compounding of polymers
+      and composites.
+    synonyms:
+      - twin-screw extrusion
+      - single-screw extrusion
+      - melt processing
+    category: processes
+
+  Process:
+    definition: |
+      In the sustainablefactory model, a discrete industrial or manufacturing
+      operation described by input materials, equipment, parameters, outputs,
+      costs, and associated metrics.
+    category: processes
+    related:
+      - Knowledge Graph
+
+  Pyrolysis:
+    definition: |
+      Thermal decomposition of organic material at elevated temperatures in the
+      absence of oxygen, converting biomass or polymers into biochar, bio-oil,
+      and syngas.
+    synonyms:
+      - thermal decomposition
+      - thermolysis
+      - thermal cracking
+    category: processes
+    related:
+      - Biochar
+      - Lignin
+
+  Sintering:
+    definition: |
+      A powder consolidation process that bonds particles by heating below the
+      melting point.  Spark plasma sintering (SPS) applies pulsed DC current for
+      rapid densification.
+    synonyms:
+      - solid-state sintering
+      - Spark Plasma Sintering
+      - SPS
+    category: processes
+    related:
+      - Additive Manufacturing
+
+  Ultrasonic:
+    definition: |
+      Processing that uses high-frequency (> 20 kHz) acoustic waves.  In
+      ultrasonication (sonochemistry), cavitation micro-bubbles are exploited
+      for dispersion, surface activation, or driving chemical reactions.
+    synonyms:
+      - ultrasonication
+      - sonochemical
+      - sonication
+      - acoustic cavitation
+    category: processes
+    related:
+      - Carbothermic
+
+  # ── Sustainability Metrics ────────────────────────────────────────────────────
+
+  Circularity:
+    definition: |
+      The degree to which materials and energy flows in an industrial system
+      are recovered and re-used rather than discharged as waste, as measured
+      by material circularity indicators and closed-loop recycling rates.
+    synonyms:
+      - circular economy
+      - material circularity
+      - closed-loop recycling
+    category: sustainability
+    related:
+      - LCA
+
+  GWP:
+    definition: |
+      Global Warming Potential — the climate impact of a product or process
+      expressed in CO₂-equivalent (CO₂eq) mass over a 100-year horizon,
+      as quantified in a life cycle assessment.
+    synonyms:
+      - global warming potential
+      - co2 equivalent
+      - co2eq
+      - carbon footprint
+    abbreviation: GWP
+    category: sustainability
+    related:
+      - LCA
+
+  LCA:
+    definition: |
+      Life Cycle Assessment — a systematic method for quantifying the
+      environmental impacts of a product or process across its entire life
+      cycle, from raw-material extraction through end-of-life treatment.
+    synonyms:
+      - life cycle analysis
+      - life cycle assessment
+      - lifecycle assessment
+    abbreviation: LCA
+    category: sustainability
+    related:
+      - GWP
+      - Circularity
+
+  # ── Formats & Serializations ─────────────────────────────────────────────────
+
+  Mermaid:
+    definition: |
+      A JavaScript-based diagramming tool that renders graph, flowchart, and
+      sequence diagrams from plain-text markup embedded in Markdown fences.
+    category: formats
+    related:
+      - MyST
+
+  MyST:
+    definition: |
+      Markedly Structured Text — a rich Markdown dialect (a superset of
+      CommonMark) that supports Sphinx roles, directives, and cross-references,
+      enabling technical documentation to be written in plain text files.
+    synonyms:
+      - myst markdown
+      - markedly structured text
+      - sphinx markdown
+    abbreviation: MyST
+    category: formats
+    related:
+      - Sphinx
+
+  Sphinx:
+    definition: |
+      A documentation build tool written in Python that converts reStructuredText
+      and MyST Markdown source files into HTML, PDF, and other output formats.
+      Used in this project to produce the HTML documentation site.
+    category: formats
+    related:
+      - MyST
+
+  Turtle:
+    definition: |
+      Terse RDF Triple Language — a compact, human-readable text serialization
+      format for RDF graphs. Files use the ``.ttl`` extension.
+    category: formats
+    related:
+      - RDF
+      - Turtle-star
+
+  Turtle-star:
+    definition: |
+      A serialization format that extends Turtle with RDF-star syntax, allowing
+      nested or annotated triples to be written concisely.
+    category: formats
+    related:
+      - Turtle
+      - RDF-star
+
+
+
+  pi:
+    definition: |
+      - pi (`π`) is approximately equal to 3.14159265359... in radix-10 (decimal notation).
+      - pi is a universal constant.
+      . pi is a transcendental number: in any radix other than pi,
+        pi has a nonterminating decimal representation.
+      - pi is the ratio of the circumference of a perfect circle to its radius/diameter:  
+        `circumference = (2*radius)*pi`.
+      - Approximations of pi:
+        ```
+        pi      = 3.14159265359
+        22/7    = 
+        355/113 = 
+        666/212 = 3.14150...
+        ```
+    synonyms:
+    - π
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Pi
+    - https://en.wikipedia.org/wiki/Approximations_of_pi
+
+  e:
+    definition: |
+      - e is a unversal constant
+      - e is a transcendental number: in any radix other than e,
+        e has a nonterminating decimal representation
+      - 2.718... tran
+    synonyms:
+    - e
+    - Euler's number
+    - Napier's constant
+    wikipedia: https://en.wikipedia.org/wiki/E_(mathematical_constant)
+
+  Eulerian mechanics:
+    definition: |
+      - Compressible and incompressible fluid flows
+
+    synonyms:
+    - Euler equations
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Euler_equations_(fluid_dynamics)
+    - https://en.wikipedia.org/wiki/Lagrangian_and_Eulerian_specification_of_the_flow_field
+    - https://en.wikipedia.org/wiki/Continuum_mechanics#Eulerian_description
+
+  Lagrangian mechanics:
+    definition: |
+
+
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Lagrangian_mechanics
+    - https://en.wikipedia.org/wiki/Lagrangian_and_Eulerian_specification_of_the_flow_field
+    - https://en.wikipedia.org/wiki/Continuum_mechanics#Lagrangian_description
+
+
+  Newton's laws of motion:
+    definition: |
+      Newton's laws:
+
+      1. inertia / conservation symmetry
+      2. `F = ma` Force = mass \* acceleration
+      3. equal and opposite forces
+    synonyms:
+      - Newton's laws
+      - Newtonian mechanics
+
+    wikipedia: https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion
+
+  Classical mechanics:
+    definition: |
+
+      - Newton, Leibniz, Euler
+
+      - Newtonian mechanics: {term}`Newton's laws`
+
+    synonyms:
+    - CM
+    - NM
+    - Newtonian mechanics
+    wikipedia: https://en.wikipedia.org/wiki/Classical_mechanics
+
+
+  Gravity:
+    definition: |
+      The behavior of objects with mass in motion.
+
+      Newton's calculus and Newtonian mechanics were developed
+      to model the movements and the forces of massful bodies.
+
+      See also:
+      - {term}`QG` (Quantum gravity)
+        - {term}`Turner models`
+    synonyms:
+    - G 
+    wikipedia: https://en.wikipedia.org/Gravity
+
+  Orbit:
+    definition: |
+
+      - Copernicus
+      - Ptolemy
+      - Galileo proposed that the universe revolves around the sun 
+        (heliocentrism) which was heretical at the time.
+      - Kepler
+      - Einstein ({term}`GR` {term}`1PN`, {term}`2.5PN`)
+    wikipedia: https://en.wikipedia.org/wiki/Orbit
+
+  Perihelion:
+    synonyms:
+    - Perihelion of Mercury
+    - Perihelion procession of Mercury
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Tests_of_general_relativity#Perihelion_precession_of_Mercury
+    - https://en.wikipedia.org/wiki/MESSENGER
+
+
+  Orbital resonance:
+    wikipedia: https://en.wikipedia.org/wiki/Orbital_resonance
+
+  GW:
+    synonyms:
+    - Gravitational wave
+    wikipedia: https://en.wikipedia.org/Gravitational_wave
+
+  Post-Newtonian expansion:
+    definition: |
+
+      - 1PN: {term}`GR` {term}`Gravity`
+      - 2.5PN: {term}`GR` {term}`Gravitational waves<GW>` 
+      - TODO: on 3 and 3.5PN
+
+    synonyms:
+    - 1PN
+    - 2.5PN
+    - 3PN
+    - 3.5PN
+    wikipedia: https://en.wikipedia.org/wiki/Post-Newtonian_expansion
+
+  1PN:
+    definition: |
+      {term}`Post-Newtonian expansion` of the {term}`GR` metric tensor
+      (for predicting the orbits of celestial bodies including Perihelion of Mercury)
+
+      - 1PN: {term}`GR` {term}`Gravity`
+
+
+  2.5PN:
+    definition: |
+      {term}`Post-Newtonian expansion` of the {term}`GR` metric tensor
+      (for predicting the {term}`Gravitational waves <GW>`
+      of celestial bodies including Perihelion of Mercury)
+      GW gravity
+
+      - 2.5PN: {term}`GR` {term}`Gravitational waves<GW>` 
+
+
+  Post-Minkowskian expansion:
+    wikipedia: https://en.wikipedia.org/wiki/Post-Minkowskian_expansion
+
+
+  ## Exterior algebra
+
+  Grassmann number:
+    definition: |
+
+
+    wikipedia: https://en.wikipedia.org/wiki/Grassmann_number
+
+  Exterior algebgra:
+    definition: |
+      Exterior algebra (or Grassmann algebra) of a vector space
+      which defines a *wedge product* (*exterior product*).
+
+
+    wikipedia: https://en.wikipedia.org/wiki/Exterior_algebra
+
+
+  Grassmannian manifold:
+    definition: |
+
+    synonyms:
+    - Grassmannian
+    - Grassmannian metric
+    wikipedia: https://en.wikipedia.org/wiki/Exterior_algebra
+
+  Gr>0:
+    definition: |
+      The Positive Grassmannian $\mathrm{Gr}_{\ge 0}(k, n)$ of real $k$-planes in $\mathbb{R}^n$ whose ordered $k \times k$ Plücker minors are all non-negative ($\Delta_I \ge 0$, {cite:p}`postnikov2006plabic,arkani2014amplituhedron`).
+
+    synonyms:
+    - Positive Grassmannian
+    - Non-negative Grassmannian
+
+
+  GrC:
+    definition: |
+      The Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(k, n) = \mathrm{U}(n)/(\mathrm{U}(k)\times\mathrm{U}(n-k))$ of complex $k$-planes in $\mathbb{C}^n$, a compact Einstein–Kähler manifold of real dimension $2k(n-k)$, Plücker coordinate count $\binom{n}{k}$, and scalar curvature $R_{\mathrm{Gr}}(k, n) = n k (n - k)$.
+
+    synonyms:
+    - Complex Grassmannian
+
+  GrC(2,4):
+    definition: |
+      The Complex Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4) \cong \mathcal{Q}_4 \subset \mathbb{CP}^5$ ($\dim_{\mathbb{R}} = 8$, $\binom{4}{2} = 6$ Plücker coordinates, $1$ quadratic Klein quadric relation $p_{01}p_{23} - p_{02}p_{13} + p_{03}p_{12} = 0$, Kähler scalar curvature $R_{\mathrm{Gr}}(2,4) = 16$).
+
+      See Section 2 (Master Taxonomy Table of Lower Grassmannians) in `docs/grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper.md`.
+
+
+  ## Physics theories
+
+  Planck constant:
+    definition: |
+      
+      - `h = 1 quanta`
+      - Unit of mass (`Joule-second = kg*m^2*s^{-1}`)
+      - Is now the basis for the kilogram SI unit
+
+    synonyms:
+    - h
+    - quantum of action
+    - 1 quanta
+    symbol:
+    - h
+
+    year: 1900
+    wikipedia: https://en.wikipedia.org/wiki/Planck_constant
+
+  Reduced Planck constant:
+    definition: |
+      {term}`Planck constant` divided by 2 times {term}`Pi`
+
+      - ℏ = h/2*pi
+      - hbar = h/2*pi
+
+    synonyms:
+    - ℏ
+    - h-bar 
+    symbol:
+    - ℏ
+
+  Minkowski spacetime:
+    definition: |
+
+      flat space
+    wikipedia: https://en.wikipedia.org/wiki/Minkowski_spacetime
+
+  SR:
+    definition: |
+      Special Relativity (Einstein, Galilei, Michelson, Lorentz, Poincaré, Planck, Minkowski,)
+
+
+    synonyms:
+      - Special Relativity
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Special_relativity
+    - https://en.wikipedia.org/wiki/History_of_special_relativity
+    - https://en.wikipedia.org/wiki/Tests_of_special_relativity
+    - https://en.wikipedia.org/wiki/Minkowski_spacetime
+    definedBy:
+    - "{cite:p}`Einstein1905`"
+    - https://en.wikipedia.org/wiki/Annus_mirabilis_papers#Special_relativity
+
+  Mass-energy equivalance:
+    definition: |
+      Theory that Energy (E) equal mass (m) times the speed of light squared (c^2),
+      wherein "times" is the (metric) tensor product operator.
+
+      ```
+      E = mc^2
+      ```
+
+      $$
+        E = mc^2
+      $$
+
+    wikipedia: https://en.wikipedia.org/wiki/Mass%E2%80%93energy_equivalence
+
+  Energy-momentum relation:
+    definition: |
+      More complete form of the {term}`Mass-energy equivalence`
+
+      ```
+      E^2 = (pc)^2 + (mc^2)^2
+
+      E  = ((pc)^2 + (mc^2)^2)^(1/2)
+      ```
+
+      $$
+        E^2 = (pc)^2 + (mc^2)^2
+      $$
+
+      $$
+        E  = ((pc)^2 + (mc^2)^2)^(1/2)
+      $$
+
+    wikipedia: https://en.wikipedia.org/wiki/Energy%E2%80%93momentum_relation
+
+  GR:
+    definition: |
+      General Relativity (Einstein)
+
+      Post-Newtonian expansions of the GR metric tensor:
+      - {term}`1PN`
+      - {term}`2.5PN`
+
+    synonyms:
+      - General Relativity
+    wikipedia:
+    - https://en.wikipedia.org/wiki/General_relativity
+    - https://en.wikipedia.org/wiki/Tests_of_general_relativity
+    definedBy:
+    - "{cite:p}`einstein1915perihelion`"
+    - "{cite:p}`einstein1916grundlage`"
+    - "{cite:p}`einstein1917relativitat`"
+    - "{cite:p}`einstein1920relativity`"
+    - https://en.wikipedia.org/wiki/Relativity:_The_Special_and_the_General_Theory
+
+  BEC:
+    definition: |
+      Bose-Einstein Condensate
+    synonyms:
+      - Bose-Einstein Condensate
+      - Superfluid
+    wikipedia: https://en.wikipedia.org/wiki/Bose%E2%80%93Einstein_condensate
+
+  BEC vacuum theory:
+    definition: |
+
+
+    synonyms:
+    - Bose-Einstein Condensate vacuum theory
+    - SVT 
+    - Superfluid Vacuum Theory
+    wikipedia: https://en.wikipedia.org/wiki/Superfluid_vacuum_theory
+
+  QG:
+    definition: |
+      Quantum Gravity
+
+
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Quantum_gravity
+
+  QFT:
+    definition: |
+      Quantum Field theory
+
+
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_field_theory
+
+  QFTCS:
+    definition: |
+      Quantum Field theory in curved Minkowski spacetime
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_field_theory_in_curved_spacetime
+
+  QED:
+    definition: |
+      Quantum Electrodynamics
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_electrodynamics
+
+
+  Probability_amplitude:
+    wikipedia: https://en.wikipedia.org/wiki/Probability_amplitude
+
+  Scattering amplitudes:
+    wikipedia: https://en.wikipedia.org/wiki/Scattering_amplitude
+
+  de Broglie-Bohm theory:
+    definition: |
+
+
+
+    synonyms:
+    - Pilot Wave Theory
+    - PWT
+    - de Broglie-Bohm mechanics
+    - Bohmian mechanics 
+    definedBy:
+    - "{cite:p}`bohm1952a`"
+    - "{cite:p}`bohm1952b`"
+    - "{cite:p}`bohm1982`"
+    wikipedia:
+    - https://en.wikipedia.org/wiki/De_Broglie%E2%80%93Bohm_theory
+
+
+  Feynman diagram:
+    wikipedia: https://en.wikipedia.org/wiki/Feynman_diagram
+
+
+  Standard Model:
+    definition: |
+      Standard Model of particle physics
+
+      https://en.wikipedia.org/wiki/Elementary_particle#Beyond_the_Standard_Model
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Standard_Model
+
+  SU:
+    definition: |
+      Special Unitary group
+
+      SU(4) is a Special Unitary group of degree 4.
+    wikipedia: https://en.wikipedia.org/wiki/Special_unitary_group
+
+  SU(4):
+    definition: |
+      Special Unitary group of degree 4 (the Lie group of 4x4 matrices with determinant 1)
+
+      SU(4) has a real dimension of 15 (n^2-1).
+
+      SU(4) is locally isomorphic to spin group Spin(6).
+
+      SU(4) is the R-symmetry group in 4D N=4 supersymmetric Yang-Mills theory.
+
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Special_unitary_group#SU(4)
+
+  SYM:
+    definition: |
+      N=4 supersymmetric Yang-Mills theory
+
+      SYM does not model gravity.
+    wikipedia:
+    - https://en.wikipedia.org/wiki/N_%3D_4_supersymmetric_Yang%E2%80%93Mills_theory
+
+
+  Spinor:
+    definition: |
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Spinor
+
+  Spinor space:
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Spin_group#Spinor_space
+    - https://en.wikipedia.org/wiki/Grassmann_number#Spinor_space
+
+  Weyl spinor:
+    wikipedia: https://en.wikipedia.org/wiki/Weyl_equation#Weyl_spinors
+
+  Majorana equation:
+    definition: |
+
+
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Majorana_equation
+    - https://en.wikipedia.org/wiki/Majorana_equation#Spin_eigenstates
+    synonyms:
+    - Majorana spinor equation
+
+  MZM:
+    definition: |
+      Majorana Zero Fermion; topologically protected quantum state
+    synonyms:
+    - Majorana near-zero Fermion
+    wikipedia: 
+    - https://en.wikipedia.org/wiki/Majorana_fermion
+
+
+  Twistor:
+    definition: |
+
+
+    wikipedia: https://en.wikipedia.org/wiki/Twistor_theory
+
+  Twistor space:
+    definition: |
+
+
+    wikipedia: https://en.wikipedia.org/wiki/Twistor_space
+
+
+  String theory:
+    definition: |
+      Theory of physics with strings instead of point-like particles
+    wikipedia:
+    - https://en.wikipedia.org/wiki/String_theory
+
+
+  Twistor string theory:
+    definition: |
+
+
+    synonyms:
+    - Witten's String Theory (2004)
+    wikipedia: https://en.wikipedia.org/wiki/Twistor_string_theory
+
+  BCFW:
+    definition: |
+
+      Britto-Cachazo-Feng-Witten recursion method (2012) calculate
+      {term}`Scattering amplitudes <Scattering amplitude>`
+
+    synonyms:
+    - Britto-Cachazo-Feng-Witten
+    - BCFW recursion
+    wikipedia: https://en.wikipedia.org/wiki/BCFW_recursion
+
+
+  BCJ:
+    definition: |
+
+
+      Gravity = Gauge x Gauge
+    synonyms:
+    - BCJ Double-Copy
+    - BCJ Duality
+    - Double copy theory
+    wikipedia: https://en.wikipedia.org/wiki/Double_copy_theory
+
+  Cachazo-Geyer gravity:
+    definition: |
+      1PN-equivalent gravity from SU(4) {term}`Twistor string theory`
+    definedBy:
+    - "{cite:p}`su4-cachazogeyer2012`"
+
+  Amplituhedron:
+    definition: |
+      Grassmannian Yang-Mills Twistor String theory method for
+      calculating scattering amplitude path integrals
+      (without Feynman diagrams).
+
+      - Tree-level $n$-point $\mathrm{N}^{k-2}\mathrm{MHV}$ amplitudes live in the positive Grassmannian $\mathrm{Gr}_{\ge 0}(k, n)$ mapped into $\mathrm{Gr}(k, k+4)$ (with $k=2, n=4$ MHV amplitudes on $\mathrm{Gr}_{\ge 0}(2,4)$ and lifted to $\mathrm{Gr}_{\mathbb{C}}(2,4) \cong \mathcal{Q}_4$ for complex phase interference).
+
+      Our work here (with the "Turner models" etc.)
+      gratefully extends from the Amplituhedron
+      to additional applied domains of particle simulation.
+
+      FWIU, Amplituhedron is integrated with B-model string theories,
+      and our work with Witten {term}`Twistor string theory`
+      and Cachazo's $\mathrm{SU}(4)$-based models (`CSW`, `BCFW`, `Cachazo–Skinner`, `CHY`)
+      is unified via $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$ (`docs/grassmannian-su4-witten-twistor-string-cachazo-ddf-turner-ads-cft-unification-paper.md`).
+
+    wikipedia: https://en.wikipedia.org/wiki/Amplituhedron
+    definedBy:
+    - "{cite:p}`arkani2014amplituhedron`"
+    - "{cite:p}`arkani-hamed-bai-lam2017`"
+    - "{cite:p}`su4-arkani2016`"
+
+
+
+  Plabic Graphs:
+    author: Postnikov
+    definedBy: "{cite:p}`postnikov2006plabic`"
+    
+
+  VRC:
+    name: VRC
+    name_full: Vector Relation Configuration
+    description: |
+      {term}`Plabic graphs <plabic graph>` extended to Complex space;
+      Complex Plabic Vector-Relation Configuration ($(V, K)$ with $V K^\top =
+      0$).
+    appliedBy: docs/grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.md
+    definedBy: "{cite:p}`affolter2024vrc`"
+
+  SPH:
+    definition: |
+      Smoothed-Particle Hydrodynamics — a meshfree Lagrangian particle method for simulating continuum fluid flows.
+    wikipedia: https://en.wikipedia.org/wiki/Smoothed-particle_hydrodynamics
+
+  SQG:
+    definition: |
+      Superfluid Quantum Gravity; post-SPH Smoothed Particle Hydrodynamics (1970s) theories of gravity:
+
+      - Fedi's SQG (2016, 2017)
+
+    definedBy:
+    - "{cite:p}`fedi2017darksuperfluid`"
+    - "{cite:p}`unif-fedi2017`"
+
+  DDF:
+    definition: |
+      Dilatant Dark Fluid is a quantum superhydrodynamic theory 
+      of quantum mechanics with psi and phi and GPE,
+      which has E_rel=0 against 1PN ({term}`GR` Gravity)
+
+    synonyms:
+    - Dilatant Dark Fluid
+
+    definedBy: "{cite:p}`fedi2026ddf`"
+
+
+  Madelung equations:
+    definition: |
+      Equations of quantum hydrodynamics
+
+      - The Madelung equations are a quantum mechanical implementation of the Euler equations.
+      - The Madelung equations are an alternative to the Schrödinger equation.
+      - The Madelung equations can be simulated with {term}`Euler equations <Eulerian mechanics>`:
+        - Runga-Kutta (RK) + Euler-Korteweg equations
+        - Lifted onto $\mathrm{Gr}_{\mathbb{C}}(2,4) \cong \mathcal{Q}_4 \subset \mathbb{CP}^5$ in `docs/grassmannian-madelung-lagrangian-ddf-jamming-paper.md`, `docs/grassmannian-complex-gpe-igpe-plucker-madelung-paper.md`, `src/signals/Signals/DDF.lean`, and `src/signals/numerical_adapter/src/madelung_lagrangian.rs`.
+      - The {term}`Madelung equations` map the {term}`GPE` into Eulerian quantum hydrodynamic equations.
+
+    wikipedia: https://en.wikipedia.org/wiki/Madelung_equations
+
+  GPE:
+    definition: |
+      Gross-Pitaevskii Equation; a nonlinear Schrödinger equation for simulating {term}`BEC` ("superfluids")
+
+      - The {term}`Madelung equations` map the GPE into Eulerian quantum hydrodynamic equations.
+        - However, in scalar representations there is {term}`Bohmian blowup` ($1/\rho$ divergence at $\rho \to 0$).
+        - Our Homogeneous Plücker $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$ Kähler formulation (`det(I_2 + W W^\dagger) >= 1`) and Three-Channel Plücker–Madelung–QFIM decomposition ($F_{\mu\nu} = 4 g_{\mu\nu}^{\mathrm{FS}}$) regularize vortex cores and dark fringes (`docs/grassmannian-complex-gpe-igpe-plucker-madelung-paper.md`, `docs/grassmannian-qfim-fubini-study-kahler-madelung-unification-paper.md`, `docs/grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md`).
+
+    synonyms:
+    - Gross-Pitaevskii Equation
+    wikipedia: https://en.wikipedia.org/wiki/Gross%E2%80%93Pitaevskii_equation
+
+  iGPE:
+    definition: |
+      Four distinct formulations unified in `Signals`: (1) Interactive GPE (`InteractiveGPEPoint`), (2) Inhomogeneous GPE (`InhomogeneousGPEPoint`), (3) Inverse GPE (`InverseGPEPoint`, `pluckerInversePotentialReconstruction`), and (4) Coupled Dual-Grassmannian $\mathrm{Gr}_{\mathbb{C}}(2,4) \times \mathrm{Gr}_{\mathbb{C}}(2,4)^\vee$ iGPE (`CoupledDualGrassmannianState`).
+    synonyms:
+    - inverse GPE
+    - interactive GPE
+    - inhomogeneous GPE
+
+
+  Turner Models:
+    definition: |
+      Models of Electrons, Photons, and Gravity (and Polaritons, Plasmons)
+
+      These "Turner Models" are currently named
+      according to the table row number in:
+      - `docs/grassmannian-gravity-from-qed-scattering-paper.md` (Section 6.2 & Section 8.2, Models `1`–`13`, `14a`, & `14b`)
+
+      They are further compared in, for example:
+      - `docs/grassmannian-maxwell-electromagnetism-twistors-ez-oam-solitons-gravity-models-paper.md` (Section 3, `#sec-em-master-table`)
+      - `docs/grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md` (Section 2, `#sec-qt-master-comparison-table`)
+
+
+  Turner Model 6:
+    definition: |
+      Homogeneous Plücker $\mathcal{Q}_4$ Madelung & Dual-`iGPE` Superposition (`Signals.DDF.pluckerMadelungSuperpositionOAMDoubleSlit`, `SlitModelKind::PluckerMadelungDualIgpe`).
+    definedBy: docs/grassmannian-complex-gpe-igpe-plucker-madelung-paper.md
+
+  Turner Model 12:
+    definition: |
+      Flat-Space GrC(2,4) BCJ Double Copy + Splats, No DDF
+
+      Gimbal-lock-free spinor splat orientation + 3D GrC(3,6) focal E_z
+    definedBy: docs/grassmannian-gravity-from-qed-scattering-paper.md
+
+  Turner Model 13:
+    definition: |
+      Unified GrC(2,4) + Conservative DDF + 3D Splat
+
+      Combines 3D splat Bohm–Fisher core 
+      1/2 Q_core(Σ) with nonlocal DDF tubular soliton stability
+    definedBy: docs/grassmannian-gravity-from-qed-scattering-paper.md
+
+  Turner Model 14a:
+    definition: |
+      Klein Quadric Q_4 Kähler (without DDF)
+
+      Exact Heaviside–Larmor duality norm ∣Ψ′∣^2 + ∣Φ′∣^2,
+      ghost-free 2-derivative Kähler action,
+      M1-M3 TRUE soft-photon bridge
+    definedBy: docs/grassmannian-complex-gpe-igpe-plucker-madelung-paper.md
+
+  Turner Model 14b:
+    definition: |
+      Klein Quadric Q_4 Kähler (with DDF)
+
+      Exact Heaviside–Larmor duality norm ∣Ψ′∣^2 + ∣Φ′∣^2,
+      ghost-free 2-derivative Kähler action,
+      M1-M3 TRUE soft-photon bridge
+    definedBy: docs/grassmannian-complex-gpe-igpe-plucker-madelung-paper.md
+
+
+  Turner Model 15a:
+    definition: |
+      - No-DDF
+      - Does predict photon deflection
+    definedBy: TODO
+
+
+  Turner Model 15b:
+    definition: |
+      - DDF
+      - Does not do deflection
+    definedBy:  TODO
+
+
+  Semilatus rectum:
+    definition: |
+      Length ℓ of the chord through one focus which is perpendicular to the major axis directrix (Latus rectum) times 1/2.
+    symbol: ℓ
+    mathworld: https://mathworld.wolfram.com/SemilatusRectum.html
+    wikipedia: https://en.wikipedia.org/wiki/Ellipse#Semi-latus_rectum
+
+
+  G-CSC:
+    definition: |
+      Grassmannian Cuprate Superconductivity theory of superconductivity in Copper superconductors
+    definedBy: docs/grassmannian-cuprate-superconductivity-paper.md
+
+
+  G-IEP:
+    name_full: Grassmannian Interfacial Electrical Model
+    definedBy: docs/grassmannian-interfacial-electrical-properties-paper.md
+
+
+  G-MGS:
+    name_full: Grassmannian Multilayer Graphene Superconductivity (G-MGS) framework
+    definedBy: docs/grassmannian-rhombohedral-graphene-superconductivity-qc-paper.md
+
+
+  G-GKBA:
+    hame: GGKBA
+    hame_lower: ggkba
+    name_full: Grassmannian Generialized Kadanoff-Baym Ansatz
+    definedBy: docs/grassmannian-tuning-materials-with-light-paper.md
+
+
+  G-TBC:
+    name: G-TBC
+    hame: GTBC
+    hame_lower: gtbc
+    name_full: Grassmannian Thermal Boundary Conductance
+    definedBy: docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md
+
+
+  QCI-GXC:
+    name: QCI-GXC
+    hame: QCIGXC
+    hame_lower: qcigxc
+    name_full: Quantum Causal Inference Grassmannian Exchange-Correlation Functional
+    synonyms:
+    - Quantum Causal Inference Grassmannian Exchange-Correlation Functional
+    definition: |
+      Quantum Causal Inference Grassmannian Exchange-Correlation (`QCI-GXC`) unrestricted spin-polarized Kohn–Sham Density Functional Theory on $\mathrm{Gr}_{\mathbb{C}}(N_\alpha, M) \times \mathrm{Gr}_{\mathbb{C}}(N_\beta, M)$ with unitary Cayley retractions and McWeeny idempotency purification.
+    definedBy: /workspaces/sustainablefactory/docs/grassmannian-kohn-sham-dft-complex-plabic-vrc-paper.md
+
+
+  G-NCM:
+    name: G-NCM
+    name_full: Grassmannian Next Concept Modeling
+    definedBy: docs/grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper.md
+
+  QCI-NCM:
+    name: QCI-NCM
+    name_full: Quantum Causual Next Concept Modeling
+    definedBy: docs/grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper.md
+
+  QCI-G-NCM:
+    name: QCI-G-NCM
+    name_full: Quantum Causual Grassmannian Next Concept Modeling
+    definedBy: docs/grassmannian-quantum-causal-next-concept-modeling-pressed-llm-kicad-paper.md
+
+
+  G-DDF-TEM:
+    name: G-DDF-TEM
+    name_full: Grassmannian Thermo-Electro-Magnetics
+    definedBy: docs/grassmannian-thermo-electro-magnetics-lord-shulman-paper.md
+
+
+
+  Operator:
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Operator_(physics)
+    - https://en.wikipedia.org/wiki/Operator_(physics)#Table_of_classical_mechanics_operators
+    - https://en.wikipedia.org/wiki/Operator_(physics)#Operators_in_quantum_mechanics
+    - https://en.wikipedia.org/wiki/Operator_(physics)#Table_of_Quantum_Mechanics_operators
+
+
+  Constructive interference:
+    wikipedia: 
+    - https://en.wikipedia.org/wiki/Wave_interference#Optical_wave_interference
+
+  Young's experiment:
+    wikipedia: https://en.wikipedia.org/wiki/Young's_interference_experiment
+
+  Double-slit experiment:
+    wikipedia: https://en.wikipedia.org/wiki/Double-slit_experiment
+
+  Quantum superposition:
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_superposition
+
+  Quantum mechanics:
+    definition: |
+
+      - {term}`Scattering amplitudes`
+      - {term}`Probability_amplitude`
+      - {term}`Quantum superposition`
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Quantum_mechanics
+    - https://en.wikipedia.org/wiki/Mathematical_formulation_of_quantum_mechanics
+
+  Quantum simulator:
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_simulator
+
+  Quantum computing:
+    synonyms:
+    - QC
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_computing
+
+  Quantum circuit:
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_circuit
+
+  Circuit QED:
+    wikipedia: https://en.wikipedia.org/wiki/Circuit_quantum_electrodynamics
+
+  Bohmian blowup:
+    definition: |
+      The blowup of $Q = -\frac{\hbar^2}{2m}\frac{\nabla^2\sqrt{\rho}}{\sqrt{\rho}}$ and $V = j/\rho$ as $\rho \to 0$ in
+      {term}`de Broglie-Bohm theory` ({cite:p}`hirschfelder1974streamlines,hirschfelder1976vortices,philippidis1979quantum,wyatt1999quantum`),
+      which causes nodal singularities and numerical instability in quantum trajectory simulation,
+      alongside the vanishing of phase-gradient velocity $v_S = 0$ in stationary evanescent barriers ({cite:p}`sharoglazova_energyspeed_2025`).
+      Resolved in our Three-Channel Plücker–Madelung–QFIM and Dual-`iGPE` trajectory model (`docs/grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md`).
+
+  QTT:
+    definition: |
+      Quantum Trajectory Theory ({cite:p}`carmichael1993open,dalibard1992wave,plenio1998quantum,murch2013observing,roch2014observation,campagne2016observing,santos2012quantum,minev2019catch`).
+      See `docs/grassmannian-quantum-trajectories-bohmian-weak-nonlinear-optics-paper.md`.
+    synonyms:
+    - Quantum Trajectory Theory
+    - quantum jump method
+    - Monte Carlo Wave Function method
+    - MCWF
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_Trajectory_Theory
+
+  Quantum state:
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_state
+
+  Expectation value:
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Expectation_value_(quantum_mechanics)
+    - https://en.wikipedia.org/wiki/Classical_limit#Time-evolution_of_expectation_values
+
+  Qubit:
+    wikipedia: https://en.wikipedia.org/wiki/Qubit
+
+  Qudit:
+    definition: |
+      
+      - {cite:p}`deutsch1985churchturing`
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Qudit
+    - https://en.wikipedia.org/wiki/Qudit#Qudit_states
+    - https://en.wikipedia.org/wiki/Qudit#Physical_implementations
+
+
+
+  MAPE:
+    definition: |
+      Mean Absolute Percentage Error
+    wikipedia: https://en.wikipedia.org/wiki/Mean_absolute_percentage_error
+
+  Pareto Optimality:
+    definition: |
+      A state or payoff profile $x$ is Pareto-optimal (or Pareto-efficient) on a
+      feasible set $S$ if no other feasible profile $y \in S$ makes at least one
+      agent strictly better off without making any agent worse off.
+    synonyms:
+      - Pareto efficiency
+      - Pareto-optimal
+    related:
+      - Pareto Frontier
+      - Kaldor-Hicks Improvement
+      - Price of Anarchy
+    wikipedia: https://en.wikipedia.org/wiki/Pareto_efficiency
+
+  Pareto Frontier:
+    definition: |
+      The set of all Pareto-optimal payoff profiles on a feasible set $S$,
+      computable in 2D via $O(N \log N)$ sort-and-sweep rather than $O(N^2)$
+      pairwise dominance checks.
+    synonyms:
+      - Pareto front
+      - Pareto set
+    related:
+      - Pareto Optimality
+      - Nash Bargaining Solution
+    wikipedia: https://en.wikipedia.org/wiki/Pareto_front
+
+  Kaldor-Hicks Improvement:
+    definition: |
+      A reallocation that increases total utilitarian welfare $\sum_i u_i(x) > \sum_i u_i(y)$
+      so that winners could hypothetically compensate losers. Strictly higher
+      total welfare guarantees that $x$ cannot be Pareto-dominated by $y$.
+    synonyms:
+      - Kaldor-Hicks efficiency
+    related:
+      - Pareto Optimality
+    wikipedia: https://en.wikipedia.org/wiki/Kaldor%E2%80%93Hicks_efficiency
+
+  Price of Anarchy:
+    definition: |
+      The ratio between the maximum feasible total welfare and the worst-case
+      Nash equilibrium total welfare ($\mathrm{PoA} = W_{\max} / W_{\mathrm{NE,min}}$),
+      quantifying the efficiency loss from decentralized selfish play (e.g., $\mathrm{PoA} = 3$
+      in the classical Prisoner's Dilemma).
+    abbreviation: PoA
+    related:
+      - Price of Stability
+      - Pareto Optimality
+    wikipedia: https://en.wikipedia.org/wiki/Price_of_anarchy
+
+  Price of Stability:
+    definition: |
+      The ratio between the maximum feasible total welfare and the best-case
+      Nash equilibrium total welfare ($\mathrm{PoS} = W_{\max} / W_{\mathrm{NE,max}}$).
+    abbreviation: PoS
+    related:
+      - Price of Anarchy
+      - Pareto Optimality
+    wikipedia: https://en.wikipedia.org/wiki/Price_of_stability
+
+  Nash Bargaining Solution:
+    definition: |
+      The unique Pareto-optimal, scale-invariant, symmetric, and IIA-consistent
+      bargaining outcome maximizing the Nash product $\prod_i (u_i - d_i)$ over
+      the feasible payoff set above disagreement point $d$.
+    abbreviation: NBS
+    related:
+      - Kalai-Smorodinsky Bargaining Solution
+      - Pareto Frontier
+    wikipedia: https://en.wikipedia.org/wiki/Cooperative_bargaining
+
+  Kalai-Smorodinsky Bargaining Solution:
+    definition: |
+      An alternative cooperative bargaining solution to the Nash Bargaining
+      Solution that replaces Independence of Irrelevant Alternatives (IIA) with
+      individual monotonicity, equalizing payoff-gain ratios relative to utopia.
+    related:
+      - Nash Bargaining Solution
+      - Pareto Frontier
+    wikipedia: https://en.wikipedia.org/wiki/Kalai%E2%80%93Smorodinsky_bargaining_solution
+
+  Lemke-Howson Algorithm:
+    definition: |
+      The classical complementary-pivoting algorithm for finding a Nash
+      equilibrium of a non-degenerate two-player bimatrix game by tracing a
+      path between two shifted polyhedral tableaux.
+    related:
+      - Pareto Optimality
+      - Price of Anarchy
+    wikipedia: https://en.wikipedia.org/wiki/Lemke%E2%80%93Howson_algorithm
+
+  Eisert-Wilkens-Lewenstein Quantum Game:
+    definition: |
+      A quantum-entangled extension of two-player bimatrix games (Eisert,
+      Wilkens, & Lewenstein 1999) in which maximal entanglement ($\gamma = \pi/2$)
+      enables a quantum strategy $(Q, Q)$ to escape the classical Prisoner's
+      Dilemma Nash trap $(1, 1)$ onto the Pareto-optimal outcome $(3, 3)$,
+      reducing Price of Anarchy from $3$ to $1$.
+    abbreviation: EWL
+    related:
+      - Pareto Optimality
+      - Price of Anarchy
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_game_theory
+
+  Yao's Principle:
+    definition: |
+      The game-theoretic minimax principle (Yao 1977) stating that the expected
+      cost of a randomized algorithm on its worst-case input is at least the
+      minimum expected cost of any deterministic algorithm against any chosen
+      input distribution, with equality at the LP minimax saddle point.
+    related:
+      - Linear Programming Duality
+      - Quantum Minimax
+    wikipedia: https://en.wikipedia.org/wiki/Yao%27s_principle
+
+  Linear Programming Duality:
+    definition: |
+      The correspondence between a primal linear program and its dual linear
+      program: every feasible primal-dual pair satisfies weak duality
+      ($u \le v$), and bounded feasible LPs satisfy strong duality ($u = v$)
+      with zero duality gap.
+    related:
+      - Yao's Principle
+      - Quantum Minimax
+    wikipedia: https://en.wikipedia.org/wiki/Dual_linear_program
+
+  Quantum Minimax:
+    definition: |
+      Sion/von Neumann minimax duality over convex sets of density matrices
+      $\rho$ and POVM/Hermitian observables $M$ ($\max_\rho \min_M \operatorname{Tr}(\rho M) = \min_M \max_\rho \operatorname{Tr}(\rho M)$),
+      specialized to Plücker coordinates on Grassmannian state manifolds.
+    related:
+      - Helstrom Bound
+      - Yao's Principle
+    wikipedia: https://en.wikipedia.org/wiki/Minimax_theorem
+
+  Helstrom Bound:
+    definition: |
+      The fundamental quantum-minimax lower bound on the error probability of
+      discriminating two pure states with overlap $\cos\theta$ under equal
+      priors: $P_{\mathrm{err}}^* = \frac{1}{2}(1 - |\sin\theta|) \le \frac{1}{2}$.
+    related:
+      - Quantum Minimax
+    wikipedia: https://en.wikipedia.org/wiki/Helstrom_bound
+
+  # ── Acronyms & Technical Terms (from acronyms_todo.txt) ─────────────────
+
+  A-CNT:
+    definition: |
+      Aligned Carbon Nanotubes — carbon nanotubes oriented along a common axis
+      (e.g., vertically or horizontally aligned arrays) to maximize directional
+      electrical, thermal, and mechanical properties.
+    synonyms: [Aligned Carbon Nanotubes, Aligned CNTs]
+    wikipedia: https://en.wikipedia.org/wiki/Carbon_nanotube
+    category: materials
+
+  ABC-stacking:
+    definition: |
+      Rhombohedral (ABC) stacking order in multilayer graphene where each
+      successive layer is shifted relative to the previous two, producing flat
+      bands and correlated electronic or superconducting phases.
+    synonyms: [Rhombohedral stacking, ABC-stacked graphene]
+    wikipedia: https://en.wikipedia.org/wiki/Graphene
+    category: materials
+
+  AOT:
+    definition: |
+      Acousto-Optic Tomography — hybrid imaging modality that uses focused
+      ultrasound to modulate coherent light inside scattering media for deep-
+      tissue optical imaging.
+    synonyms: [Acousto-Optic Tomography]
+    wikipedia: https://en.wikipedia.org/wiki/Acousto-optic_imaging
+    category: processes
+
+  AC:
+    definition: |
+      Alternating Current — electric current that periodically reverses
+      direction, used in power distribution, inductive heating, and RF/analog
+      signal processing.
+    synonyms: [Alternating current]
+    wikipedia: https://en.wikipedia.org/wiki/Alternating_current
+    category: processes
+
+  DC:
+    definition: |
+      Direct Current — unidirectional flow of electric charge, used in battery
+      systems, DC-DC power conversion, electrolysis, and digital electronics.
+    synonyms: [Direct current]
+    wikipedia: https://en.wikipedia.org/wiki/Direct_current
+    category: processes
+
+  Al-Ion:
+    definition: |
+      Aluminum-Ion (Al-Ion) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  AMB:
+    definition: |
+      Active Magnetic Bearing (AMB) — industrial, fabrication, or physical
+      process referenced in project documentation.
+    synonyms: []
+    category: processes
+
+  ARC-AGI:
+    definition: |
+      normalizations and is approximate in general. It does not claim general
+      ARC-AGI.
+    synonyms: []
+    category: knowledge-representation
+
+  ARC-Easy:
+    definition: |
+      ARC-Easy — average across ARC-Easy, ARC-Challenge, HellaSwag, OpenBookQA,
+      PIQA, and WinoGrande: $40.3$ at $370\text{M}$, $46.2$ at $1.3\text{B}$,
+      and $49.9$ vs. $50.7.
+    synonyms: []
+    category: knowledge-representation
+
+  ATSC:
+    definition: |
+      ATSC — 4. signals-tvtuner | src/signals-tvtuner/ | Remains focused on
+      RF/SDR/ATSC/DAB/DVB-T/WX + oxideav media; donates server.rs,
+      tauri_cmds.rs, wgpu_pipeline.rs.
+    synonyms: []
+    category: knowledge-representation
+
+  RTL-SDR:
+    definition: |
+      title: "Grassmannian ATSC 1.0/3.0 Decoding with RTL-SDR, wgpu, oxideav,
+      and signals-tvtuner: Mechanics and Computational Complexity".
+    synonyms: []
+    category: knowledge-representation
+
+  AVX:
+    definition: |
+      AVX — 128-Bit (u128) to 256/512-Bit Sparse Plücker Quantum Chemistry
+      Scaling (Tequila / QCI-GXC,
+      tequila_high_n_butterfly_plucker_128bit_and_memory_ceiling_ident.
+    synonyms: []
+    category: knowledge-representation
+
+  B-LIG:
+    definition: |
+      Boron-doped Lignin
+    synonyms: []
+    category: materials
+
+  N-LIG:
+    definition: |
+      Nitrogen-doped Lignin
+    synonyms: []
+    category: materials
+
+  B-Splines:
+    definition: |
+      Basis Splines — piecewise polynomial functions with minimal support used
+      for smooth curve/surface fitting, CAD geometry, and numerical
+      interpolation.
+    synonyms: [Basis splines, B-spline]
+    wikipedia: https://en.wikipedia.org/wiki/B-spline
+    category: knowledge-representation
+
+  BCS:
+    definition: |
+      Bardeen–Cooper–Schrieffer theory — microscopic theory of conventional
+      superconductivity based on electron pairing (Cooper pairs) mediated by
+      lattice phonons.
+    synonyms: [Bardeen-Cooper-Schrieffer theory]
+    wikipedia: https://en.wikipedia.org/wiki/BCS_theory
+    category: knowledge-representation
+
+  BEELINE-KGC:
+    definition: |
+      Benchmark for Knowledge Graphs, {term}`GraphRAG`
+    synonyms: []
+    category: knowledge-representation
+
+  CausalBench:
+    definition: |
+      Benchmark for Causal Inference
+    synonyms: []
+    definedBy: "https://github.com/causalbench/causalbench"
+    category: knowledge-representation
+
+  BESS:
+    name_full: Bulk-Energy Storage System
+    definition: |
+      Large utility-scale (MW, GWh) energy storage
+      that may work directly with high-voltage grid systems.
+    synonyms:
+    - Battery Energy Storage System
+    wikipedia: "https://en.wikipedia.org/wiki/Battery_energy_storage_system"
+    category: materials
+
+  BESS-Box:
+    name_full: Bulk-Energy Storage System Box
+    definition: |
+      40-ft shipping container energy asset
+      bess-box,BESS-Box,./docs/chats/_Lignin-Vitrimer Material Design
+      .chatexport_abc1.md,207 (BESS) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    definedBy:
+    - "docs/chats/_Lignin-Vitrimer Material Design .myst.md"
+    synonyms: []
+    category: materials
+
+  BRST:
+    definition: |
+      Becchi–Rouet–Stora–Tyutin formalism — nilpotent cohomological symmetry
+      used to quantize gauge theories and identify physical states via BRST
+      cohomology.
+    synonyms: [BRST quantization, Becchi-Rouet-Stora-Tyutin]
+    wikipedia: https://en.wikipedia.org/wiki/BRST_quantization
+    category: knowledge-representation
+
+  BY-SA:
+    definition: |
+      BY-SA (creative commons license terms).
+    synonyms: []
+    category: materials
+
+  CAM-fleece:
+    definition: |
+      CAM-fleece — beyond the corn-belt runoff, the combination of hemp-fluff
+      and CAM-fleece (Chitosan-Alginate-Magnesium) has high utility in "simple"
+      or low- infrastructure se.
+    synonyms: []
+    category: materials
+
+  CAN-bus:
+    definition: |
+      CAN-bus — CAN-bus (CAN-bus) — software tool, library, hardware interface,
+      or computational method.
+    synonyms: []
+    category: software
+
+  CHERI:
+    definition: |
+      CHERI — [Holographic $405\text{ nm} / 532\text{ nm}$ Longitudinal Carbon
+      Nanolithography, 6-Stage Linux RISC-V (CVA6, CHERI-CVA6, & Ibex),
+      Volumetric KiCAD/GDSII E.
+    synonyms: []
+    category: knowledge-representation
+
+  CHY:
+    definition: |
+      Cachazo–He–Yuan formalism — scattering-equation representation of tree-
+      level gauge, gravity, and scalar amplitudes on the punctured Riemann
+      sphere.
+    synonyms: [Cachazo-He-Yuan formalism]
+    wikipedia: https://en.wikipedia.org/wiki/Scattering_amplitudes
+    category: knowledge-representation
+
+  CMB:
+    definition: |
+      Cosmic Microwave Background (CMB) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  CMOS:
+    definition: |
+      CMOS — $\mathrm{Gr}_{\mathbb{R}}(d, \Lambda)$ &
+      $\mathrm{Gr}_{\mathbb{R}}(d,
+      L_{\mathrm{layers}})$<br>($\dim_{\mathbb{R}}\mathrm{Gr}_{\mathbb{R}}(3,
+      10) = 21$, $\.
+    synonyms: []
+    category: knowledge-representation
+
+  CNC:
+    definition: |
+      Computer Numerical Control — automated machining of subtractive tools
+      (mills, routers, lathes) from G-code toolpaths; also used in materials for
+      Cellulose Nanocrystal.
+    synonyms: [Computer Numerical Control]
+    wikipedia: https://en.wikipedia.org/wiki/Numerical_control
+    category: processes
+
+  rGO:
+    definition: |
+      Reduced Graphene Oxide — graphene-like carbon sheets produced by
+      chemically or thermally reducing graphene oxide, used in conductive
+      composites, electrodes, and membranes.
+    synonyms: [Reduced graphene oxide]
+    wikipedia: https://en.wikipedia.org/wiki/Graphene_oxide
+    category: materials
+
+  CNCF:
+    definition: |
+      cncf-aligned,CNCF-aligned,./docs/chats/OCI-VM-Format-for-
+      PITR.chatexport_abc1.md,2681 (CNCF) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  CNF:
+    definition: |
+      CNF — CNF (CNF) — data format, serialization, or file specification.
+    synonyms: []
+    category: formats
+
+  CNOT:
+    definition: |
+      CNOT (as in quantum operator).
+    synonyms: []
+    category: knowledge-representation
+
+  CNS:
+    definition: |
+      Carbon Nanospheres (CNS) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  FET:
+    definition: |
+      Field-Effect Transistor — semiconductor device that uses an electric field
+      at a gate terminal to control current flow through a conducting channel.
+    synonyms: [Field-effect transistor]
+    wikipedia: https://en.wikipedia.org/wiki/Field-effect_transistor
+    category: materials
+
+  Varactor:
+    definition: |
+      Varactor — Varactor (Varactor) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  COF:
+    definition: |
+      COF (Covalent Organic Framework) (COF) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  CP-ALS:
+    definition: |
+      CP-ALS — hawking Radiation, Inverse Gross–Pitaevskii (iGPE) Unwinding, and
+      Amplituhedron/CP-ALS Decoding in Complex Grassmannian
+      $Gr_{\mathbb{C}}(2,4)$ and Dilatant.
+    synonyms: []
+    category: knowledge-representation
+
+  CP-Amplituhedron:
+    definition: |
+      CP-Amplituhedron — 1. R&D & Algorithm Pipeline | Development of the CP-
+      Amplituhedron compute engine, Plücker geometry shaders, and hydrodynamic
+      simulation testbeds. | $\$15\t.
+    synonyms: []
+    category: knowledge-representation
+
+  CPA-TNSA:
+    definition: |
+      CPA-TNSA — title: "Epsilon-Near-Zero (ENZ) and Hyperbolic Metamaterials in
+      Unified Grassmannian–DDF Mechanics: rGO-polyCBD-SS-Lignin Nanolaminates,
+      Argon/Ionospheric Tr.
+    synonyms: []
+    category: knowledge-representation
+
+  CPT:
+    definition: |
+      CPT — title: "Yang–Mills Mass Gap, Electroweak Higgs Symmetry Breaking, CP
+      Violation, Sakharov Thermal Equilibrium Nullity, and Jost's Anti-Unitary
+      CPT Involution.
+    synonyms: []
+    category: knowledge-representation
+
+  CPU-DMA:
+    definition: |
+      A distributed, zero-trust Quantum-Optical Entropy Mining rig. Featuring
+      In-Transit MACsec Encryption and CPU-DMA Simulation.
+    synonyms: []
+    category: knowledge-representation
+
+  DMA:
+    definition: |
+      Direct Memory Access (DMA) — software tool, library, hardware interface,
+      or computational method.
+    synonyms: []
+    category: software
+
+  IOMMU:
+    definition: |
+      IOMMU — IOMMU (IOMMU) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  CQ:
+    definition: |
+      CQ (or C-Q) — classical-quantum channel or state formalism, or
+      Charge/Quantum-number notation depending on context in quantum information
+      models.
+    synonyms: [Classical-Quantum]
+    category: knowledge-representation
+
+  CS-Verlet:
+    definition: |
+      CS-Verlet — we prove the Hairer–Lubich–Wanner barrier $w_0 < -1 \implies
+      e^{-\nu k^2 w_0 \Delta t} > 1$ (measured blow-up 1.57e29 on stiff 1D heat
+      diffusion at $\Delta t.
+    synonyms: []
+    category: knowledge-representation
+
+  CS-Yoshida:
+    definition: |
+      CS-Yoshida — description: "Formal verification (Lean 4, zero sorry),
+      Rust/PyO3 (-O3 release) benchmarks, SymPy/45-digit mpmath proofs, and
+      reproducible Python benchmark r.
+    synonyms: []
+    category: knowledge-representation
+
+  CSR-SPP:
+    definition: |
+      CSR-SPP — polariton_spp.rs: Polariton Hopfield/LST dispersion, SPP
+      continuum and hotspot splats, CSR-SPP bunching, 't Hooft-Susskind
+      holography, $\chi^{(2)}$ SHG-OPA.
+    synonyms: []
+    category: knowledge-representation
+
+  CTE:
+    definition: |
+      Coefficient of Thermal Expansion — fractional change in length or volume
+      of a material per unit temperature change, critical for PCB, optical, and
+      composite dimensional stability.
+    synonyms: [Coefficient of thermal expansion]
+    wikipedia: https://en.wikipedia.org/wiki/Thermal_expansion
+    category: materials
+
+  CTR-DRBG:
+    definition: |
+      CTR-DRBG — whitening Algorithms: Implementing different extractor
+      functions (e.g., Keccak/SHA-3 sponges or AES-based CTR-DRBGs) in CUDA-Q.
+    synonyms: []
+    category: materials
+
+  CV-QC:
+    definition: |
+      I now understand squeezed states are key for server-rack quantum computing
+      via CV-QC, needing minimal cryogenics.
+    synonyms: []
+    category: knowledge-representation
+
+  CV-QI:
+    definition: |
+      The DGCZ variance criterion is a standard CV-QI concept, while the
+      proposed.
+    synonyms: []
+    category: materials
+
+  CV-X-IF:
+    definition: |
+      CV-X-IF — src/cheri-cva6 (Capabilities-Limited/cheri-cva6) & [src/cva6-
+      cheri](https://github.com/westurner/sustainablefactory/blob/main/src/cva6-
+      cheri/READM.
+    synonyms: []
+    category: knowledge-representation
+
+  CW / CW Laser / CW-pumped:
+    definition: |
+      Continuous Wave Laser (CW / CW Laser / CW-pumped) — industrial,
+      fabrication, or physical process referenced in project documentation.
+    synonyms: []
+    category: processes
+
+  D-He / DHe:
+    definition: |
+      D-He / DHe (Deuterium-Helium) (D-He / DHe) — software tool, library,
+      hardware interface, or computational method.
+    synonyms: []
+    category: software
+
+  D-Lignin:
+    definition: |
+      D-Lignin Core: Focuses on the unique use of deuterated lignin as the
+      primary structural and phonon-conductive medium.
+    synonyms: []
+    category: materials
+
+  DA-Lock:
+    definition: |
+      DA-Lock — 4. The Over-Molding Protocol: "DA-Lock Shrink-Wrap.
+    synonyms: []
+    category: materials
+
+  DAC:
+    definition: |
+      Direct Air Capture (DAC) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  CO:
+    definition: |
+      Carbon Monoxide — colorless, odorless gas (CO) used in syngas chemistry,
+      Fischer–Tropsch synthesis, and monitored as an atmospheric/combustion
+      pollutant.
+    synonyms: [Carbon monoxide]
+    wikipedia: https://en.wikipedia.org/wiki/Carbon_monoxide
+    category: materials
+
+  DAC-to-CNS:
+    definition: |
+      DAC-to-CNS — atmospheric Cleanup: $15\text{--}20 \text{ kg}$ of
+      $\text{CO}_2$ is permanently sequestered from the air (via the DAC-to-CNS
+      "Fire Shield" process) and loc.
+    synonyms: []
+    category: materials
+
+  DARM:
+    definition: |
+      Differential Arm Length — interferometric gravitational-wave readout
+      channel measuring the relative length change between orthogonal
+      interferometer arms.
+    synonyms: [Differential arm]
+    wikipedia: https://en.wikipedia.org/wiki/LIGO
+    category: processes
+
+  DCM:
+    definition: |
+      dcm-verified,DCM-verified,./docs/chats/Green Fluids_ Gear and Heat Pump
+      .chatexport_abc1.md,3392.
+    synonyms: []
+    category: formats
+
+  DES:
+    definition: |
+      DES — 1 | amplitudegravitysim | mechanicsModels.js (FIELD_MODEL_OPTIONS) +
+      amplitudeGravityModel.js (AMPLITUDE_GRAVITY_MODES) | signals-ddf,
+      turner-3-6 .. turner.
+    synonyms: []
+    category: materials
+
+  DFT:
+    definition: |
+      Density Functional Theory — quantum-mechanical electronic-structure method
+      using electron density functionals; also Discrete Fourier Transform in
+      signal processing.
+    synonyms: [Density functional theory, Discrete Fourier transform]
+    wikipedia: https://en.wikipedia.org/wiki/Density_functional_theory
+    category: knowledge-representation
+
+  DGEBA:
+    definition: |
+      dgeba-based,DGEBA-based,"./docs/chats/_Lignin, Super Glue, Baking Soda Mix
+      .chatexport_abc1.md",367.
+    synonyms: []
+    category: materials
+
+  DID:
+    definition: |
+      W3C Decentralized Identifiers (DID) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  DIY:
+    definition: |
+      Do it Yourself (DIY) — data format, serialization, or file specification.
+    synonyms: []
+    category: formats
+
+  DLIP:
+    definition: |
+      dlip-textured,DLIP-
+      textured,./docs/chats/Gemini-_08.chatexport_abc1.md,7436 (DLIP) — software
+      tool, library, hardware interface, or computational method.
+    synonyms: []
+    category: software
+
+  DLP:
+    definition: |
+      Digital Light Processing — projection technology using a digital
+      micromirror device (DMD) for stereolithography 3D printing and maskless
+      optical patterning.
+    synonyms: [Digital Light Processing]
+    wikipedia: https://en.wikipedia.org/wiki/Digital_Light_Processing
+    category: processes
+
+  DMD:
+    definition: |
+      dmd-based,DMD-based,./docs/chats/CNT Bandgap Creation with Lignin Vitrimer
+      .chatexport_abc1.md,1832.
+    synonyms: []
+    category: materials
+
+  DNA:
+    definition: |
+      Deoxyribonucleic Acid — double-stranded nucleic acid polymer encoding
+      genetic information, also used in DNA nanotechnology and biopolymer
+      research.
+    synonyms: [Deoxyribonucleic acid]
+    wikipedia: https://en.wikipedia.org/wiki/DNA
+    category: materials
+
+  RNA:
+    definition: |
+      Ribonucleic Acid — single-stranded nucleic acid polymer involved in gene
+      expression, catalysis, and synthetic biology.
+    synonyms: [Ribonucleic acid]
+    wikipedia: https://en.wikipedia.org/wiki/RNA
+    category: materials
+
+  DOM:
+    definition: |
+      Document Object Model (DOM) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  DRAM:
+    definition: |
+      Dynamic Random Access Memory (DRAM)
+
+      DDR (e.g. DDR4, DDR5, GDDR6x), LPDDR, HBM, DIMMS, SO-DIMMS, ECC, and RDIMMS are all DRAM.
+
+      DRAM requires continuously-applied voltage in order to not lose RAM state.
+    synonyms:
+      - "Dynamic Random Access Memory"
+    wikipedia: https://en.wikipedia.org/wiki/Dynamic_random-access_memory
+    category: knowledge-representation
+
+  DSN:
+    definition: |
+      Deep Space Network (DSN)
+    synonyms:
+    - "Deep Space Network"
+    - "NASA Deep Space Network"
+    wikipedia: https://en.wikipedia.org/wiki/NASA_Deep_Space_Network
+    category: formats
+
+  DUV:
+    definition: |
+      Deep Ultraviolet — short-wavelength ultraviolet light (typically 193–248
+      nm) used in high-resolution photolithography and semiconductor patterning.
+    synonyms: [Deep ultraviolet]
+    wikipedia: https://en.wikipedia.org/wiki/Ultraviolet
+    category: processes
+
+  EUV:
+    definition: |
+      Extreme Ultraviolet — short-wavelength ultraviolet light (typically 193–248
+      nm) used in high-resolution photolithography and semiconductor patterning.
+    wikipedia: https://en.wikipedia.org/wiki/EUV_lithography
+    synonyms:
+    - "Extreme Ultraviolet"
+    category: processes
+
+  ePaper:
+    definition: |
+      ePaper / E-Paper — ePaper / E-Paper.
+    synonyms:
+    - "ePaper"
+    - "E-Paper"
+    category: software
+
+  E-stop:
+    definition: |
+      Emergency Stop (E-stop / Emergency Stop) — software tool, library,
+      hardware interface, or computational method.
+    synonyms:
+    - "Emergency stop (E-stop)"
+    - "Emergency brake"
+    - "Kill switch"
+    - "Emergency Off (EMO)"
+    category: software
+    wikipedia: https://en.wikipedia.org/wiki/Kill_switch
+
+  E-waste:
+    definition: |
+      Electronic waste (E-waste) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+    wikipedia: 
+    - https://en.wikipedia.org/wiki/Electronic_waste
+    - https://en.wikipedia.org/wiki/Electronic_waste_recycling
+    - https://en.wikipedia.org/wiki/Electronic_waste_in_the_United_States
+
+  EBR:
+    definition: |
+      CEREBRO-Shell (EBR) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  GEBR:
+    definition: |
+      3. Tryptophan Mega-Network UV Superradiance in Microtubules & Amyloid
+      Fibrils (BIO-QCI-18): Complements BIO-QCI-14 (AmyloidOrbifoldGEBR) and
+      BIO-QCI-06 by model.
+    synonyms: []
+    category: knowledge-representation
+
+  EM:
+    definition: |
+      Photon waves are described as Electromagnetic radiation (EM).
+      
+      EM includes radio, microwave, infrared (IR), visible light, ultraviolet (UV), X-rays, gamma rays.
+    synonyms: []
+    category: materials
+    wikipedia: https://en.wikipedia.org/wiki/Electromagnetic_radiation
+
+  EMMO:
+    definition: |
+      Elementary Multiperspective Material ontology (EMMO) is a linked data schema
+      for materials.
+    synonyms: []
+    category: knowledge-representation
+
+  EMIM-TFSI:
+    definition: |
+      EMIM-TFSI — ionic Liquids (e.g., EMIM-TFSI):.
+    synonyms: []
+    category: materials
+
+  VF:
+    definition: |
+      Value Flows vocabulary (`vf`) is an open linked data schema for economic resources.
+    synonyms: ["Value Flows"]
+    category: processes
+
+  ENZ:
+    definition: |
+      An Epsilon Near Zero (ENZ) material has very low electromagnetic permittivity $\varepsilon$ (epsilon),
+      which means that the material distorts {term}`EM` signal less.
+    synonyms:
+      "Epsilon Near Zero"
+    category: software
+
+  ERP:
+    definition: |
+      An Enterprise Resource Planning system (ERP) is software for managing a business.
+
+      ERP systems typically have modules for contacts, suppliers, products, inventory, etc.
+    synonyms:
+      - "Enterprise Resource Planning"
+    category: software
+
+  ESG:
+    definition: |
+      Environmental, Social, and Governance (ESG) criteria are considered by investors, employees, managers, and boards.
+
+      Sustainability is an ESG concern.
+    synonyms: []
+    wikipedia: https://en.wikipedia.org/wiki/Environmental,_social,_and_governance
+    category: materials
+
+  ET-CE:
+    definition: |
+      ET-CE — by proving that an ET-CE network can accurately characterize the
+      masses and redshifts of the earliest stellar remnants, the authors
+      validate XG observatories.
+    synonyms: []
+    category: materials
+
+  ETD-RK:
+    definition: |
+      ETD-RK — hybrid IMEX & Exponential (ETD) | CNAB {cite:p}ascher1995imex,
+      ETD-RK4 {cite:p}minchev2005review,hochbruck2010exponential, Bateman-IF4 |
+      $2\text{–}4$ | Exa.
+    synonyms: []
+    category: knowledge-representation
+
+  FBG:
+    definition: |
+      FBG (as in FBG-based) (FBG) — data format, serialization, or file
+      specification.
+    synonyms: []
+    category: formats
+
+  FEM:
+    definition: |
+      Finite Element Method — numerical PDE solver that discretizes a continuous
+      domain into meshes of finite elements for structural, thermal, and
+      electromagnetic analysis.
+    synonyms: [Finite element method]
+    wikipedia: https://en.wikipedia.org/wiki/Finite_element_method
+    category: software
+
+  FFC-Cambridge:
+    definition: |
+      FFC-Cambridge — open Pilot & Kinetics Boundary
+      (Signals.Pending.MagneticsAndMetalsPendingBoundary): Pilot residence
+      times, $\mathrm{Al}_4\mathrm{C}_3$ suppression kinetics.
+    synonyms: []
+    category: knowledge-representation
+
+  FFT:
+    definition: |
+      Fast Fourier Transform — O(N log N) algorithm for computing the Discrete
+      Fourier Transform, used in spectral analysis, convolution, and wave
+      propagation.
+    synonyms: [Fast Fourier transform]
+    wikipedia: https://en.wikipedia.org/wiki/Fast_Fourier_transform
+    category: software
+
+  FJH:
+    definition: |
+      Flash Joule Heating (FJH) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  OPS:
+    definition: |
+      Operations Per Second (OPS) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  FLOP:
+    definition: |
+      Floating-Point Operation — a single arithmetic operation on floating-point
+      numbers, used as a unit of computational work (FLOPs/s for throughput).
+    synonyms: [Floating-point operation]
+    wikipedia: https://en.wikipedia.org/wiki/FLOPS
+    category: software
+
+  TOP:
+    definition: |
+      Tera Operations Per Second (TOPS) / Top-level module — compute throughput
+      metric or structural/thermodynamic top-level reference.
+    synonyms: [TOPS]
+    category: software
+
+  FPGA:
+    definition: |
+      Field-Programmable Gate Array — reconfigurable integrated circuit with
+      programmable logic blocks and interconnects for custom hardware
+      acceleration and DSP.
+    synonyms: [Field-programmable gate array]
+    wikipedia: https://en.wikipedia.org/wiki/Field-programmable_gate_array
+    category: software
+
+  ADC:
+    definition: |
+      Analog-to-Digital Converter — electronic circuit that samples a continuous
+      analog voltage and quantizes it into a discrete digital representation.
+    synonyms: [Analog-to-digital converter]
+    wikipedia: https://en.wikipedia.org/wiki/Analog-to-digital_converter
+    category: software
+
+  FQAH:
+    definition: |
+      FQAH — supersolid Vortices in Rhombohedral & Moiré Graphene
+      ($\mathrm{Gr}_{\mathbb{C}}(2,6)$, $\mathrm{Gr}_{\mathbb{C}}(2,10)$) |
+      [Rhombohedral.
+    synonyms: []
+    category: knowledge-representation
+
+  FRC:
+    definition: |
+      Field-Reversed Configuration (FRC) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  Frontend:
+    definition: |
+      Frontend (as in app dev).
+    synonyms: []
+    category: knowledge-representation
+
+  Backend:
+    definition: |
+      Backend (as in app dev).
+    synonyms: []
+    category: knowledge-representation
+
+  Client-side:
+    definition: |
+      Client-side (as in app dev).
+    synonyms: []
+    category: software
+
+  Server-side:
+    definition: |
+      Server-side (as in app dev).
+    synonyms: []
+    category: materials
+
+  FT-Laser:
+    definition: |
+      FT-Laser — FT-Laser (FT-Laser) — industrial, fabrication, or physical
+      process referenced in project documentation.
+    synonyms: []
+    category: processes
+
+  FT-Raman:
+    definition: |
+      FT-Raman — the 1064 nm Laser (The Gold Standard): If you have access to an
+      FT-Raman (Fourier Transform Raman) spectrometer with a 1064 nm Nd:YAG
+      laser, use it. At thi.
+    synonyms: []
+    category: materials
+
+  FTLE:
+    definition: |
+      Finite-Time Lyapunov Exponent (FTLE) — sustainability, energy, or
+      circular-economy metric or system.
+    synonyms: []
+    category: sustainability
+
+  FUSE:
+    definition: |
+      Filesystem in Userspace (FUSE) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  G-Band:
+    definition: |
+      G-Band — i'm now integrating Raman spectroscopy into the experiment. I'm
+      focusing on its ability to confirm CNT type (metallic or semiconducting)
+      via radial breathing.
+    synonyms: []
+    category: materials
+
+  G-Code:
+    definition: |
+      G-Code — 1. 2D Laser-Engraved Lignin Circuits & Conformal Cylinder Mapping
+      ([_Laser-Engraving-circuits-on-Lignin-and-other-materials.md, lines
+      143–195](https://gith.
+    synonyms: []
+    category: materials
+
+  G-DDF:
+    definition: |
+      G-DDF-TEM Plücker Flux Ceiling | $\|j_{\text{LS}}\|=1.8 > 1$ vs.
+      $\|j_{\text{G-DDF}}\| < 1$, $1-j_q^2 > 0$ | gddf_plucker_flux_channel_pos
+      | py_option_gddf.
+    synonyms: []
+    category: knowledge-representation
+
+  G-EBR:
+    definition: |
+      G-EBR — the G-EBR and DPP code does not establish that all trajectories
+      reach distinct.
+    synonyms: []
+    category: knowledge-representation
+
+  G-Force:
+    definition: |
+      multiples of the force of mean gravitational acceleration at sea level. 1G
+      = `9.81 m/s^2`, 2G (or "2 Gs") = `19.62 m/s^2`).
+    synonyms: []
+    category: materials
+
+  G-MAX:
+    definition: |
+      G-MAX — shock-Pad Underlayment | Low-density Lignin-BioPEG Foam with
+      closed-cell microstructure | Delivers optimal G-MAX ratings, energy
+      restitution (ASTM F355), a.
+    synonyms: []
+    category: materials
+
+  G-QD:
+    definition: |
+      G-QD — sustainable Alternative: Graphene-Quantum Dot (G-QD) Hybrid
+      Sensors.
+    synonyms: []
+    category: knowledge-representation
+
+  G-Reactor:
+    definition: |
+      G-Reactor — 2. Design: The Modular G-Reactor (Glycerol-to-PG).
+    synonyms: []
+    category: materials
+
+  G-SHP:
+    definition: |
+      G-SHP — appendix M: Fast 4-Stage 3D Plücker/Splat Collision Engine & G-SHP
+      / G-SHP-OSID Wakefield Plasma Reactor (WakefieldReactorSim3D).
+    synonyms: []
+    category: knowledge-representation
+
+  G-SHP-OSID:
+    definition: |
+      G-SHP-OSID — nS-7: Integrated Sato KP-II/KdV/AKNS + Bateman-IF4 + 4th-
+      Order Yoshida + NormedTensorGaussianSplat3D + Weak-Form G-SHP-OSID
+      (Signals.SatoNavierStokesYosh.
+    synonyms: []
+    category: knowledge-representation
+
+  GDCII:
+    definition: |
+      GDCII — GDCII (GDCII) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  GHZ:
+    definition: |
+      ZEL --> MPE["3. Multipartite Entanglement & Non-Destructive Control\n•
+      Correlated (+l, -l) OAM pairs & GHZ/W monitoring (MPE-01, MPE-08)\n•
+      Signals.No.
+    synonyms: []
+    category: knowledge-representation
+
+  GJW:
+    definition: |
+      Gao–Jafferis–Wall — traversable wormhole protocol using double-trace
+      deformations between coupled boundary CFTs.
+    synonyms: [Gao-Jafferis-Wall]
+    wikipedia: https://en.wikipedia.org/wiki/Wormhole
+    category: knowledge-representation
+
+  GPU:
+    definition: |
+      Graphics Processing Unit — massively parallel processor used for graphics
+      rendering, wgpu compute shaders, machine learning, and physics
+      simulations.
+    synonyms: [Graphics processing unit]
+    wikipedia: https://en.wikipedia.org/wiki/Graphics_processing_unit
+    category: software
+
+  CPU:
+    definition: |
+      Central Processing Unit (CPU) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  IC:
+    definition: |
+      Integrated Circuit — miniaturized electronic circuit fabricated on a
+      semiconductor wafer; also Initial Condition in dynamical systems.
+    synonyms: [Integrated circuit]
+    wikipedia: https://en.wikipedia.org/wiki/Integrated_circuit
+    category: materials
+
+  PCB:
+    definition: |
+      Printed Circuit Board (PCB) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  FR-4:
+    definition: |
+      Flame Retardant 4 — woven fiberglass-reinforced epoxy laminate widely used
+      as the standard rigid substrate for printed circuit boards (PCBs).
+    synonyms: [FR4]
+    wikipedia: https://en.wikipedia.org/wiki/FR-4
+    category: materials
+
+  GRBL:
+    definition: |
+      GRBL (laser) (GRBL) — industrial, fabrication, or physical process
+      referenced in project documentation.
+    synonyms: []
+    category: processes
+
+  GSA:
+    definition: |
+      Generalized Simulated Annealing (or Global Sensitivity Analysis) —
+      stochastic optimization or variance-based sensitivity method used in
+      parameter estimation.
+    synonyms: [Generalized simulated annealing]
+    wikipedia: https://en.wikipedia.org/wiki/Simulated_annealing
+    category: software
+
+  GTL:
+    definition: |
+      GTL — GTL (GTL) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  SiC:
+    definition: |
+      Silicon Carbide — wide-bandgap semiconductor and high-hardness ceramic
+      used in power electronics, high-temperature structural parts, and
+      abrasives.
+    synonyms: [Silicon carbide]
+    wikipedia: https://en.wikipedia.org/wiki/Silicon_carbide
+    category: materials
+
+  PET:
+    definition: |
+      Polyethylene Teraphthalate (Type `#1` Plastic).
+    synonyms: []
+    category: knowledge-representation
+
+  Doping / Doped:
+    definition: |
+      Standard process in semiconductor fabrication. Silicon is doped with
+      Phosphorous to make an {term}`FR4` PCB..
+    synonyms: []
+    category: materials
+
+  HBM:
+    definition: |
+      High Bandwidth Memory — 3D-stacked DRAM architecture connected via silicon
+      interposers for high-throughput GPU and AI accelerator memory.
+    synonyms: [High Bandwidth Memory]
+    wikipedia: https://en.wikipedia.org/wiki/High_Bandwidth_Memory
+    category: software
+
+  HC-PCF:
+    definition: |
+      I've specified a fiber-optic Raman spectroscopy system using HC-PCF for
+      isotopic analysis, achieving precise molar ratio calculations.
+    synonyms: []
+    category: materials
+
+  HCB-SPA:
+    definition: |
+      HCB-SPA — 4. Stage 4 — tequila_simulator.rs (signals / grassmann backend):
+      Native Rust/PyO3 (maturin) hybrid 128-bit sparse-Plücker (u128 up to $n =
+      126$ qubits) and m.
+    synonyms: []
+    category: knowledge-representation
+
+  HCB-SPA-UpCCD:
+    definition: |
+      HCB-SPA-UpCCD — however, make_hardcore_boson_pno_upccd_ansatz (HCB-SPA-
+      UpCCD) only entangles each reference orbital $i$ with its own disjoint PNO
+      set $\{a \in \mathrm{PNO}.
+    synonyms: []
+    category: knowledge-representation
+
+  HDB-SPA-UpCCGSD:
+    definition: |
+      HDB-SPA-UpCCGSD — HDB-SPA-UpCCGSD (HDB-SPA-UpCCGSD) — software tool,
+      library, hardware interface, or computational method.
+    synonyms: []
+    category: software
+
+  HCF:
+    definition: |
+      High-Cycle Fatigue — material fatigue regime involving >10^4–10^5 load
+      cycles at stresses below the macroscopic yield strength.
+    synonyms: [High-cycle fatigue]
+    wikipedia: https://en.wikipedia.org/wiki/Fatigue_(material)
+    category: materials
+
+  HDT:
+    definition: |
+      Header, Document, Triples (HDT) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  HHP:
+    definition: |
+      HHP (as in HHP-graphene) (HHP) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  HOMO-LUMO:
+    definition: |
+      HOMO-LUMO — d1["Why Rational Complex Plabic Charts Fail in Quantum
+      Chemistry:\n• C_rat(x1,x2,xX) = [[1, 0, -x1, -xX], [0, 1, 1/xX, -x2]]\n•
+      Square move x1' = (x1 xX + x2.
+    synonyms: []
+    category: knowledge-representation
+
+  HS-CH:
+    definition: |
+      $$\text{Lignin-OH} + \text{HS-CH}_2\text{-COOH} \xrightarrow{\Delta}
+      \text{Lignin-O-CO-CH}_2\text{-SH} + \text{H}_2\text{O}$$.
+    synonyms: []
+    category: materials
+
+  HTS:
+    definition: |
+      HTS (as in HTS-Composite) (HTS) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  HTTP:
+    definition: |
+      HTTP (Hypertext Transfer Protocol) (HTTP) — data format, serialization, or
+      file specification.
+    synonyms: []
+    category: formats
+
+  HV-LCS:
+    definition: |
+      HV-LCS — we found our discussion on the HV-LCS-2025 (Hemp-Vitrimer-Laser
+      Compression Shock) wing architecture. In that session, we focused on
+      transforming the wing fr.
+    synonyms: []
+    category: materials
+
+  HVPL:
+    definition: |
+      HVPL-style (HVPL) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  I-beam:
+    definition: |
+      I-beam — custom Column & Corner Wrapping: By heating the LVH backer and
+      L-ENR core locally to $160^\circ\text{C}$ via induction blankets, flat
+      standard panels can b.
+    synonyms: []
+    category: materials
+
+  ICP:
+    definition: |
+      ICP (as in ICP-CVD, ICP-MS, ICP-OES).
+    synonyms: []
+    category: materials
+
+  IFFL:
+    definition: |
+      Incoherent Feed-Forward Loop — network motif in systems biology and
+      control where an input both activates and indirectly represses an output.
+    synonyms: [Incoherent feed-forward loop]
+    wikipedia: https://en.wikipedia.org/wiki/Feed_forward_(control)
+    category: knowledge-representation
+
+  IMU:
+    definition: |
+      Inertial Measurement Unit — sensor module combining accelerometers,
+      gyroscopes, and often magnetometers to measure linear acceleration and
+      angular rate.
+    synonyms: [Inertial measurement unit]
+    wikipedia: https://en.wikipedia.org/wiki/Inertial_measurement_unit
+    category: software
+
+  IP-based:
+    definition: |
+      IP-based (as in networking) (IP-based) — data format, serialization, or
+      file specification.
+    synonyms: []
+    category: formats
+
+  IQ:
+    definition: |
+      In-phase and Quadrature — orthogonal signal components (I and Q) used in
+      RF modulation, homodyne detection, and software-defined radio (SDR).
+    synonyms: [In-phase and quadrature]
+    wikipedia: https://en.wikipedia.org/wiki/In-phase_and_quadrature_components
+    category: knowledge-representation
+
+  IR:
+    definition: |
+      IR — cd src/signals/numerical_adapter && VIRTUAL_ENV=/home/appuser/.venv
+      TMPDIR=/workspaces/sustainablefactory/.tmp maturin develop --release
+      --features extension-module.
+    synonyms: []
+    category: knowledge-representation
+
+  ISO:
+    definition: |
+      ISO (standards organization) (ISO) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  J-density:
+    definition: |
+      J-density — max safe continuous J-density for LIG on Vitrimers is ~8e7
+      A/m^2.
+    synonyms: []
+    category: materials
+
+  JAX:
+    definition: |
+      JAX — Python library for composable function transformations (autograd,
+      JIT compilation via XLA, vectorization) for numerical computing and ML.
+    synonyms: [JAX]
+    wikipedia: https://en.wikipedia.org/wiki/JAX_(software)
+    category: software
+
+  CFD:
+    definition: |
+      Computational Fluid Dynamics (CFD) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  JS:
+    definition: |
+      Javascript (JS) — data format, serialization, or file specification.
+    synonyms: []
+    category: formats
+
+  JSON:
+    definition: |
+      JavaScript Object Notation — lightweight, human-readable text format for
+      structured key-value and array data interchange.
+    synonyms: [JavaScript Object Notation]
+    wikipedia: https://en.wikipedia.org/wiki/JSON
+    category: formats
+
+  JSON-LD:
+    definition: |
+      Javascript Object Notation Linked Data.
+    synonyms: []
+    category: materials
+
+  LD:
+    definition: |
+      Laser Diode (or Linked Data / Linear Dichroism) — semiconductor laser
+      source, RDF-based Linked Data, or polarization-dependent absorption.
+    synonyms: [Laser diode, Linked Data]
+    wikipedia: https://en.wikipedia.org/wiki/Laser_diode
+    category: processes
+
+  JSON-Schema / jsonschema:
+    definition: |
+      JSON-Schema / jsonschema — JSON-Schema / jsonschema.
+    synonyms: []
+    category: formats
+
+  K-Struvite:
+    definition: |
+      K-Struvite — the "K" in NPK (Potassium-Struvite): If you introduce
+      Potassium ($K^+$) into the runoff or dope the fleece with a potassium
+      salt, the potassium can actuall.
+    synonyms: []
+    category: materials
+
+  Struvite:
+    definition: |
+      K-Struvite (Struvite) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  KOH:
+    definition: |
+      Potassium Hydroxide (KOH) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  KP-II / KPII:
+    definition: |
+      KP-II / KPII — KP-II / KPII.
+    synonyms: []
+    category: software
+
+  KP-hierarchy:
+    definition: |
+      KP-hierarchy — under the standard log-spot and time-to-maturity change of
+      variables $\tau = \frac{1}{2}\sigma^2(T - t)$, $x = \ln(S/K) + (r/\sigma^2
+      - 1/2)\sigma^2(T - t)$,.
+    synonyms: []
+    category: knowledge-representation
+
+  KS-DFT:
+    definition: |
+      KS-DFT — however, $\text{Gr}_\mathbb{C}(2,4)$specifically is usually too
+      small for realistic molecular calculations. Instead, the generic complex
+      Grassmannian $\tex.
+    synonyms: []
+    category: knowledge-representation
+
+  KV:
+    definition: |
+      Key-Value (cache/store) or Kilovolt (kV) — attention key-value cache in
+      transformer inference, or high-voltage unit in power/plasma systems.
+    synonyms: [Key-value, kV]
+    category: software
+
+  L-Band:
+    definition: |
+      L-Band — set 2: $1.612\text{–}1.720\text{ GHz}$ L-Band Microwave ($1.665 /
+      1.667\text{ GHz}$ $\cdot\text{OH}$ $\Lambda$-doubling +
+      $1.4\text{–}2.8\text{ GHz}$ Zeema.
+    synonyms: []
+    category: materials
+
+  L-EMPO:
+    definition: |
+      L-EMPO — 1. L-EMPO Vitrimer<br>*(Lignin – Epoxidized Myrcene-Plant Oil
+      Elastomer)*<br>[Recommended Drop-In] | $\beta$-Myrcene (from abundant pine
+      turpentine/Kraft p.
+    synonyms: []
+    category: materials
+
+  L-ENR:
+    definition: |
+      L-ENR — b. High-Density Impact Core | Dynamic Covalent Lignin-Epoxidized
+      Natural Rubber (L-ENR) Vitrimer Foam cross-linked with sebacic acid and
+      zinc acetate catal.
+    synonyms: []
+    category: materials
+
+  L-PEGS:
+    definition: |
+      L-PEGS — 3. L-PEGS Vitrimer<br>*(Lignin – Poly(Epoxidized Glycerol
+      Sebacate))* | Crude Glycerol (biodiesel/algae lipid transesterification
+      byproduct) + Sebacic Acid.
+    synonyms: []
+    category: materials
+
+  L-mPHA:
+    definition: |
+      L-mPHA — 2. L-mPHA Vitrimer<br>*(Lignin – Medium-Chain-Length PHA + ESBO)*
+      | mcl- PHA (e.g., PHBH or PHO fermented from algae/hemp enzymatic retting
+      waste streams) |.
+    synonyms: []
+    category: materials
+
+  LBGP:
+    definition: |
+      Lignin, BioPG, Graphene, Phytic acid.
+    synonyms: []
+    category: materials
+
+  LBGPC:
+    definition: |
+      Lignin, BioPG, Graphene, Phytic acid, Citric acid (dielectric thermofluid;
+      TODO list applications).
+    synonyms: []
+    category: knowledge-representation
+
+  LC-Circuit:
+    definition: |
+      LC-Circuit — braidotti2024amplification | M. C. Braidotti, A. Vinante, M.
+      Cromb, A. Sandakumar, D. Faccio, & H. Ulbricht (2024), *Amplification of
+      electromagnetic field.
+    synonyms: []
+    category: materials
+
+  LCE-LIG:
+    definition: |
+      I'm now detailing a comparative widget prompt, exploring LCE-LIG hybrid
+      designs and contrasting Princeton's approach.
+    synonyms: []
+    category: materials
+
+  LCF:
+    definition: |
+      Lignin, Carbon Fiber (LCF) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  LDCF:
+    definition: |
+      Low-Density Carbon Foam (or Locally Decodable/Correctable Form) — porous
+      carbon material or coding/formulation term in project docs.
+    synonyms: [Low-density carbon foam]
+    category: materials
+
+  LCH:
+    definition: |
+      Lignin, Chitin, Hydrophobins (LCH) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  LCOS-SLM:
+    definition: |
+      Liquid Crystal on Silicon Spatial Light Modulator.
+    synonyms: []
+    category: materials
+
+  LCOS:
+    definition: |
+      Liquid Crystal on Silicon (LCOS) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  SLM:
+    definition: |
+      Spatial Light Modulator — optical device that imposes a spatially varying
+      phase or amplitude modulation on a light beam, used in holography and
+      adaptive optics.
+    synonyms: [Spatial light modulator]
+    wikipedia: https://en.wikipedia.org/wiki/Spatial_light_modulator
+    category: processes
+
+  LCS:
+    definition: |
+      LCS — laser Compression Shock (LCS) Strain-Locking & $532\text{ nm}$ Bragg
+      Mirrors: Because lignin/polyCBD absorbs green $532\text{ nm}$ photons
+      strongly, pulsed.
+    synonyms: []
+    category: knowledge-representation
+
+  LCS-Bragg:
+    definition: |
+      LCS-Bragg — 1. The Physics of "LCS-Bragg" Fabrication.
+    synonyms: []
+    category: materials
+
+  LCS-SLM:
+    definition: |
+      LCS-SLM — revenue Potential: The Fabricated Green LCS-SLM Stack.
+    synonyms: []
+    category: software
+
+  LFP:
+    definition: |
+      LFP — LFP (LFP) — sustainability, energy, or circular-economy metric or
+      system.
+    synonyms: []
+    category: sustainability
+
+  LGV:
+    definition: |
+      description: "An arXiv-ready MyST Markdown formal verification and systems
+      engineering paper proving >6,400x (13,107.2x, 104,857.6x, and 1,310,720x)
+      spatiotempo.
+    synonyms: []
+    category: knowledge-representation
+
+  LH-CP:
+    definition: |
+      │ (LH-CP / RH-CP conversion ──> Radial Cylindrical Vector) │.
+    synonyms: []
+    category: materials
+
+  LHAT:
+    definition: |
+      Lignolux Holographic Archival Tape / Lignin Holographic Archival Tape.
+    synonyms: []
+    category: knowledge-representation
+
+  LHAT-SR:
+    definition: |
+      LHAT-SR — 3. Bidirectional Non-Volatile Quantum OAM Memory (LHAT-SR/SA):
+      Faint incoming OAM modes $|-\alpha, \ell\rangle$ are superabsorbed at
+      $t_0$, shelved in Bragg/.
+    synonyms: []
+    category: knowledge-representation
+
+  LIFU:
+    definition: |
+      Low-Intensity Focused Ultrasound — non-invasive neuromodulation and
+      acoustic focusing technique using low-intensity ultrasound pulses.
+    synonyms: [Low-intensity focused ultrasound]
+    wikipedia: https://en.wikipedia.org/wiki/Focused_ultrasound
+    category: processes
+
+  LIG-TENG:
+    definition: |
+      LIG-TENG — <Elicitation label="Calculate combined electrical power output
+      (Mechanical + TENG + Piezo)" query="Calculate the total estimated
+      electrical power output comb.
+    synonyms: []
+    category: materials
+
+  TENG:
+    definition: |
+      TENG — LIG-TENG (TENG) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  TPU:
+    definition: |
+      TPU — TPU (TPU) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  BioTPU:
+    definition: |
+      BioTPU — BioTPU (BioTPU) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  'ON':
+    definition: |
+      ON — combining the three elementary spatial/topological channels—(M1)
+      photons around the wormhole (exteriorPhotonInverseSquareEfficiency), (M2)
+      photons.
+    synonyms: []
+    category: knowledge-representation
+
+  LIGO:
+    definition: |
+      LIGO (gravity) (LIGO) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  LMS-DFE:
+    definition: |
+      LMS-DFE — instead of updating $L = 256$ LMS-DFE taps every symbol,
+      run_gshp_osid_qci tracks a rank-$2$ projector $P \in \mathbb{C}^{4\times
+      4}$ on the Hardy- lifted spi.
+    synonyms: []
+    category: knowledge-representation
+
+  LLVM:
+    definition: |
+      LLVM — cubecl (0.11.4) kernel status: Both --features cubecl and
+      --features cubecl-wgpu (wgpu + vulkan + wgpu-spirv, zero LLVM dependency)
+      compile cleanly. A real.
+    synonyms: []
+    category: knowledge-representation
+
+  LLVM-IR:
+    definition: |
+      > - Do you want to see the resulting LLVM-IR assembly output or target-
+      specific dialect conversions (like X86Vector) for this pipeline?
+    synonyms: []
+    category: materials
+
+  LOX:
+    definition: |
+      LOX — LOX (LOX) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  LSC:
+    definition: |
+      Length Sensing and Control — interferometric control subsystem that locks
+      optical cavity lengths to resonance in gravitational-wave detectors.
+    synonyms: [Length sensing and control]
+    wikipedia: https://en.wikipedia.org/wiki/LIGO
+    category: processes
+
+  LSP:
+    definition: |
+      LSP — scope: Integrates LeanArchitect's :blueprint / :blueprintJson facets
+      with dsport's Rust sphinxdocrs engine, optional Lean LSP semantic
+      enrichment, and rate.
+    synonyms: []
+    category: knowledge-representation
+
+  LTO:
+    definition: |
+      title: "Lignolux Holographic Archival Tape (LHAT, 12 um x 10 km, 720 TB
+      Raw / 480 TB Usable vs. 18 TB LTO-9): 3,000x OAM-Bragg-Polarization
+      Volumetric Multi.
+    synonyms: []
+    category: knowledge-representation
+
+  LUT:
+    definition: |
+      LUT — LUT (LUT) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  LUT-CORDIC:
+    definition: |
+      I have refined the hybrid LUT-CORDIC architecture, breaking down DSP
+      configurations and data flow.
+    synonyms: []
+    category: knowledge-representation
+
+  CROW:
+    definition: |
+      CROW — semi-Dirac Soliton Bus, CROW, & Pressed-LLM QRAM.
+    synonyms: []
+    category: knowledge-representation
+
+  LED:
+    definition: |
+      Light-Emitting Diode (LED) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  Li-Ion, LION:
+    definition: |
+      Lithium-Ion (as in batteries) (Li-Ion, LION) — material, chemical
+      compound, or nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  NiCd:
+    definition: |
+      Nickel-Cadmium (as in batteries) (NiCd) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  NiMH:
+    definition: |
+      Nickel Metal Hydroxide (as in batteries).
+    synonyms: []
+    category: materials
+
+  LFP, LiFEPO4:
+    definition: |
+      Lithium Iron Phosphate (as in "solar generator" batteries).
+    synonyms: []
+    category: sustainability
+
+  Sodium-Ion, SIB, NIB, Na-ion:
+    definition: |
+      Sodium ion battery (Sodium-Ion, SIB, NIB, Na-ion) — material, chemical
+      compound, or nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  LV:
+    definition: |
+      Low Voltage (or Left Ventricle / Lignin-Vitrimer) — electrical
+      distribution below 1 kV, or domain-specific abbreviation in
+      biomedical/materials notes.
+    synonyms: [Low voltage]
+    category: processes
+
+  LV-CNC:
+    definition: |
+      Lignin-Vitrimer, Cellulose Nanocrystal (LV-CNC) — material, chemical
+      compound, or nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  LV-CNS:
+    definition: |
+      Lignin-Vitrimer, Carbon Nanospheres (LV-CNS) — material, chemical
+      compound, or nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  LV-ESBO:
+    definition: |
+      Analyzing LV-ESBO Integration (LV-ESBO) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  LVH:
+    definition: |
+      Lignin-Vitrimer, Hemp (LVH) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  Lignolux:
+    definition: |
+      ~= ACME Corp (Lignolux) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  LX-:
+    definition: |
+      Lignolux product series `LX-` (LX-) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  M-FORS:
+    definition: |
+      PKI-over-Log with Hyper-Trees, Decentralized PKI (DPKI), XMSS^MT, M-FORS
+      and F-SPHINCS+ (stateless),.
+    synonyms: []
+    category: formats
+
+  MADNESS:
+    definition: |
+      a software package for quantum chemistry simulation.
+    synonyms: []
+    category: knowledge-representation
+
+  Tequila:
+    definition: |
+      a software package for quantum computing.
+    synonyms: []
+    category: knowledge-representation
+
+  MASER:
+    definition: |
+      MASER — MASER (MASER) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  MB-LCS:
+    definition: |
+      Claim 48: Multi-Beam Laser Compression Shock (MB-LCS).
+    synonyms: []
+    category: materials
+
+  MBB:
+    definition: |
+      MBB (as in buck booster).
+    synonyms: []
+    category: software
+
+  MEMS:
+    definition: |
+      Micro-electromechanical Systems (MEMS) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  MHD:
+    definition: |
+      Magnetohydrodynamics — study of the magnetic properties and behavior of
+      electrically conducting fluids such as plasmas and liquid metals.
+    synonyms: [Magnetohydrodynamics]
+    wikipedia: https://en.wikipedia.org/wiki/Magnetohydrodynamics
+    category: knowledge-representation
+
+  MI-CLR:
+    definition: |
+      MI-CLR — title: "Implementation Plan: Loop-Scattering Resummation, 1-Loop
+      Plabic Fan-Out Cuts, Bass–Ihara Non-Backtracking Normalization, and
+      Nonlinear MI- CLR / GENIE.
+    synonyms: []
+    category: knowledge-representation
+
+  MICRO-PLASMA:
+    definition: |
+      > ▼ ⚡ MICRO-PLASMA FILAMENTS ⚡ ▼.
+    synonyms: []
+    category: formats
+
+  MIT License:
+    definition: |
+      MIT software copyleft license (MIT License) — industrial, fabrication, or
+      physical process referenced in project documentation.
+    synonyms: []
+    category: processes
+
+  ML-DFT:
+    definition: |
+      ML-DFT — lines 1–509 | Classical KS-DFT, Jacob's Ladder, 2024–2026 ML-DFT
+      (Skala, Orb-v3, UMA, Egret-1), & Grand Challenges | Accurate survey of
+      Kohn–Sham equations.
+    synonyms: []
+    category: knowledge-representation
+
+  MLGRU:
+    definition: |
+      MLGRU — qCI-Bundle-MLGRU (Zero-FP-MAC Ternary MLGRU-Jeffrey + cummax +
+      Bundle, Graph-Only, Ours) | 0.1671 | 0.0939 | 0.1719 | 0.3026 | 0.1360 |
+      0.2.
+    synonyms: []
+    category: knowledge-representation
+
+  NCM:
+    definition: |
+      Nickel-Cobalt-Manganese (cathode chemistry) or Non-Destructive / Network
+      Causal Model — layered transition-metal oxide cathode for Li-ion
+      batteries, or causal inference model.
+    synonyms: [NMC, Nickel Cobalt Manganese]
+    wikipedia: https://en.wikipedia.org/wiki/Lithium_nickel_manganese_cobalt_oxides
+    category: materials
+
+  MLIR:
+    definition: |
+      mlir-arrays-vs-tensors-for-optimization,MLIR-Arrays-vs-Tensors-for-
+      Optimization,./docs/chats/MLIR-Arrays-vs-Tensors-for-
+      Optimization.myst.md,8 (MLIR) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  SIMD:
+    definition: |
+      MLIR-SIMD-Operations (SIMD) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  MOND:
+    definition: |
+      MOND — app 3 (SemiDirac_App3) — Carnot-Normalized Conversion Efficiency
+      $\eta_{\mathrm{red}}(u)$:<br>$ZT_{yy}$ must map to a strictly bounded th.
+    synonyms: []
+    category: knowledge-representation
+
+  MOSFET:
+    definition: |
+      MOSFET — standard electrical SPICE engines (ngspice, LTspice, Xyce) excel
+      at lumped-element RLC/MOSFET Modified Nodal Analysis (MNA) for KiCad
+      design reviews, yet the.
+    synonyms: []
+    category: knowledge-representation
+
+  MPI:
+    definition: |
+      mpi-io,MPI-IO,./src/signals/Signals/Pending.lean,8010 (MPI) — software
+      tool, library, hardware interface, or computational method.
+    synonyms: []
+    category: software
+
+  MQTT:
+    definition: |
+      MQTT — MQTT-SN (MQTT) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  MRA-PNO:
+    definition: |
+      Layer-Coded Plabic & Complex VRC Quantum Chemistry in MADNESS MRA-PNO and.
+    synonyms: []
+    category: knowledge-representation
+
+  MRI:
+    definition: |
+      Magnetic Resonance Imaging — medical imaging technique using strong
+      magnetic fields and radiofrequency pulses to image internal soft tissues.
+    synonyms: [Magnetic resonance imaging]
+    wikipedia: https://en.wikipedia.org/wiki/Magnetic_resonance_imaging
+    category: processes
+
+  MSC:
+    definition: |
+      msc-based,MSC-based,./docs/chats/_Tooth Regeneration With Nanotransfection
+      .chatexport_abc1.md,188.
+    synonyms: []
+    category: materials
+
+  MTE:
+    definition: |
+      MTE (as in MTE-capable) (MTE) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  MW-PECVD:
+    definition: |
+      MW-PECVD — microwave PECVD (MW-PECVD): Standard RF plasma might struggle
+      to dissociate DAC $N_2$ efficiently. Switching to a $2.45\text{ GHz}$
+      Microwave plasma increa.
+    synonyms: []
+    category: materials
+
+  MW:
+    definition: |
+      Megawatt (MW) or Microwave — unit of power (10^6 W) or electromagnetic
+      radiation in the 300 MHz–300 GHz band.
+    synonyms: [Megawatt, Microwave]
+    wikipedia: https://en.wikipedia.org/wiki/Watt
+    category: sustainability
+
+  N-channel:
+    definition: |
+      │ N-Channel Convergent Array (N-channel) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  N-Doped:
+    definition: |
+      nitrogen {term}`doped <doping>` (N-Doped) — material, chemical compound,
+      or nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  N-Fixing:
+    definition: |
+      nitrogen fixatinga (N-Fixing) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  N-Queens:
+    definition: |
+      N-Queens — N-Queens (N-Queens) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  N-Struvite:
+    definition: |
+      N-Struvite — the "K" in NPK (Potassium-Struvite): If you introduce
+      Potassium ($K^+$) into the runoff or dope the fleece with a potassium
+      salt, the potassium can actuall.
+    synonyms: []
+    category: materials
+
+  N-Triples:
+    definition: |
+      N-Triples — remaining: Implement the standalone Rust helper crate under
+      src/docindex and benchmark against N-Triples export.
+    synonyms: []
+    category: knowledge-representation
+
+  N-adamantane:
+    definition: |
+      N-adamantane — action: N-adamantane (nanodiamond) clusters are "parked" at
+      regular intervals along the N-LIG ridge via DNA origami templates. They
+      pin magnetic vortices i.
+    synonyms: []
+    category: materials
+
+  N-body:
+    definition: |
+      > N-body gravity from QED with scattering amplitudes.
+    synonyms: []
+    category: knowledge-representation
+
+  N-soliton:
+    definition: |
+      P2["KP2Nonlinear.lean & PDESolver.lean\n(Blocks 012, 018, Sec. 5)\nu = 2
+      ∂_x² log τ, Gr_≥0(k,n) > 0,\nKdV 1-, 2-, 3-, & N-solitons"].
+    synonyms: []
+    category: knowledge-representation
+
+  NAND:
+    definition: |
+      NAND — NAND (NAND) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  NB-dLIG:
+    definition: |
+      NB-dLIG — i'm now diving into B-NCD's potential for microwave resonators.
+      Recent data indicates high kinetic inductance and quality factor. My
+      research has also highli.
+    synonyms: []
+    category: materials
+
+  NC-FETs:
+    definition: |
+      NC-FETs — NC-FETs (NC-FETs) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  NCM-QCI:
+    definition: |
+      NCM-QCI — in this paper, we synthesize NCM with our Grassmannian Quantum
+      Causal Inference (QCI) (Paper 18; [Paper 20](grassmannian-quantum-causal-
+      jev- bundle-transforme.
+    synonyms: []
+    category: knowledge-representation
+
+  NDC-CEB:
+    definition: |
+      NDC-CEB — the Design: NDC-CEB Model B-8.
+    synonyms: []
+    category: sustainability
+
+  NIC:
+    definition: |
+      Network Interface Controller — hardware component connecting a computer or
+      embedded system to a local area network.
+    synonyms: [Network interface controller]
+    wikipedia: https://en.wikipedia.org/wiki/Network_interface_controller
+    category: software
+
+  NIF:
+    definition: |
+      NIF (as in NIF-scale) (NIF) — software tool, library, hardware interface,
+      or computational method.
+    synonyms: []
+    category: software
+
+  NIR:
+    definition: |
+      NIR (Near-Infrared) (NIR) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  NIR-II:
+    definition: |
+      NIR-II — these defects can actually *red-shift* the emission, moving it
+      deeper into the NIR-II window, which is even better for penetrating the
+      dense, graphene-load.
+    synonyms: []
+    category: materials
+
+  NIST, US NIST:
+    definition: |
+      NIST, US NIST — NIST, US NIST.
+    synonyms: []
+    category: software
+
+  NIST-JANAF, US NIST-JANAF:
+    definition: |
+      NIST-JANAF, US NIST-JANAF — NIST-JANAF, US NIST-JANAF.
+    synonyms: []
+    category: software
+
+  NREL, US NREL:
+    definition: |
+      National Renewable Energy Laboratory (PDIP catalyst for {term}`Lignin-
+      Vitrimer <LV>`,).
+    synonyms: []
+    category: materials
+
+  NP:
+    definition: |
+      Nondeterministic Polynomial time — complexity class of decision problems
+      whose solutions can be verified in polynomial time; also Nanoparticle in
+      materials.
+    synonyms: [Nondeterministic polynomial time, Nanoparticle]
+    wikipedia: https://en.wikipedia.org/wiki/NP_(complexity)
+    category: knowledge-representation
+
+  NP-hard:
+    definition: |
+      NP-hard — class of computational problems at least as hard as the hardest
+      problems in NP, with no known polynomial-time exact algorithm.
+    synonyms: [NP-hardness]
+    wikipedia: https://en.wikipedia.org/wiki/NP-hardness
+    category: knowledge-representation
+
+  NV-Center:
+    definition: |
+      NV-center diagnostics and widefield measurements.
+    synonyms: []
+    category: knowledge-representation
+
+  NV-Diamond:
+    definition: |
+      NV-Diamond — 2. NV-Diamonds for "Dowsing": The Quantum Sensor.
+    synonyms: []
+    category: knowledge-representation
+
+  NWS, US NWS:
+    definition: |
+      NWS, US NWS — NWS, US NWS.
+    synonyms: []
+    category: software
+
+  O-Band:
+    definition: |
+      O-Band — dense Wavelength Division Multiplexing (DWDM): The quantum signal
+      is placed in a very specific "channel" (wavelength) far away from the
+      noisy classical c.
+    synonyms: []
+    category: knowledge-representation
+
+  O-CNT, Ox-CNT:
+    definition: |
+      O-CNT, Ox-CNT — O-CNT, Ox-CNT.
+    synonyms: []
+    category: materials
+
+  OAM:
+    definition: |
+      Orbital Angular Momentum — angular momentum of a light beam associated
+      with its helical phase front (optical vortices), used in multiplexing and
+      trapping.
+    synonyms: [Orbital angular momentum of light]
+    wikipedia: https://en.wikipedia.org/wiki/Orbital_angular_momentum_of_light
+    category: knowledge-representation
+
+  OAM-Bragg-Polarization:
+    definition: |
+      OAM-Bragg-Polarization — title: "Lignolux Holographic Archival Tape (LHAT,
+      12 um x 10 km, 720 TB Raw / 480 TB Usable vs. 18 TB LTO-9): 3,000x OAM-
+      Bragg-Polarization Volumetric Multip.
+    synonyms: []
+    category: knowledge-representation
+
+  OAM-NN:
+    definition: |
+      OAM-NN (Your Chip): The "Neuron" (Grating) can perform Topological Logic.
+    synonyms: []
+    category: formats
+
+  OAM-PSA:
+    definition: |
+      OAM-PSA — conceptual RFSoC PLL for OAM-PSA.
+    synonyms: []
+    category: knowledge-representation
+
+  OAM-iGPE-DCE:
+    definition: |
+      I'm developing a Lean 4 contract modeling the energy scaling of the OAM-
+      iGPE-DCE Spacetime Siphon.
+    synonyms: []
+    category: sustainability
+
+  OCI:
+    definition: |
+      OCI (as in open containers).
+    synonyms: []
+    category: knowledge-representation
+
+  PITR:
+    definition: |
+      Point-in-Time Recovery (PITR) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  ODC:
+    definition: |
+      ODC — ODC (ODC) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  OH-Resonance:
+    definition: |
+      {"frequencyBand": "800 GHz (SFG OH-Resonance)", "material": "Hemp polyCBD
+      Carbonate", "lossTangent": 0.0078, "attenuationDbPerCm": 9.80},.
+    synonyms: []
+    category: materials
+
+  OIDC:
+    definition: |
+      OIDC (as in OpenID) (OIDC) — industrial, fabrication, or physical process
+      referenced in project documentation.
+    synonyms: []
+    category: processes
+
+  OLIS:
+    definition: |
+      Online Information System / Optical-Laser Interferometric System — domain-
+      specific system identifier referenced in project documentation.
+    synonyms: [OLIS]
+    category: software
+
+  OPA:
+    definition: |
+      OPA (as in OPA-squeezed) (OPA) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  OSHA, US OSHA:
+    definition: |
+      OSHA, US OSHA — OSHA, US OSHA.
+    synonyms: []
+    category: software
+
+  OSID:
+    definition: |
+      Open Service Interface Definitions — standardized software interface
+      specifications, or Open Source ID.
+    synonyms: [OSID]
+    category: software
+
+  OSID-QG:
+    definition: |
+      OSID-QG — written Plan: QCI-OSID, Tequila, Sato, & 3+1D GR Collapse (OSID-
+      QG-3P1D).
+    synonyms: []
+    category: knowledge-representation
+
+  OSID-SATO:
+    definition: |
+      OSID-SATO — implementation Plan: QCI-OSID, Tequila, and Sato workstreams
+      (OSID-1–OSID-6, OSID-TQ-1–OSID-TQ-5, and OSID-SATO-1–OSID-SATO-4).
+    synonyms: []
+    category: knowledge-representation
+
+  OSSID-TQ:
+    definition: |
+      OSSID-TQ — OSSID-TQ (OSSID-TQ) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  OSIRIS-code:
+    definition: |
+      OSIRIS-code can simulate laser emissions in plasma, nonlinear optics in
+      plasma,; and supports Checkpointing and thus probably parallelization;
+      https://news.y.
+    synonyms: []
+    category: materials
+
+  P-CNT:
+    definition: |
+      P-CNT — the Device: A printed Schottky Diode made of N-LIG (Cathode) and
+      P-CNT (Anode).
+    synonyms: []
+    category: materials
+
+  P-CQD:
+    definition: |
+      P-CQD — 1. Phosphorus-Doped Carbon Quantum Dots (P-CQDs).
+    synonyms: []
+    category: knowledge-representation
+
+  P-LIG:
+    definition: |
+      P-LIG — eliminating the Quantum Capacitance ($C_Q$) Bottleneck: In
+      standard 2D Dirac graphene, vanishing density of states $D(\varepsilon)
+      \propto |\varepsilon|$ n.
+    synonyms: []
+    category: knowledge-representation
+
+  P-V-T:
+    definition: |
+      P-V-T — 1. How to Draw a Standard 3D P-V-T Diagram for Water.
+    synonyms: []
+    category: knowledge-representation
+
+  PA:
+    definition: |
+      Phytic acid (PA) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  PAN:
+    definition: |
+      PAN — PAN-Based (PAN) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  PAN-CF:
+    definition: |
+      PAN-CF — i've determined that conical cyclone designs are more efficient.
+      The tapering increases centrifugal force, leading to better particle
+      separation. For LCF rep.
+    synonyms: []
+    category: materials
+
+  PAN-Carbon:
+    definition: |
+      PAN-Carbon — standard PAN-Carbon Fiber | 3,500–7,000 | ∼300∘C+ |
+      Overkill:Highly expensive; high carbon footprint. |.
+    synonyms: []
+    category: materials
+
+  PBN-b-Ph:
+    definition: |
+      PBN-b-Ph — i'm solidifying my approach, now that I have the answer. I will
+      explain why your method's randomness hinders a transistor's bandgap. The
+      concluding section w.
+    synonyms: []
+    category: materials
+
+  PC-free:
+    definition: |
+      PC-free — the Pixi Series consists of small-footprint, fully assembled,
+      enclosed plug-and-play desktop machines. They feature an integrated
+      touchscreen running AlgoOS.
+    synonyms: []
+    category: materials
+
+  PCI-BAR:
+    definition: |
+      In 2026, we utilize GPUDirect RDMA (for NVIDIA) or DirectGMA (for
+      AMD/Intel). The NIC on Node A talks directly to the PCI-BAR of the GPU on
+      Node B.
+    synonyms: []
+    category: processes
+
+  PCLP:
+    definition: |
+      Photo-cleavable Lignin Polymer (PCLP) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  PCM:
+    definition: |
+      PCM (as in "PCM-enhanced") (PCM) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  PDF:
+    definition: |
+      Portable Document Format (expensive for LLMs to read).
+    synonyms: []
+    category: materials
+
+  PDIP:
+    definition: |
+      PDIP (as in lignin catalysis).
+    synonyms: []
+    category: materials
+
+  PDV:
+    definition: |
+      PDV — PDV (PDV) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  PECAN:
+    definition: |
+      PECAN — PECAN (PECAN) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  PECVD:
+    definition: |
+      PECVD — MW-PECVD (PECVD) — industrial, fabrication, or physical process
+      referenced in project documentation.
+    synonyms: []
+    category: processes
+
+  PEG:
+    definition: |
+      Polyethylene Glycol — polyether compound used as a biocompatible polymer,
+      binder, plasticizer, and phase-change/electrolyte host.
+    synonyms: [Polyethylene glycol]
+    wikipedia: https://en.wikipedia.org/wiki/Polyethylene_glycol
+    category: materials
+
+  PFAS:
+    definition: |
+      Polyflouroalkyl substances (waterproofing, seminconductor wash).
+    synonyms: []
+    category: materials
+
+  PFO:
+    definition: |
+      PFO — PFO-BPY (PFO) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  PFO-BPY:
+    definition: |
+      PFO-BPY — 1\. LCS + PFO-BPy (The "Refiner").
+    synonyms: []
+    category: materials
+
+  PG:
+    definition: |
+      Power Good (PG pin on voltage regulators) or Propylene Glycol — digital
+      status output indicating a regulated supply rail is within tolerance.
+    synonyms: [Power good, Propylene glycol]
+    category: software
+
+  PHA:
+    definition: |
+      PHA (as in PHA-Soybean, PHA-lignin).
+    synonyms: []
+    category: knowledge-representation
+
+  PIC:
+    definition: |
+      PIC — external Solvers (Open Gates) | 3D Monte Carlo neutronics
+      (OpenMC/MCNP), activation (FISPACT-II), free-boundary MHD (NIMROD) |
+      Kinetic Vlasov–Fokker–Planck.
+    synonyms: []
+    category: knowledge-representation
+
+  PID:
+    definition: |
+      Proportional-Integral-Derivative controller — closed-loop feedback control
+      algorithm combining proportional, integral, and derivative error terms.
+    synonyms: [PID controller]
+    wikipedia: https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller
+    category: processes
+
+  PINN:
+    definition: |
+      PINN (as in physics neural network).
+    synonyms: []
+    category: software
+
+  PIO:
+    definition: |
+      Programmable I/O (PIO) — industrial, fabrication, or physical process
+      referenced in project documentation.
+    synonyms: []
+    category: processes
+
+  PLA:
+    definition: |
+      Polylactic acid (3d printing material,).
+    synonyms: []
+    category: software
+
+  PLC:
+    definition: |
+      Programmable Logic controller (PLC) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  PMMA:
+    definition: |
+      Polymethyl Methacrylate — transparent thermoplastic polymer (acrylic) used
+      as an optical substrate, e-beam resist, and structural resin.
+    synonyms: [Polymethyl methacrylate, Acrylic]
+    wikipedia: https://en.wikipedia.org/wiki/Poly(methyl_methacrylate)
+    category: materials
+
+  PNO-MP:
+    definition: |
+      PNO-MP — description: "An arXiv-ready MyST Markdown formal verification
+      and computational chemistry paper presenting our 4-stage layer-coding
+      derivation from finite r.
+    synonyms: []
+    category: knowledge-representation
+
+  POD-Galerkin:
+    definition: |
+      POD-Galerkin — 5. 3D Divergence-Free NormedTensorGaussianSplat3D Viscous
+      Vortex (\sigma^2(t) = \sigma_0^2 + 2\nu t) & Mahalanobis-Pruned OSID:
+      Evolving a 3D Lamb–Oseen–Gaus.
+    synonyms: []
+    category: knowledge-representation
+
+  POSIX:
+    definition: |
+      posix-compliant,POSIX-compliant,./docs/chats/mmap python
+      rdma.chatexport_abc1.md,176 (POSIX) — data format, serialization, or file
+      specification.
+    synonyms: []
+    category: formats
+
+  PPC-CO:
+    definition: |
+      PPC-CO2 Sequestration: The direct conversion of factory process gas (CO2)
+      into Polypropylene Carbonate (PPC) for melt-blown filtration media.
+    synonyms: []
+    category: materials
+
+  Pro-tip:
+    definition: |
+      PRO-TIP: A "bruise" is not a fire. It is the material preventing a fire.
+      Treat bruised areas as "Hot Spots" but understand the circuit is likely
+      already is.
+    synonyms: []
+    category: materials
+
+  PRST-AB:
+    definition: |
+      PRST-AB — wKF-02 | Lu Matched Blowout Radius $k_p R_b = 2\sqrt{a_0}$ | Lu
+      et al. (2007), *PRST-AB* 10:061301 | Exact $R_b = 2\sqrt{a_0}/k_p$
+      ($2\sqrt{4}/k_p = 4/k_p$.
+    synonyms: []
+    category: processes
+
+  PS-b-PMMA:
+    definition: |
+      PS-b-PMMA — redesign: Instead of laser-milling foam, use Directed Self-
+      Assembly (DSA) of Block Copolymers (e.g., PS-b-PMMA).
+    synonyms: []
+    category: materials
+
+  PSD:
+    definition: |
+      PSD (as in PSD-verified) (PSD) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  PTFE:
+    definition: |
+      PTFE — 1. Pressurized Solvolysis | PTFE-lined Stainless Steel
+      Autoclave<br>150°C – 180°C<br>2 – 5 atm | LVCF composite is submerged in
+      acetic acid. Pressure force.
+    synonyms: []
+    category: knowledge-representation
+
+  PV:
+    definition: |
+      Photovoltaic (PV) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  PVC:
+    definition: |
+      pvc-free,PVC-free,./docs/chats/_BioTPU-Tonneau-Covers-
+      Feasibility-&-Profitability.chatexport_abc1.md,151 (PVC) — data format,
+      serialization, or file specification.
+    synonyms: []
+    category: formats
+
+  PWM:
+    definition: |
+      Pulse-Width Modulation — technique for encoding analog levels or
+      controlling average power by varying the duty cycle of a square-wave
+      signal.
+    synonyms: [Pulse-width modulation]
+    wikipedia: https://en.wikipedia.org/wiki/Pulse-width_modulation
+    category: processes
+
+  PZ-CF-:
+    definition: |
+      PZ-CF- — exact load-matched superradiant extraction regime
+      ($R_{\mathrm{ind}}/R_{\mathrm{loss}} < -1$, e.g. PZ-2, PZ-3a, PZ-3b,
+      PZ-4): steady-state s.
+    synonyms: []
+    category: knowledge-representation
+
+
+  QAA:
+    definition: |
+      Quantum Amplitude Amplification — quantum algorithm generalizing Grover
+      search to quadratically amplify the probability of a marked subspace.
+    synonyms: [Quantum amplitude amplification]
+    wikipedia: https://en.wikipedia.org/wiki/Amplitude_amplification
+    category: knowledge-representation
+
+  Q-AA:
+    definition: |
+      AA-compatible battery
+    category: products
+
+  Q-AAA:
+    definition: |
+      AAA-compatible battery
+    category:
+    - products
+    - energy
+
+  Q-Factor:
+    definition: |
+      suppression rate, harvested power, control-only Q-factor, and declared.
+    synonyms: []
+    wikipedia: https://en.wikipedia.org/wiki/Q_factor
+    category:
+    - physics
+    - energy
+
+  Q-EV:
+    definition: |
+      Q-EV — lignolux Q-EV Structural: The raw, unregulated Q-Node honeycomb
+      matrix pressed into automotive body panels, feeding a central Radial I-1
+      powertrain inverter.
+    synonyms: []
+    category: materials
+
+  Q-Boost:
+    definition: |
+      Q-Boost — static Meta-Correction: Adjusts for lens aberrations (intrinsic
+      Q-boost).
+    synonyms: []
+    category: knowledge-representation
+
+  QAHE:
+    name_full: Quantum Anomalous Hall Effect
+    definition: |
+      quantized Hall conductance at zero
+      external magnetic field arising from spin-orbit coupling and time-reversal
+      symmetry breaking.
+    synonyms: [Quantum anomalous Hall effect]
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_anomalous_Hall_effect
+    category: knowledge-representation
+
+  QAHE-SC:
+    definition: |
+      QAHE-SC — suppression, flat-band kinetic inductance enhancement, and QAHE-
+      SC BdG topological gap reopening.
+    synonyms: []
+    category: knowledge-representation
+
+
+  RAG:
+    name_full:  Retrieval-Augmented Generation
+    definition: |
+      Inference algorithms that enable LLMs to use external data sources
+      in addition to training data.
+
+      See:
+      - {term}`GraphRAG`
+      - {term}`QCI-GraphRAG`
+      - {term}`QCI-GraphRAG-Bundle`
+    synonyms: []
+    wikipedia: https://en.wikipedia.org/wiki/Retrieval-augmented_generation
+    category: knowledge-representation
+
+  GraphRAG:
+    name_full: Graph Retrieval-Augmented Generation
+    definition: |
+      Inference algorithm. Does recall of actual resources instead of generative.
+
+      See:
+      - {term}`QCI-GraphRAG`
+      - {term}`QCI-GraphRAG-Bundle`
+    synonyms: []
+    category: knowledge-representation
+
+  MLGRU:
+    name_full: MatMul-free Linear Gated Recurrent Unit
+    definedBy: "Zhu et al (2026)"
+    category: knowledge-representation
+
+  QCI-Bundle-MLGRU:
+    name_full: Quantum Causal Inference Bundle transformer MatMul-free Linear Gated Recurrent Unit
+    definition: |
+      Inference algorithm
+      
+      > `QCI-Bundle-MLGRU — bEELINE-KGC | DREAM4 80/20 split (Graph-Only) | QCI-
+      > Bundle-MLGRU (SIMD + cummax) | MRR $= 0.1671$ (+47.9% vs. Cosine-RAG),
+      > Hits@10 $= 0.3026$`
+    synonyms: []
+    category: knowledge-representation
+
+  QCI-GraphRAG:
+    definition: |
+      Inference algorithm
+    synonyms: []
+    category: knowledge-representation
+
+  QCI-GraphRAG-Bundle:
+    definition: |
+      QCI-GraphRAG-Bundle — bEELINE-KGC | DREAM4 80/20 split (Graph-Only) | QCI-
+      GraphRAG-Bundle | MRR $= 0.1914$ (+69.4% vs. Cosine-RAG), Hits@10 $=
+      0.3498$ | Measured Live (pytest 3/.
+    synonyms: []
+    category: knowledge-representation
+
+  QCI-Grassmannian:
+    definition: |
+      QCI-Grassmannian — here is your file: qci grassmannian xc py Below is a
+      complete, publication-grade submission blueprint targeting the Discovered
+      Materials Speed-Accuracy Bar.
+    synonyms: []
+    category: knowledge-representation
+
+  QCI-MI:
+    definition: |
+      QCI-MI — qCI-GXC (55-Subset Two-Electron ERI + RI-J / COSX Verified) |
+      Unrestricted Complex Grassmannian VRC + McWeeny + QCI-MI + RI-J ERI |
+      $1.64$ *(55-subset GMTK.
+    synonyms: []
+    category: knowledge-representation
+
+  QCI-NCM-MLGRU:
+    definition: |
+      QCI-NCM-MLGRU & Ternary Neuromorphic Hosting.
+    synonyms: []
+    category: knowledge-representation
+
+  QCI-OSID:
+    name_full: Quantum Causal Inference One-Shot Identification
+    definition: |
+    synonyms: []
+    category: knowledge-representation
+
+  QCI-VRC:
+    definition: |
+      subgraph ParallelGen["Stage 2 (155 μm): QCI-VRC Parallel Level
+      Generator"].
+    synonyms: []
+    category: knowledge-representation
+
+  QEC-readiness:
+    definition: |
+      QEC-readiness — QEC-readiness (QEC-readiness) — software tool, library,
+      hardware interface, or computational method.
+    synonyms: []
+    category: software
+
+  QED-DFT:
+    definition: |
+      QED-DFT — yes, polaritons and plasmons are exactly the physical
+      manifestations of these superpositions. When moving from the Positive
+      Grassmannian (where states are.
+    synonyms: []
+    category: knowledge-representation
+
+  QED-gauge:
+    definition: |
+      QED-gauge — in the research corpus (Superfluid Quantum Gravity and Hawking
+      Radiation, lines 46–2890; Review Pop III GW Remnants, lines 400–855;
+      [Gravity Models: Dilatant.
+    synonyms: []
+    category: knowledge-representation
+
+  QFIM-DDF-VRC:
+    definition: |
+      "headline": "Time Crystals and Optical Time-Reflection (arXiv:2605.15632)
+      in Unified Grassmannian-Twistor-QFIM-DDF-VRC Mechanics",.
+    synonyms: []
+    category: knowledge-representation
+
+  QFT-RK:
+    definition: |
+      QFT-RK — 7 | LHAT-v1 720 TB Holographic Archival Tape | 3,000× mux
+      (2×5×10×30), 720 TB raw / 480 TB usable, 100 ps (10 GHz) canonical VACNT
+      Kapit.
+    synonyms: []
+    category: knowledge-representation
+
+  QG-ENG-:
+    definition: |
+      QG-ENG- — 2. SatoRiemannSpectralPendingBoundary | Embeds rhBoundary
+      (RB-6); shares SchubertQFIM.sharoglazova_klaers_evanescent_speed_law with
+      PhotoelectricEmissionPe.
+    synonyms: []
+    category: knowledge-representation
+
+  QG-NS:
+    definition: |
+      QG-NS — legacy ID Crosswalk (LEGACY_QG_CRITERIA_MAP):* QG-1..QG-6
+      $\mapsto$ QGC-A01..QGC-A06, QG-10 $\mapsto$ QGC-A07, QG-7..QG-9 $\mapsto$
+      QGC-B01..QGC-B03, QG-NS1.
+    synonyms: []
+    category: knowledge-representation
+
+  QG-OPEN-:
+    definition: |
+      Quantum Gravity Open-System — project-specific model prefix for open-
+      system quantum gravity and decoherence studies.
+    synonyms: [QG-OPEN]
+    category: knowledge-representation
+
+  QGT-Phase:
+    definition: |
+      QGT-Phase — gamma (Gen 2): $99.9999\%$ ($< 10^{-6}$ error). Achieved via
+      QGT-Phase Lock.
+    synonyms: []
+    category: knowledge-representation
+
+  QHJ-to-Euler:
+    definition: |
+      QHJ-to-Euler — /-- Madelung Field Legendre Hamiltonian, QHJ-to-Euler
+      Momentum Bridge, $\text{AdS}_5$/DDF Plücker Lapse, and $405\text{
+      nm}/532\text{ nm}$ STED Nanolithograp.
+    synonyms: []
+    category: knowledge-representation
+
+  QHO-QFIM:
+    definition: |
+      title: "Research, Validation, Backtesting, Open-Data Benchmarking, and
+      Complexity Plan for Grassmannian Options Pricing, G-DDF-TEM, QHO-QFIM, and
+      QCI".
+    synonyms: []
+    category: knowledge-representation
+
+  QPU:
+    definition: |
+      Quantum Processing Unit — physical quantum hardware processor executing
+      quantum logic gates on qubits or qudits.
+    synonyms: [Quantum processing unit]
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_computing
+    category: software
+
+  QR:
+    definition: |
+      QR (as in QR-diagonal, QR-normalized).
+    synonyms: []
+    category: software
+
+  QRAM:
+    definition: |
+      Quantum Random Access Memory — quantum memory architecture enabling
+      coherent superposition queries over classical or quantum data.
+    synonyms: [Quantum RAM]
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_computing
+    category: knowledge-representation
+
+  R-Matrix:
+    definition: |
+      R-Matrix — (3) Secret Symmetries in AdS/CFT (arXiv:1204.2366): braided
+      central charges, supertrace, Cartan DA, & 16x16 R-matrix:.
+    synonyms: []
+    category: knowledge-representation
+
+  R-Value:
+    definition: |
+      R-Value — for a wearable garment, solid aerogel blankets are too rigid and
+      prone to microscopic fracturing when bent. Instead, we use the cryo-
+      prilled aerogel bead for.
+    synonyms: []
+    category: materials
+
+  R-Boost:
+    definition: |
+      R-Boost — aAC (Autoclaved) Block | $7.00 | $3.50 (Needs R-boost) | Medium
+      (Special mortar) | $10.50 – $12.00 |.
+    synonyms: []
+    category: materials
+
+  R-symmetry:
+    definition: |
+      SU(4) is the R-symmetry group in 4D N=4 supersymmetric Yang-Mills theory.
+    synonyms: []
+    category: knowledge-representation
+
+  RA:
+    definition: |
+      RA (as in "RA-Adapter", "RA-Hub").
+    synonyms: []
+    category: knowledge-representation
+
+  RAET:
+    definition: |
+      Reliable Asynchronous Event Transport (RAET) — software tool, library,
+      hardware interface, or computational method.
+    synonyms: []
+    category: software
+
+  RBM:
+    definition: |
+      RBM (as in "RBM-Sleds") (RBM) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  RDMA:
+    definition: |
+      RDMA — 33. [Revised Semi-Dirac and Complex Grassmannian
+      $\mathrm{Gr}_{\mathbb{C}}(2,4)$ / $\mathrm{Gr}_{\mathbb{C}}(2,6)$ Soliton
+      Bus Architecture: Dispersionless $.
+    synonyms: []
+    category: knowledge-representation
+
+  CUDA:
+    definition: |
+      Compute Unified Device Architecture — NVIDIA parallel computing platform
+      and programming model for general-purpose GPU acceleration.
+    synonyms: [CUDA]
+    wikipedia: https://en.wikipedia.org/wiki/CUDA
+    category: software
+
+  RE-Alloy:
+    definition: |
+      RE-Alloy — material Cost | High (Copper/RE-Alloys) | Low (Fe + N) | ~100x
+      – 1,000x |.
+    synonyms: []
+    category: materials
+
+  REA:
+    definition: |
+      BREAK-EVEN (REA) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  REE:
+    definition: |
+      Rare-Earth Elements — the 15 lanthanides plus scandium and yttrium,
+      critical for permanent magnets, phosphors, and catalysts.
+    synonyms: [Rare-earth element]
+    wikipedia: https://en.wikipedia.org/wiki/Rare-earth_element
+    category: materials
+
+  RF:
+    definition: |
+      Radio Frequency — electromagnetic oscillation rates in the ~3 kHz to 300
+      GHz range used in wireless communications, SDR, plasma generation, and
+      inductive heating.
+    synonyms: [Radio frequency]
+    wikipedia: https://en.wikipedia.org/wiki/Radio_frequency
+    category: processes
+
+  RFID:
+    definition: |
+      Radio-Frequency Identification — wireless automatic identification
+      technology using electromagnetic fields to read/write tags.
+    synonyms: [Radio-frequency identification]
+    wikipedia: https://en.wikipedia.org/wiki/Radio-frequency_identification
+    category: software
+
+  RG:
+    definition: |
+      RG (as in "RG-improved") (RG) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  RG-scaling:
+    definition: |
+      RG-scaling — in Signals.Pending, four verified witness certificates
+      (ContinuumYangMillsOSCertificate, CelestialConfiningSpectralCertificate,
+      BsmHiggsCpDiscoveryCertificat.
+    synonyms: []
+    category: knowledge-representation
+
+  RH:
+    definition: |
+      Relative Humidity — ratio of the partial pressure of water vapor to the
+      equilibrium vapor pressure at a given temperature, expressed as a
+      percentage.
+    synonyms: [Relative humidity]
+    wikipedia: https://en.wikipedia.org/wiki/Relative_humidity
+    category: sustainability
+
+  RH-CP:
+    definition: |
+      │ (LH-CP / RH-CP conversion ──> Radial Cylindrical Vector) │.
+    synonyms: []
+    category: materials
+
+  RH-ENH-:
+    definition: |
+      RH-ENH- — RH-ENH- (RH-ENH-) — software tool, library, hardware interface,
+      or computational method.
+    synonyms: []
+    category: software
+
+  RH-INF-:
+    definition: |
+      RH-INF-1 | Hadamard Product & Order-1 Growth of riemannXi | Foundation +
+      Deep Jensen/Box Layer Machine-Verified (RHLayer1Infrastructure.lean,
+      RHLayer1DeepA.
+    synonyms: []
+    category: materials
+
+  RH-OPEN-:
+    definition: |
+      RH-OPEN- — 8. Remaining Open-Gate Closure Tracks (RH-OPEN-1–RH-OPEN-4).
+    synonyms: []
+    category: materials
+
+  RIE:
+    definition: |
+      RIE (as in "RIE-etched") (RIE) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  ROS:
+    definition: |
+      Robot Operating System (or Reactive Oxygen Species) — open-source robotics
+      middleware framework, or chemically reactive oxygen-containing molecules.
+    synonyms: [Robot Operating System, Reactive oxygen species]
+    wikipedia: https://en.wikipedia.org/wiki/Robot_Operating_System
+    category: software
+
+  RS-II:
+    definition: |
+      RS-II — c4 | C. Wave / Optics / Time-Crystal | turner_model_19.rs |
+      run_turner_model_19_audit | Integrated (Sec. 4.9) | Turner Models
+      -19a-19b- Scalar Optics: Frau.
+    synonyms: []
+    category: knowledge-representation
+
+  RTD-NDR:
+    definition: |
+      LHAT["lhat.rs & Signals.SolitonBus\nLHAT-v1..v5, SA, RTD-NDR, PCM, Dicke
+      N²,\nFredkin, 8-Row Adder, All-Optical LIF"].
+    synonyms: []
+    category: knowledge-representation
+
+  RTOS:
+    definition: |
+      Real-time Operating System (RTOS) — data format, serialization, or file
+      specification.
+    synonyms: []
+    category: formats
+
+  RZ-HTS-:
+    definition: |
+      RZ-HTS- — RZ-HTS- (RZ-HTS-) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  S-Band:
+    definition: |
+      S-Band — 3. S-Band (Short Wavelength): $1460\text{ nm} - 1530\text{ nm}$.
+    synonyms: []
+    category: sustainability
+
+  SAAF:
+    definition: |
+      saaf-processed,SAAF-processed,./docs/chats/_Scaling Sustainable
+      Semiconductors_ R2R Processing and Bio-Solvents .chatexport_abc1.md,322.
+    synonyms: []
+    category: materials
+
+  SAFE-STOP:
+    definition: |
+      6.0 SAFE-STOP STATE PROTOCOL (SAFE-STOP) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  SAM-OAM:
+    definition: |
+      SAM-OAM — strategy A: Parallel Spin-Orbit Locking (SAM-OAM Matching).
+    synonyms: []
+    category: materials
+
+  SASER:
+    definition: |
+      SASER [see also {term}MASER) (SASER) — data format, serialization, or file
+      specification.
+    synonyms: []
+    category: formats
+
+  SBSP:
+    definition: |
+      SBSP (as in SBSP-to-fracture) (SBSP) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  SC-FDMA:
+    definition: |
+      SC-FDMA — pAPR in Multi-carrier | Phase alignment forming delta-like peaks
+      | DFT- Spread OFDM (SC-FDMA); uses a precoding matrix to spread energy
+      evenly, preventing t.
+    synonyms: []
+    category: materials
+
+  SCOP:
+    definition: |
+      SCOP (as in SCOP-acoustic) (SCOP) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  SCRAM:
+    definition: |
+      SCRAM (as in SCRAM-to-Flood) (SCRAM) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  SD-JWT:
+    definition: |
+      SD-JWT — 1\. The SD-JWT Presentation (The Wallet Layer).
+    synonyms: []
+    category: materials
+
+  SD-Tautochrone:
+    definition: |
+      S3["Stage 3: SD-Tautochrone\nT_arr=0.425 ps, R_Klein=101\nTap M3: 3-plane
+      astig. TIE"].
+    synonyms: []
+    category: knowledge-representation
+
+  SE-hBN:
+    definition: |
+      SE-hBN — i've registered the user's focus on SE-hBN nanofluids, Lignolux,
+      Aluminum- Ion batteries, and Omni Carbon cores, while noting the absence
+      of data on sendust a.
+    synonyms: []
+    category: materials
+
+  SEM:
+    definition: |
+      Scanning Electron Microscope (SEM) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  SEV-SNP:
+    definition: |
+      SEV-SNP — 1. Confidential Computing (AMD SEV-SNP / Intel TDX): The VM must
+      be deployed as a Confidential VM. The hypervisor encrypts the guest RAM
+      using hardware keys.
+    synonyms: []
+    category: software
+
+  SFG-ENZ:
+    definition: |
+      (title := "Dimensionally consistent 3-zone 800 GHz SFG-ENZ longitudinal
+      field E_z,800").
+    synonyms: []
+    category: materials
+
+  OPA:
+    name_full: Optical Parametric Amplifier
+
+  SHG-OPA:
+    name_full: Symplectic Hybrid Pipeline Optical Parametric Amplification
+    synonyms: []
+    category:
+    - optics
+    - nanophotonics
+
+  SI:
+    name_full: [International System of Units]
+    definition: |
+      International System of Units — modern metric system of physical units
+      (meter, kilogram, second, ampere, kelvin, mole, candela).
+    wikipedia: https://en.wikipedia.org/wiki/International_System_of_Units
+    category: knowledge-representation
+
+
+  SKL:
+    name_full: Softwood Kraft Lignin
+    category: materials
+
+  PDV:
+    name_full: Poly(ethylene glycol) divinyl ether
+    category: materials
+
+  SKL-PDV:
+    definition: |
+      Softwood Kraft Lignin Poly(ethylene glycol) divinyl ether
+
+      {term}`SKL` {term}`PDV`
+    synonyms: []
+    category: materials
+
+  SLM-LCS:
+    definition: |
+      {term}`SLM` {term}`LCS`
+    category: materials
+
+  SLSA:
+    name_full: Supply-Chain Levels for Software Artifacts
+    synonyms: []
+    category:
+    - software
+    - infosec
+
+  SMT:
+    name_full: Sparse Merkle Tree
+    definition: |
+      Sparse Merkle Tree (SMT) — software tool, library, hardware interface, or
+      computational method.
+    
+    synonyms: []
+    category: software
+
+  SOC:
+    name_full: System on Chip
+    definition: |
+      
+      System on a Chip: an IC integrating CPU, memory, and
+      peripherals.
+
+      State of Charge:  remaining battery
+      capacity as a percentage
+    wikipedia:
+    - https://en.wikipedia.org/wiki/State_of_charge
+    - https://en.wikipedia.org/wiki/System_on_a_chip
+    category: sustainability
+
+  SOEC-NRR:
+    name_full: Solid Oxide Electrolysis (SOEC-NRR)
+    definition:
+    synonyms: []
+    category: materials
+
+  SOP-LBGPC-P:
+    definition: |
+      Standard Operating Procedure for Lignin-Based Graphitic/Porous Carbon
+      Pyrolysis — project-specific protocol identifier for biomass-derived
+      carbon synthesis.
+    synonyms: [SOP-LBGPC-P]
+    category: processes
+
+  SOTA:
+    name_full: State of the Art (SOTA)
+    synonyms: []
+    category: materials
+
+  SP-R-:
+    definition: |
+      SP-R- — SP-R- (SP-R-) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  SPA:
+    name_full: Separable Pair Ansatz
+    category:
+    - qc
+    - quantum-chemistry
+
+  SPA-UpCCD:
+    definition: |
+      SPA-UpCCD — tequila ({cite:p}tequila2021; {cite:p}kottmann2021direct)
+      pairs MADNESS pno_integrals with Hard-Core Boson (HCB) Separable Pair
+      Ansatz (SPA-UpCCD) and genera.
+    synonyms: []
+    category: knowledge-representation
+
+  SPDC:
+    name_full: Spontaneous parametric down-conversion
+    definition: |
+      Parametric downconversion
+      SPDC (physics) (SPDC) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    wikipedia: https://en.wikipedia.org/wiki/Spontaneous_parametric_down-conversion
+    category: materials
+
+  SPICE:
+    definition: |
+      Simulation Program with Integrated Circuit Emphasis — standard analog and
+      mixed-signal electronic circuit simulator.
+      
+      There are multiple SPICE-compatible circuit simulators; including
+      ngspice, LTspice, Xyce, and `grassmannian_circuit_sim.rs`.
+    synonyms: [SPICE]
+    wikipedia: https://en.wikipedia.org/wiki/SPICE
+    category: software
+
+  SPP:
+    definition: |
+      Surface Plasmon Polariton — electromagnetic surface wave coupled to
+      collective electron oscillations at a conductor/dielectric interface.
+    synonyms: [Surface plasmon polariton]
+    wikipedia: https://en.wikipedia.org/wiki/Surface_plasmon_polariton
+    category:
+    - physics
+    - materials
+
+  SQUID:
+    definition: |
+      SQUID — SQUID (SQUID) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  SRAM:
+    definition: |
+      Static RAM (SRAM) is a category of computer memory technologies.
+      
+      SRAM is faster, denser, and more expensive than DRAM.
+
+      Internal CPU caches are usually {term}`SRAM`.
+
+      SRAM requires continuously-applied voltage in order to not lose RAM state.
+    synonyms:
+    - "Static RAM"
+    category: knowledge-representation
+
+  NVRAM:
+    definition: |
+      Non-volatile RAM (NVRAM) retains data without applied voltage.
+    synonyms:
+    - "Static RAM"
+    category: knowledge-representation
+
+  SS-Lignin:
+    definition: |
+      SS-Lignin — 4.7 The Three Metamaterial Regimes of rGO-polyCBD-SS-Lignin
+      and the 3-Zone $400 \to 800\text{ GHz}$ Hyperbolic SFG Lens with Denisov
+      Linear Mode Conversion.
+    synonyms: []
+    category: materials
+
+  PolyCBD:
+    definition: |
+      PolyCBD waveguides, UPT, and DDF shear-jamming.
+    synonyms: []
+    category: material
+
+  SSP-RK:
+    definition: |
+      Strong Stability Preserving Runge-Kutta (SSP-RK) — concept or formalism
+      used in knowledge representation, physics, or mathematical modeling.
+    synonyms: []
+    category: knowledge-representation
+
+  ST-Link:
+    definition: |
+      ST-Link — standard soldering tips are pointy and stationary. For seam
+      sealing, we need motion and pressure. We will replace the standard ST-Link
+      / TS-100 tip architect.
+    synonyms: []
+    category: materials
+
+  STED:
+    name_full: Stimulated Emission Depletion
+    definition: |
+      Stimulated Emission Depletion is a method for microscopy and sub-diffraction lithography
+      
+      - Some of our designs have STED at `405/532 nm`, `18.08 nm`.
+    synonyms: []
+    wikipedia: 
+    - https://en.wikipedia.org/wiki/STED_microscopy
+    category:
+    - optics
+    - chips
+    - nanolithography
+
+  SVG:
+    name_full: Scalable Vector Graphics
+    definition: |
+      Scalable Vector Graphics (SVG) is a file format for vector graphics.
+      
+      Vector graphics can be rescaled to different sizes without blocky pixelization;
+       their bitmap representation is calculated at rendering time.
+    synonyms: []
+    wikipedia: https://en.wikipedia.org/wiki/SVG
+    category: formats
+
+  SWAP:
+    definition: |
+      A SWAP gate is a Quantum logic gate.
+    synonyms: []
+    wikipedia:
+    - "https://en.wikipedia.org/wiki/Quantum_logic_gate#Swap_gate_2"
+    - "https://en.wikipedia.org/wiki/List_of_quantum_logic_gates#Non-Clifford_swap_gates"
+    category: qc
+
+  SWIR:
+    definition: |
+      We formalize the 13-band wavelength hierarchy $405 < 475 < \frac{1550}{3}
+      \approx 516.67 < 532 < 540 < 590 < 650 < 775 < 785 < 800 < 1030 < 1310 <.
+    synonyms: []
+    category: knowledge-representation
+
+  T-He:
+    definition: |
+      T-He — /-! ## Section 9: Extended Fuel-Cycle Discovery (Cat-D, p-6Li
+      Catalytic Chain, D-B10, p-Be9, T-He3, T-T, p-N15, Triple-Alpha) & Standard
+      Model Spin / Muon Le.
+    synonyms: []
+    category: materials
+
+  T-involution:
+    definition: |
+      T-involution — description: "An arXiv-ready MyST Markdown formal
+      verification and physics synthesis paper auditing Daniel Toupin's
+      Celestial Holography monograph (TOUQGA-2.
+    synonyms: []
+    category: knowledge-representation
+
+  T-junction:
+    definition: |
+      T-junction — i'm now integrating a detailed mechanism. My current concept
+      is a Dual- Isolation Flush Hydrant Valve (DIFHV), which can either be a
+      3-way T-junction or an in.
+    synonyms: []
+    category: materials
+
+  T-linear:
+    definition: |
+      T-linear — g3["Dual-Grassmannian Pseudogap & Fubini–Study Planckian
+      Metric\n• Pseudogap T*(p) = T*_0(1 − p/0.19)_+ & Fermi arcs (Target 4)\n•
+      Loram entropy suppression.
+    synonyms: []
+    category: knowledge-representation
+
+  T-lock:
+    definition: |
+      T-lock — v3["Signals.DDF Sec. 30.7 (Integrated Turner Models 15a &
+      15b):\n• turner_model_15_celestial_plucker_ddf_graviton_unification\n•
+      Unites Q_4 Kähler (F = 4 g^F.
+    synonyms: []
+    category: knowledge-representation
+
+  TCP:
+    definition: |
+      TCP — time Crystals, Soliton Bus, & BIO-QCI / Superradiance (5 boundaries)
+      | TautochroneSolitonBusPendingBoundary,
+      QuantumBiologicalSimulationPendingBoundary, Bi.
+    synonyms: []
+    category: knowledge-representation
+
+  TD-DFT:
+    definition: |
+      > C. Exact Modeling of Excited States (Time-Dependent DFT / TD-DFT).
+    synonyms: []
+    category: materials
+
+  TE:
+    definition: |
+      TE — title = "Laser Engraving Circuits on Lignin and Other Materials
+      (KiCad Negative Plot \\& $405\text{ nm} / 532\text{ nm}$ STED-Style
+      Helical Doughnut Nanolith.
+    synonyms: []
+    category: knowledge-representation
+
+  TEMPO:
+    definition: |
+      TEMPO-Oxidized (TEMPO) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  TERRA:
+    definition: |
+      TERRA-Trek (TERRA) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  TIG:
+    definition: |
+      Tungsten Inert Gas welding — arc welding process (GTAW) using a non-
+      consumable tungsten electrode and inert shielding gas (argon/helium).
+    synonyms: [Gas tungsten arc welding, GTAW]
+    wikipedia: https://en.wikipedia.org/wiki/Gas_tungsten_arc_welding
+    category: processes
+
+  TLA:
+    definition: |
+      author = {{ATLAS Collaboration}}, (TLA) — material, chemical compound, or
+      nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    category: materials
+
+  TLC:
+    definition: |
+      TLC — TLC (TLC) — data format, serialization, or file specification.
+    synonyms: []
+    category: formats
+
+  TNT:
+    definition: |
+      Trinitrotoluene (or Titanium Dioxide Nanotube) — high-energy reference
+      compound or nanostructured titania tube depending on context.
+    synonyms: [Trinitrotoluene]
+    wikipedia: https://en.wikipedia.org/wiki/TNT
+    category: materials
+
+  TO-Can:
+    definition: |
+      TO-Can — 1310nm Laser Diodes | Standard 1310nm TO-Can (from AliExpress) |
+      $12.00 |.
+    synonyms: []
+    category: processes
+
+  TPM:
+    definition: |
+      Total Productive Maintenance (or Trusted Platform Module) — lean
+      manufacturing maintenance methodology, or hardware cryptographic security
+      module.
+    synonyms: [Total productive maintenance, Trusted Platform Module]
+    wikipedia: https://en.wikipedia.org/wiki/Total_productive_maintenance
+    category: processes
+
+  TPS:
+    definition: |
+      TPS — 3. Hypersonic Atmospheric-Reentry Bow-Shock Heat Shifting |
+      $\text{O}\cdot + \text{O}\cdot + M \to \text{O}_2 + M$ ($-498\text{
+      kJ/mol}$);<br>$\text{N}\cdo.
+    synonyms: []
+    category: software
+
+  TPV:
+    name_full: Thermophotovoltaic
+    definition: |
+    synonyms: []
+    category: formats
+
+  TRUE-Conjugated, TRUE:
+    definition: |
+      TRUE-Conjugated, TRUE — TRUE-Conjugated, TRUE.
+    synonyms: []
+    category: software
+
+  TUF:
+    definition: |
+      The Update Framework (TUF) — material, chemical compound, or nanoscale
+      structure referenced in sustainable manufacturing.
+    synonyms: []
+    category:
+    - software
+    - infosec
+
+  U-Band:
+    definition: |
+      U-Band (Ultra-Long Wavelength): $1625\text{ nm} - 1675\text{
+      nm}$
+    synonyms: []
+    category:
+    - physics
+    - communications
+
+  UHMW-PE:
+    name_full: Ultra-High Molecular Weight Polyethylene
+    definition: |
+    synonyms: []
+    category: materials
+
+  UHTC:
+    name_full: Ultra-High Temperature Ceramics
+    definition: |
+      
+      - UHTC-to-Cermet
+    synonyms: []
+    category:
+    - materials
+    - product
+
+  Cermet:
+    definition: |
+      Ceramic-metal composite
+    synonyms: []
+    category:
+    - materials
+    - electronics
+    - product
+
+
+  Sendust:
+    definition: |
+      Magnetic metal alloy made out of Iron (Fe), Silicon (Si), Aluminum (Al).
+
+      - Sendust electrical components can greatly reduce the sonic hum from 59/60Hz electronics
+    synonyms: []
+    wikipedia: https://en.wikipedia.org/wiki/Sendust
+    category:
+    - materials
+    - electronics
+    - product
+
+  UI:
+    name_full: User Interface
+    definition: |
+      A website, a mobile app, a desktop app, and an alarm clock all have a User Interface (UI)
+      for humans.
+    category:
+    - software
+    - design
+    - ux
+
+  UX:
+    name_full: User Experience
+    definition: |
+    category:
+    - software
+    - design
+
+
+  ULPA:
+    definition: |
+      ULPA-grade (ULPA) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  USB:
+    definition: |
+      Universal Serial Bus
+    definition: |
+      Connector, cabling, and data interconnect standards
+    synonyms: []
+    wikipedia: 
+    category: software
+
+  USB-C:
+    definition: |
+      {term}`USB`-C (USB-C) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    wikpedia: https://en.wikipedia.org/wiki/USB
+    category:
+    - chips
+
+  USB-C-PD:
+    name_full: USB Power Delivery
+    definition: |
+      Power exchange standard that allows either connected device to charge/power the other
+      with {term}`USB-C` connectors.
+
+      - Requires a USB-C PD module.
+      - Not all USB-C plugs support USB-C PD for fast either-way changing.
+    synonyms: []
+    wikipedia: https://en.wikipedia.org/wiki/USB_hardware#USB_Power_Delivery
+    category:
+    - chips
+    - energy
+    - construction
+
+  UV:
+    name_full: Ultraviolet
+    definition: |
+      {term}`EM` radiation just above the visible spectra
+
+      - UV-A
+      - UV-B 
+      - UV-C
+        - Sanitizing
+        - Produces Ozone (O3)
+        - Filtered by most plastics but not glass
+    synonyms: []
+    category: software
+
+  UV-Bragg:
+    definition: |
+      Here is the revised production process for the Active UV-Bragg Modulator.
+    synonyms: []
+    category: materials
+
+  UV-DLP:
+    definition: |
+      Based on our 1-meter-per-minute goal and a standard 10mm x 10mm Field of
+      View (FOV) for the UV-DLP reduction optics:.
+    synonyms: []
+    category: knowledge-representation
+
+  UNSDG, UN SDG:
+    name_full: United Nations Sustainable Development Goals
+    definition: |
+      17 **Goals** for 2015-2030. 169 **Targets** and **Indicators**.
+
+      - Voluntary annual national report
+      - Goal 1: No Poverty
+      - [...]
+      - Goal 17: Partnerships for the goals
+
+    synonyms:
+    - "Global Goals"
+    - "#GlobalGoals"
+    wikipedia:
+    - https://en.wikipedia.org/wiki/Sustainable_Development_Goals
+    - https://en.wikipedia.org/wiki/List_of_Sustainable_Development_Goal_targets_and_indicators
+    category: alignment
+
+  V-Port:
+    definition: |
+      Modular Hydrogen Interface for example for fuel cell batteries
+    synonyms: []
+    definedBy:
+    - "docs/chats/_Sustainable Off-Grid Cooling Technology .myst.md"
+    - "docs/chats/_Lignin-Vitrimer Material Design .myst.md"
+    category:
+    - energy
+    - product
+
+  V-CMU:
+    name_full: Vortical Concrete Masonry Unit 
+    synonyms: []
+    category:
+    - product
+    - construction
+    - materials
+
+  V-VCC:
+    definition: |
+      VUV-Vascular Control Code for large battery arrays
+    synonyms: []
+    definedBy:
+    - "docs/chats/_Sustainable Composites_ Energy, Processing, Costs .myst.md"
+    category:
+    - product
+    - energy
+
+  VACNT, VA-CNT:
+    name_full: Vertically-Aligned Carbon Nanotube
+    synonyms: []
+    category: materials
+    wikipedia:
+    - "https://en.wikipedia.org/wiki/Vertically_aligned_carbon_nanotube_arrays"
+    - "https://en.wikipedia.org/wiki/Carbon_nanotube"
+
+  VECTOR-Cape:
+    definition: |
+      Survival Poncho
+    synonyms: []
+    category:
+    - product
+    - apparel
+    - medical
+    - survival
+
+  VFE:
+    name_full: Vinyl Furfuryl Ether
+    definition: |
+      Potential alternative catalyst for Lignin instead of PDIP or Zinc Oxide
+      VFE (as in VFE-Lignin)
+    synonyms: []
+    category: materials
+
+  VID:
+    name_full: Vascular Interface Dock
+    definition: |
+      Structural, thermal, electrical bridge 
+    synonyms: []
+    definedBy:
+    - "data/chats/_Sustainable Composites_ Energy, Processing, Costs .md"
+    category:
+    - product
+
+  VM:
+    name_full: Virtual machine
+    definition: |
+      Virtual Machine — software emulation of a computer system providing
+      isolated execution environments.
+    wikipedia: https://en.wikipedia.org/wiki/Virtual_machine
+    category: software
+
+  VQ-VAE:
+    name_full: Vector Quantised Variational Autoencoder
+    definition: |
+      Machine learning optimization method
+    synonyms: []
+    category:
+    - ml
+
+  VQE:
+    name_full: Variational Quantum Eigensolver
+    definition: |
+      Quantum optimization algorithm for classical and quantum computers developed in 2014
+    synonyms: []
+    wikipedia: https://en.wikipedia.org/wiki/Variational_quantum_eigensolver
+    category:
+    - qc
+
+  VUV:
+    name_full: Vacuum Ultraviolet
+    definition: |
+      1-200nm short-wavelength {term}`UV` light
+      (VUV-{term}`LED`, VUV-Plasma).
+    synonyms: []
+    category: sustainability
+
+  W-Band:
+    definition: |
+      mmwave {term}`EM` band: 75 to 110 GHz (2.7 to 4 mm)
+    synonyms: []
+    category: materials
+
+
+  R-Ink:
+    definition: |
+      > Lignolux R-Ink (Roofing Tiles) and 
+      > Lignolux W-Ink (Wall Panels).
+    synonyms: []
+    category:
+    - product
+    - construction
+
+  W-Ink:
+    definition: |
+      > Lignolux R-Ink (Roofing Tiles) and 
+      > Lignolux W-Ink (Wall Panels).
+    synonyms: []
+    category:
+    - product
+    - construction
+
+  WAAS:
+    definition: |
+      WAAS-enabled (WAAS) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  WASM:
+    name_full: WebAssembly
+    definition: |
+      Portable binary instruction format for stack-based virtual
+      machines, enabling near-native execution in browsers and edge runtimes.
+    synonyms: [WebAssembly]
+    wikipedia: https://en.wikipedia.org/wiki/WebAssembly
+    category: software
+
+  WDM:
+    name_full: Wavelength-Division Multiplexing
+    definition: |
+      Method for multiplexing multiple signals over a shared channel by using multiple wavelengths
+    synonyms: []
+    wikipedia: "https://en.wikipedia.org/wiki/Wavelength-division_multiplexing"
+    category: software
+
+
+  MZI:
+    name_full: Mach-Zehnder Interferometer
+    synonyms: []
+    wikipedia: "https://en.wikipedia.org/wiki/Mach%E2%80%93Zehnder_interferometer"
+    category: materials
+
+  WDM-MZI:
+    name_full: Wavelength-Division Multiplexing Mach-Zehnder Interferometer
+    definition: |
+      Device used to multiplex optical signals with {term}`WDM` and one or more {term}`MZI`
+    synonyms: []
+    category: materials
+
+  C-Band:
+    definition: |
+      Microwave frequencies include (C-band, X-band, and L-band)
+    synonyms: []
+    category: materials
+
+  X-Band:
+    definition: |
+      Microwave frequencies include (C-band, X-band, and L-band)
+    synonyms: []
+    category: materials
+
+  L-Band:
+    definition: |
+      Microwave frequencies include (C-band, X-band, and L-band)
+    synonyms: []
+    category: materials
+
+  X-Ray:
+    definition: |
+      independently measured X-ray result (X-Ray) — material, chemical compound,
+      or nanoscale structure referenced in sustainable manufacturing.
+    synonyms: []
+    wikipedia: "https://en.wikipedia.org/wiki/X-ray"
+    category:
+    - physics
+    - imaging
+
+  XOR:
+    definition: |
+      Exclusive OR (XOR) gate. `XOR(a,b) = (a OR b) AND NOT(a AND b)`
+    synonyms: []
+    category: software
+
+  XGS-PON:
+    definition: |
+      Standard for long-haul telecom and most home fiber internet (GPON/XGS-PON).
+    synonyms: []
+    wikipedia: "https://en.wikipedia.org/wiki/10G-PON#Home_Internet_service_providers"
+    category:
+    - networking
+    - fiber
+
+
+  YUV:
+    definition: |
+      YUV (as in YUV-to-RGBA) (YUV) — software tool, library, hardware
+      interface, or computational method.
+    synonyms: []
+    category: software
+
+  Z-GAB:
+    definition: |
+      Here is the design for the Zero-Gravity Arcless Bridging (Z-GAB) Interface
+      for the M.U.L.E.
+    synonyms: []
+    category: materials
+
+  Z-Pinch:
+    definition: |
+      Z-Pinch — a. The Self-Field Boost (The "Z-Pinch" Effect).
+    synonyms: []
+    category: materials
+
+  Z-gate:
+    definition: |
+      Z-gate — the Fingerprint: Because the electron's wavefunction is "tied" to
+      the CNT's lattice, this shift causes the phase of its state to rotate. If
+      you rotate it b.
+    synonyms: []
+    category: materials
+
+  Zero Waste:
+    definition: |
+      Zero Waste — key Advantage | High Volume / Established | Zero Waste /
+      Byproduct Recovery |.
+    synonyms: []
+    category: materials
+
+  ZZ:
+    definition: |
+      ZZ (as in "ZZ-coupling", "ZZ-crosstalk", "ZZ-interaction").
+    synonyms: []
+    category: materials
+
+  ER:
+    definition: |
+      Einstein–Rosen bridge (or Endoplasmic Reticulum / Electrical Resistivity)
+      — wormhole geometry in general relativity, or cellular/materials
+      abbreviation.
+    synonyms: [Einstein-Rosen bridge]
+    wikipedia: https://en.wikipedia.org/wiki/Wormhole
+    category: knowledge-representation
+
+  EPR:
+    definition: |
+      Einstein–Podolsky–Rosen paradox (or Electron Paramagnetic Resonance /
+      Extended Producer Responsibility) — quantum entanglement thought
+      experiment or materials/sustainability concept.
+    synonyms: [Einstein-Podolsky-Rosen paradox]
+    wikipedia: https://en.wikipedia.org/wiki/EPR_paradox
+    category: knowledge-representation
+
+  Wormole:
+    definition: |
+      EPR is true) (Wormole) — software tool, library, hardware interface, or
+      computational method.
+    synonyms: []
+    category: software
+
+  Plasma:
+    definition: |
+      Plasma is a phase of matter.
+
+      {term}`Hot plasma` and {term}`Cold plasma` are forms of plasma.
+
+  Hot plasma:
+    definition: |
+      Hot {term}`plasma` is plasma that is electrically / thermally hot.
+    synonyms: []
+    category: sustainability
+
+  Cold plasma:
+    definition: |
+      Cold {term}`plasma` is plasma at room temperate, possibly in relative vacuum.
+    synonyms:
+    - "Nonthermal plasma (NTP)"
+    - "Nonequillibrium plasma"
+    - "Cold atmospheric plasma (CAP)"
+    wikipedia: "https://en.wikipedia.org/wiki/Nonthermal_plasma"
+    category: physics
+
+  Induction heating:
+    definition: |
+      Induction heating is a method for heating using {term}`EM` waves.
+
+      Materials containing carbon and most metals
+      (metals other than e.g. copper, aluminum, gold, and silver)
+      can be efficiently heated with induction heating.
+    synonyms: []
+    category: materials
+
+  Ball mill:
+    definition: |
+      Ball milling is a process for grinding materials down into smaller fractions
+      with milling balls in a tumbling container similar to a rock tumbler.
+
+      Ball milling may be the most efficient and sustainable method of milling.
+    synonyms: []
+    wikipedia:
+    - "https://en.wikipedia.org/wiki/Ball_mill"
+    - "https://en.wikipedia.org/wiki/Mill_(grinding)#Ball_mill"
+    category: materials
+
+  Soliton:
+    definition: |
+      A soliton is a stable self-reinforcing wave packet that retains its shape despite collision with other waves and wave packets.
+    synonyms: []
+    wikipedia:
+    - "https://en.wikipedia.org/wiki/Soliton"
+    category: physics
+
+  BDF2:
+    definition: |
+      Second-order Backward Differentiation Formula stiff ODE integrator.
+    synonyms: []
+    category: optimization
+
+  CKW:
+    definition: |
+      Coffman–Kundu–Wootters multipartite entanglement monogamy inequality.
+    synonyms:
+    - "Coffman–Kundu–Wootters"
+    wikipedia:
+    - "https://en.wikipedia.org/wiki/Monogamy_of_entanglement"
+    category: physics
+
+  CBF:
+    definition: |
+      Control Barrier Function (CBF)
+      
+      Example of a CBF: a thermal safety clamp ($T < T_g = 85^\circ\text{C}$).
+    synonyms: []
+    category: optimization
+    wikipedia:
+    - "https://en.wikipedia.org/wiki/Barrier_function"
+
+  CWDM4:
+    definition: |
+      Coarse Wavelength-Division Multiplexing 4-lane O-band
+      (`1271/1291/1311/1331 nm`) datacenter standard.
+    synonyms: []
+    category: networking
+
+  DCI:
+    definition: |
+      Data Center Interconnect long-reach coherent optical link (`1550 nm` /
+      `1590 nm`).
+    synonyms: []
+    category: networking
+    wikipedia: "https://en.wikipedia.org/wiki/Data_center_interconnect"
+
+  ENZ:
+    definition: |
+      Epsilon-Near-Zero optical dispersion regime ($\operatorname{Re}\varepsilon
+      \approx 0$).
+    synonyms: []
+    category: physics
+
+  Permittivity:
+    definition:
+    synonyms: []
+    category: physics
+  
+  Permeability:
+    definition:
+    synonyms: []
+    category: physics
+
+  Refractive index:
+    definition:
+    synonyms: []
+    category: physics
+
+  GTE:
+    definition: |
+      Gires–Tournois Etalon phase-multiplying resonant cavity mirror.
+    synonyms:
+    - "Gires–Tournois Etalon"
+    wikipedia:
+    - "https://en.wikipedia.org/wiki/Gires%E2%80%93Tournois_etalon"
+    category: knowledge-representation
+
+  HPC:
+    definition: |
+      High-Performance Computing
+      optical bus interconnect (`1030 nm`, `1310
+      nm`).
+    synonyms: []
+    category: knowledge-representation
+
+  KLU:
+    definition: |
+      Sparse direct LU linear solver tailored to circuit MNA matrices.
+    synonyms: []
+    category: knowledge-representation
+
+  LCS:
+    definition: |
+      Laser Compression Shock (`532 nm`) uniaxial strain-locking process.
+    synonyms: []
+    category: knowledge-representation
+
+  LHAT:
+    definition: |
+      Lignin-Vitrimer Holographic Archival Tape (`LHAT-v1`..`LHAT-v5`).
+    synonyms: []
+    category: knowledge-representation
+
+  LIF:
+    definition: |
+      Leaky Integrate-and-Fire spiking neuron model.
+    synonyms: []
+    category: knowledge-representation
+
+  MNA:
+    definition: |
+      Modified Nodal Analysis circuit formulation combining node voltages and
+      voltage-source branch currents.
+    synonyms: []
+    category: knowledge-representation
+
+  MZM:
+    definition: |
+      Majorana Zero Mode topological qubit carrier ($d=2$).
+    synonyms: []
+    category: knowledge-representation
+
+  NDM:
+    definition: |
+      Non-Destructive Measurement (`Signals.NonDestructive`, zero absorbed
+      probe/signal energy).
+    synonyms: []
+    category: knowledge-representation
+
+  OAM:
+    definition: |
+      Orbital Angular Momentum spatial multiplexing mode / carbon qudit basis
+      ($d=100$).
+    synonyms: []
+    category: knowledge-representation
+
+  PDN:
+    definition: |
+      Power Distribution Network impedance analysis.
+    synonyms: []
+    category: knowledge-representation
+
+  QCI-GXC:
+    definition: |
+      Quantum Causal Inference Grassmannian Exchange-Correlation Kohn–Sham DFT.
+    synonyms: []
+    category: knowledge-representation
+
+  QFIM:
+    definition: |
+      Quantum Fisher Information Metric ($F_{\mu\nu} = 4\,g_{\mu\nu}^{\mathrm{FS}}$).
+    synonyms: []
+    category: knowledge-representation
+
+  QFT-RK:
+    definition: |
+      Photo-assisted transesterification selective erase beam (`635 nm`).
+    synonyms: []
+    category: knowledge-representation
+
+  QGT:
+    definition: |
+      Quantum Geometric Tensor
+      
+      - Some of our designs reset the QGT with periodic `CNC` checkpoints
+    synonyms: []
+    category: knowledge-representation
+
+  QND:
+    definition: |
+      A Quantum Non-Demolition (QND) measurement does not destroy the state measured. 
+      
+      - "QND dispersive readout"
+    synonyms: []
+    wikipedia:
+    - "https://en.wikipedia.org/wiki/Nonthermal_plasma"
+    category:
+    - physics
+    - quantum
+
+  QTT:
+    definition: |
+      Quantum Trajectory Theory 
+      
+      - (`MCWF` / Lindblad unravelings).
+    synonyms: []
+    wikipedia: https://en.wikipedia.org/wiki/Quantum_Trajectory_Theory
+    category:
+    - physics
+    - quantum
+
+  RIE:
+    definition: |
+      Reactive-Ion Etching
+      
+      - (avoided via etch-free Semi-Dirac confinement).
+    synonyms:
+    - "Reactive-Ion Etching"
+    category:
+    - materials
+    - chips
+
+  SHG-OPA:
+    definition: |
+      Second-Harmonic Resonant Optical Parametric Amplification.
+    synonyms:
+    - "Second-Harmonic Resonant Optical Parametric Amplification."
+    category:
+    - chips
+    - nanophotonics
+
+  SR:
+    definition: |
+      Short-Reach multimode datacenter optical standard (`850 nm` VCSEL).
+    synonyms:
+    - "Short-Reach"
+    - "Short-Reach fiber"
+    wikipedia: "https://en.wikipedia.org/wiki/Multi-mode_optical_fiber"
+    category: knowledge-representation
+
+  VACNT:
+    name_full: "Vertically Aligned Carbon Nanotube"
+    definition: |
+      Vertically Aligned Carbon Nanotube
+      
+      - One application: thermal-quench cladding (`100 ps` canonical reset).
+    category:
+    - materials
+    - chips
+

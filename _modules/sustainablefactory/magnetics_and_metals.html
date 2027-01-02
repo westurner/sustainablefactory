@@ -47,9 +47,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-uC+4m3bPZtOVXQ7eYi0UZLXbH5PNc9oWJ1IfR9a6CqCa1NMhrKe+YLwBx8f5iQoZ"  />
   
-  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-wfBBqxpbhW9YsYRpm0TPIDoIg8fFtxPmXqVJT5hoWjRqEbaUJPvbpBWbwHj3SMK5"  />
   <link rel="stylesheet" href="../../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
@@ -524,6 +524,7 @@ window.runMermaid = runMermaid;</script>
   <h1>Source code for sustainablefactory.magnetics_and_metals</h1><div class="highlight"><pre>
 <span></span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">Symbolic (SymPy) verification suite for `Signals.MagneticsAndMetals`:</span>
+
 <span class="sd">- Carbothermic reduction Ellingham crossover (`Delta G = Delta H - T Delta S`) and HPR stoichiometry,</span>
 <span class="sd">- Induction heating skin-depth frequency scaling (`delta = sqrt(rho / (pi f mu_0 mu_r))`),</span>
 <span class="sd">- Safe Vitrimer-Softening Alignment Window for metastable $\alpha''\text{-}\mathrm{Fe}_{16}\mathrm{N}_2$</span>
@@ -532,15 +533,16 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">- Sendust Steinmetz core-loss reduction and Radial I-1 / LIG-Boron power-electronics chain bounds.</span>
 
 <span class="sd">Data Sources &amp; Citations:</span>
-<span class="sd">    - Halbach, K. (1980), *Nucl. Instrum. Methods* 169:1–10; Steinmetz, C. P. (1892), *Trans. AIEE* 9:3;</span>
-<span class="sd">      Coey, J. M. D. (2010), *Magnetism and Magnetic Materials*.</span>
-<span class="sd">    - `data/chats/_Ball Milling Metal Under Protective Gas .md` (lines 522–1114),</span>
-<span class="sd">      `data/chats/Rare Earth-Free Permanent Magnet Alternatives .md` (lines 15–173),</span>
-<span class="sd">      `data/chats/_MetalPlantB Bauxite Reduction Temperatures  .md` (lines 7–26),</span>
-<span class="sd">      `data/chats/_Hydrogen Plasma for Bauxite Deoxidation .md` (lines 32–64),</span>
-<span class="sd">      `data/chats/_Ammonia-plasma,-membranes,-fertilizer,-nitrogenated-lignin.md` (lines 505–536),</span>
-<span class="sd">      `data/chats/_Lignin-Vitrimer Material Design .md` (lines 1805–1920, 5009),</span>
-<span class="sd">      `data/chats/_Space-Helix-Power-and-Propulsion.md` (lines 684–743, 1043–1169).</span>
+
+<span class="sd">- Halbach, K. (1980), *Nucl. Instrum. Methods* 169:1–10; Steinmetz, C. P. (1892), *Trans. AIEE* 9:3;</span>
+<span class="sd">  Coey, J. M. D. (2010), *Magnetism and Magnetic Materials*.</span>
+<span class="sd">- `data/chats/_Ball Milling Metal Under Protective Gas .md` (lines 522–1114)</span>
+<span class="sd">- `data/chats/Rare Earth-Free Permanent Magnet Alternatives .md` (lines 15–173)</span>
+<span class="sd">- `data/chats/_MetalPlantB Bauxite Reduction Temperatures  .md` (lines 7–26)</span>
+<span class="sd">- `data/chats/_Hydrogen Plasma for Bauxite Deoxidation .md` (lines 32–64)</span>
+<span class="sd">- `data/chats/_Ammonia-plasma,-membranes,-fertilizer,-nitrogenated-lignin.md` (lines 505–536)</span>
+<span class="sd">- `data/chats/_Lignin-Vitrimer Material Design .md` (lines 1805–1920, 5009)</span>
+<span class="sd">- `data/chats/_Space-Helix-Power-and-Propulsion.md` (lines 684–743, 1043–1169)</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>

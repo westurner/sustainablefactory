@@ -403,6 +403,39 @@ class ReversiblePluckerOracle:
         return marked, np.abs(psi) ** 2
 
 
+def verify_phase_diagram_and_dpp_sympy() -> dict[str, bool]:
+    """Symbolically verify the 2x2 phase-diagram payoffs/Segre identity and 2-point Slavnov-Gram DPP."""
+    a00, b11 = sp.symbols("a00 b11", positive=True)
+    A = sp.Matrix([[a00, 0], [0, 1]])
+    B = sp.Matrix([[1, 0], [0, b11]])
+    y_minors, u_m = plucker_kernel_coordinates(A)
+    x_minors, v_m = plucker_kernel_coordinates(B.T)
+    y_ok, y_probs, u_val = normalize_if_positive(y_minors, u_m)
+    x_ok, x_probs, v_val = normalize_if_positive(x_minors, v_m)
+
+    segre_res = sp.simplify(
+        (x_probs[0] * y_probs[0]) * (x_probs[1] * y_probs[1])
+        - (x_probs[0] * y_probs[1]) * (x_probs[1] * y_probs[0])
+    )
+    u_match = sp.simplify(u_val - a00 / (1 + a00)) == 0
+    v_match = sp.simplify(v_val - b11 / (1 + b11)) == 0
+
+    # 2x2 Slavnov-Gram DPP determinant: det(Z Z^T + eps I_2)
+    z11, z12, z21, z22 = sp.symbols("z11 z12 z21 z22", real=True)
+    eps = sp.Symbol("eps", positive=True)
+    Z = sp.Matrix([[z11, z12], [z21, z22]])
+    dpp_mat = Z * Z.T + eps * sp.eye(2)
+    dpp_det = sp.simplify(dpp_mat.det() - (z11 * z22 - z12 * z21) ** 2 - eps * (z11**2 + z12**2 + z21**2 + z22**2) - eps**2)
+
+    return {
+        "mixed_positive": bool(y_ok and x_ok),
+        "u_star_matches": u_match,
+        "v_star_matches": v_match,
+        "segre_residual_zero": segre_res == 0,
+        "slavnov_gram_dpp_det_identity": dpp_det == 0,
+    }
+
+
 def run_pyo3_and_sympy_nash_audit() -> dict[str, Any]:
     """Cross-check Python/SymPy results against the Rust/PyO3 ``signals_numerical_adapter``."""
     import signals_numerical_adapter as sna

@@ -11256,6 +11256,182 @@ example :
   ⟨holonomy_separation_3cycle.1, holonomy_separation_3cycle.2,
     defaultPendingBoundary_no_poly_ppad_claim⟩
 
+example (a00 b11 n1 n2 c eps : ℝ) (ha : 0 < a00) (hb : 0 < b11)
+    (hn1 : 0 ≤ n1) (hn2 : 0 ≤ n2) (hcs : c ^ 2 ≤ n1 * n2) (heps : 0 < eps) :
+    (0 < (1 : ℝ) * a00 ∧ 0 < b11 * (1 : ℝ)) ∧
+    0 < (n1 + eps) * (n2 + eps) - c ^ 2 :=
+  ⟨(phaseDiagram2x2_mixed_iff a00 b11).mpr ⟨ha, hb⟩,
+   (slavnovGramDpp2_det_pos_and_ortho_max n1 n2 c eps hn1 hn2 hcs heps).1⟩
+
+example (b11 x0 : ℝ) (hb : 0 < b11) (hx_lo : b11 / (1 + b11) ≤ x0) (hx_hi : x0 ≤ 1) :
+    b11 * (1 - x0) ≤ x0 :=
+  (degenerate_axis_continuum_nash b11 x0 hb hx_lo hx_hi).2.2.2.2
+
+example {m n R C : ℕ} (A B : Matrix (Fin m) (Fin n) ℝ)
+    (X : Fin R → Fin m → ℝ) (Y : Fin C → Fin n → ℝ)
+    (h_biclique : ∀ r c, IsBimatrixNash A B (X r) (Y c))
+    (alpha : Fin R → ℝ) (hα_nn : ∀ r, 0 ≤ alpha r) (hα_sum : ∑ r, alpha r = 1)
+    (beta : Fin C → ℝ) (hβ_nn : ∀ c, 0 ≤ beta c) (hβ_sum : ∑ c, beta c = 1) :
+    IsBimatrixNash A B (fun i => ∑ r, alpha r * X r i) (fun j => ∑ c, beta c * Y c j) :=
+  biclique_convex_continuum_nash A B X Y h_biclique alpha hα_nn hα_sum beta hβ_nn hβ_sum
+
 end NashEquilibriumTests
+
+namespace OptionGameTests
+
+open Signals.OptionGame
+
+example :
+    let g : HedgingGame2x2 := ⟨2, 8, 6, 1⟩
+    g.denom = -11 ∧ g.det = -46 ∧ g.p1 = 5 / 11 ∧ g.p2 = 6 / 11 ∧ g.nashValue = 46 / 11 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    (simp [HedgingGame2x2.denom, HedgingGame2x2.det, HedgingGame2x2.p1,
+      HedgingGame2x2.p2, HedgingGame2x2.nashValue]; norm_num)
+
+example (g : HedgingGame2x2) (hD : g.denom ≠ 0) (q1 q2 : ℝ) (hq : q1 + q2 = 1) :
+    g.expectedCost g.p1 g.p2 q1 q2 ≤ g.nashValue :=
+  super_replication_bound g hD q1 q2 hq
+
+example (s : MarketState2Mode) :
+    0 ≤ s.hydroEnergy ∧ 0 ≤ s.fisherEnergy ∧ 0 ≤ s.qfimEnergy :=
+  three_channel_energy_bounds s
+
+example (z1 z2 dz1 dz2 : ℂ) (hnorm : Complex.normSq z1 + Complex.normSq z2 = 1) :
+    (Complex.normSq dz1 + Complex.normSq dz2) -
+      Complex.normSq (starRingEnd ℂ z1 * dz1 + starRingEnd ℂ z2 * dz2) =
+    Complex.normSq (pluckerMinor2Mode z1 z2 dz1 dz2) :=
+  qfim_eq_pluckerMinor_normSq z1 z2 dz1 dz2 hnorm
+
+example (p : ICOCouplingParams) (t : RelaxationTensorParams) :
+    0 < p.p1Minor (1 / 2) 0 ∧
+    (∃ eta : ℝ, 0 < eta ∧ p.p1Minor (1 / 2) eta < 0) ∧
+    (∃ eta : ℝ, 0 < eta ∧ t.det (1 / 2) eta < 0) ∧
+    0 < t.det 1 0 ∧
+    0 < p.p1Minor 1 0 ∧
+    defaultOptionGamePendingBoundary.claimsEmpiricalMarketCompleteness = false :=
+  ⟨(ico_coherence_crosses_boundary p).1,
+   (ico_coherence_crosses_boundary p).2,
+   det_neg_under_strong_ico t,
+   (det_pos_definite_causal_order t).2,
+   classical_stays_in_Gr_pos p 1,
+   defaultOptionGamePendingBoundary_conservative.1⟩
+
+example (tau_q t : ℝ) (htau : 0 < tau_q) (ht : 0 ≤ t) :
+    2 * yoshida4Weight1 + yoshida4Weight0 = 1 ∧
+    0 < lordShulmanBatemanDampingFactor tau_q t ∧
+    lordShulmanBatemanDampingFactor tau_q t ≤ 1 :=
+  ⟨yoshida4_weights_sum_one,
+   (lordShulmanBatemanDamping_pos_le_one tau_q t htau ht).1,
+   (lordShulmanBatemanDamping_pos_le_one tau_q t htau ht).2⟩
+
+example (sigmaMin sigmaMax gamma c lam sigma S rho : ℝ)
+    (hle : sigmaMin ≤ sigmaMax) (hlam : lam ≠ 0) (hc : c ^ 2 = lam * sigma ^ 2)
+    (hsigma : 0 < sigma) (hS : 0 < S) :
+    uvmBidVol sigmaMin sigmaMax gamma ≤ sigmaMax ∧
+    c ^ 2 / (2 * lam) = sigma ^ 2 / 2 ∧
+    (0 < 1 + rho * S * gamma → 0 < 1 - rho * S * gamma →
+      0 < freyStremmeEllipticDeriv sigma S rho gamma) ∧
+    Signals.QuantumCausalInference.ocbCausalSeparableBound <
+      Signals.QuantumCausalInference.ocbQuantumIndefiniteBound :=
+  ⟨(uvmHjbVol_bounds_and_collapse sigmaMin sigmaMax gamma hle).2.1,
+   kac_telegraph_diffusivity_eq_bs c lam sigma hlam hc,
+   (freyStremme_ellipticity_and_neg_gamma_breakdown sigma S rho gamma hsigma hS).1,
+   (qho_ground_energy_and_ocb_separation (1 : ℝ) 1 one_pos one_pos).2⟩
+
+example :
+    ahnQhoEigenEnergy 1 1 0 = 1 / 2 ∧
+    ahnQhoEigenEnergy 1 1 1 = 3 / 2 ∧
+    0 < dualSchubertQhoTotalDensity (1 / 2) 1 0 ∧
+    0 < 1 - (3 / 5 : ℝ) ^ 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · unfold ahnQhoEigenEnergy; norm_num
+  · unfold ahnQhoEigenEnergy; norm_num
+  · exact dual_schubert_qho_nodal_regularity (1 / 2) 1 0 (by norm_num) (by norm_num) (by norm_num) le_rfl
+  · exact gddf_plucker_flux_channel_pos (3 / 5) (by norm_num)
+
+example (im_sq m_ceil w_hs_sq det_w : ℝ)
+    (him : 0 < im_sq) (hm : 0 < m_ceil) (hw : 0 ≤ w_hs_sq) :
+    (∃ rho0 : ℝ, 0 < rho0 ∧ m_ceil < Signals.QuantumGravitySufficiency.naiveScalarBohmNodalCushion im_sq rho0) ∧
+    0 ≤ Signals.QuantumTrajectories.kahlerRegularizedBohmCushion im_sq w_hs_sq det_w :=
+  let h := option_qho_bohmian_nodal_blowup_vs_kahler_cushion im_sq m_ceil w_hs_sq det_w him hm hw
+  ⟨h.1, h.2.1⟩
+
+example (m00 m01 m10 m11 tau_q d : ℝ) (hdet : m00 * m11 - m01 * m10 ≠ 0) :
+    let r0 := m00 * tau_q + m01 * d
+    let r1 := m10 * tau_q + m11 * d
+    (m11 * r0 - m01 * r1) / (m00 * m11 - m01 * m10) = tau_q :=
+  (g_shp_osid_exact_weak_form_recovery m00 m01 m10 m11 tau_q d hdet).1
+
+example (gamma12 : ℝ) :
+    0 < 1 - (uvmCorrBid (-1 / 2) (1 / 2) gamma12) ^ 2 ∧
+    0 < 1 - (uvmCorrAsk (-1 / 2) (1 / 2) gamma12) ^ 2 :=
+  uvmCorr_bounds_and_plucker_psd (-1 / 2) (1 / 2) gamma12 (by norm_num) (by norm_num) (by norm_num)
+
+example (f_t sp so smin smax : ℝ) (hf0 : 0 ≤ f_t) (hf1 : f_t ≤ 1)
+    (hplo : smin ≤ sp) (hphi : sp ≤ smax) (holo : smin ≤ so) (hohi : so ≤ smax) :
+    smin ≤ Signals.QuantumCausalInference.mlgruStateStep f_t sp so ∧
+    Signals.QuantumCausalInference.mlgruStateStep f_t sp so ≤ smax :=
+  mlgru_jeffrey_vol_regime_invariant f_t sp so smin smax hf0 hf1 hplo hphi holo hohi
+
+end OptionGameTests
+
+namespace ParetoOptimalityTests
+
+open Signals.ParetoOptimality
+
+example (x y : Payoff2) (hw : y.totalWelfare < x.totalWelfare) :
+    ¬ paretoDominates y x :=
+  strict_higher_welfare_not_pareto_dominated hw
+
+example (u1 u2 d : ℝ) :
+    nashBargainingProduct u1 u2 d d ≤
+      nashBargainingProduct ((u1 + u2) / 2) ((u1 + u2) / 2) d d :=
+  nash_bargaining_symmetric_optimum u1 u2 d
+
+example :
+    (let pdNash : Payoff2 := ⟨1, 1⟩
+     let pdCoop : Payoff2 := ⟨3, 3⟩
+     paretoDominates pdCoop pdNash ∧ pdCoop.totalWelfare / pdNash.totalWelfare = 3) ∧
+    (3 * (1 : ℝ) + 1 * (1 - 1) = 3) ∧
+    defaultParetoPendingBoundary.claimsPhysicalQuantumDeviceRealization = false :=
+  ⟨prisoners_dilemma_nash_pareto_gap,
+   (ewl_quantum_pd_pareto_escape 1 rfl).1,
+   defaultParetoPendingBoundary_conservative.1⟩
+
+end ParetoOptimalityTests
+
+namespace QuantumMinimaxTests
+
+open Signals.QuantumMinimax
+
+example (g : ZeroSumMatrix2x2) (p1 p2 q1 q2 u v : ℝ)
+    (hp1 : 0 ≤ p1) (hp2 : 0 ≤ p2) (hp_sum : p1 + p2 = 1)
+    (hq1 : 0 ≤ q1) (hq2 : 0 ≤ q2) (hq_sum : q1 + q2 = 1)
+    (hp0 : p1 * g.a + p2 * g.c ≤ v) (hp1b : p1 * g.b + p2 * g.d ≤ v)
+    (hd0 : u ≤ g.a * q1 + g.b * q2) (hd1 : u ≤ g.c * q1 + g.d * q2) :
+    u ≤ v :=
+  let h := lp_weak_duality g p1 p2 q1 q2 u v hp1 hp2 hp_sum hq1 hq2 hq_sum hp0 hp1b hd0 hd1
+  le_trans h.1 h.2
+
+example (theta : ℝ) :
+    (let g : ZeroSumMatrix2x2 := ⟨1, 3, 2, 1⟩; g.nashValue = 5 / 3) ∧
+    0 ≤ helstromMinimaxError theta ∧
+    helstromMinimaxError theta ≤ 1 / 2 ∧
+    defaultQuantumMinimaxPendingBoundary.claimsGeneralSdpPolyTimeSeparation = false :=
+  ⟨yao_asymmetric_witness_check.2.2.2.2.2,
+   (helstromMinimaxError_bounds theta).1,
+   (helstromMinimaxError_bounds theta).2,
+   defaultQuantumMinimaxPendingBoundary_conservative.1⟩
+
+example {m n : ℕ} (prob : MinimaxProblem m n) (sol : MinimaxSolution m n)
+    (hp_nn : ∀ i, 0 ≤ sol.p i) (hp_sum : ∑ i, sol.p i = 1)
+    (hq_nn : ∀ j, 0 ≤ sol.q j) (hq_sum : ∑ j, sol.q j = 1)
+    (h_primal : ∀ j, ∑ i, sol.p i * prob.costMatrix i j ≤ sol.primalVal)
+    (h_dual : ∀ i, sol.dualVal ≤ ∑ j, prob.costMatrix i j * sol.q j)
+    (h_gap : sol.dualityGap = 0) :
+    bilinearValMN prob.costMatrix sol.p sol.q = sol.primalVal :=
+  (minimaxSolution_saddle_of_zero_gap prob sol hp_nn hp_sum hq_nn hq_sum h_primal h_dual h_gap).1
+
+end QuantumMinimaxTests
 
 end SignalsTests

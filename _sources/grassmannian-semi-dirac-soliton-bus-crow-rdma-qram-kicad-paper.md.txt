@@ -104,11 +104,14 @@ $$
 During the $N_{\mathrm{cycles}} = 12$ clock cycles at $f_{\mathrm{clk}} = 500\text{ MHz} = 0.5\text{ GHz}$ ($t_{\mathrm{compute}} = \frac{12}{0.5} = 24\text{ ns}$) required for the CORDIC pipeline to settle, the incoming soliton must be buffered on-chip (`crowSlowLightDelayLength`):
 
 $$
-L_{\mathrm{CROW}}(N_{\mathrm{cycles}}, f_{\mathrm{clk}}, c_0, n_g) = \left(\frac{N_{\mathrm{cycles}}}{f_{\mathrm{clk}}}\right)\left(\frac{c_0}{n_g}\right) = \begin{cases}
+\begin{align*}
+L_{\mathrm{CROW}}(N_{\mathrm{cycles}}, f_{\mathrm{clk}}, c_0, n_g) &= \left(\frac{N_{\mathrm{cycles}}}{f_{\mathrm{clk}}}\right)\left(\frac{c_0}{n_g}\right) \\
+&= \begin{cases}
 \frac{24}{5}\text{ m} = 4.80\text{ m} & (n_g = 1.5\text{ unbuffered vitrimer}), \\[4pt]
 \frac{36}{25}\text{ m} = 1.44\text{ m} & (n_g = 5.0\text{ moderate CROW}), \\[4pt]
 \frac{6}{250}\text{ m} = 0.024\text{ m} = 24\text{ mm} & (n_g = 300\text{ slow-light CROW}).
 \end{cases}
+\end{align*}
 $$
 
 ---

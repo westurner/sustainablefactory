@@ -3,7 +3,9 @@ SymPy, 45-Digit `mpmath`, and Rust/PyO3 Verification Toolkit for
 `Signals.QuantumGravitySufficiency`.
 
 Cross-verifies:
+
 1. **Exact Symbolic SymPy Proofs** (`verify_symbolic_quantum_gravity_sufficiency_identities`):
+
    - Donoghue 1-loop universal QG coefficient `41/(10*pi)` vs. Turner bare Plancherel `M_1 = 1/8`.
    - Goroff-Sagnotti 2-loop pure-gravity counterterm `209/2880` and 4D superficial divergence `2 + 2L`.
    - Stelle (1977) / Witten (2004) `1/(q^2 (q^2 - m_gh^2))` Ostrogradsky ghost partial-fraction split.
@@ -18,6 +20,7 @@ Cross-verifies:
      Kretschmann invariant** `K(r) = (f'')^2 + 4 (f'/r)^2 + 4 ((1-f)/r^2)^2` proving
      `lim_{r->0} K(r) = 24 / l_core^4` (finite de Sitter core vs. Schwarzschild `48 G^2 M^2 / (c^4 r^6)`).
    - BMV gravitationally induced entanglement concurrence `C(0) = 0`, `C(pi) = 1`.
+
 2. **45-Digit `mpmath` + Rust/PyO3 Audit** (`run_pyo3_and_mpmath_qg_sufficiency_audit`):
    Cross-checks `signals_numerical_adapter.py_audit_quantum_gravity_sufficiency()` against
    arbitrary-precision `mpmath` across all CODATA Planck constants, GR/PPN/GW/ALPHA-g/MICROSCOPE

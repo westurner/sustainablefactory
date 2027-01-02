@@ -47,9 +47,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-uC+4m3bPZtOVXQ7eYi0UZLXbH5PNc9oWJ1IfR9a6CqCa1NMhrKe+YLwBx8f5iQoZ"  />
   
-  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-wfBBqxpbhW9YsYRpm0TPIDoIg8fFtxPmXqVJT5hoWjRqEbaUJPvbpBWbwHj3SMK5"  />
   <link rel="stylesheet" href="../../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
@@ -529,8 +529,9 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">Integrates Stage 3 (3_SEMI_DIRAC_RING_CORE_CO2_CNOT, 170 um) and Stage 4</span>
 <span class="sd">(4_C8_STAR_VIA_LUT_CORDIC_QRAM, 140 um) from:</span>
-<span class="sd">  - grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper.md</span>
-<span class="sd">  - grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md</span>
+
+<span class="sd">- grassmannian-semi-dirac-soliton-bus-crow-rdma-qram-kicad-paper.md</span>
+<span class="sd">- grassmannian-semi-dirac-topological-qudit-waveguides-phase-lasing-kicad-paper.md</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
@@ -584,9 +585,10 @@ window.runMermaid = runMermaid;</script>
 <span class="k">def</span><span class="w"> </span><span class="nf">build_waveguide_polygons</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">TautochroneWaistSpec</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Returns (gds_layer, tag, closed_polygon_points_um) across:</span>
-<span class="sd">      Layer 1: Etch-free 532 nm LCS Semi-Dirac Ring-Core Tautochrone Taper (upper &amp; lower rails)</span>
-<span class="sd">      Layer 2: Ballistic Semi-Dirac Klein Gate &amp; Z6/OAM Phase-Trim Electrodes</span>
-<span class="sd">      Layer 3: C8 Star-Shaped Quantum Ancilla Via &amp; N-LIG Disulfide Bus Pads</span>
+
+<span class="sd">    - Layer 1: Etch-free 532 nm LCS Semi-Dirac Ring-Core Tautochrone Taper (upper &amp; lower rails)</span>
+<span class="sd">    - Layer 2: Ballistic Semi-Dirac Klein Gate &amp; Z6/OAM Phase-Trim Electrodes</span>
+<span class="sd">    - Layer 3: C8 Star-Shaped Quantum Ancilla Via &amp; N-LIG Disulfide Bus Pads</span>
 <span class="sd">    """</span>
     <span class="n">polys</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]]</span> <span class="o">=</span> <span class="p">[]</span>
 

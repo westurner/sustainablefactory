@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Grassmannian Quantum Minimax, Yao’s Principle, and Primal–Dual Linear Programs in Lean 4, Rust/PyO3, and Python/SymPy &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion in Lean 4, Rust/PyO3, and Python/SymPy" href="grassmannian-phase-diagram-slavnov-dpp-paper.html" />
+    <link rel="prev" title="Pareto Optimality Frontiers, Nash–Pareto Gaps, Nash Bargaining, Quantum Pareto Escape, and Cross-Language Module Architecture in Lean 4, Rust/PyO3, and Python/SymPy" href="grassmannian-pareto-frontier-nash-bargaining-paper.html" />
+  <script>
+    DOCUMENTATION_OPTIONS.LINK_SUFFIX = ".html";
+  </script>
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-6uiCbluiebio5idPc6lCpv0snEBnBoAjKLDk2d4OxIFYl6Z8dze9fwLSTgBJSo6N"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/docindex-search.css" integrity="sha384-e15XEMIlD16cSTpR0+prI1VEVJMAhWzUjgjanGKKQGXL5TB1usj6QAGheXIyF7Dz"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-vnJRHxbZyyOuV9yBkzOLziBOCcvhleDkl97P5E2XUqVr1MZ9BdcCCQbsepHuofET"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-4f5Pa4LgMKI2OiwT6ZXNRWDG5L28lmQmpYahhfeFwzyxBwqVu8X9qF/PXW3seRAw" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-XQ8VB3VCTS4trUa5Ubn6rqc69dE7kINfMGhqARjCIYsfRhZO7pfs15UDEwTg3a6B" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Grassmannian Quantum Minimax, Yao’s Principle, and Primal–Dual Linear Programs in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#check-figures-evidence-boundary-summary">Check Figures &amp; Evidence Boundary Summary</a></li>
+<li><a class="reference internal" href="#primaldual-linear-programming-plucker-strong-duality">1. Primal–Dual Linear Programming &amp; Plücker Strong Duality</a></li>
+<li><a class="reference internal" href="#yaos-principle-1977-for-randomized-complexity-lower-bounds">2. Yao’s Principle (1977) for Randomized Complexity Lower Bounds</a></li>
+<li><a class="reference internal" href="#grassmannian-quantum-minimax-the-helstrom-bound">3. Grassmannian Quantum Minimax &amp; the Helstrom Bound</a></li>
+<li><a class="reference internal" href="#general-m-times-n-n-times-n-extension-reusable-optimization-interface">4. General <span class="math notranslate nohighlight">\(m \times n\)</span> / <span class="math notranslate nohighlight">\(N \times N\)</span> Extension &amp; Reusable Optimization Interface</a></li>
+<li><a class="reference internal" href="#potential-applications-implemented-examples">5. Potential Applications &amp; Implemented Examples</a></li>
+<li><a class="reference internal" href="#conclusion">6. Conclusion</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-pareto-frontier-nash-bargaining-paper.html" title="Pareto Optimality Frontiers, Nash–Pareto Gaps, Nash Bargaining, Quantum Pareto Escape, and Cross-Language Module Architecture in Lean 4, Rust/PyO3, and Python/SymPy" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-phase-diagram-slavnov-dpp-paper.html" title="Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion in Lean 4, Rust/PyO3, and Python/SymPy" accesskey="N">next </a></li>
+              <li><a href="py-modindex.html" title="Python Module Index" >modules </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-quantum-minimax-yao-dual-lp-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Grassmannian Quantum Minimax, Yao’s Principle, and Primal–Dual Linear Programs in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#check-figures-evidence-boundary-summary">Check Figures &amp; Evidence Boundary Summary</a></li>
+<li><a class="reference internal" href="#primaldual-linear-programming-plucker-strong-duality">1. Primal–Dual Linear Programming &amp; Plücker Strong Duality</a></li>
+<li><a class="reference internal" href="#yaos-principle-1977-for-randomized-complexity-lower-bounds">2. Yao’s Principle (1977) for Randomized Complexity Lower Bounds</a></li>
+<li><a class="reference internal" href="#grassmannian-quantum-minimax-the-helstrom-bound">3. Grassmannian Quantum Minimax &amp; the Helstrom Bound</a></li>
+<li><a class="reference internal" href="#general-m-times-n-n-times-n-extension-reusable-optimization-interface">4. General <span class="math notranslate nohighlight">\(m \times n\)</span> / <span class="math notranslate nohighlight">\(N \times N\)</span> Extension &amp; Reusable Optimization Interface</a></li>
+<li><a class="reference internal" href="#potential-applications-implemented-examples">5. Potential Applications &amp; Implemented Examples</a></li>
+<li><a class="reference internal" href="#conclusion">6. Conclusion</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-pareto-frontier-nash-bargaining-paper.html"
+                          title="previous chapter">Pareto Optimality Frontiers, Nash–Pareto Gaps, Nash Bargaining, Quantum Pareto Escape, and Cross-Language Module Architecture in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-phase-diagram-slavnov-dpp-paper.html"
+                          title="next chapter">Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-quantum-minimax-yao-dual-lp-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+    <div class="input-append input-group">
+      <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+      <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+      </span>
+    </div>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+  <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+  </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-quantum-minimax-yao-dual-lp-paper">
+<span id="grassmannian-quantum-minimax-yaos-principle-and-primaldual-linear-programs-in-lean-4-rust-pyo3-and-python-sympy"></span><span id="grassmannian-quantum-minimax-yaos-principle-and-primaldual-linear-programs-in-lean-4-rustpyo3-and-pythonsympy"></span><h1>Grassmannian Quantum Minimax, Yao’s Principle, and Primal–Dual Linear Programs in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code><a class="headerlink" href="#grassmannian-quantum-minimax-yao-dual-lp-paper" title="Link to this heading">¶</a></h1>
+<p><strong>Authors:</strong> Wesley Turner, with AI-assisted formalization and numerical auditing<br />
+<strong>Date:</strong> December 30, 2026<br />
+<strong>Formal &amp; Executable Artifacts:</strong></p>
+<ul class="simple">
+<li><p><strong>Lean 4:</strong> <a class="reference download internal" download="" href="_downloads/c1a7dfee82954c1ccb3a75f015d7ba8c/QuantumMinimax.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/QuantumMinimax.lean</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/ae02d020cd9b7cfa9b79b5410a322a40/OptionGame.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/OptionGame.lean</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/c9007d5ba8ba0befa95c091f5287e3fc/SignalsTests.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/SignalsTests.lean</span></code></span></a></p></li>
+<li><p><strong>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>:</strong> <a class="reference download internal" download="" href="_downloads/317e854fff8ec841aef38e22ab2c4566/quantum_minimax.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/quantum_minimax.rs</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/35a06ed67cf4bc8db40506df17b315ff/lib.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code></span></a></p></li>
+<li><p><strong>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code>:</strong> <a class="reference download internal" download="" href="_downloads/93de0da6ee5303de24326995934dbc9b/quantum_minimax.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">sustainablefactory/quantum_minimax.py</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/b263da54f12cb02a59167ef8555f9c7e/test_quantum_minimax_pyo3.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">tests/test_quantum_minimax_pyo3.py</span></code></span></a></p></li>
+<li><p><strong>Glossary:</strong> <a class="reference download internal" download="" href="_downloads/7de9b46f5f1153fbe8f40e26508bd5c4/glossary.yaml"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">docs/glossary.yaml</span></code></span></a></p></li>
+<li><p><strong>Companion Papers:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-nash-equilibrium-plucker-qfim-paper.html"><span class="std std-doc">Grassmannian Nash Equilibria, Zampetakis (<code class="docutils literal notranslate"><span class="pre">2612.06298v1</span></code>) Algebraic Verification, and Certified Hybrid Solvers</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-pareto-frontier-nash-bargaining-paper.html"><span class="std std-doc">Pareto Optimality Frontiers, Nash–Pareto Gaps, Nash Bargaining, Quantum Pareto Escape, and Cross-Language Module Architecture</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>We formalize and cross-verify <strong>primal–dual Linear Programming (LP) duality</strong>, <strong>Yao’s Principle (1977)</strong>, and <strong>Grassmannian <span class="xref std std-term">Quantum Minimax</span></strong> across <strong>Lean 4</strong> (zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>), <strong>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code></strong> (Tableau Simplex with Bland’s rule), and <strong>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></strong>. First, we prove <span class="xref std std-term">Linear Programming Duality</span> in Lean 4 for any <span class="math notranslate nohighlight">\(2 \times 2\)</span> zero-sum matrix: weak duality (<code class="docutils literal notranslate"><span class="pre">lp_weak_duality</span></code>: <span class="math notranslate nohighlight">\(u \le p^T C q \le v\)</span>) holds for all simplex-feasible pairs, while inside an interior Plücker positroid cell (<span class="math notranslate nohighlight">\(D = a - b - c + d \neq 0\)</span>), the primal and dual Plücker kernel minors close the duality gap identically (<code class="docutils literal notranslate"><span class="pre">lp_strong_duality_from_plucker</span></code>: <span class="math notranslate nohighlight">\(u^* = v^* = \det(C)/D\)</span>). Second, we formalize Yao’s Principle (<code class="docutils literal notranslate"><span class="pre">yao_weak_inequality</span></code>: <span class="math notranslate nohighlight">\(\min_i (Cq)_i \le p^T C q \le \max_j (p^T C)_j\)</span>) and certify the asymmetric <span class="math notranslate nohighlight">\(2 \times 2\)</span> witness <span class="math notranslate nohighlight">\(C = \begin{pmatrix} 1 &amp; 3 \\ 2 &amp; 1 \end{pmatrix}\)</span> at <span class="math notranslate nohighlight">\(p^* = (1/3, 2/3)\)</span>, <span class="math notranslate nohighlight">\(q^* = (2/3, 1/3)\)</span>, <span class="math notranslate nohighlight">\(v^* = 5/3\)</span> (<code class="docutils literal notranslate"><span class="pre">yao_asymmetric_witness_check</span></code>). Third, we prove trace-form Grassmannian quantum minimax duality (<code class="docutils literal notranslate"><span class="pre">quantum_minimax_trace_saddle</span></code>) on 2-level density matrices <span class="math notranslate nohighlight">\(\rho(w) = \operatorname{diag}(w, 1-w)\)</span> and the <span class="xref std std-term">Helstrom Bound</span> <span class="math notranslate nohighlight">\(P_{\mathrm{err}}^*(\theta) = \frac{1}{2}(1 - |\sin\theta|) \le \frac{1}{2}\)</span> (<code class="docutils literal notranslate"><span class="pre">helstromMinimaxError_bounds</span></code>). Throughout, <code class="docutils literal notranslate"><span class="pre">QuantumMinimaxPendingBoundary</span></code> isolates finite LP/Yao/Helstrom algebra from general SDP polynomial-time or unconditional quantum query-complexity claims.</p>
+</section>
+<hr class="docutils" />
+<section id="check-figures-evidence-boundary-summary">
+<span id="check-figures--evidence-boundary-summary"></span><h2>Check Figures &amp; Evidence Boundary Summary<a class="headerlink" href="#check-figures-evidence-boundary-summary" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Verified Check Figure</p></th>
+<th class="head"><p>Lean 4 Status</p></th>
+<th class="head"><p>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code> Status</p></th>
+<th class="head"><p>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code> Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LP Weak Duality (<span class="math notranslate nohighlight">\(2\times 2\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(u \le p^T C q \le v\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lp_weak_duality</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">solve_zero_sum_primal_dual_lp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">verify_quantum_minimax_sympy_identities</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>LP Strong Duality (Plücker)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">duality_gap</span> <span class="pre">&lt;</span> <span class="pre">1e-11</span></code> (<code class="docutils literal notranslate"><span class="pre">0</span></code> exact)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lp_strong_duality_from_plucker</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_zero_sum_primal_dual_lp</span></code> (2×2, 3×3)</p></td>
+<td><p>Exact <code class="docutils literal notranslate"><span class="pre">primal_indifference</span></code>, <code class="docutils literal notranslate"><span class="pre">dual_indifference</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Yao’s Principle Witness</p></td>
+<td><p><span class="math notranslate nohighlight">\(p^*=(1/3,2/3), q^*=(2/3,1/3), v^*=5/3\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">yao_weak_inequality</span></code>, <code class="docutils literal notranslate"><span class="pre">yao_asymmetric_witness_check</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_yao_principle_audit</span></code></p></td>
+<td><p>Exact <code class="docutils literal notranslate"><span class="pre">Rational(5,</span> <span class="pre">3)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Quantum Trace Saddle</p></td>
+<td><p><span class="math notranslate nohighlight">\(\operatorname{Tr}(\rho(w^*) M(q)) = v^* = \operatorname{Tr}(\rho(w) M(q^*))\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">quantum_minimax_trace_saddle</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_grassmannian_quantum_minimax_2x2</span></code></p></td>
+<td><p>Exact symbolic zero residual</p></td>
+</tr>
+<tr class="row-even"><td><p>Helstrom Minimax Error</p></td>
+<td><p><span class="math notranslate nohighlight">\(\theta = \pi/6 \implies P_{\mathrm{err}}^* = 1/4 \le 1/2\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">helstromMinimaxError_bounds</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">helstrom_error</span> <span class="pre">=</span> <span class="pre">0.25</span></code></p></td>
+<td><p>Exact <code class="docutils literal notranslate"><span class="pre">Rational(1,</span> <span class="pre">4)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(N \times N\)</span> Minimax &amp; General LP</p></td>
+<td><p><span class="math notranslate nohighlight">\(N \in \{3,4,6,10\}\)</span>: <code class="docutils literal notranslate"><span class="pre">gap</span> <span class="pre">&lt;</span> <span class="pre">1e-10</span></code>; LP <code class="docutils literal notranslate"><span class="pre">obj=9.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lp_weak_duality_mn</span></code>, <code class="docutils literal notranslate"><span class="pre">minimaxSolution_saddle_of_zero_gap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_general_lp_solve</span></code>, <code class="docutils literal notranslate"><span class="pre">py_grassmannian_quantum_minimax_nxn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MinimaxOptimizer</span></code> (<code class="docutils literal notranslate"><span class="pre">pytest</span></code> pass)</p></td>
+</tr>
+<tr class="row-even"><td><p>Robust Portfolio Minimax</p></td>
+<td><p><span class="math notranslate nohighlight">\(3\times 3\)</span> return matrix: <code class="docutils literal notranslate"><span class="pre">gap</span> <span class="pre">&lt;</span> <span class="pre">1e-11</span></code>, <code class="docutils literal notranslate"><span class="pre">wc_ret</span> <span class="pre">&gt;</span> <span class="pre">3%</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">plucker_simplex_from_kernel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_robust_portfolio_minimax</span></code> (<code class="docutils literal notranslate"><span class="pre">MinimaxSolver</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">opt.solve_robust_portfolio</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="primaldual-linear-programming-plucker-strong-duality">
+<span id="1-primaldual-linear-programming--plücker-strong-duality"></span><h2>1. Primal–Dual Linear Programming &amp; Plücker Strong Duality<a class="headerlink" href="#primaldual-linear-programming-plucker-strong-duality" title="Link to this heading">¶</a></h2>
+<p>For a zero-sum cost matrix <span class="math notranslate nohighlight">\(C \in \mathbb{R}^{m \times n}\)</span>, the row minimizer solves the primal LP <span class="math notranslate nohighlight">\(\min_{p \in \Delta, v} v\)</span> s.t. <span class="math notranslate nohighlight">\(p^T C \le v\mathbf{1}\)</span>, while the column maximizer solves the dual LP <span class="math notranslate nohighlight">\(\max_{q \in \Delta, u} u\)</span> s.t. <span class="math notranslate nohighlight">\(C q \ge u\mathbf{1}\)</span>.</p>
+<ul class="simple">
+<li><p><strong>Lean 4 (<code class="docutils literal notranslate"><span class="pre">lp_weak_duality</span></code>, <code class="docutils literal notranslate"><span class="pre">lp_strong_duality_from_plucker</span></code>):</strong> Proves <span class="math notranslate nohighlight">\(u \le p^T C q \le v\)</span> universally, and shows that inside a <span class="math notranslate nohighlight">\(2\times 2\)</span> Plücker cell (<span class="math notranslate nohighlight">\(D \neq 0\)</span>) the signed minors <span class="math notranslate nohighlight">\(p^* = ((d-c)/D, (a-b)/D)\)</span> and <span class="math notranslate nohighlight">\(q^* = ((d-b)/D, (a-c)/D)\)</span> achieve exact equality <span class="math notranslate nohighlight">\(u^* = v^* = (ad - bc)/D\)</span>.</p></li>
+<li><p><strong>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code> (<code class="docutils literal notranslate"><span class="pre">solve_zero_sum_primal_dual_lp</span></code>):</strong> Shifts <span class="math notranslate nohighlight">\(C \mapsto \hat{C} &gt; 0\)</span>, solves the canonical LP <span class="math notranslate nohighlight">\(\max \sum \hat{y}_j\)</span> s.t. <span class="math notranslate nohighlight">\(\hat{C}\hat{y} \le \mathbf{1}_m, \hat{y} \ge 0\)</span> via Tableau Simplex with Bland’s anti-cycling rule, and extracts both primal <span class="math notranslate nohighlight">\((p, v_{\mathrm{primal}})\)</span> and dual shadow-price <span class="math notranslate nohighlight">\((q, u_{\mathrm{dual}})\)</span> strategies with <code class="docutils literal notranslate"><span class="pre">duality_gap</span> <span class="pre">&lt;</span> <span class="pre">1e-11</span></code> across <code class="docutils literal notranslate"><span class="pre">yao_2x2</span></code>, <code class="docutils literal notranslate"><span class="pre">matching_pennies</span></code>, <code class="docutils literal notranslate"><span class="pre">rps_3x3</span></code>, and <code class="docutils literal notranslate"><span class="pre">call_spread_2x2</span></code>.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="yaos-principle-1977-for-randomized-complexity-lower-bounds">
+<span id="2-yaos-principle-1977-for-randomized-complexity-lower-bounds"></span><h2>2. Yao’s Principle (1977) for Randomized Complexity Lower Bounds<a class="headerlink" href="#yaos-principle-1977-for-randomized-complexity-lower-bounds" title="Link to this heading">¶</a></h2>
+<p>Interpreting rows <span class="math notranslate nohighlight">\(i\)</span> as deterministic algorithms and columns <span class="math notranslate nohighlight">\(j\)</span> as problem inputs, <code class="docutils literal notranslate"><span class="pre">yao_weak_inequality</span></code> proves:</p>
+<div class="math notranslate nohighlight">
+\[\min_{i} (C q)_i \le p^T C q \le \max_{j} (p^T C)_j.\]</div>
+<p>Thus, exhibiting <em>any</em> hard input distribution <span class="math notranslate nohighlight">\(q\)</span> immediately yields a lower bound on the worst-case expected cost of <em>every</em> randomized algorithm <span class="math notranslate nohighlight">\(p\)</span>. For the asymmetric <span class="math notranslate nohighlight">\(2 \times 2\)</span> witness <span class="math notranslate nohighlight">\(C = \begin{pmatrix} 1 &amp; 3 \\ 2 &amp; 1 \end{pmatrix}\)</span>, <code class="docutils literal notranslate"><span class="pre">yao_asymmetric_witness_check</span></code> and <code class="docutils literal notranslate"><span class="pre">py_yao_principle_audit</span></code> certify <span class="math notranslate nohighlight">\(v^* = 5/3\)</span>.</p>
+</section>
+<hr class="docutils" />
+<section id="grassmannian-quantum-minimax-the-helstrom-bound">
+<span id="3-grassmannian-quantum-minimax--the-helstrom-bound"></span><h2>3. Grassmannian Quantum Minimax &amp; the Helstrom Bound<a class="headerlink" href="#grassmannian-quantum-minimax-the-helstrom-bound" title="Link to this heading">¶</a></h2>
+<p>In <a class="reference download internal" download="" href="_downloads/c1a7dfee82954c1ccb3a75f015d7ba8c/QuantumMinimax.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">QuantumMinimax.lean</span></code></span></a>, <code class="docutils literal notranslate"><span class="pre">quantum_minimax_trace_saddle</span></code> proves that for a 2-level density matrix <span class="math notranslate nohighlight">\(\rho(w) = \operatorname{diag}(w, 1-w)\)</span> and observable <span class="math notranslate nohighlight">\(M(q)\)</span>, the Plücker saddle <span class="math notranslate nohighlight">\((w^*, q^*)\)</span> satisfies <span class="math notranslate nohighlight">\(\operatorname{Tr}(\rho(w^*) M(q)) = v^* = \operatorname{Tr}(\rho(w) M(q^*))\)</span> identically for all <span class="math notranslate nohighlight">\(w, q\)</span>. For discriminating two pure states with overlap <span class="math notranslate nohighlight">\(\cos\theta\)</span> under equal priors, <code class="docutils literal notranslate"><span class="pre">helstromMinimaxError_bounds</span></code> proves <span class="math notranslate nohighlight">\(0 \le \frac{1}{2}(1 - |\sin\theta|) \le \frac{1}{2}\)</span> (reaching <span class="math notranslate nohighlight">\(1/4\)</span> at <span class="math notranslate nohighlight">\(\theta = \pi/6\)</span> and <span class="math notranslate nohighlight">\(0\)</span> at <span class="math notranslate nohighlight">\(\theta = \pi/2\)</span>).</p>
+</section>
+<hr class="docutils" />
+<section id="general-m-times-n-n-times-n-extension-reusable-optimization-interface">
+<span id="4-general----extension--reusable-optimization-interface"></span><h2>4. General <span class="math notranslate nohighlight">\(m \times n\)</span> / <span class="math notranslate nohighlight">\(N \times N\)</span> Extension &amp; Reusable Optimization Interface<a class="headerlink" href="#general-m-times-n-n-times-n-extension-reusable-optimization-interface" title="Link to this heading">¶</a></h2>
+<p>To scale beyond <span class="math notranslate nohighlight">\(2 \times 2\)</span> to <span class="math notranslate nohighlight">\(3 \times 3\)</span>, <span class="math notranslate nohighlight">\(4 \times 4\)</span>, and arbitrary <span class="math notranslate nohighlight">\(N \times N\)</span> optimization problems:</p>
+<ol class="arabic simple">
+<li><p><strong>Lean 4 (<code class="docutils literal notranslate"><span class="pre">lp_weak_duality_mn</span></code>, <code class="docutils literal notranslate"><span class="pre">yao_weak_inequality_mn</span></code>, <code class="docutils literal notranslate"><span class="pre">plucker_simplex_from_kernel</span></code>, <code class="docutils literal notranslate"><span class="pre">MinimaxProblem</span></code>):</strong> Proves arbitrary <span class="math notranslate nohighlight">\(m \times n\)</span> weak duality and Yao’s inequality, bridges <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">×</span> <span class="pre">(k+1)</span></code> Plücker kernels (<code class="docutils literal notranslate"><span class="pre">mulVec_pluckerKernelVec_eq_zero</span></code>) to <span class="math notranslate nohighlight">\(N \times N\)</span> interior strong duality, and defines <code class="docutils literal notranslate"><span class="pre">MinimaxProblem</span> <span class="pre">m</span> <span class="pre">n</span></code> + <code class="docutils literal notranslate"><span class="pre">minimaxSolution_saddle_of_zero_gap</span></code>.</p></li>
+<li><p><strong>Rust (<code class="docutils literal notranslate"><span class="pre">MinimaxSolver</span></code> trait, <code class="docutils literal notranslate"><span class="pre">solve_general_standard_lp</span></code>, <code class="docutils literal notranslate"><span class="pre">solve_robust_portfolio_minimax</span></code>, <code class="docutils literal notranslate"><span class="pre">grassmannian_quantum_minimax_nxn</span></code>):</strong> Provides interchangeable <code class="docutils literal notranslate"><span class="pre">SimplexLpSolver</span></code> and <code class="docutils literal notranslate"><span class="pre">GrassmannianPluckerSolver</span></code> backends, a general standard-form LP solver (<span class="math notranslate nohighlight">\(\max c^T x\)</span> s.t. <span class="math notranslate nohighlight">\(Ax \le b, x \ge 0\)</span>), and a robust minimax portfolio allocator (<span class="math notranslate nohighlight">\(\max_w \min_q w^T R q\)</span>), verified across <span class="math notranslate nohighlight">\(N \in \{3, 4, 6, 10\}\)</span> with <code class="docutils literal notranslate"><span class="pre">duality_gap</span> <span class="pre">&lt;</span> <span class="pre">1e-10</span></code>.</p></li>
+<li><p><strong>Python (<code class="docutils literal notranslate"><span class="pre">MinimaxOptimizer</span></code>):</strong> Wraps <code class="docutils literal notranslate"><span class="pre">py_zero_sum_primal_dual_lp</span></code>, <code class="docutils literal notranslate"><span class="pre">py_general_lp_solve</span></code>, and <code class="docutils literal notranslate"><span class="pre">py_robust_portfolio_minimax</span></code> behind a unified Python API.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="potential-applications-implemented-examples">
+<span id="5-potential-applications--implemented-examples"></span><h2>5. Potential Applications &amp; Implemented Examples<a class="headerlink" href="#potential-applications-implemented-examples" title="Link to this heading">¶</a></h2>
+<p>All four application classes below are implemented and verified in <a class="reference download internal" download="" href="_downloads/b263da54f12cb02a59167ef8555f9c7e/test_quantum_minimax_pyo3.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">test_quantum_minimax_pyo3.py</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">test_application_examples_factory_grid_portfolio_and_query_bounds</span></code>):</p>
+<ol class="arabic simple">
+<li><p><strong>Sustainable Factory Scheduling &amp; Energy/Carbon Cap Optimization (<code class="docutils literal notranslate"><span class="pre">solve_linear_program</span></code>):</strong>
+Maximizing multi-line factory throughput (<span class="math notranslate nohighlight">\(c = [40, 55, 70]\)</span>) subject to power, thermal cooling, and carbon-emission budgets (<span class="math notranslate nohighlight">\(Ax \le b\)</span>) produces both the optimal production schedule and exact dual shadow prices <span class="math notranslate nohighlight">\(\lambda^* \ge 0\)</span> (<code class="docutils literal notranslate"><span class="pre">duality_gap</span> <span class="pre">&lt;</span> <span class="pre">1e-9</span></code>) quantifying the marginal value of relaxing each energy or carbon cap.</p></li>
+<li><p><strong>Adversarial Microgrid Dispatch Under Renewable Uncertainty (<code class="docutils literal notranslate"><span class="pre">solve_zero_sum</span></code>, <code class="docutils literal notranslate"><span class="pre">py_yao_principle_audit</span></code>):</strong>
+Modeling a <span class="math notranslate nohighlight">\(3 \times 4\)</span> dispatch cost matrix (solar-heavy, balanced battery+gas, firm baseload vs. 4 weather/demand regimes) yields a minimax randomized dispatch mix (<code class="docutils literal notranslate"><span class="pre">duality_gap</span> <span class="pre">&lt;</span> <span class="pre">1e-10</span></code>) that strictly beats naive uniform mixing (<code class="docutils literal notranslate"><span class="pre">minimax_v_star</span> <span class="pre">&lt;=</span> <span class="pre">worst_input_for_p</span></code>).</p></li>
+<li><p><strong>Robust Multi-Asset Hedging &amp; Capital Allocation (<code class="docutils literal notranslate"><span class="pre">solve_robust_portfolio</span></code>):</strong>
+Solving <span class="math notranslate nohighlight">\(\max_{w \in \Delta} \min_{q \in \Delta} w^T R q\)</span> across 4 assets (equities, long-vol options, T-bills, energy futures) and 4 macro regimes guarantees a worst-case return floor (<span class="math notranslate nohighlight">\(3.93\% &gt; 3.5\%\)</span>, beating the <span class="math notranslate nohighlight">\(3.0\%\)</span> T-bill floor with <code class="docutils literal notranslate"><span class="pre">duality_gap</span> <span class="pre">&lt;</span> <span class="pre">1e-10</span></code>) without relying on single-point Gaussian return forecasts.</p></li>
+<li><p><strong>Randomized Query Lower Bounds &amp; Quantum Receiver Discrimination (<code class="docutils literal notranslate"><span class="pre">py_grassmannian_quantum_minimax_nxn</span></code>):</strong>
+Certifying <span class="math notranslate nohighlight">\(4 \times 4\)</span> Yao algorithmic lower bounds (<span class="math notranslate nohighlight">\(v^* = 2.5\)</span>) alongside Helstrom minimax error ceilings (<span class="math notranslate nohighlight">\(P_{\mathrm{err}}^*(\pi/3) &lt; 0.10\)</span>) for 2- and <span class="math notranslate nohighlight">\(N\)</span>-state quantum detection.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="conclusion">
+<span id="6-conclusion"></span><h2>6. Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading">¶</a></h2>
+<p>By unifying <strong>Lean 4</strong> algebraic duality proofs (<code class="docutils literal notranslate"><span class="pre">Signals.QuantumMinimax</span></code>), <strong>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code></strong> Tableau Simplex and Grassmannian Plücker-minor solvers (<code class="docutils literal notranslate"><span class="pre">quantum_minimax.rs</span></code>), and <strong>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></strong> symbolic and <code class="docutils literal notranslate"><span class="pre">MinimaxOptimizer</span></code> interfaces (<code class="docutils literal notranslate"><span class="pre">quantum_minimax.py</span></code>), we bridge foundational complexity theory (Yao’s Principle, von Neumann minimax, Helstrom discrimination) directly to reusable engineering and financial optimization pipelines. Keeping baselines (<code class="docutils literal notranslate"><span class="pre">SimplexLpSolver</span></code>, <code class="docutils literal notranslate"><span class="pre">nash_equilibrium.rs</span></code>) cleanly separated from geometric extensions (<code class="docutils literal notranslate"><span class="pre">GrassmannianPluckerSolver</span></code>, <code class="docutils literal notranslate"><span class="pre">grassmannian_nash.rs</span></code>) while enforcing <code class="docutils literal notranslate"><span class="pre">QuantumMinimaxPendingBoundary</span></code> ensures both mathematical rigor and practical extensibility to arbitrary <span class="math notranslate nohighlight">\(m \times n\)</span> / <span class="math notranslate nohighlight">\(N \times N\)</span> problems.</p>
+<hr class="docutils" />
+<section id="scholarly-references">
+<h3>Scholarly References<a class="headerlink" href="#scholarly-references" title="Link to this heading">¶</a></h3>
+<ul class="simple" id="ref-vonneumann1928">
+<li><p>von Neumann, J. (1928). <em>Zur Theorie der Gesellschaftsspiele</em>. <em>Math. Ann.</em> <strong>100</strong>, 295–320.</p></li>
+</ul>
+<ul class="simple" id="ref-yao1977">
+<li><p>Yao, A. C.-C. (1977). <em>Probabilistic computations: Toward a unified measure of complexity</em>. <em>Proc. 18th IEEE FOCS</em>, 222–227.</p></li>
+</ul>
+<ul class="simple" id="ref-helstrom1969">
+<li><p>Helstrom, C. W. (1969). <em>Quantum detection and estimation theory</em>. <em>J. Stat. Phys.</em> <strong>1</strong>, 231–252.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-pareto-frontier-nash-bargaining-paper.html" title="Pareto Optimality Frontiers, Nash–Pareto Gaps, Nash Bargaining, Quantum Pareto Escape, and Cross-Language Module Architecture in Lean 4, Rust/PyO3, and Python/SymPy" >previous</a></li>
+        <li><a href="grassmannian-phase-diagram-slavnov-dpp-paper.html" title="Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion in Lean 4, Rust/PyO3, and Python/SymPy" >next</a></li>
+        <li><a href="py-modindex.html" title="Python Module Index" >modules</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.2.0.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

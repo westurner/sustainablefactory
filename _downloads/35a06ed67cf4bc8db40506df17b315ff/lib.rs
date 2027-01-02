@@ -18,6 +18,7 @@ pub mod ebr_benchmark;
 pub mod fusion_reactor_3d;
 pub mod grassmannian_circuit_sim;
 pub mod grassmannian_circuit_sim_ext;
+pub mod grassmannian_nash;
 pub mod layer_groups;
 pub mod lhat;
 pub mod madelung_lagrangian;
@@ -30,13 +31,16 @@ pub mod multipartite_entanglement;
 pub mod nash_equilibrium;
 pub mod navier_stokes;
 pub mod nuclear_fusion;
+pub mod option_pricing_game;
 pub mod orbital_splat;
+pub mod pareto_optimality;
 pub mod penrose_zeldovich_q;
 pub mod phase_retrieval;
 pub mod photoelectric;
 pub mod polariton_spp;
 pub mod quantum_causal_inference;
 pub mod quantum_gravity;
+pub mod quantum_minimax;
 pub mod quantum_trajectories;
 pub mod riemann_spectral;
 pub mod soliton_bus_arch;
@@ -3526,7 +3530,7 @@ fn py_boffetta_osborne_zs_extract(
             "psi_re_batch and psi_im_batch must have equal length",
         ));
     }
-    let results = py.allow_threads(|| {
+    let results = py.detach(|| {
         psi_re_batch
             .par_iter()
             .zip(psi_im_batch.par_iter())
@@ -4704,29 +4708,36 @@ pub struct PyAtscOcclusionState {
 #[pyfunction]
 #[pyo3(signature = (rx_pos_m, transmitters, obs, init_pos_m=[0.0, 0.0, 100.0], init_vel_mps=[0.0, 0.0, 0.0], max_iters=25))]
 fn py_solve_atsc_occlusion_3d(
+    py: Python<'_>,
     rx_pos_m: [f64; 3],
-    transmitters: Vec<PyAtscTransmitterNode>,
-    obs: Vec<PyAtscBistaticObservation>,
+    transmitters: Vec<Py<PyAtscTransmitterNode>>,
+    obs: Vec<Py<PyAtscBistaticObservation>>,
     init_pos_m: [f64; 3],
     init_vel_mps: [f64; 3],
     max_iters: usize,
 ) -> PyResult<Option<PyAtscOcclusionState>> {
     let txs: Vec<atsc::occlusion_solver::TransmitterNode> = transmitters
         .into_iter()
-        .map(|t| atsc::occlusion_solver::TransmitterNode {
-            pos_m: t.pos_m,
-            carrier_hz: t.carrier_hz,
+        .map(|t| {
+            let t = t.borrow(py);
+            atsc::occlusion_solver::TransmitterNode {
+                pos_m: t.pos_m,
+                carrier_hz: t.carrier_hz,
+            }
         })
         .collect();
     let observations: Vec<atsc::occlusion_solver::BistaticObservation> = obs
         .into_iter()
-        .map(|o| atsc::occlusion_solver::BistaticObservation {
-            tx_idx: o.tx_idx,
-            tau_s: o.tau_s,
-            nu_hz: o.nu_hz,
-            sigma_tau: o.sigma_tau,
-            sigma_nu: o.sigma_nu,
-            aoa_rad: o.aoa_rad,
+        .map(|o| {
+            let o = o.borrow(py);
+            atsc::occlusion_solver::BistaticObservation {
+                tx_idx: o.tx_idx,
+                tau_s: o.tau_s,
+                nu_hz: o.nu_hz,
+                sigma_tau: o.sigma_tau,
+                sigma_nu: o.sigma_nu,
+                aoa_rad: o.aoa_rad,
+            }
         })
         .collect();
     Ok(atsc::occlusion_solver::solve_occlusion_3d(
@@ -5079,7 +5090,7 @@ fn py_nash_division_free_2x2<'py>(
     if a.len() != 4 || b.len() != 4 {
         return Err(PyValueError::new_err("a and b must each have length 4"));
     }
-    let ev = nash_equilibrium::division_free_2x2_eval(
+    let ev = grassmannian_nash::division_free_2x2_eval(
         [a[0], a[1], a[2], a[3]],
         [b[0], b[1], b[2], b[3]],
     );
@@ -5106,13 +5117,96 @@ fn py_nash_sweep_2x2_phase_diagram<'py>(
     if grid == 0 || !lo.is_finite() || !hi.is_finite() {
         return Err(PyValueError::new_err("grid must be >= 1 and lo/hi must be finite"));
     }
-    let rep = nash_equilibrium::sweep_2x2_phase_diagram(grid, lo, hi);
+    let rep = grassmannian_nash::sweep_2x2_phase_diagram(grid, lo, hi);
     let d = PyDict::new(py);
     d.set_item("grid", rep.grid)?;
     d.set_item("total_games", rep.total_games)?;
     d.set_item("max_segre_residual", rep.max_segre_residual)?;
     d.set_item("regimes", rep.regimes)?;
     Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (grid=1024, lo=-2.0, hi=4.0))]
+fn py_nash_sweep_1024_dpp_audit<'py>(
+    py: Python<'py>,
+    grid: usize,
+    lo: f64,
+    hi: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if grid == 0 || !lo.is_finite() || !hi.is_finite() {
+        return Err(PyValueError::new_err("grid must be >= 1 and lo/hi must be finite"));
+    }
+    let rep = grassmannian_nash::sweep_2x2_phase_diagram_with_dpp(grid, lo, hi);
+    let d = PyDict::new(py);
+    d.set_item("grid", rep.grid)?;
+    d.set_item("total_games", rep.total_games)?;
+    d.set_item("sweep_ms", rep.sweep_ms)?;
+    d.set_item("max_segre_residual", rep.max_segre_residual)?;
+    d.set_item("regimes", rep.regimes)?;
+    d.set_item("q1_dpp_equilibria", rep.q1_dpp_equilibria)?;
+    d.set_item("q2_dpp_equilibria", rep.q2_dpp_equilibria)?;
+    d.set_item("q3_dpp_equilibria", rep.q3_dpp_equilibria)?;
+    d.set_item("q4_dpp_equilibria", rep.q4_dpp_equilibria)?;
+    d.set_item("q1_dpp_logdet", rep.q1_dpp_logdet)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, tol=1e-9))]
+fn py_nash_degenerate_continua_2x2<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    tol: f64,
+) -> PyResult<Bound<'py, PyList>> {
+    if a.len() != 4 || b.len() != 4 {
+        return Err(PyValueError::new_err("a and b must have 4 elements"));
+    }
+    let comps = grassmannian_nash::enumerate_2x2_nash_components(
+        [a[0], a[1], a[2], a[3]],
+        [b[0], b[1], b[2], b[3]],
+        tol,
+    );
+    let out = PyList::empty(py);
+    for c in comps {
+        let d = PyDict::new(py);
+        d.set_item("x0_lo", c.x0_lo)?;
+        d.set_item("x0_hi", c.x0_hi)?;
+        d.set_item("y0_lo", c.y0_lo)?;
+        d.set_item("y0_hi", c.y0_hi)?;
+        d.set_item("is_continuum", c.is_continuum)?;
+        out.append(d)?;
+    }
+    Ok(out)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, tol=1e-9))]
+fn py_nash_degenerate_continua_mxn<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    tol: f64,
+) -> PyResult<Bound<'py, PyList>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let comps = grassmannian_nash::enumerate_mxn_nash_components(&a, &b, m, n, tol);
+    let out = PyList::empty(py);
+    for c in comps {
+        let d = PyDict::new(py);
+        d.set_item("x_vertices", c.x_vertices)?;
+        d.set_item("y_vertices", c.y_vertices)?;
+        d.set_item("is_continuum", c.is_continuum)?;
+        out.append(d)?;
+    }
+    Ok(out)
 }
 
 #[cfg(feature = "python")]
@@ -5130,8 +5224,8 @@ fn py_nash_generalized_rps_warm_start<'py>(
     if n < 3 || n % 2 == 0 {
         return Err(PyValueError::new_err("n must be an odd integer >= 3"));
     }
-    let (a, b) = nash_equilibrium::generalized_rps_matrices(n, shift);
-    let ws = nash_equilibrium::qfim_mpemba_warm_start(&a, &b, n, n, steps, lr, beta, tol)
+    let (a, b) = grassmannian_nash::generalized_rps_matrices(n, shift);
+    let ws = grassmannian_nash::qfim_mpemba_warm_start(&a, &b, n, n, steps, lr, beta, tol)
         .ok_or_else(|| PyValueError::new_err("warm start did not certify equilibrium"))?;
     let d = PyDict::new(py);
     d.set_item("x", ws.x)?;
@@ -5164,7 +5258,7 @@ fn py_nash_gebr_dpp_multi<'py>(
     if m == 0 || n == 0 || k_ens == 0 || a.len() != m * n || b.len() != m * n {
         return Err(PyValueError::new_err("m, n, k_ens must be >= 1 and a/b must have length m * n"));
     }
-    let res = nash_equilibrium::gebr_dpp_multi_nash(&a, &b, m, n, k_ens, steps, lr, dpp_weight, eps_reg, tol);
+    let res = grassmannian_nash::gebr_dpp_multi_nash(&a, &b, m, n, k_ens, steps, lr, dpp_weight, eps_reg, tol);
     let list = PyList::empty(py);
     for eq in res.equilibria {
         let ed = PyDict::new(py);
@@ -5208,7 +5302,7 @@ fn py_nash_ihara_bass_and_cocycles<'py>(
     if edges.len() < num_vertices && (u.abs() - 1.0).abs() < 1e-15 {
         return Err(PyValueError::new_err("u = +-1 is singular when |E| < |V|"));
     }
-    let r = nash_equilibrium::ihara_bass_and_cocycles(num_vertices, &edges, u, &cycle_signs);
+    let r = grassmannian_nash::ihara_bass_and_cocycles(num_vertices, &edges, u, &cycle_signs);
     let d = PyDict::new(py);
     d.set_item("bass_lhs", r.bass_lhs)?;
     d.set_item("bass_rhs", r.bass_rhs)?;
@@ -5252,7 +5346,7 @@ fn py_nash_gxc_homotopy_track<'py>(
     if init_s1.iter().any(|&i| i >= m) || init_s2.iter().any(|&j| j >= n) {
         return Err(PyValueError::new_err("initial support index out of bounds"));
     }
-    let r = nash_equilibrium::gxc_homotopy_track(
+    let r = grassmannian_nash::gxc_homotopy_track(
         &a0, &b0, &a1, &b1, m, n, &init_s1, &init_s2, steps, margin_tol, tol,
     )
     .ok_or_else(|| PyValueError::new_err("homotopy tracker failed to certify path"))?;
@@ -5282,7 +5376,7 @@ fn py_nash_plabic_vrc_probe<'py>(
     if k == 0 || a_sub.len() != k * k || !eps.is_finite() || eps <= 0.0 {
         return Err(PyValueError::new_err("k must be >= 1, a_sub length k*k, and eps > 0"));
     }
-    let r = nash_equilibrium::plabic_vrc_regularized_probe(&a_sub, k, eps);
+    let r = grassmannian_nash::plabic_vrc_regularized_probe(&a_sub, k, eps);
     let d = PyDict::new(py);
     d.set_item("real_shadow", r.real_shadow)?;
     d.set_item("max_imag_leakage", r.max_imag_leakage)?;
@@ -5295,7 +5389,7 @@ fn py_nash_zampetakis_n_sources<'py>(py: Python<'py>, n: i128) -> PyResult<Bound
     if n.abs() > 1_000_000 {
         return Err(PyValueError::new_err("|n| must be <= 1_000_000 to avoid i128 overflow"));
     }
-    let r = nash_equilibrium::zampetakis_n_sources_check(n);
+    let r = grassmannian_nash::zampetakis_n_sources_check(n);
     let d = PyDict::new(py);
     d.set_item("n", r.n)?;
     d.set_item("l_count", r.l_count)?;
@@ -5316,7 +5410,7 @@ fn py_nash_grover_qubit_estimate<'py>(
     if m == 0 || n == 0 {
         return Err(PyValueError::new_err("m and n must be >= 1"));
     }
-    let r = nash_equilibrium::grover_oracle_qubit_estimate(m, n, max_abs_entry);
+    let r = grassmannian_nash::grover_oracle_qubit_estimate(m, n, max_abs_entry);
     let d = PyDict::new(py);
     d.set_item("support_qubits", r.support_qubits)?;
     d.set_item("bit_width_b", r.bit_width_b)?;
@@ -5330,7 +5424,7 @@ fn py_nash_grover_qubit_estimate<'py>(
 #[cfg(feature = "python")]
 #[pyfunction]
 fn py_audit_nash_equilibrium<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
-    let r = nash_equilibrium::audit_nash_equilibrium_check_figures();
+    let r = grassmannian_nash::audit_nash_equilibrium_check_figures();
     let d = PyDict::new(py);
     d.set_item("bos_mixed_u", r.bos_mixed_u)?;
     d.set_item("bos_mixed_v", r.bos_mixed_v)?;
@@ -5348,6 +5442,967 @@ fn py_audit_nash_equilibrium<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict
     d.set_item("zampetakis_15_matches", r.zampetakis_15_matches)?;
     d.set_item("bos_grover_total_qubits", r.bos_grover_total_qubits)?;
     d.set_item("rps_grover_total_qubits", r.rps_grover_total_qubits)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_option_plucker_2x2<'py>(py: Python<'py>, a: Vec<f64>) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != 4 {
+        return Err(PyValueError::new_err("a must have 4 elements"));
+    }
+    let r = option_pricing_game::option_plucker_zero_sum_2x2([a[0], a[1], a[2], a[3]]);
+    let d = PyDict::new(py);
+    d.set_item("is_interior", r.is_interior)?;
+    d.set_item("p", r.p.to_vec())?;
+    d.set_item("q", r.q.to_vec())?;
+    d.set_item("value", r.value)?;
+    d.set_item("upper_val", r.upper_val)?;
+    d.set_item("lower_val", r.lower_val)?;
+    d.set_item("p_minors", r.p_minors.to_vec())?;
+    d.set_item("q_minors", r.q_minors.to_vec())?;
+    d.set_item("det", r.det)?;
+    d.set_item("denom", r.denom)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_q=0.05, d=0.04, t_horizon=0.25, nx=201, l_half=2.0, wing_cutoff=0.45))]
+fn py_option_lord_shulman_bs<'py>(
+    py: Python<'py>,
+    tau_q: f64,
+    d: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+    wing_cutoff: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if nx < 3 {
+        return Err(PyValueError::new_err("nx must be >= 3"));
+    }
+    let r = option_pricing_game::solve_lord_shulman_bs(tau_q, d, t_horizon, nx, l_half, wing_cutoff);
+    let dict = PyDict::new(py);
+    dict.set_item("x", r.x)?;
+    dict.set_item("u", r.u)?;
+    dict.set_item("wing_l2", r.wing_l2)?;
+    dict.set_item("wave_speed", r.wave_speed)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (lam=1.5, nu=0.015, t_horizon=0.4, nx=201, l_half=2.0))]
+fn py_option_burgers_gamma_feedback<'py>(
+    py: Python<'py>,
+    lam: f64,
+    nu: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if nx < 3 {
+        return Err(PyValueError::new_err("nx must be >= 3"));
+    }
+    let r = option_pricing_game::solve_burgers_gamma_feedback(lam, nu, t_horizon, nx, l_half);
+    let dict = PyDict::new(py);
+    dict.set_item("x", r.x)?;
+    dict.set_item("v", r.v)?;
+    dict.set_item("max_grad", r.max_grad)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (phi0, a=1.0, h=0.25, gamma=1.0, dt=0.01, steps=600, target_phi=1.107, tol=0.02))]
+fn py_option_landau_mpemba_relax<'py>(
+    py: Python<'py>,
+    phi0: f64,
+    a: f64,
+    h: f64,
+    gamma: f64,
+    dt: f64,
+    steps: usize,
+    target_phi: f64,
+    tol: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (t_eq, final_phi) =
+        option_pricing_game::landau_mpemba_relax(phi0, a, h, gamma, dt, steps, target_phi, tol);
+    let dict = PyDict::new(py);
+    dict.set_item("t_eq", t_eq)?;
+    dict.set_item("final_phi", final_phi)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (g=2.0, hbar=0.1, m=1.0, omega=1.0, l_half=4.0, n_grid=512, t_horizon=2.0, dt=0.005))]
+fn py_option_qho_gpe_market<'py>(
+    py: Python<'py>,
+    g: f64,
+    hbar: f64,
+    m: f64,
+    omega: f64,
+    l_half: f64,
+    n_grid: usize,
+    t_horizon: f64,
+    dt: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::simulate_qho_gpe_market(
+        g, hbar, m, omega, l_half, n_grid, t_horizon, dt,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("peak_rho", r.peak_rho)?;
+    dict.set_item("max_v", r.max_v)?;
+    dict.set_item("e_hydro", r.e_hydro)?;
+    dict.set_item("e_fisher", r.e_fisher)?;
+    dict.set_item("e_impact", r.e_impact)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_s=0.04, tau_sig=0.16, tau_coup=0.0, d_s=0.04, d_sig=0.01, d_coup=0.0, t_horizon=0.20, nx=201, l_half=2.0))]
+fn py_option_coupled_lord_shulman<'py>(
+    py: Python<'py>,
+    tau_s: f64,
+    tau_sig: f64,
+    tau_coup: f64,
+    d_s: f64,
+    d_sig: f64,
+    d_coup: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::solve_coupled_lord_shulman(
+        tau_s, tau_sig, tau_coup, d_s, d_sig, d_coup, t_horizon, nx, l_half,
+    )
+    .ok_or_else(|| PyValueError::new_err("Non-hyperbolic coupled system"))?;
+    let dict = PyDict::new(py);
+    dict.set_item("c_minus", r.c_minus)?;
+    dict.set_item("c_plus", r.c_plus)?;
+    dict.set_item("max_leak_sigma", r.max_leak_sigma)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (w=0.5, eta=0.0, tau_s=0.04, tau_sig=0.16, tau_c=0.04, tau_int=0.02, d_s=0.04, d_sig=0.01, d_c=0.016, kappa0=1.6, gamma=0.5))]
+fn py_option_ico_lord_shulman_nash<'py>(
+    py: Python<'py>,
+    w: f64,
+    eta: f64,
+    tau_s: f64,
+    tau_sig: f64,
+    tau_c: f64,
+    tau_int: f64,
+    d_s: f64,
+    d_sig: f64,
+    d_c: f64,
+    kappa0: f64,
+    gamma: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::ico_lord_shulman_and_nash(
+        w, eta, tau_s, tau_sig, tau_c, tau_int, d_s, d_sig, d_c, kappa0, gamma,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("hyperbolic", r.hyperbolic)?;
+    dict.set_item("c_minus", r.c_minus)?;
+    dict.set_item("c_plus", r.c_plus)?;
+    dict.set_item("det_tq", r.det_tq)?;
+    dict.set_item("k_eff", r.k_eff)?;
+    dict.set_item("p1_minor", r.p1_minor)?;
+    dict.set_item("q1_minor", r.q1_minor)?;
+    dict.set_item("interior_gr_pos", r.interior_gr_pos)?;
+    dict.set_item("p_star", r.p_star.to_vec())?;
+    dict.set_item("q_star", r.q_star.to_vec())?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (c_weights, alphas, lam=2.0, nu=0.015, t=0.4, nx=201, l_half=2.0))]
+fn py_option_cole_hopf_burgers<'py>(
+    py: Python<'py>,
+    c_weights: Vec<f64>,
+    alphas: Vec<f64>,
+    lam: f64,
+    nu: f64,
+    t: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if c_weights.len() != alphas.len() || c_weights.is_empty() {
+        return Err(PyValueError::new_err("c_weights and alphas must have matching non-zero length"));
+    }
+    let r = option_pricing_game::cole_hopf_burgers_multi_shock(&c_weights, &alphas, lam, nu, t, nx, l_half);
+    let dict = PyDict::new(py);
+    dict.set_item("x", r.x)?;
+    dict.set_item("v", r.v)?;
+    dict.set_item("tau_min", r.tau_min)?;
+    dict.set_item("max_grad", r.max_grad)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (g=2.0, hbar=0.1, m=1.0, omega=1.0, l_half=4.0, n_grid=512, t_horizon=2.0, dt=0.01))]
+fn py_option_qho_gpe_yoshida4<'py>(
+    py: Python<'py>,
+    g: f64,
+    hbar: f64,
+    m: f64,
+    omega: f64,
+    l_half: f64,
+    n_grid: usize,
+    t_horizon: f64,
+    dt: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::simulate_qho_gpe_yoshida4(
+        g, hbar, m, omega, l_half, n_grid, t_horizon, dt,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("peak_rho", r.peak_rho)?;
+    dict.set_item("max_v", r.max_v)?;
+    dict.set_item("e_hydro", r.e_hydro)?;
+    dict.set_item("e_fisher", r.e_fisher)?;
+    dict.set_item("e_impact", r.e_impact)?;
+    dict.set_item("l2_norm", r.l2_norm)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_q=0.05, d=0.04, t_horizon=0.25, n_grid=256, l_half=2.0, wing_cutoff=0.45))]
+fn py_option_lord_shulman_bateman_spectral<'py>(
+    py: Python<'py>,
+    tau_q: f64,
+    d: f64,
+    t_horizon: f64,
+    n_grid: usize,
+    l_half: f64,
+    wing_cutoff: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::solve_lord_shulman_bateman_spectral(
+        tau_q, d, t_horizon, n_grid, l_half, wing_cutoff,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("wing_l2", r.wing_l2)?;
+    dict.set_item("l2_norm", r.l2_norm)?;
+    dict.set_item("underdamped_modes", r.underdamped_modes)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (amp=1.5, vel=0.5, t=0.3, n_grid=1024, l_half=12.0))]
+fn py_option_akns_nls_soliton<'py>(
+    py: Python<'py>,
+    amp: f64,
+    vel: f64,
+    t: f64,
+    n_grid: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::akns_nls_bright_soliton(amp, vel, t, n_grid, l_half);
+    let dict = PyDict::new(py);
+    dict.set_item("peak_rho", r.peak_rho)?;
+    dict.set_item("l2_norm", r.l2_norm)?;
+    dict.set_item("velocity", r.velocity)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (s0=100.0, k1=90.0, k2=100.0, k3=110.0, r=0.10, t_horizon=0.25, sigma_min=0.15, sigma_max=0.25, ns=241, s_max=200.0))]
+fn py_option_uvm_bsb_butterfly<'py>(
+    py: Python<'py>,
+    s0: f64,
+    k1: f64,
+    k2: f64,
+    k3: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+    ns: usize,
+    s_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = option_pricing_game::solve_uvm_bsb_butterfly(
+        s0, k1, k2, k3, r, t_horizon, sigma_min, sigma_max, ns, s_max,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("bid_price", res.bid_price)?;
+    dict.set_item("ask_price", res.ask_price)?;
+    dict.set_item("constant_vol_price", res.constant_vol_price)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (sigma=0.2, s=100.0, rho=0.1, gamma=0.02))]
+fn py_option_frey_stremme_check<'py>(
+    py: Python<'py>,
+    sigma: f64,
+    s: f64,
+    rho: f64,
+    gamma: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = option_pricing_game::frey_stremme_ellipticity_check(sigma, s, rho, gamma);
+    let dict = PyDict::new(py);
+    dict.set_item("rho_s_gamma", res.rho_s_gamma)?;
+    dict.set_item("sigma_eff", res.sigma_eff)?;
+    dict.set_item("f_prime", res.f_prime)?;
+    dict.set_item("is_elliptic", res.is_elliptic)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (t_b=0.1, t_c=0.42, t_h=1.3))]
+fn py_option_lu_raz_mpemba<'py>(
+    py: Python<'py>,
+    t_b: f64,
+    t_c: f64,
+    t_h: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = option_pricing_game::lu_raz_2017_mpemba_check(t_b, t_c, t_h);
+    let dict = PyDict::new(py);
+    dict.set_item("lambda2", res.lambda2)?;
+    dict.set_item("lambda3", res.lambda3)?;
+    dict.set_item("abs_a2_hot", res.abs_a2_hot)?;
+    dict.set_item("abs_a2_cold", res.abs_a2_cold)?;
+    dict.set_item("mpemba_criteria_met", res.mpemba_criteria_met)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (hbar=1.0, omega=1.0, alpha=1.0, w0=1.0, n_grid=2001, r_half=10.0))]
+fn py_option_ahn2018_qho_mixture<'py>(
+    py: Python<'py>,
+    hbar: f64,
+    omega: f64,
+    alpha: f64,
+    w0: f64,
+    n_grid: usize,
+    r_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = option_pricing_game::ahn2018_qho_return_mixture(hbar, omega, alpha, w0, n_grid, r_half);
+    let dict = PyDict::new(py);
+    dict.set_item("psi0_zero", res.psi0_zero)?;
+    dict.set_item("e0", res.e0)?;
+    dict.set_item("e1", res.e1)?;
+    dict.set_item("l2_norm", res.l2_norm)?;
+    dict.set_item("second_moment", res.second_moment)?;
+    dict.set_item("excess_kurtosis", res.excess_kurtosis)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_option_benchmark_vs_bs<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::benchmark_against_black_scholes();
+    let d = PyDict::new(py);
+    d.set_item("bs_butterfly_sig_min", r.bs_butterfly_sig_min)?;
+    d.set_item("bs_butterfly_sig_mid", r.bs_butterfly_sig_mid)?;
+    d.set_item("bs_butterfly_sig_max", r.bs_butterfly_sig_max)?;
+    d.set_item("uvm_butterfly_bid", r.uvm_butterfly_bid)?;
+    d.set_item("uvm_butterfly_ask", r.uvm_butterfly_ask)?;
+    d.set_item("uvm_butterfly_ms", r.uvm_butterfly_ms)?;
+    d.set_item("bs_parabolic_wing_l2", r.bs_parabolic_wing_l2)?;
+    d.set_item("ls_hyperbolic_wing_l2", r.ls_hyperbolic_wing_l2)?;
+    d.set_item("ls_bateman_spectral_wing_l2", r.ls_bateman_spectral_wing_l2)?;
+    d.set_item("ls_parabolic_ms", r.ls_parabolic_ms)?;
+    d.set_item("ls_bateman_spectral_ms", r.ls_bateman_spectral_ms)?;
+    d.set_item("bs_call_sigma20", r.bs_call_sigma20)?;
+    d.set_item("bs_call_frey_stremme_sigma25", r.bs_call_frey_stremme_sigma25)?;
+    d.set_item("burgers_linear_max_grad", r.burgers_linear_max_grad)?;
+    d.set_item("burgers_nonlinear_max_grad", r.burgers_nonlinear_max_grad)?;
+    d.set_item("bs_gaussian_kurtosis", r.bs_gaussian_kurtosis)?;
+    d.set_item("ahn_qho_mixed_kurtosis", r.ahn_qho_mixed_kurtosis)?;
+    d.set_item("yoshida4_qho_gpe_ms", r.yoshida4_qho_gpe_ms)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_option_fit_dual_schubert_qho<'py>(
+    py: Python<'py>,
+    r_grid: Vec<f64>,
+    rho_ref: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    if r_grid.len() != rho_ref.len() || r_grid.len() < 3 {
+        return Err(PyValueError::new_err("r_grid and rho_ref must have matching length >= 3"));
+    }
+    let res = option_pricing_game::fit_dual_schubert_qho_return_distribution(&r_grid, &rho_ref);
+    let d = PyDict::new(py);
+    d.set_item("w0_fit", res.w0_fit)?;
+    d.set_item("w2_fit", res.w2_fit)?;
+    d.set_item("alpha_fit", res.alpha_fit)?;
+    d.set_item("fit_l2_err", res.fit_l2_err)?;
+    d.set_item("excess_kurtosis", res.excess_kurtosis)?;
+    d.set_item("min_excited_density", res.min_excited_density)?;
+    d.set_item("min_dual_schubert_density", res.min_dual_schubert_density)?;
+    d.set_item("qfim_channel_sum", res.qfim_channel_sum)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (shock_amplitude=1.8))]
+fn py_option_gddf_vs_lord_shulman<'py>(
+    py: Python<'py>,
+    shock_amplitude: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = option_pricing_game::gddf_tem_vs_lord_shulman_flux_audit(shock_amplitude);
+    let d = PyDict::new(py);
+    d.set_item("ls_max_flux_ratio", res.ls_max_flux_ratio)?;
+    d.set_item("gddf_max_flux_ratio", res.gddf_max_flux_ratio)?;
+    d.set_item("min_plucker_channel_product", res.min_plucker_channel_product)?;
+    d.set_item("ls_exceeds_ballistic_ceiling", res.ls_exceeds_ballistic_ceiling)?;
+    d.set_item("gddf_respects_ceiling", res.gddf_respects_ceiling)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_q=0.05, d=0.04, q_max=1.0, shock_amp=2.0, t_horizon=0.15, nx=201, l_half=2.0))]
+fn py_option_gddf_tem_pde<'py>(
+    py: Python<'py>,
+    tau_q: f64,
+    d: f64,
+    q_max: f64,
+    shock_amp: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::solve_gddf_tem_plucker_market_pde(
+        tau_q, d, q_max, shock_amp, t_horizon, nx, l_half,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("ls_max_flux_ratio", r.ls_max_flux_ratio)?;
+    dict.set_item("gddf_max_flux_ratio", r.gddf_max_flux_ratio)?;
+    dict.set_item("min_plucker_product", r.min_plucker_product)?;
+    dict.set_item("gddf_wing_l2", r.gddf_wing_l2)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (tau_q_true=0.05, d_true=0.04, t_horizon=0.30, nx=161, l_half=2.0))]
+fn py_option_g_shp_osid_recovery<'py>(
+    py: Python<'py>,
+    tau_q_true: f64,
+    d_true: f64,
+    t_horizon: f64,
+    nx: usize,
+    l_half: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::g_shp_osid_market_pde_recovery(
+        tau_q_true, d_true, t_horizon, nx, l_half,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("tau_q_est", r.tau_q_est)?;
+    dict.set_item("d_est", r.d_est)?;
+    dict.set_item("tau_q_rel_err", r.tau_q_rel_err)?;
+    dict.set_item("d_rel_err", r.d_rel_err)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (s0=100.0, k1=90.0, k2=100.0, k3=110.0, r=0.10, t_horizon=0.25, sigma_min=0.15, sigma_max=0.25, ns=481, nt=200, s_max=200.0))]
+fn py_option_uvm_bsb_butterfly_cn<'py>(
+    py: Python<'py>,
+    s0: f64,
+    k1: f64,
+    k2: f64,
+    k3: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+    ns: usize,
+    nt: usize,
+    s_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = option_pricing_game::solve_uvm_bsb_butterfly_cn(
+        s0, k1, k2, k3, r, t_horizon, sigma_min, sigma_max, ns, nt, s_max,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("bid_price", res.bid_price)?;
+    dict.set_item("ask_price", res.ask_price)?;
+    dict.set_item("constant_vol_price", res.constant_vol_price)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (s0=100.0, k_strike=100.0, r=0.05, t_horizon=0.5, sigma_min=0.15, sigma_max=0.30, ns=201, nt=100, s_max=200.0))]
+fn py_option_american_put_uvm<'py>(
+    py: Python<'py>,
+    s0: f64,
+    k_strike: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+    ns: usize,
+    nt: usize,
+    s_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = option_pricing_game::solve_american_put_uvm_cn(
+        s0, k_strike, r, t_horizon, sigma_min, sigma_max, ns, nt, s_max,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("bid_price", res.bid_price)?;
+    dict.set_item("ask_price", res.ask_price)?;
+    dict.set_item("constant_vol_price", res.constant_vol_price)?;
+    dict.set_item("intrinsic_value", res.intrinsic_value)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (s1_0=100.0, s2_0=100.0, k_strike=0.0, r=0.04, t_horizon=0.25, sigma1=0.20, sigma2=0.25, rho_min=-0.5, rho_max=0.5, n_grid=31, s_max=200.0))]
+fn py_option_uvm_2d_spread<'py>(
+    py: Python<'py>,
+    s1_0: f64,
+    s2_0: f64,
+    k_strike: f64,
+    r: f64,
+    t_horizon: f64,
+    sigma1: f64,
+    sigma2: f64,
+    rho_min: f64,
+    rho_max: f64,
+    n_grid: usize,
+    s_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = option_pricing_game::solve_uvm_2d_spread_option(
+        s1_0, s2_0, k_strike, r, t_horizon, sigma1, sigma2, rho_min, rho_max, n_grid, s_max,
+    );
+    let dict = PyDict::new(py);
+    dict.set_item("bid_price", res.bid_price)?;
+    dict.set_item("ask_price", res.ask_price)?;
+    dict.set_item("mid_corr_price", res.mid_corr_price)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (s0=100.0, r_rate=0.04, t_horizon=0.25, w0=0.85, alpha=4.0, strikes=vec![85.0, 100.0, 115.0]))]
+fn py_option_qho_implied_smile<'py>(
+    py: Python<'py>,
+    s0: f64,
+    r_rate: f64,
+    t_horizon: f64,
+    w0: f64,
+    alpha: f64,
+    strikes: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = option_pricing_game::qho_implied_vol_smile(s0, r_rate, t_horizon, w0, alpha, &strikes);
+    let dict = PyDict::new(py);
+    dict.set_item("strikes", res.strikes)?;
+    dict.set_item("call_prices", res.call_prices)?;
+    dict.set_item("implied_vols", res.implied_vols)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (vol_obs, f_gate=0.7, v0=0.20, sigma_min=0.08, sigma_max=0.60))]
+fn py_option_mlgru_jeffrey_filter<'py>(
+    py: Python<'py>,
+    vol_obs: Vec<f64>,
+    f_gate: f64,
+    v0: f64,
+    sigma_min: f64,
+    sigma_max: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::mlgru_jeffrey_regime_filter(
+        &vol_obs, f_gate, v0, sigma_min, sigma_max,
+    );
+    let d = PyDict::new(py);
+    d.set_item("filtered_vols", r.filtered_vols)?;
+    d.set_item("final_vol", r.final_vol)?;
+    d.set_item("bounds_preserved", r.bounds_preserved)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (s0=100.0, r_rate=0.04, t_horizon=0.25, w0=0.85, alpha=4.0, coarse_strikes=vec![80.0, 90.0, 100.0, 110.0, 120.0], fine_strikes=vec![80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0]))]
+fn py_option_ncm_multiscale_surface<'py>(
+    py: Python<'py>,
+    s0: f64,
+    r_rate: f64,
+    t_horizon: f64,
+    w0: f64,
+    alpha: f64,
+    coarse_strikes: Vec<f64>,
+    fine_strikes: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = option_pricing_game::ncm_coarse_to_fine_option_surface(
+        s0, r_rate, t_horizon, w0, alpha, &coarse_strikes, &fine_strikes,
+    );
+    let d = PyDict::new(py);
+    d.set_item("coarse_prices", r.coarse_prices)?;
+    d.set_item("fine_strikes", r.fine_strikes)?;
+    d.set_item("fine_prices", r.fine_prices)?;
+    d.set_item("vrc_convexity_ok", r.vrc_convexity_ok)?;
+    d.set_item("min_butterfly_spread", r.min_butterfly_spread)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_causal_do_robust_portfolio<'py>(
+    py: Python<'py>,
+    returns_obs: Vec<f64>,
+    returns_do: Vec<f64>,
+    n_assets: usize,
+    n_scenarios: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let r = quantum_minimax::solve_causal_do_robust_portfolio(
+        &returns_obs, &returns_do, n_assets, n_scenarios,
+    )
+    .ok_or_else(|| PyValueError::new_err("Causal do() robust portfolio failed"))?;
+    let d = PyDict::new(py);
+    d.set_item("jev_worst_case_return", r.jev_worst_case_return)?;
+    d.set_item("do_worst_case_return", r.do_worst_case_return)?;
+    d.set_item("do_weights", r.do_weights)?;
+    d.set_item("jev_weights", r.jev_weights)?;
+    d.set_item("causal_gap", r.causal_gap)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, tol=1e-9))]
+fn py_std_nash_support_enum<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    tol: f64,
+) -> PyResult<Bound<'py, PyList>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let eqs = nash_equilibrium::std_nash_support_enumeration(&a, &b, m, n, tol);
+    let out = PyList::empty(py);
+    for eq in eqs {
+        let d = PyDict::new(py);
+        d.set_item("s1", eq.s1)?;
+        d.set_item("s2", eq.s2)?;
+        d.set_item("x", eq.x)?;
+        d.set_item("y", eq.y)?;
+        d.set_item("u", eq.u)?;
+        d.set_item("v", eq.v)?;
+        d.set_item("max_dev_regret", eq.max_dev_regret)?;
+        out.append(d)?;
+    }
+    Ok(out)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, init_drop=0, tol=1e-12))]
+fn py_std_nash_lemke_howson<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    init_drop: usize,
+    tol: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let eq = nash_equilibrium::std_nash_lemke_howson(&a, &b, m, n, init_drop, tol)
+        .ok_or_else(|| PyValueError::new_err("Lemke-Howson failed to converge"))?;
+    let d = PyDict::new(py);
+    d.set_item("s1", eq.s1)?;
+    d.set_item("s2", eq.s2)?;
+    d.set_item("x", eq.x)?;
+    d.set_item("y", eq.y)?;
+    d.set_item("u", eq.u)?;
+    d.set_item("v", eq.v)?;
+    d.set_item("max_dev_regret", eq.max_dev_regret)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, iters=5000))]
+fn py_std_nash_fictitious_play<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    iters: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let eq = nash_equilibrium::std_nash_fictitious_play(&a, &b, m, n, iters);
+    let d = PyDict::new(py);
+    d.set_item("x", eq.x)?;
+    d.set_item("y", eq.y)?;
+    d.set_item("u", eq.u)?;
+    d.set_item("v", eq.v)?;
+    d.set_item("max_dev_regret", eq.max_dev_regret)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_pareto_frontier_2d<'py>(
+    py: Python<'py>,
+    points: Vec<[f64; 2]>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = pareto_optimality::pareto_frontier_2d_sweep(&points);
+    let d = PyDict::new(py);
+    d.set_item("frontier_indices", res.frontier_indices)?;
+    d.set_item("frontier_points", res.frontier_points)?;
+    d.set_item("sweep_comparisons", res.sweep_comparisons)?;
+    d.set_item("naive_comparisons", res.naive_comparisons)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, m, n, d1=0.0, d2=0.0))]
+fn py_bimatrix_nash_pareto_audit<'py>(
+    py: Python<'py>,
+    a: Vec<f64>,
+    b: Vec<f64>,
+    m: usize,
+    n: usize,
+    d1: f64,
+    d2: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    if a.len() != m * n || b.len() != m * n {
+        return Err(PyValueError::new_err("a and b must have length m * n"));
+    }
+    let res = pareto_optimality::bimatrix_nash_pareto_audit(&a, &b, m, n, d1, d2);
+    let d = PyDict::new(py);
+    d.set_item("num_equilibria", res.num_equilibria)?;
+    d.set_item("ne_payoffs", res.ne_payoffs)?;
+    d.set_item("ne_is_pareto_optimal", res.ne_is_pareto_optimal)?;
+    d.set_item("pareto_frontier", res.pareto_frontier)?;
+    d.set_item("max_total_welfare", res.max_total_welfare)?;
+    d.set_item("worst_ne_welfare", res.worst_ne_welfare)?;
+    d.set_item("best_ne_welfare", res.best_ne_welfare)?;
+    d.set_item("price_of_anarchy", res.price_of_anarchy)?;
+    d.set_item("price_of_stability", res.price_of_stability)?;
+    d.set_item("nbs_payoff", res.nbs_payoff.to_vec())?;
+    d.set_item("nbs_product", res.nbs_product)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (gamma_ent=1.5707963267948966))]
+fn py_ewl_quantum_pd_pareto<'py>(
+    py: Python<'py>,
+    gamma_ent: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = pareto_optimality::ewl_quantum_pd_pareto_game(gamma_ent);
+    let d = PyDict::new(py);
+    d.set_item("gamma_ent", res.gamma_ent)?;
+    d.set_item("sin_sq_gamma", res.sin_sq_gamma)?;
+    d.set_item("payoff_qq", res.payoff_qq.to_vec())?;
+    d.set_item("payoff_dq_defector", res.payoff_dq_defector)?;
+    d.set_item("q_is_nash", res.q_is_nash)?;
+    d.set_item("escapes_classical_trap", res.escapes_classical_trap)?;
+    d.set_item("poa", res.poa)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_zero_sum_primal_dual_lp<'py>(
+    py: Python<'py>,
+    c_mat: Vec<f64>,
+    m: usize,
+    n: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::solve_zero_sum_primal_dual_lp(&c_mat, m, n)
+        .ok_or_else(|| PyValueError::new_err("Zero-sum LP failed to converge"))?;
+    let d = PyDict::new(py);
+    d.set_item("p", res.p)?;
+    d.set_item("q", res.q)?;
+    d.set_item("primal_val", res.primal_val)?;
+    d.set_item("dual_val", res.dual_val)?;
+    d.set_item("duality_gap", res.duality_gap)?;
+    d.set_item("pivots", res.pivots)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_yao_principle_audit<'py>(
+    py: Python<'py>,
+    c_mat: Vec<f64>,
+    m: usize,
+    n: usize,
+    p_rand: Vec<f64>,
+    q_dist: Vec<f64>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::yao_principle_audit(&c_mat, m, n, &p_rand, &q_dist)
+        .ok_or_else(|| PyValueError::new_err("Yao principle audit failed"))?;
+    let d = PyDict::new(py);
+    d.set_item("best_det_against_q", res.best_det_against_q)?;
+    d.set_item("bilinear_expected", res.bilinear_expected)?;
+    d.set_item("worst_input_for_p", res.worst_input_for_p)?;
+    d.set_item("minimax_v_star", res.minimax_v_star)?;
+    d.set_item("yao_inequality_holds", res.yao_inequality_holds)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (a, b, c, d, theta_helstrom=1.5707963267948966))]
+fn py_grassmannian_quantum_minimax_2x2<'py>(
+    py: Python<'py>,
+    a: f64,
+    b: f64,
+    c: f64,
+    d: f64,
+    theta_helstrom: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::grassmannian_quantum_minimax_2x2(a, b, c, d, theta_helstrom)
+        .ok_or_else(|| PyValueError::new_err("Quantum minimax LP failed"))?;
+    let dict = PyDict::new(py);
+    dict.set_item("w_star", res.w_star)?;
+    dict.set_item("q_star", res.q_star)?;
+    dict.set_item("trace_v_star", res.trace_v_star)?;
+    dict.set_item("lp_duality_gap", res.lp_duality_gap)?;
+    dict.set_item("helstrom_error", res.helstrom_error)?;
+    Ok(dict)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+fn py_general_lp_solve<'py>(
+    py: Python<'py>,
+    c_obj: Vec<f64>,
+    a_ub: Vec<f64>,
+    b_ub: Vec<f64>,
+    m_con: usize,
+    n_var: usize,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::solve_general_standard_lp(&c_obj, &a_ub, &b_ub, m_con, n_var)
+        .ok_or_else(|| PyValueError::new_err("General LP failed to converge"))?;
+    let d = PyDict::new(py);
+    d.set_item("x", res.x)?;
+    d.set_item("dual_shadow", res.dual_shadow)?;
+    d.set_item("primal_obj", res.primal_obj)?;
+    d.set_item("dual_obj", res.dual_obj)?;
+    d.set_item("duality_gap", res.duality_gap)?;
+    d.set_item("pivots", res.pivots)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (returns_mat, n_assets, n_scenarios, backend="simplex_lp"))]
+fn py_robust_portfolio_minimax<'py>(
+    py: Python<'py>,
+    returns_mat: Vec<f64>,
+    n_assets: usize,
+    n_scenarios: usize,
+    backend: &str,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = match backend {
+        "grassmannian_plucker" => quantum_minimax::solve_robust_portfolio_minimax(
+            &returns_mat,
+            n_assets,
+            n_scenarios,
+            &quantum_minimax::GrassmannianPluckerSolver,
+        ),
+        _ => quantum_minimax::solve_robust_portfolio_minimax(
+            &returns_mat,
+            n_assets,
+            n_scenarios,
+            &quantum_minimax::SimplexLpSolver,
+        ),
+    }
+    .ok_or_else(|| PyValueError::new_err("Robust portfolio minimax failed"))?;
+    let d = PyDict::new(py);
+    d.set_item("weights", res.weights)?;
+    d.set_item("scenario_mix", res.scenario_mix)?;
+    d.set_item("worst_case_return", res.worst_case_return)?;
+    d.set_item("duality_gap", res.duality_gap)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (c_mat, n, theta_helstrom=1.5707963267948966))]
+fn py_grassmannian_quantum_minimax_nxn<'py>(
+    py: Python<'py>,
+    c_mat: Vec<f64>,
+    n: usize,
+    theta_helstrom: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let res = quantum_minimax::grassmannian_quantum_minimax_nxn(&c_mat, n, theta_helstrom)
+        .ok_or_else(|| PyValueError::new_err("N x N quantum minimax LP failed"))?;
+    let d = PyDict::new(py);
+    d.set_item("w_star", res.w_star)?;
+    d.set_item("q_star", res.q_star)?;
+    d.set_item("trace_v_star", res.trace_v_star)?;
+    d.set_item("lp_duality_gap", res.lp_duality_gap)?;
+    d.set_item("helstrom_error", res.helstrom_error)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (features, eps=1e-3, lambda_dpp=1.0))]
+fn py_slavnov_dpp_evaluate<'py>(
+    py: Python<'py>,
+    features: Vec<Vec<f64>>,
+    eps: f64,
+    lambda_dpp: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let eval = slavnov_dpp::evaluate_gram_dpp(&features, eps)
+        .map_err(|e| PyValueError::new_err(format!("{e:?}")))?;
+    let repulsion_grad: Vec<Vec<f64>> = eval
+        .grad_features
+        .iter()
+        .map(|row| row.iter().map(|&g| -lambda_dpp * g).collect())
+        .collect();
+    let d = PyDict::new(py);
+    d.set_item("log_det", eval.log_det)?;
+    d.set_item("neg_lambda_log_det", -lambda_dpp * eval.log_det)?;
+    d.set_item("grad_log_det", eval.grad_features)?;
+    d.set_item("repulsion_grad", repulsion_grad)?;
+    Ok(d)
+}
+
+#[cfg(feature = "python")]
+#[pyfunction]
+#[pyo3(signature = (features, select_k, eps=1e-3))]
+fn py_slavnov_dpp_greedy_select<'py>(
+    py: Python<'py>,
+    features: Vec<Vec<f64>>,
+    select_k: usize,
+    eps: f64,
+) -> PyResult<Bound<'py, PyDict>> {
+    let (selected_indices, final_log_det) = slavnov_dpp::greedy_dpp_select(&features, select_k, eps)
+        .map_err(|e| PyValueError::new_err(format!("{e:?}")))?;
+    let d = PyDict::new(py);
+    d.set_item("selected_indices", selected_indices)?;
+    d.set_item("final_log_det", final_log_det)?;
     Ok(d)
 }
 
@@ -6144,6 +7199,9 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_soliton_telemetry_diagnostics, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_division_free_2x2, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_sweep_2x2_phase_diagram, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_sweep_1024_dpp_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_degenerate_continua_2x2, m)?)?;
+    m.add_function(wrap_pyfunction!(py_nash_degenerate_continua_mxn, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_generalized_rps_warm_start, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_gebr_dpp_multi, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_ihara_bass_and_cocycles, m)?)?;
@@ -6152,6 +7210,47 @@ fn signals_numerical_adapter(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_nash_zampetakis_n_sources, m)?)?;
     m.add_function(wrap_pyfunction!(py_nash_grover_qubit_estimate, m)?)?;
     m.add_function(wrap_pyfunction!(py_audit_nash_equilibrium, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_plucker_2x2, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_lord_shulman_bs, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_burgers_gamma_feedback, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_landau_mpemba_relax, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_qho_gpe_market, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_coupled_lord_shulman, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_ico_lord_shulman_nash, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_cole_hopf_burgers, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_qho_gpe_yoshida4, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_lord_shulman_bateman_spectral, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_akns_nls_soliton, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_uvm_bsb_butterfly, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_frey_stremme_check, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_lu_raz_mpemba, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_ahn2018_qho_mixture, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_benchmark_vs_bs, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_fit_dual_schubert_qho, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_gddf_vs_lord_shulman, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_gddf_tem_pde, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_g_shp_osid_recovery, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_uvm_bsb_butterfly_cn, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_american_put_uvm, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_uvm_2d_spread, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_qho_implied_smile, m)?)?;
+    m.add_function(wrap_pyfunction!(py_std_nash_support_enum, m)?)?;
+    m.add_function(wrap_pyfunction!(py_std_nash_lemke_howson, m)?)?;
+    m.add_function(wrap_pyfunction!(py_std_nash_fictitious_play, m)?)?;
+    m.add_function(wrap_pyfunction!(py_pareto_frontier_2d, m)?)?;
+    m.add_function(wrap_pyfunction!(py_bimatrix_nash_pareto_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_ewl_quantum_pd_pareto, m)?)?;
+    m.add_function(wrap_pyfunction!(py_zero_sum_primal_dual_lp, m)?)?;
+    m.add_function(wrap_pyfunction!(py_yao_principle_audit, m)?)?;
+    m.add_function(wrap_pyfunction!(py_grassmannian_quantum_minimax_2x2, m)?)?;
+    m.add_function(wrap_pyfunction!(py_general_lp_solve, m)?)?;
+    m.add_function(wrap_pyfunction!(py_robust_portfolio_minimax, m)?)?;
+    m.add_function(wrap_pyfunction!(py_grassmannian_quantum_minimax_nxn, m)?)?;
+    m.add_function(wrap_pyfunction!(py_slavnov_dpp_evaluate, m)?)?;
+    m.add_function(wrap_pyfunction!(py_slavnov_dpp_greedy_select, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_mlgru_jeffrey_filter, m)?)?;
+    m.add_function(wrap_pyfunction!(py_option_ncm_multiscale_surface, m)?)?;
+    m.add_function(wrap_pyfunction!(py_causal_do_robust_portfolio, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase_retrieval_audit, m)?)?;
     m.add_function(wrap_pyfunction!(py_cpml_3d_benchmark, m)?)?;
     m.add_function(wrap_pyfunction!(py_phase4_accuracy_perf_audit, m)?)?;

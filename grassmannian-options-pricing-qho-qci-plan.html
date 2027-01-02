@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Research Plan: Validation, Backtesting, Open-Data Benchmarking, and Algorithmic Complexity for Grassmannian Options Pricing, G-DDF-TEM, QHO–QFIM, and QCI &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="Grassmannian Plücker-Minor Options Pricing, G-DDF-TEM vs. Lord–Shulman &amp; Nonlinear Burgers Propagation, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference (ICO / Pearl \(\operatorname{do}(\cdot)\)) in Lean 4, Rust/PyO3, and Python/SymPy" href="grassmannian-options-pricing-qho-qci-paper.html" />
+    <link rel="prev" title="Grassmannian Nash Equilibria, Zampetakis (2612.06298v1) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/PyO3, and Python/SymPy" href="grassmannian-nash-equilibrium-plucker-qfim-paper.html" />
+  <script>
+    DOCUMENTATION_OPTIONS.LINK_SUFFIX = ".html";
+  </script>
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-6uiCbluiebio5idPc6lCpv0snEBnBoAjKLDk2d4OxIFYl6Z8dze9fwLSTgBJSo6N"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/docindex-search.css" integrity="sha384-e15XEMIlD16cSTpR0+prI1VEVJMAhWzUjgjanGKKQGXL5TB1usj6QAGheXIyF7Dz"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-vnJRHxbZyyOuV9yBkzOLziBOCcvhleDkl97P5E2XUqVr1MZ9BdcCCQbsepHuofET"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-4f5Pa4LgMKI2OiwT6ZXNRWDG5L28lmQmpYahhfeFwzyxBwqVu8X9qF/PXW3seRAw" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-XQ8VB3VCTS4trUa5Ubn6rqc69dE7kINfMGhqARjCIYsfRhZO7pfs15UDEwTg3a6B" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Research Plan: Validation, Backtesting, Open-Data Benchmarking, and Algorithmic Complexity for Grassmannian Options Pricing, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, QHO–QFIM, and QCI</a><ul>
+<li><a class="reference internal" href="#validation-protocol-four-tier-verification-pyramid">1. Validation Protocol (Four-Tier Verification Pyramid)</a><ul>
+<li><a class="reference internal" href="#next-validation-milestones">Next Validation Milestones</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#walk-forward-backtesting-protocol-no-look-ahead-regime-aware">2. Walk-Forward Backtesting Protocol (No Look-Ahead, Regime-Aware)</a></li>
+<li><a class="reference internal" href="#open-data-benchmarking-suite">3. Open-Data Benchmarking Suite</a></li>
+<li><a class="reference internal" href="#relative-algorithmic-complexities">4. Relative Algorithmic Complexities</a></li>
+<li><a class="reference internal" href="#phased-execution-roadmap-implemented">5. Phased Execution Roadmap (Implemented)</a></li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-nash-equilibrium-plucker-qfim-paper.html" title="Grassmannian Nash Equilibria, Zampetakis (2612.06298v1) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/PyO3, and Python/SymPy" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-options-pricing-qho-qci-paper.html" title="Grassmannian Plücker-Minor Options Pricing, G-DDF-TEM vs. Lord–Shulman &amp; Nonlinear Burgers Propagation, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference (ICO / Pearl \(\operatorname{do}(\cdot)\)) in Lean 4, Rust/PyO3, and Python/SymPy" accesskey="N">next </a></li>
+              <li><a href="py-modindex.html" title="Python Module Index" >modules </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-options-pricing-qho-qci-plan.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Research Plan: Validation, Backtesting, Open-Data Benchmarking, and Algorithmic Complexity for Grassmannian Options Pricing, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, QHO–QFIM, and QCI</a><ul>
+<li><a class="reference internal" href="#validation-protocol-four-tier-verification-pyramid">1. Validation Protocol (Four-Tier Verification Pyramid)</a><ul>
+<li><a class="reference internal" href="#next-validation-milestones">Next Validation Milestones</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#walk-forward-backtesting-protocol-no-look-ahead-regime-aware">2. Walk-Forward Backtesting Protocol (No Look-Ahead, Regime-Aware)</a></li>
+<li><a class="reference internal" href="#open-data-benchmarking-suite">3. Open-Data Benchmarking Suite</a></li>
+<li><a class="reference internal" href="#relative-algorithmic-complexities">4. Relative Algorithmic Complexities</a></li>
+<li><a class="reference internal" href="#phased-execution-roadmap-implemented">5. Phased Execution Roadmap (Implemented)</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-nash-equilibrium-plucker-qfim-paper.html"
+                          title="previous chapter">Grassmannian Nash Equilibria, Zampetakis (<code class="docutils literal notranslate"><span class="pre">2612.06298v1</span></code>) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-options-pricing-qho-qci-paper.html"
+                          title="next chapter">Grassmannian Plücker-Minor Options Pricing, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code> vs. Lord–Shulman &amp; Nonlinear Burgers Propagation, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference (<code class="docutils literal notranslate"><span class="pre">ICO</span></code> / Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span>) in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-options-pricing-qho-qci-plan.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+    <div class="input-append input-group">
+      <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+      <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+      </span>
+    </div>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+  <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+  </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-options-pricing-qho-qci-plan">
+<span id="research-plan-validation-backtesting-open-data-benchmarking-and-algorithmic-complexity-for-grassmannian-options-pricing-g-ddf-tem-qhoqfim-and-qci"></span><h1>Research Plan: Validation, Backtesting, Open-Data Benchmarking, and Algorithmic Complexity for Grassmannian Options Pricing, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code>, QHO–QFIM, and QCI<a class="headerlink" href="#grassmannian-options-pricing-qho-qci-plan" title="Link to this heading">¶</a></h1>
+<p><strong>Companion Paper:</strong> <a class="reference internal" href="grassmannian-options-pricing-qho-qci-paper.html"><span class="std std-doc">Grassmannian Plücker-Minor Options Pricing, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code> vs. Lord–Shulman &amp; Nonlinear Burgers Propagation, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference</span></a><br />
+<strong>Primary Artifacts:</strong> <a class="reference download internal" download="" href="_downloads/ae02d020cd9b7cfa9b79b5410a322a40/OptionGame.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">OptionGame.lean</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/dd5d30ae5ac243c91ce27180daaa41cd/option_pricing_game.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">option_pricing_game.rs</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/695b8f0a4befc19a46ded9cca152f08c/option_pricing_game.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">option_pricing_game.py</span></code></span></a>, <a class="reference download internal" download="" href="_downloads/9f99deeac6ad161eccabbd96ae5b10ae/test_option_pricing_game_pyo3.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">test_option_pricing_game_pyo3.py</span></code></span></a></p>
+<hr class="docutils" />
+<section id="validation-protocol-four-tier-verification-pyramid">
+<span id="1-validation-protocol-four-tier-verification-pyramid"></span><h2>1. Validation Protocol (Four-Tier Verification Pyramid)<a class="headerlink" href="#validation-protocol-four-tier-verification-pyramid" title="Link to this heading">¶</a></h2>
+<p>Every model extension must pass all four validation tiers before being promoted out of <code class="docutils literal notranslate"><span class="pre">OptionGamePendingBoundary</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Tier</p></th>
+<th class="head"><p>Tooling &amp; Target</p></th>
+<th class="head"><p>Acceptance Criterion</p></th>
+<th class="head"><p>Current Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. Formal Algebra &amp; Epistemic Contracts</strong></p></td>
+<td><p>Lean 4 (<code class="docutils literal notranslate"><span class="pre">lake</span> <span class="pre">build</span> <span class="pre">Signals.OptionGame</span> <span class="pre">SignalsTests</span></code>)</p></td>
+<td><p>Zero <code class="docutils literal notranslate"><span class="pre">sorry</span></code>, zero errors; all physical/market assumptions isolated in <code class="docutils literal notranslate"><span class="pre">OptionGamePendingBoundary</span></code>.</p></td>
+<td><p><strong>Passed</strong> (<code class="docutils literal notranslate"><span class="pre">8,608</span></code> jobs)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. Exact Symbolic Identities</strong></p></td>
+<td><p>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code> (<code class="docutils literal notranslate"><span class="pre">verify_literature_criteria_sympy</span></code>, <code class="docutils literal notranslate"><span class="pre">plucker_zero_sum_2x2</span></code>)</p></td>
+<td><p>Exact rational/symbolic equality for <span class="math notranslate nohighlight">\(2\times 2\)</span> minors, Frey–Stremme <span class="math notranslate nohighlight">\(F'(\Gamma)\)</span>, Kac <span class="math notranslate nohighlight">\(D = c^2/(2\lambda)\)</span>, Ahn et al. (2018) moments, OCB gap.</p></td>
+<td><p><strong>Passed</strong> (<code class="docutils literal notranslate"><span class="pre">67</span></code>+ checks)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. Cross-Language Numerical Parity</strong></p></td>
+<td><p>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code> vs. Python/<code class="docutils literal notranslate"><span class="pre">NumPy</span></code> (<code class="docutils literal notranslate"><span class="pre">cargo</span> <span class="pre">test</span> <span class="pre">nash_equilibrium</span></code>, <code class="docutils literal notranslate"><span class="pre">pytest</span></code>)</p></td>
+<td><p>Absolute/relative discrepancy <span class="math notranslate nohighlight">\(&lt; 10^{-8}\)</span> (FFT/PDE) to <span class="math notranslate nohighlight">\(&lt; 10^{-12}\)</span> (ODE/algebra); <span class="math notranslate nohighlight">\(L^2\)</span> norm drift <span class="math notranslate nohighlight">\(&lt; 10^{-10}\)</span> for <code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code>.</p></td>
+<td><p><strong>Passed</strong> (<code class="docutils literal notranslate"><span class="pre">28</span></code> Rust, <code class="docutils literal notranslate"><span class="pre">80</span></code> pytest)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4. Literature &amp; Convergence Benchmarks</strong></p></td>
+<td><p>Pooley–Forsyth–Vetzal (2003), Frey–Stremme (1997), Lu–Raz (2017), Ahn et al. (2018)</p></td>
+<td><p>UVM butterfly <code class="docutils literal notranslate"><span class="pre">abs(bid</span> <span class="pre">-</span> <span class="pre">2.29769)</span> <span class="pre">&lt;</span> <span class="pre">0.05</span></code> (tighten to <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1e-3</span></code> under grid refinement); <code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> <span class="math notranslate nohighlight">\(\tau_q, D\)</span> error <span class="math notranslate nohighlight">\(&lt; 5\%\)</span>.</p></td>
+<td><p><strong>Passed</strong> (baseline grid)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="next-validation-milestones">
+<h3>Next Validation Milestones<a class="headerlink" href="#next-validation-milestones" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Grid-Refinement Convergence Study:</strong> Sweep <span class="math notranslate nohighlight">\(N_S \in \{121, 241, 481, 961\}\)</span> on <code class="docutils literal notranslate"><span class="pre">py_option_uvm_bsb_butterfly</span></code> and confirm <span class="math notranslate nohighlight">\(O(\Delta S^2)\)</span> / RKL convergence toward <code class="docutils literal notranslate"><span class="pre">2.29769</span></code> (<span class="math notranslate nohighlight">\(&lt; 10^{-3}\)</span>).</p></li>
+<li><p><strong>Crank–Nicolson / IMEX Upgrade for UVM BSB:</strong> Replace explicit time-stepping in <code class="docutils literal notranslate"><span class="pre">solve_uvm_bsb_butterfly</span></code> with implicit/RKL2 stepping so large <span class="math notranslate nohighlight">\(\sigma_{\max}\)</span> or long maturities <span class="math notranslate nohighlight">\(T \ge 1.0\)</span> remain unconditionally stable without <span class="math notranslate nohighlight">\(O(\Delta S^2)\)</span> CFL restriction.</p></li>
+<li><p><strong>Multi-Asset / 2D Extension:</strong> Extend <code class="docutils literal notranslate"><span class="pre">MarketState2Mode</span></code> and <code class="docutils literal notranslate"><span class="pre">HedgingGame2x2</span></code> to <span class="math notranslate nohighlight">\(3 \times 3\)</span> and <span class="math notranslate nohighlight">\(4 \times 4\)</span> multi-strike option baskets using <code class="docutils literal notranslate"><span class="pre">enumerate_plucker_nash</span></code> and <code class="docutils literal notranslate"><span class="pre">py_nash_gxc_homotopy_track</span></code>.</p></li>
+</ol>
+</section>
+</section>
+<hr class="docutils" />
+<section id="walk-forward-backtesting-protocol-no-look-ahead-regime-aware">
+<span id="2-walk-forward-backtesting-protocol-no-look-ahead-regime-aware"></span><h2>2. Walk-Forward Backtesting Protocol (No Look-Ahead, Regime-Aware)<a class="headerlink" href="#walk-forward-backtesting-protocol-no-look-ahead-regime-aware" title="Link to this heading">¶</a></h2>
+<p>To evaluate empirical hedging and pricing performance without look-ahead bias, backtests must use a <strong>strictly causal rolling-window pipeline</strong> at each rebalance date <span class="math notranslate nohighlight">\(t_k\)</span>:</p>
+<ol class="arabic simple">
+<li><p><strong>Rolling Calibration Window <span class="math notranslate nohighlight">\([t_k - W, t_k]\)</span> (No Future Data):</strong></p>
+<ul class="simple">
+<li><p><strong>Return Distribution (Dual-Schubert QHO):</strong> Fit <span class="math notranslate nohighlight">\((w_0, \alpha)\)</span> via <code class="docutils literal notranslate"><span class="pre">py_option_fit_dual_schubert_qho</span></code> to trailing <span class="math notranslate nohighlight">\(W = 252\)</span> trading days of log-returns. Record <code class="docutils literal notranslate"><span class="pre">excess_kurtosis</span></code>, <code class="docutils literal notranslate"><span class="pre">min_dual_schubert_density</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>, and <code class="docutils literal notranslate"><span class="pre">qfim_channel_sum</span></code>.</p></li>
+<li><p><strong>PDE Parameters (<code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code>):</strong> Identify <span class="math notranslate nohighlight">\((\hat{\tau}_q, \hat{D})\)</span> in one shot via <code class="docutils literal notranslate"><span class="pre">py_option_g_shp_osid_recovery</span></code> from trailing realized-variance / implied-volatility term-structure snapshots.</p></li>
+<li><p><strong>Ellipticity &amp; Flux Safety Gates:</strong> Evaluate Frey–Stremme <span class="math notranslate nohighlight">\(|\rho S \Gamma| &lt; 1\)</span> (<code class="docutils literal notranslate"><span class="pre">py_option_frey_stremme_check</span></code>) and <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code> Plücker flux ratio <span class="math notranslate nohighlight">\(|j_q| &lt; 1\)</span> (<code class="docutils literal notranslate"><span class="pre">py_option_gddf_tem_pde</span></code>); flag any regime where <span class="math notranslate nohighlight">\(|\rho S \Gamma| \ge 0.8\)</span> (approaching gamma-feedback blow-up) or <span class="math notranslate nohighlight">\(|j_{\text{LS}}| \ge 1\)</span> (ballistic overshoot).</p></li>
+</ul>
+</li>
+<li><p><strong>Out-of-Sample Pricing &amp; Hedging Execution on <span class="math notranslate nohighlight">\((t_k, t_{k+1}]\)</span>:</strong></p>
+<ul class="simple">
+<li><p><strong>Vanilla &amp; Non-Convex Spreads:</strong> Price European calls, call spreads, and butterflies using (a) standard Black–Scholes (trailing realized/ATM vol), (b) Plücker <span class="math notranslate nohighlight">\(2\times 2\)</span> UVM + BSB HJB (<code class="docutils literal notranslate"><span class="pre">[σ_min,</span> <span class="pre">σ_max]</span></code> from trailing 20-day / 252-day realized vol quantiles), and © <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code> finite-speed hyperbolic propagation.</p></li>
+<li><p><strong>Delta/Gamma Rebalancing:</strong> Simulate discrete daily/hourly delta-hedging with realistic bid–ask spread &amp; transaction-cost slippage (<span class="math notranslate nohighlight">\(5\text{–}20\text{ bps}\)</span>).</p></li>
+<li><p><strong>Causal Intervention Audit (<span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span> vs. Conditioning):</strong> Around scheduled macro shocks (FOMC, CPI, earnings), compare observational conditioning vs. Pearl <span class="math notranslate nohighlight">\(\operatorname{do}(\cdot)\)</span> regime-reset (<code class="docutils literal notranslate"><span class="pre">py_option_ico_lord_shulman_nash</span></code>) on hedging error.</p></li>
+</ul>
+</li>
+<li><p><strong>Backtest Acceptance Metrics:</strong></p>
+<ul class="simple">
+<li><p><strong>UVM Containment Rate:</strong> Fraction of market mid-prices inside <span class="math notranslate nohighlight">\([V_{\mathrm{bid}}^{\mathrm{UVM}}, V_{\mathrm{ask}}^{\mathrm{UVM}}]\)</span>.</p></li>
+<li><p><strong>Tail Risk Reduction:</strong> Out-of-sample 95% / 99% CVaR of hedging P&amp;L and far-wing (<span class="math notranslate nohighlight">\(&gt; 2\sigma\)</span> OTM) pricing RMSE vs. normal Black–Scholes.</p></li>
+<li><p><strong>Transaction-Cost-Adjusted Sharpe &amp; Turnover:</strong> Verify that Mpemba / <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code> finite-speed damping reduces spurious wing-rebalancing turnover.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="open-data-benchmarking-suite">
+<span id="3-open-data-benchmarking-suite"></span><h2>3. Open-Data Benchmarking Suite<a class="headerlink" href="#open-data-benchmarking-suite" title="Link to this heading">¶</a></h2>
+<p>All empirical benchmarks will use <strong>publicly accessible, reproducible open datasets</strong> (cached under <code class="docutils literal notranslate"><span class="pre">.tmp/</span></code> or <code class="docutils literal notranslate"><span class="pre">data/external/</span></code> during runs, never committed as large binaries):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Dataset / Source</p></th>
+<th class="head"><p>Coverage &amp; Granularity</p></th>
+<th class="head"><p>Target Model(s) &amp; Benchmark Use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>FRED (<code class="docutils literal notranslate"><span class="pre">VIXCLS</span></code>, <code class="docutils literal notranslate"><span class="pre">SP500</span></code>, <code class="docutils literal notranslate"><span class="pre">DTB3</span></code>, <code class="docutils literal notranslate"><span class="pre">DGS10</span></code>)</strong></p></td>
+<td><p>Daily S&amp;P 500, VIX, and US Treasury risk-free curve (<code class="docutils literal notranslate"><span class="pre">1990–present</span></code>, public CSV/API)</p></td>
+<td><p>Risk-free rate <span class="math notranslate nohighlight">\(r(T)\)</span> input, regime segmentation (low-vol vs. VIX <span class="math notranslate nohighlight">\(&gt; 30\)</span> crisis), and Landau Mpemba relaxation speed across VIX spikes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Stooq / Yahoo Finance (<code class="docutils literal notranslate"><span class="pre">^FTSE</span></code>, <code class="docutils literal notranslate"><span class="pre">^GSPC</span></code>, <code class="docutils literal notranslate"><span class="pre">SPY</span></code>, <code class="docutils literal notranslate"><span class="pre">QQQ</span></code>)</strong></p></td>
+<td><p>Daily &amp; intraday OHLCV (<code class="docutils literal notranslate"><span class="pre">1993–present</span></code>)</p></td>
+<td><p><strong>Ahn et al. (2018)</strong> FTSE/S&amp;P return-distribution benchmark: test Dual-Schubert QHO (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">∈</span> <span class="pre">{0,</span> <span class="pre">2}</span></code>) fit vs. Gaussian Black–Scholes (<span class="math notranslate nohighlight">\(w_0=1\)</span>) on fat tails and kurtosis.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Deribit Public REST API (<code class="docutils literal notranslate"><span class="pre">BTC</span></code>/<code class="docutils literal notranslate"><span class="pre">ETH</span></code> Options)</strong></p></td>
+<td><p>Free, unauthenticated historical &amp; live option chains, IV surfaces, and trades</p></td>
+<td><p>High-volatility non-Gaussian regime: stress-test <strong>UVM BSB</strong> containment, <strong>Frey–Stremme</strong> gamma-feedback ellipticity, and <strong><code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code></strong> flux ceiling <span class="math notranslate nohighlight">\(|j_q| &lt; 1\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>CBOE / Open <code class="docutils literal notranslate"><span class="pre">SPY</span></code>–<code class="docutils literal notranslate"><span class="pre">SPX</span></code> EOD Option Chains</strong></p></td>
+<td><p>Strike–maturity option quotes, bid/ask, IV, Greeks</p></td>
+<td><p>Out-of-sample butterfly (<span class="math notranslate nohighlight">\(K_1 &lt; K_2 &lt; K_3\)</span>) and call-spread UVM backtesting vs. Black–Scholes mid-price RMSE.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>LOBSTER Sample Limit Order Book Data</strong></p></td>
+<td><p>Nanosecond/millisecond L2 order-book snapshots (<code class="docutils literal notranslate"><span class="pre">AAPL</span></code>, <code class="docutils literal notranslate"><span class="pre">AMZN</span></code>, <code class="docutils literal notranslate"><span class="pre">GOOG</span></code>, <code class="docutils literal notranslate"><span class="pre">INTC</span></code>, <code class="docutils literal notranslate"><span class="pre">MSFT</span></code>)</p></td>
+<td><p>Microstructure validation of <strong>1D QHO–GPE</strong> (<code class="docutils literal notranslate"><span class="pre">py_option_qho_gpe_yoshida4</span></code>) order-book density <span class="math notranslate nohighlight">\(\rho(x, t)\)</span> and <strong>Burgers</strong> order-flow shock steepening.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="relative-algorithmic-complexities">
+<span id="4-relative-algorithmic-complexities"></span><h2>4. Relative Algorithmic Complexities<a class="headerlink" href="#relative-algorithmic-complexities" title="Link to this heading">¶</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(N_S\)</span> be the spatial grid size, <span class="math notranslate nohighlight">\(N_t\)</span> the number of time steps, <span class="math notranslate nohighlight">\(N\)</span> the Fourier/QHO grid size, <span class="math notranslate nohighlight">\(K\)</span> the number of Cole–Hopf/Sato modes, <span class="math notranslate nohighlight">\(M\)</span> the number of parameter-sweep trajectories, and <span class="math notranslate nohighlight">\(m, n\)</span> the game matrix dimensions:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Time Complexity</p></th>
+<th class="head"><p>Space Complexity</p></th>
+<th class="head"><p>CFL / Step Restriction</p></th>
+<th class="head"><p>Measured Rust Runtime (Baseline)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Analytical Black–Scholes</strong> (<code class="docutils literal notranslate"><span class="pre">bs_call_exact</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span> per strike</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+<td><p>None (constant <span class="math notranslate nohighlight">\(\sigma\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 0.001\text{ ms}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Parabolic BS FD</strong> (<code class="docutils literal notranslate"><span class="pre">solve_lord_shulman_bs</span></code>, <span class="math notranslate nohighlight">\(\tau_q=0\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_S N_t)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_S)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta t \le \frac{1}{2}\Delta x^2 / D\)</span> (<span class="math notranslate nohighlight">\(O(\Delta x^2)\)</span>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.020</span> <span class="pre">ms</span></code> (<span class="math notranslate nohighlight">\(N_S=201\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong><span class="math notranslate nohighlight">\(2\times 2\)</span> Plücker UVM</strong> (<code class="docutils literal notranslate"><span class="pre">py_option_plucker_2x2</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span> (general <span class="math notranslate nohighlight">\(m\times n\)</span>: <span class="math notranslate nohighlight">\(O(\binom{m}{k}\binom{n}{k} k^3)\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(1)\)</span></p></td>
+<td><p>None</p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 0.001\text{ ms}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>UVM BSB HJB PDE</strong> (<code class="docutils literal notranslate"><span class="pre">py_option_uvm_bsb_butterfly</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_S N_t)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_S)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta t \propto \Delta S^2 / (\sigma_{\max}^2 S_{\max}^2)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4.29</span> <span class="pre">ms</span></code> (<span class="math notranslate nohighlight">\(N_S=241\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Conformal-Bateman Spectral LS (<code class="docutils literal notranslate"><span class="pre">G-SHP</span></code>)</strong> (<code class="docutils literal notranslate"><span class="pre">py_option_lord_shulman_bateman_spectral</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N \log N)\)</span> (single FFT pair)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N)\)</span></p></td>
+<td><p><strong>None (CFL-free)</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.027</span> <span class="pre">ms</span></code> (<span class="math notranslate nohighlight">\(N=256\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Cole–Hopf Sato Multi-Shock (<code class="docutils literal notranslate"><span class="pre">G-SHP</span></code>)</strong> (<code class="docutils literal notranslate"><span class="pre">py_option_cole_hopf_burgers</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(K N_S)\)</span> (zero time-stepping)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_S)\)</span></p></td>
+<td><p><strong>None (CFL-free)</strong></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 0.05\text{ ms}\)</span> (<span class="math notranslate nohighlight">\(K=3, N_S=201\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Burgers Gamma-Feedback FD</strong> (<code class="docutils literal notranslate"><span class="pre">py_option_burgers_gamma_feedback</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_S N_t)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_S)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta t \le \min(\Delta x^2/\nu, \Delta x/|\lambda|)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 0.2\text{ ms}\)</span> (<span class="math notranslate nohighlight">\(N_S=201\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>QHO–GPE <code class="docutils literal notranslate"><span class="pre">CS-Yoshida4</span></code></strong> (<code class="docutils literal notranslate"><span class="pre">py_option_qho_gpe_yoshida4</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(3 N_t N \log N)\)</span> (<span class="math notranslate nohighlight">\(25\%\)</span> fewer evals than <code class="docutils literal notranslate"><span class="pre">RK4</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N)\)</span></p></td>
+<td><p>Symplectic <span class="math notranslate nohighlight">\(O(\Delta t^4)\)</span>; no diffusive blow-up</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">22.05</span> <span class="pre">ms</span></code> (<span class="math notranslate nohighlight">\(N=512, N_t=200\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Dual-Schubert QHO Fit</strong> (<code class="docutils literal notranslate"><span class="pre">py_option_fit_dual_schubert_qho</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_{\mathrm{grid}} N_S)\)</span> (<span class="math notranslate nohighlight">\(20\times 21 + 30\)</span> coords)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_S)\)</span></p></td>
+<td><p>None (nodal-singularity-free)</p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 2\text{ ms}\)</span> (<span class="math notranslate nohighlight">\(N_S=401\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><code class="docutils literal notranslate"><span class="pre">G-SHP-OSID</span></code> Recovery</strong> (<code class="docutils literal notranslate"><span class="pre">py_option_g_shp_osid_recovery</span></code>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(4 N_S N_t + 2^3)\)</span> (<strong><span class="math notranslate nohighlight">\(M\times\)</span> faster</strong> than <span class="math notranslate nohighlight">\(M\)</span>-run RK4 sweep)</p></td>
+<td><p><span class="math notranslate nohighlight">\(O(N_S)\)</span></p></td>
+<td><p>Weak-form <span class="math notranslate nohighlight">\(\sin^3\)</span> (eliminates noisy <span class="math notranslate nohighlight">\(\partial_{tt}, \partial_{xx}\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(&lt; 1\text{ ms}\)</span> (<span class="math notranslate nohighlight">\(N_S=161\)</span>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="phased-execution-roadmap-implemented">
+<span id="5-phased-execution-roadmap-implemented"></span><h2>5. Phased Execution Roadmap (Implemented)<a class="headerlink" href="#phased-execution-roadmap-implemented" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Phase A (Data &amp; <code class="docutils literal notranslate"><span class="pre">NautilusTrader</span></code> LGPL Ingestion — Implemented):</strong> Added optional <code class="docutils literal notranslate"><span class="pre">[trading]</span></code> dependency (<code class="docutils literal notranslate"><span class="pre">nautilus_trader</span> <span class="pre">&gt;=</span> <span class="pre">1.231.0</span></code>) in <a class="reference download internal" download="" href="_downloads/079962c730e6e61f3f9971f670e9cf70/pyproject.toml"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code></span></a> and implemented <a class="reference download internal" download="" href="_downloads/dec4d1ab5117cad6284fdce2c7154759/nautilus_option_adapter.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">sustainablefactory/nautilus_option_adapter.py</span></code></span></a> with cached FRED (<code class="docutils literal notranslate"><span class="pre">VIXCLS</span></code>, <code class="docutils literal notranslate"><span class="pre">SP500</span></code>, <code class="docutils literal notranslate"><span class="pre">DTB3</span></code>), Deribit public option-chain loaders, and native <code class="docutils literal notranslate"><span class="pre">nautilus_trader.model.data.Bar</span></code> conversion.</p></li>
+<li><p><strong>Phase B (Rannacher Crank–Nicolson UVM &amp; <span class="math notranslate nohighlight">\(3\times 3\)</span> Basket — Implemented):</strong> Implemented unconditionally stable Rannacher-smoothed Crank–Nicolson UVM BSB (<code class="docutils literal notranslate"><span class="pre">solve_uvm_bsb_butterfly_cn</span></code> / <code class="docutils literal notranslate"><span class="pre">py_option_uvm_bsb_butterfly_cn</span></code>, converging to <code class="docutils literal notranslate"><span class="pre">2.29769</span></code> within <code class="docutils literal notranslate"><span class="pre">0.015</span></code> at <span class="math notranslate nohighlight">\(N_S = 481\)</span>) and <span class="math notranslate nohighlight">\(3\times 3\)</span> multi-strike <code class="docutils literal notranslate"><span class="pre">enumerate_plucker_nash</span></code> verification.</p></li>
+<li><p><strong>Phase C (Walk-Forward Backtest Runner &amp; Empirical Report — Implemented):</strong> Implemented <code class="docutils literal notranslate"><span class="pre">GrassmannianOptionHedgingStrategy</span></code> inside <code class="docutils literal notranslate"><span class="pre">nautilus_trader.backtest.engine.BacktestEngine</span></code> (<code class="docutils literal notranslate"><span class="pre">run_nautilus_walk_forward_backtest</span></code>), achieving <code class="docutils literal notranslate"><span class="pre">100%</span></code> UVM containment, <code class="docutils literal notranslate"><span class="pre">100%</span></code> Frey–Stremme ellipticity, <code class="docutils literal notranslate"><span class="pre">G-DDF-TEM</span></code> flux-ceiling compliance, and lower hedging P&amp;L std (<code class="docutils literal notranslate"><span class="pre">0.5100</span></code> vs. <code class="docutils literal notranslate"><span class="pre">0.5605</span></code>, <span class="math notranslate nohighlight">\(-9.0\%\)</span>) and CVaR95 (<code class="docutils literal notranslate"><span class="pre">1.2954</span></code> vs. <code class="docutils literal notranslate"><span class="pre">1.4287</span></code>, <span class="math notranslate nohighlight">\(-9.3\%\)</span>) than normal Black–Scholes across <code class="docutils literal notranslate"><span class="pre">240</span></code> daily bars (<code class="docutils literal notranslate"><span class="pre">18</span></code> rebalance steps, <code class="docutils literal notranslate"><span class="pre">10</span></code> orders, <code class="docutils literal notranslate"><span class="pre">$999,909.40</span></code> ending equity).</p></li>
+</ol>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-nash-equilibrium-plucker-qfim-paper.html" title="Grassmannian Nash Equilibria, Zampetakis (2612.06298v1) Algebraic Verification, and Certified Hybrid Solvers in Lean 4, Rust/PyO3, and Python/SymPy" >previous</a></li>
+        <li><a href="grassmannian-options-pricing-qho-qci-paper.html" title="Grassmannian Plücker-Minor Options Pricing, G-DDF-TEM vs. Lord–Shulman &amp; Nonlinear Burgers Propagation, Dual-Schubert QFIM QHO Fitting, and Quantum Causal Inference (ICO / Pearl \(\operatorname{do}(\cdot)\)) in Lean 4, Rust/PyO3, and Python/SymPy" >next</a></li>
+        <li><a href="py-modindex.html" title="Python Module Index" >modules</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.2.0.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

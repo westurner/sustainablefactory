@@ -1,9 +1,9 @@
 # Dockerfile for E2E testing
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 # Set environment variables
 ENV DEBIAN_FRONTEND=noninteractive
-ENV NODE_VERSION=22.x
+#ENV NODE_VERSION=22.x
 
 #ARG LEAN_TOOLCHAIN=leanprover/lean4:v4.33.0
 ARG LEAN_TOOLCHAIN=leanprover/lean4:v4.34.0-rc2
@@ -87,7 +87,7 @@ RUN --mount=type=cache,target=/var/lib/apt/lists,id=apt-cache-lists \
     libxshmfence1 \
     libasound2t64 \
     libatspi2.0-0 \
-    libgdk-pixbuf2.0-0 \
+    libgdk-pixbuf-2.0-0 \
     libgstreamer-plugins-base1.0-0 \
     libgstreamer1.0-0 \
     libharfbuzz0b \
@@ -110,7 +110,7 @@ RUN --mount=type=cache,target=/var/lib/apt/lists,id=apt-cache-lists \
     libtiff6 \
     libwebpdemux2 \
     libwoff1 \
-    libxml2 \
+    libxml2-16 \
     libxslt1.1 \
     libxss1 \
     libxtst6 \
@@ -120,12 +120,6 @@ RUN --mount=type=cache,target=/var/lib/apt/lists,id=apt-cache-lists \
     libglx0 \
     libsqlite3-0 \
     libvulkan1 \
-    libwebpdemux2 \
-    libwoff1 \
-    libxml2 \
-    libxslt1.1 \
-    libxss1 \
-    libxtst6 \
     \
     libpulse0 \
     pulseaudio-utils \
@@ -136,6 +130,8 @@ RUN --mount=type=cache,target=/var/lib/apt/lists,id=apt-cache-lists \
     xfonts-cyrillic xfonts-scalable \
     \
     python-is-python3 \
+    python3.14-dev \
+    \
     python3-argcomplete \
     python3-pip \
     python3-venv \
@@ -151,9 +147,14 @@ RUN --mount=type=cache,target=/var/lib/apt/lists,id=apt-cache-lists \
     \
     libzmq3-dev \
     \
+    nodejs \
+    npm \
+    \
     podman-remote \
     \
     libsoapysdr-dev \
+    \
+    libboost-dev \
     \
     --no-install-recommends && \
     rm -rf /var/lib/apt/lists/*
@@ -172,10 +173,10 @@ RUN chmod +x /usr/local/bin/install_ngspice.sh && /usr/local/bin/install_ngspice
 COPY scripts/install_wasm_tools.sh /usr/local/bin/install_wasm_tools.sh
 RUN chmod +x /usr/local/bin/install_wasm_tools.sh
 
-# Install Node.js and npm
-RUN curl -fsSL https://deb.nodesource.com/setup_$NODE_VERSION | bash - && \
-    apt-get install -y nodejs && \
-    rm -rf /var/lib/apt/lists/*
+# Install Node.js and npm (Note: 26.04 includes node v22)
+# RUN curl -fsSL https://deb.nodesource.com/setup_$NODE_VERSION | bash - && \
+#     apt-get install -y nodejs && \
+#     rm -rf /var/lib/apt/lists/*
 
 # Create a non-root user
 ARG USERNAME=appuser
@@ -237,19 +238,24 @@ RUN --mount=type=cache,target=/mnt/rustup-cache,uid=1000,gid=1000,id=rustup-home
     export RUSTUP_HOME=/mnt/rustup-cache; \
     export CARGO_HOME=/mnt/cargo-cache; \
     export PATH="/mnt/cargo-cache/bin:$PATH"; \
+    \
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- \
-    -y --no-modify-path --default-toolchain "$RUST_TOOLCHAIN" \
-    --component llvm-tools-preview && \
+      -y --no-modify-path --default-toolchain "$RUST_TOOLCHAIN" \
+      --component llvm-tools-preview && \
+    \
     rustup toolchain install "$RUST_TOOLCHAIN" --component llvm-tools-preview && \
     rustup default "$RUST_TOOLCHAIN" && \
     cargo install cargo-llvm-cov --locked && \
+    \
     rm -rf /home/appuser/.rustup /home/appuser/.cargo && \
     mkdir -p /home/appuser/.rustup /home/appuser/.cargo && \
     cp -a /mnt/rustup-cache/. /home/appuser/.rustup/ && \
     cp -a /mnt/cargo-cache/. /home/appuser/.cargo/ && \
+    \
     rustc --version && \
     cargo --version && \
     cargo llvm-cov --version && \
+    \
     /usr/local/bin/install_wasm_tools.sh && \
     wasm-bindgen --version && \
     wasm-pack --version

@@ -47,9 +47,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
   
     
-    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-RbGaIaE/mqzO0gCskHHr3PWwY0AMbelUppZjXLy9K9XtxyiVvLpoUxeIZP0mMF2k"  />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" integrity="sha384-uC+4m3bPZtOVXQ7eYi0UZLXbH5PNc9oWJ1IfR9a6CqCa1NMhrKe+YLwBx8f5iQoZ"  />
   
-  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-4pr89fLtLut566kk0+gkNgVwKgH0cluB9VOSqHMZvcJshGbeaoSbKgHBhLbInXcs"  />
+  <link rel="stylesheet" href="../../_static/css/local.css" type="text/css" integrity="sha384-wfBBqxpbhW9YsYRpm0TPIDoIg8fFtxPmXqVJT5hoWjRqEbaUJPvbpBWbwHj3SMK5"  />
   <link rel="stylesheet" href="../../_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
 
   
@@ -525,12 +525,15 @@ window.runMermaid = runMermaid;</script>
 <span></span><span class="sd">"""SymPy symbolic verification for the 3D Fusion Reactor Simulator (`FusionReactorSim3D`).</span>
 
 <span class="sd">Verifies:</span>
-<span class="sd">1. 3D Hill's Vortex FRC equilibrium exact divergence-free condition (div B = 0),</span>
-<span class="sd">   midplane field reversal B_z(R_s, 0) = -B_z(0, 0), and O-point null at r = R_s / sqrt(2) (`FCR-11`).</span>
-<span class="sd">2. 3D axisymmetric Magnetic Mirror exact divergence-free condition (div B = 0) and</span>
-<span class="sd">   adiabatic-invariant loss-cone critical pitch angle sin^2(theta_c) = 1 / R_m.</span>
-<span class="sd">3. Cylindrical first-wall neutron wall loading Gamma_n = f_n P_fus / (2 pi R_w L_w)</span>
-<span class="sd">   and engineering break-even Q_eng = eta_grid (Q_plasma + 1) - 1 (`FCR-12`).</span>
+
+<span class="sd">1. 3D Hill's Vortex FRC equilibrium exact divergence-free condition ``(div B = 0)``,</span>
+<span class="sd">   midplane field reversal ``B_z(R_s, 0) = -B_z(0, 0)``, and O-point null at ``r = R_s / sqrt(2)``</span>
+<span class="sd">   (``FCR-11``).</span>
+<span class="sd">2. 3D axisymmetric Magnetic Mirror exact divergence-free condition ``(div B = 0)`` and</span>
+<span class="sd">   adiabatic-invariant loss-cone critical pitch angle ``sin^2(theta_c) = 1 / R_m``.</span>
+<span class="sd">3. Cylindrical first-wall neutron wall loading ``Gamma_n = f_n P_fus / (2 pi R_w L_w)``</span>
+<span class="sd">   and engineering break-even ``Q_eng = eta_grid (Q_plasma + 1) - 1``</span>
+<span class="sd">   (``FCR-12``).</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>

@@ -278,6 +278,86 @@ def test_input_validation_guards():
         ReversiblePluckerOracle([[1, 2]], [[1], [2]])
     with pytest.raises(ValueError):
         ReversiblePluckerOracle([[2, 0], [0, 1]], [[1, 0], [0, 2]]).run_grover(-1)
+
+
+def test_1024x1024_phase_diagram_and_dpp_sympy_pyo3():
+    from sustainablefactory.nash_equilibrium import verify_phase_diagram_and_dpp_sympy
+
+    sym = verify_phase_diagram_and_dpp_sympy()
+    assert all(sym.values())
+
+    rep = sna.py_nash_sweep_1024_dpp_audit(1024, -2.0, 4.0)
+    assert rep["grid"] == 1024
+    assert rep["total_games"] == 1_048_576
+    assert rep["max_segre_residual"] == 0.0
+    assert rep["q1_dpp_equilibria"] == 3
+    assert rep["q2_dpp_equilibria"] == 1
+    assert rep["q3_dpp_equilibria"] == 1
+    assert rep["q4_dpp_equilibria"] == 1
+    regimes_dict = {(mask, hm): count for mask, hm, count in rep["regimes"]}
+    assert regimes_dict[(0b1001, True)] == 465_124
+    assert regimes_dict[(0b0001, False)] == 232_562
+    assert regimes_dict[(0b1000, False)] == 232_562
+    assert regimes_dict[(0b0100 if False else 0b0010, False)] == 116_281
+    # Confirm against standard support enumeration that 3, 1, 1, 1 are ALL non-degenerate NEs
+    assert len(sna.py_std_nash_support_enum([2.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 2.0], 2, 2, 1e-9)) == 3
+    assert len(sna.py_std_nash_support_enum([-1.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 2.0], 2, 2, 1e-9)) == 1
+    assert len(sna.py_std_nash_support_enum([-1.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, -1.0], 2, 2, 1e-9)) == 1
+    assert len(sna.py_std_nash_support_enum([2.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, -1.0], 2, 2, 1e-9)) == 1
+
+
+def test_slavnov_gram_dpp_general_applications_pyo3():
+    # General Slavnov-Gram DPP repulsion & greedy selection (e.g., diverse Pareto / asset ensembles)
+    ortho = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+    collinear = [[1.0, 0.0, 0.0], [0.99, 0.1, 0.0], [0.98, 0.2, 0.0]]
+    ev_ortho = sna.py_slavnov_dpp_evaluate(ortho, 1e-3, 1.0)
+    ev_coll = sna.py_slavnov_dpp_evaluate(collinear, 1e-3, 1.0)
+    assert ev_ortho["log_det"] > ev_coll["log_det"]
+    assert ev_ortho["neg_lambda_log_det"] < ev_coll["neg_lambda_log_det"]
+    assert len(ev_ortho["repulsion_grad"]) == 3
+
+    # Greedy DPP selection picks orthogonal diverse subset from a 4-candidate pool
+    pool = [[1.0, 0.0], [0.99, 0.05], [0.0, 1.0], [0.05, 0.99]]
+    sel = sna.py_slavnov_dpp_greedy_select(pool, 2, 1e-3)
+    assert len(sel["selected_indices"]) == 2
+    assert set(sel["selected_indices"]) == {0, 2}
+
+
+def test_degenerate_boundary_continua_and_dpp_sampling():
+    # Axis a00 = 0, b11 = 2: continuum x0 in [2/3, 1] x {y0=1} plus pure (0, 0)
+    comps = sna.py_nash_degenerate_continua_2x2([0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 2.0], 1e-9)
+    conts = [c for c in comps if c["is_continuum"]]
+    assert len(conts) == 1
+    assert abs(conts[0]["x0_lo"] - 2.0 / 3.0) < 1e-9
+    assert abs(conts[0]["x0_hi"] - 1.0) < 1e-9
+    assert abs(conts[0]["y0_lo"] - 1.0) < 1e-9
+
+    # Origin a00 = 0, b11 = 0: two 1D continua ({x0=1} x [0,1] and [0,1] x {y0=1}) + (0,0)
+    comps_origin = sna.py_nash_degenerate_continua_2x2([0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 0.0], 1e-9)
+    assert sum(1 for c in comps_origin if c["is_continuum"]) >= 2
+
+    # Sample diverse points along the continuum [2/3, 1] using Slavnov-Gram DPP
+    pts = [[x0, 1.0 - x0] for x0 in np.linspace(2.0 / 3.0, 1.0, 11)]
+    sel = sna.py_slavnov_dpp_greedy_select(pts, 2, 1e-4)
+    assert set(sel["selected_indices"]) == {0, 10}
+
+
+@pytest.mark.parametrize("n", [3, 4])
+def test_mxn_degenerate_continua_biclique_decomposition(n: int):
+    # N x N diagonal game with a_00 = 0 (degenerate continuum) and a_ii = i, b_ii = i + 1
+    A = np.diag([0.0] + [float(i) for i in range(1, n)])
+    B = np.diag([float(i + 1) for i in range(n)])
+    comps = sna.py_nash_degenerate_continua_mxn(A.flatten().tolist(), B.flatten().tolist(), n, n, 1e-9)
+    conts = [c for c in comps if c["is_continuum"]]
+    assert len(conts) >= 1
+    # Verify any convex combination inside the biclique continuum is an exact NE (regret < 1e-9)
+    c0 = conts[0]
+    x_bar = np.mean(np.asarray(c0["x_vertices"]), axis=0)
+    y_bar = np.mean(np.asarray(c0["y_vertices"]), axis=0)
+    u = float(x_bar @ A @ y_bar)
+    v = float(x_bar @ B @ y_bar)
+    assert float(np.max(A @ y_bar) - u) < 1e-9
+    assert float(np.max(B.T @ x_bar) - v) < 1e-9
     with pytest.raises(ValueError):
         sna.py_nash_ihara_bass_and_cocycles(4, [(0, 9)], 0.25, [1])
     with pytest.raises(ValueError):

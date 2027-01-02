@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion in Lean 4, Rust/PyO3, and Python/SymPy &mdash; Sustainable Factory 0.1.0 documentation</title>
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    
+
+<link rel="stylesheet" href="_static/css/basicstrap-base.css" type="text/css" />
+<link rel="stylesheet" id="current-theme" href="_static/css/bootstrap3/bootstrap.min.css" type="text/css" />
+<link rel="stylesheet" id="current-adjust-theme" type="text/css" />
+
+<link rel="stylesheet" href="_static/css/font-awesome.min.css">
+
+<link rel="stylesheet" href="_static/css/custom.css" type="text/css" />
+<link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    
+<script type="text/javascript">
+  var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:    './',
+            VERSION:     '0.1.0',
+            COLLAPSE_INDEX: false,
+            FILE_SUFFIX: '.html',
+            HAS_SOURCE:  true
+  };
+</script>
+    <script type="text/javascript" src="_static/js/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="_static/js/bootstrap3.min.js"></script>
+<script type="text/javascript" src="_static/js/jquery.cookie.min.js"></script>
+<script type="text/javascript" src="_static/js/basicstrap.js"></script>
+<script type="text/javascript">
+</script>
+  
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="top" title="Sustainable Factory 0.1.0 documentation" href="index.html" />
+    <link rel="next" title="The MLGRU–Jeffrey Probability Kinematics Isomorphism: \([a, b]\)-Invariant Convex Belief Updating, Zero-MAC Ternary Accumulation, and Complex Grassmannian Plücker Interference in Lean 4, Rust/PyO3, and Python/SymPy" href="grassmannian-mlgru-jeffrey-kinematics-isomorphism-paper.html" />
+    <link rel="prev" title="Grassmannian Quantum Minimax, Yao’s Principle, and Primal–Dual Linear Programs in Lean 4, Rust/PyO3, and Python/SymPy" href="grassmannian-quantum-minimax-yao-dual-lp-paper.html" />
+  <script>
+    DOCUMENTATION_OPTIONS.LINK_SUFFIX = ".html";
+  </script>
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" integrity="sha384-iTcgARxU2pB8GUZ290gixeLrQ3BQ7O+b8SqeOYzjY+Dj2PFQnCj5ek0vdNY1PJas"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/css/custom.css" integrity="sha384-6uiCbluiebio5idPc6lCpv0snEBnBoAjKLDk2d4OxIFYl6Z8dze9fwLSTgBJSo6N"  />
+  
+    
+    <link rel="stylesheet" type="text/css" href="_static/docindex-search.css" integrity="sha384-e15XEMIlD16cSTpR0+prI1VEVJMAhWzUjgjanGKKQGXL5TB1usj6QAGheXIyF7Dz"  />
+  
+  <link rel="stylesheet" href="_static/css/local.css" type="text/css" integrity="sha384-vnJRHxbZyyOuV9yBkzOLziBOCcvhleDkl97P5E2XUqVr1MZ9BdcCCQbsepHuofET"  />
+  <link rel="stylesheet" href="_static/css/wide-tables.css" type="text/css" integrity="sha384-7y13ctoTpusNXgm9Gh10xVcnYbLbkFgTSWZNYtobT05tTiydSS+deotwMJdXl0jq"  />
+
+  
+    
+    
+    
+      <script src="_static/doctools.js" integrity="sha384-PYtj0/tvW94h8Dd33v8o4KnhGwwOvSgfe3Yy225AKSoVuWIIBYgZwp8+9WxaTl9Y" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/sphinx_highlight.js" integrity="sha384-A9ZCHPhgRZcBFsjXs7/lM1gZT+SV0IRR59+4BXZ/Pr/8ojWzqK26BoJnJRbA+Giy" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/docindex-search.js" integrity="sha384-4f5Pa4LgMKI2OiwT6ZXNRWDG5L28lmQmpYahhfeFwzyxBwqVu8X9qF/PXW3seRAw" type="module" ></script>
+    
+  
+    
+    
+    
+      <script src="_static/webmcp.js" integrity="sha384-XQ8VB3VCTS4trUa5Ubn6rqc69dE7kINfMGhqARjCIYsfRhZO7pfs15UDEwTg3a6B" defer="defer" ></script>
+    
+  
+    
+    
+    
+      <script >window.MathJax = {"tex": {"macros": {"llbracket": "\\mathopen{[\\![}", "rrbracket": "\\mathclose{]\\!]}"}}, "output": {"fontPath": "_static/mathjax-fonts"}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    
+  
+    
+    
+    
+      <script src="_static/mathjax/tex-mml-chtml.js" integrity="sha384-OrHfGTnIbkl0do3N76qW/uWr38o91N05sbSPuYBPLH+hG8X/dNSrjZf3AGjzrCwC" defer="defer" ></script>
+    
+  
+  <script src="_static/js/local.js" integrity="sha384-ps9ygwXHdn8HH9wsKKPv2z3dpNXeoViLQZvvU+gzGGspv/E+d1xr3+CwEGfa9iDP" ></script>
+  <script src="_static/js/wide-tables.js" integrity="sha384-7uhbw+DXOU/935YpN+ND+lgm4wmBfPfLsz+zXtmO3TZ5f5eh6DtnGX8KEfZyCBrm" ></script>
+ 
+  </head>
+  <body role="document">
+    <div id="navbar-top" class="navbar navbar-default" role="navigation" aria-label="top navigation">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="index.html">Sustainable Factory 0.1.0 documentation</a>
+        </div>
+        <div class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+              <li class="dropdown visible-xs">
+                <a role="button" id="localToc" data-toggle="dropdown" data-target="#" href="#">Table Of Contents <b class="caret"></b></a>
+                <ul class="dropdown-menu localtoc sp-localtoc" role="menu" aria-labelledby="localToc">
+                <ul>
+<li><a class="reference internal" href="#">Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#check-figures-evidence-boundary-summary">Check Figures &amp; Evidence Boundary Summary</a></li>
+<li><a class="reference internal" href="#are-3-quadrant-i-and-1-quadrants-iiiv-all-of-the-equilibria">1. Are <code class="docutils literal notranslate"><span class="pre">3</span></code> (Quadrant I) and <code class="docutils literal notranslate"><span class="pre">1</span></code> (Quadrants II–IV) All of the Equilibria?</a></li>
+<li><a class="reference internal" href="#how-to-find-all-boundary-mixed-equilibrium-continua-efficiently">2. How to Find All Boundary Mixed-Equilibrium Continua Efficiently</a></li>
+<li><a class="reference internal" href="#epistemic-boundary">3. Epistemic Boundary</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+<li><a class="reference internal" href="#bibtex">BibTeX</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+                </ul>
+              </li>
+
+            
+              <li><a href="grassmannian-quantum-minimax-yao-dual-lp-paper.html" title="Grassmannian Quantum Minimax, Yao’s Principle, and Primal–Dual Linear Programs in Lean 4, Rust/PyO3, and Python/SymPy" accesskey="P">previous </a></li>
+              <li><a href="grassmannian-mlgru-jeffrey-kinematics-isomorphism-paper.html" title="The MLGRU–Jeffrey Probability Kinematics Isomorphism: \([a, b]\)-Invariant Convex Belief Updating, Zero-MAC Ternary Accumulation, and Complex Grassmannian Plücker Interference in Lean 4, Rust/PyO3, and Python/SymPy" accesskey="N">next </a></li>
+              <li><a href="py-modindex.html" title="Python Module Index" >modules </a></li>
+              <li><a href="genindex.html" title="General Index" accesskey="I">index </a></li>
+            
+            <li class="visible-xs"><a href="_sources/grassmannian-phase-diagram-slavnov-dpp-paper.md.txt" rel="nofollow">Show Source</a></li>
+
+            <li class="visible-xs">
+                <form class="search form-search form-inline navbar-form navbar-right sp-searchbox" action="search.html" method="get">
+                  <div class="input-append input-group">
+                    <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+                    <span class="input-group-btn">
+                    <input type="submit" class="btn" value="Go" />
+                    </span>
+                  </div>
+                  <input type="hidden" name="check_keywords" value="yes" />
+                  <input type="hidden" name="area" value="default" />
+                </form>
+            </li>
+
+            
+
+          </ul>
+
+        </div>
+      </div>
+    </div>
+    
+
+    <!-- container -->
+    <div class="container-fluid">
+
+      <!-- row -->
+      <div class="row">
+         
+<div class="col-md-3 hidden-xs" id="sidebar-wrapper">
+  <div class="sidebar hidden-xs" role="navigation" aria-label="main navigation">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#check-figures-evidence-boundary-summary">Check Figures &amp; Evidence Boundary Summary</a></li>
+<li><a class="reference internal" href="#are-3-quadrant-i-and-1-quadrants-iiiv-all-of-the-equilibria">1. Are <code class="docutils literal notranslate"><span class="pre">3</span></code> (Quadrant I) and <code class="docutils literal notranslate"><span class="pre">1</span></code> (Quadrants II–IV) All of the Equilibria?</a></li>
+<li><a class="reference internal" href="#how-to-find-all-boundary-mixed-equilibrium-continua-efficiently">2. How to Find All Boundary Mixed-Equilibrium Continua Efficiently</a></li>
+<li><a class="reference internal" href="#epistemic-boundary">3. Epistemic Boundary</a><ul>
+<li><a class="reference internal" href="#scholarly-references">Scholarly References</a></li>
+<li><a class="reference internal" href="#bibtex">BibTeX</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="grassmannian-quantum-minimax-yao-dual-lp-paper.html"
+                          title="previous chapter">Grassmannian Quantum Minimax, Yao’s Principle, and Primal–Dual Linear Programs in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="grassmannian-mlgru-jeffrey-kinematics-isomorphism-paper.html"
+                          title="next chapter">The <code class="docutils literal notranslate"><span class="pre">MLGRU</span></code>–Jeffrey Probability Kinematics Isomorphism: <span class="math notranslate nohighlight">\([a, b]\)</span>-Invariant Convex Belief Updating, Zero-MAC Ternary Accumulation, and Complex Grassmannian Plücker Interference in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/grassmannian-phase-diagram-slavnov-dpp-paper.md.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" role="search">
+  <h3>Quick search</h3>
+  <form class="search form-inline" action="search.html" method="get">
+    <div class="input-append input-group">
+      <input type="text" class="search-query form-control" name="q" placeholder="Search...">
+      <span class="input-group-btn">
+        <input type="submit" class="btn" value="Go" />
+      </span>
+    </div>
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+  <p class="searchtip" style="font-size: 90%">
+    Enter search terms or a module, class or function name.
+  </p>
+</div>
+  </div>
+</div> 
+        
+
+        <div class="col-md-9" id="content-wrapper">
+          <div class="document" role="main">
+            <div class="documentwrapper">
+              <div class="bodywrapper">
+                <div class="body">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="grassmannian-phase-diagram-slavnov-dpp-paper">
+<span id="branchless-grassmannian-nash-phase-diagrams-degenerate-boundary-continua-and-general-purpose-slavnovgram-dpp-repulsion-in-lean-4-rust-pyo3-and-python-sympy"></span><span id="branchless-grassmannian-nash-phase-diagrams-degenerate-boundary-continua-and-general-purpose-slavnovgram-dpp-repulsion-in-lean-4-rustpyo3-and-pythonsympy"></span><h1>Branchless Grassmannian Nash Phase Diagrams, Degenerate Boundary Continua, and General-Purpose Slavnov–Gram DPP Repulsion in Lean 4, Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>, and Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code><a class="headerlink" href="#grassmannian-phase-diagram-slavnov-dpp-paper" title="Link to this heading">¶</a></h1>
+<p><strong>Authors:</strong> Wesley Turner, with AI-assisted formalization and numerical auditing<br />
+<strong>Date:</strong> December 30, 2026<br />
+<strong>Source Provenance:</strong> <code class="docutils literal notranslate"><span class="pre">data/chats/Grassmannian-Nash-Equilibrium.md</span></code> (lines 2730–2890, 4056–4080)<br />
+<strong>Formal &amp; Executable Artifacts:</strong></p>
+<ul class="simple">
+<li><p><strong>Lean 4:</strong> <a class="reference download internal" download="" href="_downloads/f888a2040d0487d73e318f70fa04243d/NashEquilibrium.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/Signals/NashEquilibrium.lean</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">phaseDiagram2x2_mixed_iff</span></code>, <code class="docutils literal notranslate"><span class="pre">phaseDiagram2x2_mixed_payoffs_and_segre</span></code>, <code class="docutils literal notranslate"><span class="pre">phaseDiagram2x2_quadrant_pure_ne</span></code>, <code class="docutils literal notranslate"><span class="pre">degenerate_axis_continuum_nash</span></code>, <code class="docutils literal notranslate"><span class="pre">slavnovGramDpp2_det_pos_and_ortho_max</span></code>) &amp; <a class="reference download internal" download="" href="_downloads/c9007d5ba8ba0befa95c091f5287e3fc/SignalsTests.lean"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/SignalsTests.lean</span></code></span></a></p></li>
+<li><p><strong>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code>:</strong> <a class="reference download internal" download="" href="_downloads/f233973256a5eb75b6a9a5d22518b904/grassmannian_nash.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/grassmannian_nash.rs</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">sweep_2x2_phase_diagram_with_dpp</span></code>, <code class="docutils literal notranslate"><span class="pre">enumerate_2x2_nash_components</span></code>), <a class="reference download internal" download="" href="_downloads/c6c43abc945e615ca85d119096cba799/slavnov_dpp.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/slavnov_dpp.rs</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">evaluate_gram_dpp</span></code>, <code class="docutils literal notranslate"><span class="pre">greedy_dpp_select</span></code>), &amp; <a class="reference download internal" download="" href="_downloads/35a06ed67cf4bc8db40506df17b315ff/lib.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">src/signals/numerical_adapter/src/lib.rs</span></code></span></a></p></li>
+<li><p><strong>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code>:</strong> <a class="reference download internal" download="" href="_downloads/d53242407c8e52a600de17c1e1793edb/nash_equilibrium.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">sustainablefactory/nash_equilibrium.py</span></code></span></a> (<code class="docutils literal notranslate"><span class="pre">verify_phase_diagram_and_dpp_sympy</span></code>) &amp; <a class="reference download internal" download="" href="_downloads/63833ccb123ad1e647cc275b31330621/test_nash_equilibrium_sympy_pyo3.py"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">tests/test_nash_equilibrium_sympy_pyo3.py</span></code></span></a></p></li>
+<li><p><strong>Companion Papers:</strong></p>
+<ul>
+<li><p><a class="reference internal" href="grassmannian-nash-equilibrium-plucker-qfim-paper.html"><span class="std std-doc">Grassmannian Nash Equilibria, Zampetakis (<code class="docutils literal notranslate"><span class="pre">2612.06298v1</span></code>) Algebraic Verification, and Certified Hybrid Solvers</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-pareto-frontier-nash-bargaining-paper.html"><span class="std std-doc">Pareto Optimality Frontiers, Nash–Pareto Gaps, Nash Bargaining, Quantum Pareto Escape, and Cross-Language Module Architecture</span></a></p></li>
+<li><p><a class="reference internal" href="grassmannian-quantum-minimax-yao-dual-lp-paper.html"><span class="std std-doc">Grassmannian Quantum Minimax, Yao’s Principle, and Primal–Dual Linear Programs</span></a></p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">¶</a></h2>
+<p>We unify our <strong>arbitrary-grid branchless division-free Grassmannian spinor phase-diagram sweep</strong> (illustrated at <span class="math notranslate nohighlight">\(1024 \times 1024 = 1{,}048{,}576\)</span> games) with <strong>polyhedral boundary-continuum enumeration</strong> and <strong>general-purpose Slavnov–Gram Determinantal Point Process (DPP) repulsion</strong> (<span class="math notranslate nohighlight">\(-\lambda \log\det(Z Z^T + \epsilon I)\)</span>) across <strong>Lean 4</strong>, <strong>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code></strong>, and <strong>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code></strong>. On <span class="math notranslate nohighlight">\(A = \mathrm{diag}(a_{00}, 1)\)</span>, <span class="math notranslate nohighlight">\(B = \mathrm{diag}(1, b_{11})\)</span> over <span class="math notranslate nohighlight">\((a_{00}, b_{11}) \in [-2, 4]^2\)</span>, Lean 4 proves that strictly positive mixed Plücker weights exist iff <span class="math notranslate nohighlight">\(a_{00} &gt; 0 \land b_{11} &gt; 0\)</span> (<code class="docutils literal notranslate"><span class="pre">phaseDiagram2x2_mixed_iff</span></code>), and cross-checking against standard support enumeration confirms that <strong><code class="docutils literal notranslate"><span class="pre">3</span></code> equilibria in Quadrant I</strong> and <strong><code class="docutils literal notranslate"><span class="pre">1</span></code> equilibrium in each of Quadrants II, III, and IV</strong> are <strong>all</strong> non-degenerate Nash equilibria on the four open quadrants. On the degenerate boundary axes (<span class="math notranslate nohighlight">\(a_{00} = 0\)</span> or <span class="math notranslate nohighlight">\(b_{11} = 0\)</span>), <code class="docutils literal notranslate"><span class="pre">degenerate_axis_continuum_nash</span></code> proves an exact 1D continuum <span class="math notranslate nohighlight">\(x_0 \in [b_{11}/(1+b_{11}), 1] \times \{(1, 0)\}\)</span>, and <code class="docutils literal notranslate"><span class="pre">enumerate_2x2_nash_components</span></code> (<code class="docutils literal notranslate"><span class="pre">py_nash_degenerate_continua_2x2</span></code>) finds all isolated points and boundary continua in <span class="math notranslate nohighlight">\(O(1)\)</span> exact polyhedral interval arithmetic. Finally, our reusable <a class="reference download internal" download="" href="_downloads/c6c43abc945e615ca85d119096cba799/slavnov_dpp.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">slavnov_dpp.rs</span></code></span></a> engine (<code class="docutils literal notranslate"><span class="pre">py_slavnov_dpp_evaluate</span></code>, <code class="docutils literal notranslate"><span class="pre">py_slavnov_dpp_greedy_select</span></code>) provides analytical repulsion gradients and greedy DPP selection for arbitrary <span class="math notranslate nohighlight">\(k \times d\)</span> ensembles—including continuum sampling, Pareto diversity, multi-asset portfolios, and combinatorics.</p>
+</section>
+<hr class="docutils" />
+<section id="check-figures-evidence-boundary-summary">
+<span id="check-figures--evidence-boundary-summary"></span><h2>Check Figures &amp; Evidence Boundary Summary<a class="headerlink" href="#check-figures-evidence-boundary-summary" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Verified Check Figure</p></th>
+<th class="head"><p>Lean 4 Status</p></th>
+<th class="head"><p>Rust/<code class="docutils literal notranslate"><span class="pre">PyO3</span></code> Status</p></th>
+<th class="head"><p>Python/<code class="docutils literal notranslate"><span class="pre">SymPy</span></code> Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Illustrative <span class="math notranslate nohighlight">\(1024\times 1024\)</span> Sweep</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1,048,576</span></code> games in <code class="docutils literal notranslate"><span class="pre">6.92</span> <span class="pre">ms</span></code>, <code class="docutils literal notranslate"><span class="pre">max_segre</span> <span class="pre">=</span> <span class="pre">0.0</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">phaseDiagram2x2_mixed_payoffs_and_segre</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_nash_sweep_1024_dpp_audit</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_1024x1024_phase_diagram_and_dpp_sympy_pyo3</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Open-Quadrant Exhaustion</p></td>
+<td><p>QI: <strong>all <code class="docutils literal notranslate"><span class="pre">3</span></code></strong> NEs; QII/QIII/QIV: <strong>all <code class="docutils literal notranslate"><span class="pre">1</span></code></strong> NE each</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">phaseDiagram2x2_mixed_iff</span></code>, <code class="docutils literal notranslate"><span class="pre">phaseDiagram2x2_quadrant_pure_ne</span></code></p></td>
+<td><p>Verified vs. <code class="docutils literal notranslate"><span class="pre">std_nash_support_enumeration</span></code></p></td>
+<td><p>Verified vs. <code class="docutils literal notranslate"><span class="pre">py_std_nash_support_enum</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Degenerate Axis Continua</p></td>
+<td><p><span class="math notranslate nohighlight">\(a_{00}=0, b_{11}=2 \implies x_0 \in [2/3, 1] \times \{y_0=1\}\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">degenerate_axis_continuum_nash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enumerate_2x2_nash_components</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_nash_degenerate_continua_2x2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(N \times N\)</span> Biclique Continua</p></td>
+<td><p><span class="math notranslate nohighlight">\(3\times 3, 4\times 4\)</span> convex continua <span class="math notranslate nohighlight">\(\operatorname{conv}(X_k) \times \operatorname{conv}(Y_k)\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">biclique_convex_continuum_nash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enumerate_mxn_nash_components</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_nash_degenerate_continua_mxn</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>General Slavnov–Gram DPP</p></td>
+<td><p><span class="math notranslate nohighlight">\(\det(ZZ^T + \epsilon I_k) &gt; 0\)</span>, exact analytical <span class="math notranslate nohighlight">\(\nabla_Z\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">slavnovGramDpp2_det_pos_and_ortho_max</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">py_slavnov_dpp_evaluate</span></code>, <code class="docutils literal notranslate"><span class="pre">py_slavnov_dpp_greedy_select</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">test_slavnov_gram_dpp_general_applications_pyo3</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="are-3-quadrant-i-and-1-quadrants-iiiv-all-of-the-equilibria">
+<span id="1-are-3-quadrant-i-and-1-quadrants-iiiv-all-of-the-equilibria"></span><h2>1. Are <code class="docutils literal notranslate"><span class="pre">3</span></code> (Quadrant I) and <code class="docutils literal notranslate"><span class="pre">1</span></code> (Quadrants II–IV) All of the Equilibria?<a class="headerlink" href="#are-3-quadrant-i-and-1-quadrants-iiiv-all-of-the-equilibria" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Open Quadrants (<span class="math notranslate nohighlight">\(a_{00} \neq 0, b_{11} \neq 0\)</span>): Yes.</strong> Every <span class="math notranslate nohighlight">\(2 \times 2\)</span> non-degenerate bimatrix game has only support-<span class="math notranslate nohighlight">\((1,1)\)</span> pure equilibria or a unique support-<span class="math notranslate nohighlight">\((2,2)\)</span> totally mixed equilibrium. In Quadrant I (<span class="math notranslate nohighlight">\(a_{00} &gt; 0, b_{11} &gt; 0\)</span>), <code class="docutils literal notranslate"><span class="pre">(0,0)</span></code> and <code class="docutils literal notranslate"><span class="pre">(1,1)</span></code> are pure NEs and the unique mixed NE exists (<code class="docutils literal notranslate"><span class="pre">3</span></code> total). In Quadrants II, III, and IV, exactly one pure NE exists and at least one Plücker weight is negative (<code class="docutils literal notranslate"><span class="pre">1</span></code> total). Both <code class="docutils literal notranslate"><span class="pre">std_nash_support_enumeration</span></code> and <code class="docutils literal notranslate"><span class="pre">gebr_dpp_multi_nash</span></code> confirm <code class="docutils literal notranslate"><span class="pre">3,</span> <span class="pre">1,</span> <span class="pre">1,</span> <span class="pre">1</span></code>.</p></li>
+<li><p><strong>Degenerate Boundary Axes (<span class="math notranslate nohighlight">\(a_{00} = 0\)</span> or <span class="math notranslate nohighlight">\(b_{11} = 0\)</span>): No.</strong> On the axes, one player becomes indifferent between pure strategies along a continuum of mixed strategies.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="how-to-find-all-boundary-mixed-equilibrium-continua-efficiently">
+<span id="2-how-to-find-all-boundary-mixed-equilibrium-continua-efficiently"></span><h2>2. How to Find All Boundary Mixed-Equilibrium Continua Efficiently<a class="headerlink" href="#how-to-find-all-boundary-mixed-equilibrium-continua-efficiently" title="Link to this heading">¶</a></h2>
+<p>To capture <strong>every</strong> isolated equilibrium and <strong>every</strong> 1D/2D continuum without grid brute-force:</p>
+<ol class="arabic simple">
+<li><p><strong>Polyhedral Best-Response Interval / Maximal-Biclique Decomposition (<code class="docutils literal notranslate"><span class="pre">enumerate_2x2_nash_components</span></code>, <code class="docutils literal notranslate"><span class="pre">enumerate_mxn_nash_components</span></code>):</strong></p>
+<ul class="simple">
+<li><p>For <span class="math notranslate nohighlight">\(2\times 2\)</span> games, intersecting Player 1’s half-space payoff inequalities <span class="math notranslate nohighlight">\(g_1(y_0) \ge 0, \le 0\)</span> with Player 2’s <span class="math notranslate nohighlight">\(g_2(x_0) \ge 0, \le 0\)</span> yields all isolated points and all exact 1D/2D continua <code class="docutils literal notranslate"><span class="pre">[x0_lo,</span> <span class="pre">x0_hi]</span> <span class="pre">×</span> <span class="pre">[y0_lo,</span> <span class="pre">y0_hi]</span></code> in <span class="math notranslate nohighlight">\(O(1)\)</span> time.</p></li>
+<li><p>For arbitrary <span class="math notranslate nohighlight">\(m \times n\)</span> / <span class="math notranslate nohighlight">\(N \times N\)</span> games, <code class="docutils literal notranslate"><span class="pre">enumerate_mxn_nash_components</span></code> (<code class="docutils literal notranslate"><span class="pre">py_nash_degenerate_continua_mxn</span></code>) enumerates extreme best-response vertices of <span class="math notranslate nohighlight">\(\mathcal{P}_1, \mathcal{P}_2\)</span>, builds the bipartite Nash compatibility graph, and extracts all <strong>inclusion-maximal bicliques</strong> <span class="math notranslate nohighlight">\((X_k, Y_k)\)</span> — which Lean 4 theorem <code class="docutils literal notranslate"><span class="pre">biclique_convex_continuum_nash</span></code> proves are <strong>exact convex Nash equilibrium continua</strong> <span class="math notranslate nohighlight">\(\operatorname{conv}(X_k) \times \operatorname{conv}(Y_k)\)</span> (<code class="docutils literal notranslate"><span class="pre">test_mxn_degenerate_continua_biclique_decomposition</span></code> for <span class="math notranslate nohighlight">\(N \in \{3, 4\}\)</span>).</p></li>
+</ul>
+</li>
+<li><p><strong>Slavnov–Gram DPP Continuum Sampling (<code class="docutils literal notranslate"><span class="pre">py_slavnov_dpp_greedy_select</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Given a continuum such as <span class="math notranslate nohighlight">\(x_0 \in [2/3, 1] \times \{(1, 0)\}\)</span>, greedy DPP selection picks the maximally separated endpoints (<code class="docutils literal notranslate"><span class="pre">{0,</span> <span class="pre">10}</span></code>, i.e. <span class="math notranslate nohighlight">\(x_0 = 2/3\)</span> and <span class="math notranslate nohighlight">\(x_0 = 1\)</span>) instead of collapsing to a single vertex.</p></li>
+</ul>
+</li>
+<li><p><strong>General-Purpose Slavnov–Gram DPP Repulsion (<code class="docutils literal notranslate"><span class="pre">py_slavnov_dpp_evaluate</span></code>):</strong></p>
+<ul class="simple">
+<li><p>Exposes exact Cholesky <span class="math notranslate nohighlight">\(\log\det(Z Z^T + \epsilon I_k)\)</span> and analytical gradient <span class="math notranslate nohighlight">\(-2\lambda(Z Z^T + \epsilon I_k)^{-1} Z\)</span> from <a class="reference download internal" download="" href="_downloads/c6c43abc945e615ca85d119096cba799/slavnov_dpp.rs"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">slavnov_dpp.rs</span></code></span></a> for any <span class="math notranslate nohighlight">\(k \times d\)</span> ensemble (Pareto frontier diversity, multi-asset portfolio diversification, multi-wavepacket QHO ensembles, and combinatorics).</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="epistemic-boundary">
+<span id="3-epistemic-boundary"></span><h2>3. Epistemic Boundary<a class="headerlink" href="#epistemic-boundary" title="Link to this heading">¶</a></h2>
+<p>Per <code class="docutils literal notranslate"><span class="pre">NashEquilibriumPendingBoundary</span></code>, the illustrative <span class="math notranslate nohighlight">\(1024 \times 1024\)</span> (<code class="docutils literal notranslate"><span class="pre">6.92</span> <span class="pre">ms</span></code>) sweep, open-quadrant exhaustion, continuum decomposition, and general Slavnov–Gram DPP primitives certify finite algebraic/numerical consistency; they do not claim worst-case polynomial-time <span class="math notranslate nohighlight">\(\mathsf{PPAD}\)</span> complexity.</p>
+<hr class="docutils" />
+<section id="scholarly-references">
+<h3>Scholarly References<a class="headerlink" href="#scholarly-references" title="Link to this heading">¶</a></h3>
+<ul class="simple" id="ref-audet2001">
+<li><p>Audet, C., Hansen, P., Jaumard, B., &amp; Savard, G. (2001). <em>Enumeration of all extreme equilibria of bimatrix games</em>. <em>SIAM J. Sci. Comput.</em> <strong>23</strong>(1), 323–338.</p></li>
+</ul>
+<ul class="simple" id="ref-kulesza2012">
+<li><p>Kulesza, A., &amp; Taskar, B. (2012). <em>Determinantal Point Processes for Machine Learning</em>. <em>Foundations and Trends in Machine Learning</em> <strong>5</strong>(2–3), 123–286.</p></li>
+</ul>
+</section>
+<section id="bibtex">
+<h3>BibTeX<a class="headerlink" href="#bibtex" title="Link to this heading">¶</a></h3>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@misc</span><span class="p">{</span><span class="nl">chat_grassmannian_phase_diagram_dpp</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{Turner, Wesley and Google Gemini}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">        </span><span class="p">=</span><span class="w"> </span><span class="s">{Grassmannian Nash Equilibrium: Phase Diagrams and Slavnov-Gram DPP}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">howpublished</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{AI chat log}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">note</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{Source: data/chats/Grassmannian-Nash-Equilibrium.md, lines 2730-2890, 4056-4080}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+      </div><!-- /row -->
+
+      <!-- row -->
+      <div class="row footer-relbar">
+<div id="navbar-related" class=" related navbar navbar-default" role="navigation" aria-label="related navigation">
+  <div class="navbar-inner">
+    <ul class="nav navbar-nav text-center">
+        <li><a href="index.html">Sustainable Factory 0.1.0 documentation</a></li>
+    </ul>
+<ul class="nav navbar-nav text-center">
+      
+        <li><a href="grassmannian-quantum-minimax-yao-dual-lp-paper.html" title="Grassmannian Quantum Minimax, Yao’s Principle, and Primal–Dual Linear Programs in Lean 4, Rust/PyO3, and Python/SymPy" >previous</a></li>
+        <li><a href="grassmannian-mlgru-jeffrey-kinematics-isomorphism-paper.html" title="The MLGRU–Jeffrey Probability Kinematics Isomorphism: \([a, b]\)-Invariant Convex Belief Updating, Zero-MAC Ternary Accumulation, and Complex Grassmannian Plücker Interference in Lean 4, Rust/PyO3, and Python/SymPy" >next</a></li>
+        <li><a href="py-modindex.html" title="Python Module Index" >modules</a></li>
+        <li><a href="genindex.html" title="General Index" >index</a></li>
+        <li><a href="#">top</a></li> 
+      
+    </ul>
+  </div>
+</div>
+      </div><!-- /row -->
+
+      <!-- footer -->
+      <footer role="contentinfo">
+          &copy; Copyright 2026, @westurner.
+        Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 9.2.0.
+      </footer>
+      <!-- /footer -->
+
+    </div>
+    <!-- /container -->
+
+  </body>
+</html>

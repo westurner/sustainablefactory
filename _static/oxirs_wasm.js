@@ -1,9 +1,16 @@
-/* @ts-self-types="./oxirs_wasm.d.ts" */
-import * as wasm from "./oxirs_wasm_bg.wasm";
-import { __wbg_set_wasm } from "./oxirs_wasm_bg.js";
+import * as bindings from "./oxirs_wasm_bg.js";
 
-__wbg_set_wasm(wasm);
-wasm.__wbindgen_start();
+const wasmUrl = new URL("./oxirs_wasm_bg.wasm", import.meta.url);
+const response = await fetch(wasmUrl);
+if (!response.ok) {
+    throw new Error("OxiRS WASM asset returned " + response.status);
+}
+const result = await WebAssembly.instantiate(await response.arrayBuffer(), {
+    "./oxirs_wasm_bg.js": bindings
+});
+bindings.__wbg_set_wasm(result.instance.exports);
+result.instance.exports.__wbindgen_start();
+
 export {
     OxiRSStore, QueryResult, Triple, WasmSparqlStore, init, log, version
 } from "./oxirs_wasm_bg.js";

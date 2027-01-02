@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["bimatrix_nash_pareto_audit","ewl_quantum_pd_pareto_game","pareto_frontier_2d_naive","pareto_frontier_2d_sweep"],"struct":["BimatrixParetoAudit","EwlQuantumPdResult","ParetoFrontier2dResult"]};
