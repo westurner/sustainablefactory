@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Python 3.12
+      - name: Setup Python 3.14
         uses: actions/setup-python@v5
         with:
           python-version: "3.14"
@@ -42,7 +42,7 @@ jobs:
       - name: Setup Node.js 20 for Vitest
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -53,6 +53,23 @@ jobs:
           python3 -m venv .venv/
           .venv/bin/python3 -m pip install --upgrade pip maturin pytest numpy scipy pandas pillow
           npm install --no-save vitest three @types/three
+
+
+      - name: Install Qulacs build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev libclang-dev cmake
+
+      - name: Install (build) Qulacs CPU quantum simulator
+        run: |
+          git clone https://github.com/qulacs/qulacs.git src/qulacs
+          git -C src/qulacs checkout --detach 6b9aa4faca3547a0b7d4c28fbf4c5d7432a9164a
+          source .venv/bin/activate
+          python -m pip install --no-deps ./src/qulacs
+        env:
+          USE_GPU: 'No'
+          SETUPTOOLS_SCM_PRETEND_VERSION_FOR_QULACS: 'v0.6.14'
+
 
       - name: Run Rust, PyO3, Python, Vitest, and Golden regression checks
         run: |
